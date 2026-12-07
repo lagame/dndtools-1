@@ -561,7 +561,7 @@ class CatalogSmokeTests(TestCase):
         path = item.get_absolute_url()
         english = self.client.get(path).content.decode()
         for value in ('Stamina', 'Enhancement', 'Armor', 'Faint', 'Evocation',
-                      'Standard (command)', '+8,000 gp', '5th', 'DC 17',
+                      'Standard (command)', '+8,000 gp', '5th', 'DC&nbsp;17',
                       'This armor looks sturdy.', 'It grants a +1 bonus.',
                       '4,000 gp, 320 XP, 8 days.'):
             self.assertIn(value, english)
@@ -577,7 +577,7 @@ class CatalogSmokeTests(TestCase):
         self.assertContains(response_pt, f'href="/pt-br{book.dnd_edition.get_absolute_url()}"')
         self.assertRegex(portuguese, r'Test Handbook</a>,\s*p\. 15')
         for value in ('Vigor', 'Aprimoramento', 'Armadura', 'Fraca', 'Evocação',
-                      'Padrão (comando)', '+8.000 po', '5º', 'CD 17',
+                      'Padrão (comando)', '+8.000 po', '5º', 'CD&nbsp;17',
                       '<i>Esta armadura parece resistente.</i>',
                       'Ela concede um bônus de +1.', '4.000 po, 320 XP, 8 dias.'):
             self.assertIn(value, portuguese)
@@ -932,6 +932,47 @@ class CatalogSmokeTests(TestCase):
         self.assertContains(pt_response, 'Marco de poderes psiônicos')
         self.assertContains(pt_response, '<strong>514/514</strong> poderes oficiais publicados.')
         self.assertNotContains(pt_response, 'Psionic powers milestone')
+
+    def test_publish_project_update_replaces_modest_mic_premium_copy(self):
+        from django.core.management import call_command
+
+        username, email = settings.ADMINS[0]
+        User.objects.create_superuser(username, email, get_random_string(20))
+        NewsEntry.objects.create(
+            published=date(2026, 12, 7),
+            title='Magic Item Compendium Premium is complete',
+            body=(
+                'The *Magic Item Compendium* (Premium Edition) pass on dndtools.quest is complete: '
+                'armor, weapons, clothing, tools, and set pieces -- English print-checked, '
+                'Brazilian Portuguese with Devir/glossary care, metric measures, and Textile links.\n\n'
+                'Full shelves: "Magic Item Compendium":/items/magic-item-compendium--73/.'
+            ),
+        )
+
+        call_command('publish_project_update', '--apply')
+
+        en_response = self.client.get('/')
+        self.assertContains(en_response, 'Magic Item Compendium Premium is complete')
+        self.assertContains(en_response, 'Epic win on dndtools.quest')
+        self.assertContains(
+            en_response,
+            '<strong>Magic Item Compendium (Premium Edition)</strong> is live')
+        self.assertContains(en_response, 'A whole shelf of magic items, closed end to end.')
+        self.assertContains(en_response, 'href="/items/magic-item-compendium--73/"')
+        self.assertNotContains(en_response, 'pass on dndtools.quest is complete')
+
+        pt_response = self.client.get('/pt-br/')
+        self.assertContains(pt_response, 'Magic Item Compendium Premium completo')
+        self.assertContains(pt_response, 'Feito épico no dndtools.quest')
+        self.assertContains(
+            pt_response,
+            '<strong>Magic Item Compendium (Premium Edition)</strong> inteiro está no ar')
+        self.assertContains(
+            pt_response,
+            'Uma prateleira inteira de itens mágicos, fechada de ponta a ponta.')
+        self.assertContains(pt_response, 'Prateleiras:')
+        self.assertContains(pt_response, 'href="/pt-br/items/magic-item-compendium--73/"')
+        self.assertNotContains(pt_response, 'A passagem do')
 
     def test_conditions_and_missing_legacy_android_page(self):
         condition = RuleCondition.objects.create(name='Dazed', description='Limited actions.')
