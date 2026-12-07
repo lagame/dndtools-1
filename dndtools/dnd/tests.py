@@ -561,7 +561,7 @@ class CatalogSmokeTests(TestCase):
         path = item.get_absolute_url()
         english = self.client.get(path).content.decode()
         for value in ('Stamina', 'Enhancement', 'Armor', 'Faint', 'Evocation',
-                      'Standard (command)', '+8,000 gp', '5th', 'DC 17',
+                      'Standard (command)', '+8,000 gp', '5th', 'DC&nbsp;17',
                       'This armor looks sturdy.', 'It grants a +1 bonus.',
                       '4,000 gp, 320 XP, 8 days.'):
             self.assertIn(value, english)
@@ -577,7 +577,7 @@ class CatalogSmokeTests(TestCase):
         self.assertContains(response_pt, f'href="/pt-br{book.dnd_edition.get_absolute_url()}"')
         self.assertRegex(portuguese, r'Test Handbook</a>,\s*p\. 15')
         for value in ('Vigor', 'Aprimoramento', 'Armadura', 'Fraca', 'Evocação',
-                      'Padrão (comando)', '+8.000 po', '5º', 'CD 17',
+                      'Padrão (comando)', '+8.000 po', '5º', 'CD&nbsp;17',
                       '<i>Esta armadura parece resistente.</i>',
                       'Ela concede um bônus de +1.', '4.000 po, 320 XP, 8 dias.'):
             self.assertIn(value, portuguese)
