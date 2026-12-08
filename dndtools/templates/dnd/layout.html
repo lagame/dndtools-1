@@ -26,12 +26,25 @@
   <header class="site-header" id="header">
     <div class="header-inner">
       <button id="navigation-toggle" class="navigation-toggle" type="button" aria-label="{% translate 'Toggle catalog menu' %}" aria-controls="catalog-sidebar" aria-expanded="true"><span aria-hidden="true">☰</span><span class="navigation-toggle-label">{% translate 'Menu' %}</span></button>
-      {% if forum_enabled %}<a class="forum-nav-link" href="/forum/">{% translate 'Forum' %}</a>{% endif %}
       <a class="brand" href="{% url 'index' %}" aria-label="{% translate 'D&D Tools home' %}">
-        <span class="brand-symbol" aria-hidden="true">D20</span>
         <span><strong>D&amp;D<span>tools</span></strong><small>{% translate 'Explore the worlds of 3.5' %}</small></span>
       </a>
-      <nav class="language-picker" aria-label="{% translate 'Language' %}"><a href="{% url 'switch_language' %}?language=en-us&amp;next={{ request.get_full_path|urlencode }}" {% if request.LANGUAGE_CODE == 'en-us' %}aria-current="page"{% endif %}>EN</a><a href="{% url 'switch_language' %}?language=pt-br&amp;next={{ request.get_full_path|urlencode }}" {% if request.LANGUAGE_CODE == 'pt-br' %}aria-current="page"{% endif %}>PT-BR</a></nav>
+      <nav class="language-picker" aria-label="{% translate 'Language' %}">
+        <a href="{% url 'switch_language' %}?language=en-us&amp;next={{ request.get_full_path|urlencode }}" lang="en" title="English" aria-label="English"{% if request.LANGUAGE_CODE == 'en-us' %} aria-current="page"{% endif %}>
+          <svg class="language-flag" viewBox="0 0 16 12" width="22" height="16" aria-hidden="true" focusable="false">
+            <rect width="16" height="12" fill="#b22234"/>
+            <path stroke="#fff" stroke-width="1" d="M0 1.5h16M0 3.5h16M0 5.5h16M0 7.5h16M0 9.5h16M0 11.5h16"/>
+            <rect width="7.2" height="6.5" fill="#3c3b6e"/>
+          </svg>
+        </a>
+        <a href="{% url 'switch_language' %}?language=pt-br&amp;next={{ request.get_full_path|urlencode }}" lang="pt-BR" title="Português (Brasil)" aria-label="Português (Brasil)"{% if request.LANGUAGE_CODE == 'pt-br' %} aria-current="page"{% endif %}>
+          <svg class="language-flag" viewBox="0 0 16 12" width="22" height="16" aria-hidden="true" focusable="false">
+            <rect width="16" height="12" fill="#009c3b"/>
+            <path fill="#ffdf00" d="M8 1.2 14.4 6 8 10.8 1.6 6z"/>
+            <circle cx="8" cy="6" r="2.35" fill="#002776"/>
+          </svg>
+        </a>
+      </nav>
       <label class="theme-picker" for="theme-select" hidden><span class="theme-picker-label">{% translate 'Theme' %}</span><select id="theme-select" aria-label="{% translate 'Site theme' %}"><option value="standard">Standard</option><option value="modern">Modern</option><option value="simple">Simple</option><option value="dark">Petroleo</option><option value="oled">Dark</option></select></label>
       <form class="header-search" role="search" action="{% url 'search' %}" method="get" data-search-suggest data-suggest-url="{% url 'search_suggest' %}">
         <label class="visually-hidden" for="site-search">{% translate 'Search the catalog' %}</label>
