@@ -264,7 +264,7 @@ def main():
                     if width == 390:
                         assert page.locator('.privacy-policy table').evaluate('(el) => el.scrollWidth <= el.clientWidth')
                     screenshot(page, f'privacy-policy-{width}.png')
-                    page.get_by_role('link', name='Português (Brasil)').click()
+                    page.get_by_role('navigation', name='Policy languages').get_by_role('link', name='Português (Brasil)').click()
                     expect(page.get_by_role('heading', name='Privacidade no D&D Tools')).to_be_visible()
                     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
                     if width == 390:
