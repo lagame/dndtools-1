@@ -95,26 +95,34 @@ def _free_replaced_image_path(instance):
         os.remove(source)
 
 
-def _resize_field(image_field, max_size=(500, 500)):
+# Display portraits may be large enough for the catalog lightbox; list/CSS still
+# constrain the inline thumbnail. Book originals are archived without downscaling.
+DISPLAY_IMAGE_MAX_SIZE = (1600, 1600)
+
+
+def _resize_field(image_field, max_size=DISPLAY_IMAGE_MAX_SIZE):
     if not image_field:
         return
     filename = image_field.path
     with Image.open(filename) as image:
+        if image.size[0] <= max_size[0] and image.size[1] <= max_size[1]:
+            # Still normalize to JPEG when the upload path expects it.
+            if filename.lower().endswith(('.jpg', '.jpeg')):
+                image.save(filename)
+            return
         image.thumbnail(max_size, Image.Resampling.LANCZOS)
         image.save(filename)
 
 
-def save_with_catalog_portrait(instance, model_save, *args, max_size=(500, 500), **kwargs):
+def save_with_catalog_portrait(
+        instance, model_save, *args, max_size=DISPLAY_IMAGE_MAX_SIZE, **kwargs):
     """
-    Persist image/image_original with first-replace archival and jpeg thumbnailing.
+    Persist image/image_original with first-replace archival.
 
-    model_save is the unbound Model.save for the concrete class (e.g. models.Model.save).
+    Improved display art is capped at DISPLAY_IMAGE_MAX_SIZE so lightbox can use
+    near-viewport media. image_original is kept at full source resolution.
     """
     resize_image = bool(instance.image and not instance.image._committed)
-    resize_original = bool(
-        getattr(instance, 'image_original', None)
-        and instance.image_original
-        and not instance.image_original._committed)
     pending_image = (
         instance.image
         if instance.image and not instance.pk and not instance.image._committed
@@ -138,5 +146,4 @@ def save_with_catalog_portrait(instance, model_save, *args, max_size=(500, 500),
             model_save(instance, update_fields=update_fields)
         if resize_image:
             _resize_field(instance.image, max_size=max_size)
-        if resize_original:
-            _resize_field(instance.image_original, max_size=max_size)
+        # Intentionally do not downscale image_original uploads.
