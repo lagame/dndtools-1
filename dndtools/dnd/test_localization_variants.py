@@ -1,6 +1,7 @@
 """Translations must cover the selected source text, not only its catalog name."""
 from django.conf import settings
 from django.contrib.auth.models import User
+from django.core.management import call_command
 from django.test import TestCase
 from django.utils.crypto import get_random_string
 from django.utils import translation
@@ -8,7 +9,7 @@ from django.utils import translation
 from dnd.editorial import source_digest
 from dnd.models import (CharacterClass, CharacterClassVariant, DndEdition, Feat, Item,
                         Monster, MonsterType, Race, RaceSize, RaceSpeed, RaceSpeedType,
-                        PublishedTranslation, Rulebook, Skill, SkillVariant,
+                        PublishedTranslation, Rulebook, RuleCondition, Skill, SkillVariant,
                         TextFeatPrerequisite)
 from dnd.monsters.views import _localized_monster_abbreviations, _safe_level_adjustment
 
@@ -173,12 +174,38 @@ class VariantTranslationTests(TestCase):
         self.assertEqual(_localized_monster_abbreviations('pt-br')['will'], 'Von')
         self.assertEqual(_localized_monster_abbreviations('pt-br')['str'], 'For')
         pt = self.client.get('/pt-br' + monster.get_absolute_url(), follow=True)
-        for text in ('Médio', 'Aberração', 'toque 14', 'surpreso 13', 'Von +5',
+        for text in ('Médio', 'Aberração', 'toque 14', 'desprevenido 13', 'Von +5',
                      'For 10', 'Des 18', 'Sab 12', 'Car 10', 'Resistências:'):
             self.assertContains(pt, text)
+        self.assertNotContains(pt, 'surpreso 13')
         self.assertNotContains(pt, '+155')
         self.assertNotContains(pt, 'Salvaguarda')
         en = self.client.get(monster.get_absolute_url(), follow=True)
         for text in ('Medium', 'Aberration', 'touch 14', 'flat-footed 13', 'Will +5', 'Str 10'):
             self.assertContains(en, text)
         self.assertNotContains(en, '+155')
+
+    def test_flat_footed_glossary_publishes_desprevenido_and_renders_description(self):
+        condition = RuleCondition.objects.create(
+            name='Flat-Footed',
+            description=(
+                'A creature that hasn\'t yet taken an action during combat is flat-footed, '
+                'not yet able to react normally to the situation. A flat-footed creature is '
+                'denied its Dexterity bonus to AC and can\'t make attacks of opportunity.'
+            ),
+        )
+        PublishedTranslation.objects.create(
+            resource='RuleCondition', target_pk=condition.pk, locale='pt-br',
+            payload={'name': 'Surpreso', 'description': 'Texto errado com surpreso.'},
+            source_digest=source_digest(condition, translation=True),
+            author=self.owner, reviewer=self.owner)
+        call_command('publish_flat_footed_glossary', '--apply')
+        row = PublishedTranslation.objects.get(
+            resource='RuleCondition', target_pk=condition.pk, locale='pt-br')
+        self.assertEqual(row.payload['name'], 'Desprevenido')
+        self.assertIn('desprevenida', row.payload['description'])
+        self.assertNotIn('surpreso', row.payload['description'].lower())
+        page = self.client.get('/pt-br' + condition.get_absolute_url())
+        self.assertContains(page, 'Desprevenido')
+        self.assertContains(page, 'criatura desprevenida')
+        self.assertNotContains(page, 'Surpreso')

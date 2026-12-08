@@ -933,7 +933,7 @@ msgstr "Classe de armadura de toque"
 
 #: dnd/editorial.py:143
 msgid "Flat-footed armor class"
-msgstr "Classe de armadura surpreso"
+msgstr "Classe de armadura desprevenido"
 
 #: dnd/editorial.py:144
 msgid "Base attack"
@@ -4422,7 +4422,7 @@ msgid "touch"
 msgstr "toque"
 
 msgid "flat-footed"
-msgstr "surpreso"
+msgstr "desprevenido"
 
 msgid "View full-size illustration"
 msgstr "Ver ilustração em tamanho real"
