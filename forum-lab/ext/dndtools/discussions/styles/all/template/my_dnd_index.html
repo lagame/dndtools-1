@@ -6,6 +6,19 @@
     <p><a class="button" href="{{ DND_LOGIN_URL }}">{% if DND_PT %}Entrar{% else %}Log in{% endif %}</a></p>
   {% else %}
     <p>{% if DND_PT %}Organize referências do catálogo em coleções privadas da sua conta do fórum.{% else %}Organize catalog references in private collections linked to your forum account.{% endif %}</p>
+    <section aria-labelledby="dnd-catalog-prefs">
+      <h2 id="dnd-catalog-prefs">{% if DND_PT %}Preferências do catálogo{% else %}Catalog preferences{% endif %}</h2>
+      <p>{% if DND_PT %}Quando houver arte melhorada e original, o site mostra a melhorada por padrão. Ative para preferir a arte original do livro em monstros, raças, classes e demais fichas do catálogo.{% else %}When both improved and original art exist, the site shows the improved art by default. Enable this to prefer the original book art on monsters, races, classes and other catalog pages.{% endif %}</p>
+      <form method="post" action="{{ DND_INDEX_URL }}">
+        <label for="dnd-prefer-original-art">
+          <input id="dnd-prefer-original-art" type="checkbox" name="prefer_original_art" value="1"{% if DND_PREFER_ORIGINAL_ART %} checked{% endif %}>
+          {% if DND_PT %}Usar imagens originais do livro{% else %}Prefer original book art{% endif %}
+        </label>
+        <input type="hidden" name="action" value="catalog_prefs">
+        {{ S_FORM_TOKEN }}
+        <button class="button" type="submit">{% if DND_PT %}Salvar preferência{% else %}Save preference{% endif %}</button>
+      </form>
+    </section>
     {% if DND_ERROR == 'invalid' %}<p role="alert">{% if DND_PT %}Informe um nome de até 80 caracteres.{% else %}Enter a name of up to 80 characters.{% endif %}</p>{% endif %}
     {% if DND_ERROR == 'duplicate' %}<p role="alert">{% if DND_PT %}Você já tem uma coleção com esse nome.{% else %}You already have a collection with that name.{% endif %}</p>{% endif %}
     <form method="post" action="{{ DND_INDEX_URL }}">

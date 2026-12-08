@@ -1,7 +1,12 @@
 # -*- coding: utf-8 -*-
 from django.conf import settings
+from dnd.catalog_images import prefer_original_art
 from dnd.menu import MenuItem
 from dnd.navigation import catalog_navigation
+
+
+def catalog_art_preference(request):
+    return {'prefer_original_art': prefer_original_art(request)}
 
 
 def privacy_language(request):

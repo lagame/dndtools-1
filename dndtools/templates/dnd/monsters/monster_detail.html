@@ -18,7 +18,7 @@
 {% block admin_edit %}<a href="{% url 'admin:dnd_monster_change' monster.id %}">{% translate 'EDIT' %}</a>{% endblock %}
 
 {% block content %}
-{% available_catalog_image monster.image as portrait_url %}
+{% preferred_catalog_image monster as portrait_url %}
 <div class="monster-profile{% if portrait_url %} monster-profile-illustrated{% endif %}">
   <header>
     <h2>{% localized monster 'name' %}</h2>{% if monster.original_english_name %}<p class="original-name">{% translate 'Original EN' %}: {{ monster.original_english_name }}</p>{% endif %}
@@ -26,7 +26,7 @@
     <a href="{{ rulebook.get_absolute_url }}">{% localized rulebook 'name' %}</a>{% if monster.page != None %},  p. {{ monster.page }}{% endif %})
     )</p>
   </header>
-    {% if monster.image %}
+    {% if portrait_url %}
       {% localized monster 'name' as portrait_alt %}
       {% include 'dnd/includes/catalog_portrait.html' with portrait_url=portrait_url portrait_class='monster-portrait' alt_text=portrait_alt only %}
     {% endif %}

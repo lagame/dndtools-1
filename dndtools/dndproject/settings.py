@@ -122,6 +122,7 @@ TEMPLATES = (
                 'dnd.context_processors.is_admin',
                 'dnd.context_processors.menu_constants',
                 'dnd.context_processors.editorial_queue',
+                'dnd.context_processors.catalog_art_preference',
             ),
         },
     },

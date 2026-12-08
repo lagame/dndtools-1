@@ -1,6 +1,8 @@
 <?php
 namespace dndtools\discussions\controller;
 
+use phpbb\request\request_interface;
+
 class collection_controller
 {
     private $db;
@@ -29,6 +31,36 @@ class collection_controller
         return $this->user->data['is_registered'] ? (int) $this->user->data['user_id'] : 0;
     }
 
+    private function prefer_original_art()
+    {
+        return $this->request->variable('dnd_prefer_original_art', '', false, request_interface::COOKIE) === '1';
+    }
+
+    private function set_prefer_original_art($enabled)
+    {
+        $secure = $this->request->is_secure();
+        if ($enabled)
+        {
+            setcookie('dnd_prefer_original_art', '1', [
+                'expires' => time() + 31536000,
+                'path' => '/',
+                'secure' => $secure,
+                'httponly' => false,
+                'samesite' => 'Lax',
+            ]);
+            $this->request->overwrite('dnd_prefer_original_art', '1', request_interface::COOKIE);
+            return;
+        }
+        setcookie('dnd_prefer_original_art', '', [
+            'expires' => time() - 3600,
+            'path' => '/',
+            'secure' => $secure,
+            'httponly' => false,
+            'samesite' => 'Lax',
+        ]);
+        $this->request->overwrite('dnd_prefer_original_art', '', request_interface::COOKIE);
+    }
+
     private function page_vars()
     {
         $this->template->assign_vars([
@@ -36,6 +68,7 @@ class collection_controller
             'DND_LOGGED_IN' => (bool) $this->owner_id(),
             'DND_LOGIN_URL' => '/forum/ucp.php?mode=login&redirect=' . rawurlencode('app.php/my-dnd'),
             'DND_INDEX_URL' => $this->helper->route('dndtools_collections_index'),
+            'DND_PREFER_ORIGINAL_ART' => $this->prefer_original_art(),
         ]);
     }
 
@@ -118,7 +151,16 @@ class collection_controller
         if ($this->request->is_set_post('action'))
         {
             $this->check_post();
-            if ($this->request->variable('action', '') !== 'create')
+            $action = $this->request->variable('action', '');
+            if ($action === 'catalog_prefs')
+            {
+                $this->set_prefer_original_art(
+                    $this->request->is_set_post('prefer_original_art')
+                    && $this->request->variable('prefer_original_art', '') === '1'
+                );
+                redirect($this->helper->route('dndtools_collections_index'));
+            }
+            if ($action !== 'create')
             {
                 throw new \phpbb\exception\http_exception(400, 'INVALID_FORM');
             }

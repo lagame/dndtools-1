@@ -5,6 +5,7 @@ from urllib import parse as urlparse
 from django import template
 from django.utils.safestring import mark_safe
 import dndproject.settings
+from dnd.catalog_images import catalog_image_url, preferred_catalog_image_url
 
 
 register = template.Library()
@@ -80,13 +81,13 @@ def media(filename, flags=''):
 @register.simple_tag
 def available_catalog_image(image):
     """Use the existing media volume when a legacy image is actually present."""
-    if not image:
-        return ''
-    name = image.name.removeprefix('media/').lstrip('/')
-    path = PurePosixPath(name)
-    if not name or '..' in path.parts or not os.path.isfile(
-            os.path.join(dndproject.settings.MEDIA_ROOT, *path.parts)):
-        return ''
-    return dndproject.settings.MEDIA_URL + urlparse.quote(path.as_posix())
+    return catalog_image_url(image)
+
+
+@register.simple_tag(takes_context=True)
+def preferred_catalog_image(context, obj):
+    """Honor My D&D preference for original book art when an original file exists."""
+    return preferred_catalog_image_url(
+        obj, prefer_original=bool(context.get('prefer_original_art')))
 
 register.tag('set', set_var)

@@ -8,14 +8,14 @@
 {% block title %}{{ monster.name }} &ndash; Monster{% endblock %}
 
 {% block content %}
-{% available_catalog_image monster.image as portrait_url %}
+{% preferred_catalog_image monster as portrait_url %}
 
     <h2>{{ monster.name }}</h2>
     (
     <a href="{{ rulebook.get_absolute_url_mobile }}">{{ rulebook.name }}</a>{% if monster.page != None %},  p. {{ monster.page }}{% endif %})
     <br/>
     <br/>
-    {% if monster.image %}
+    {% if portrait_url %}
       {% include 'dnd/includes/catalog_portrait.html' with portrait_url=portrait_url portrait_class='monster-portrait' alt_text=monster.name only %}
     {% endif %}
 
