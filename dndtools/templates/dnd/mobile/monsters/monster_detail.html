@@ -40,7 +40,7 @@
                 {% if speed.type.name != "Land" %}
                     {{ speed.type.name }}
                 {% endif %}
-                {{ speed.speed }}&nbsp;ft.
+                {{ speed.speed|catalog_distance_feet }}
                 {% if speed.type.extra %}
                     ({{ speed.type.extra }})
                 {% endif %}
@@ -59,7 +59,7 @@
 
         <p><strong>{% translate 'Full Attack:' %}</strong> {{ monster.full_attack }} </p>
 
-        <p><strong>{% translate 'Space/Reach:' %}</strong> {{ monster.space }} ft./{{ monster.reach }} ft.</p>
+        <p><strong>{% translate 'Space/Reach:' %}</strong> {{ monster.space|catalog_distance_feet }}/{{ monster.reach|catalog_distance_feet }}</p>
 
         {% if monster.special_attacks %}
             <p><strong>{% translate 'Special Attacks:' %}</strong> {{ monster.special_attacks }}</p>
