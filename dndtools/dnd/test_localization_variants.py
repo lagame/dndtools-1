@@ -7,9 +7,10 @@ from django.utils import translation
 
 from dnd.editorial import source_digest
 from dnd.models import (CharacterClass, CharacterClassVariant, DndEdition, Feat, Item,
-                        Race, RaceSize, RaceSpeed, RaceSpeedType, PublishedTranslation,
-                        Rulebook, Skill, SkillVariant,
+                        Monster, MonsterType, Race, RaceSize, RaceSpeed, RaceSpeedType,
+                        PublishedTranslation, Rulebook, Skill, SkillVariant,
                         TextFeatPrerequisite)
+from dnd.monsters.views import _localized_monster_abbreviations, _safe_level_adjustment
 
 
 class VariantTranslationTests(TestCase):
@@ -156,3 +157,28 @@ class VariantTranslationTests(TestCase):
             self.assertEqual(catalog_distance_feet(5), '5 ft.')
             self.assertEqual(catalog_weight_pounds(3), '3 lb.')
             self.assertEqual(catalog_weight_pounds(3.0), '3 lb.')
+
+    def test_monster_detail_localizes_size_type_saves_and_hides_bogus_level_adjustment(self):
+        size = RaceSize.objects.create(name='Medium', order=1)
+        monster_type = MonsterType.objects.create(name='Aberration', slug='aberration')
+        monster = Monster.objects.create(
+            rulebook=self.book, size=size, type=monster_type, name='Filcher',
+            slug='filcher', hit_dice='5d8 (22 hp)', initiative=8, armor_class='17',
+            touch_armor_class=14, flat_footed_armor_class=13, base_attack=3, grapple=3,
+            attack='bite +3 melee (1d4)', full_attack='bite +3 melee (1d4)', space=5,
+            reach=5, fort_save=1, reflex_save=5, will_save=5, str=10, dex=18, con=11,
+            int=7, wis=12, cha=10, challenge_rating=3, level_adjustment=155)
+        self.assertIsNone(_safe_level_adjustment(155))
+        self.assertEqual(_safe_level_adjustment(4), 4)
+        self.assertEqual(_localized_monster_abbreviations('pt-br')['will'], 'Von')
+        self.assertEqual(_localized_monster_abbreviations('pt-br')['str'], 'For')
+        pt = self.client.get('/pt-br' + monster.get_absolute_url(), follow=True)
+        for text in ('Médio', 'Aberração', 'toque 14', 'surpreso 13', 'Von +5',
+                     'For 10', 'Des 18', 'Sab 12', 'Car 10', 'Resistências:'):
+            self.assertContains(pt, text)
+        self.assertNotContains(pt, '+155')
+        self.assertNotContains(pt, 'Salvaguarda')
+        en = self.client.get(monster.get_absolute_url(), follow=True)
+        for text in ('Medium', 'Aberration', 'touch 14', 'flat-footed 13', 'Will +5', 'Str 10'):
+            self.assertContains(en, text)
+        self.assertNotContains(en, '+155')

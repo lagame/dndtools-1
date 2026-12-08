@@ -37,7 +37,7 @@
         <tr>
             <th>{% translate 'Size:' %}</th>
             <td>
-                {% localized_value race.size 'name' %}
+                {% localized_value race.size 'name' as size_name %}{{ size_name|catalog_gettext }}
             </td>
         </tr>
         <tr>

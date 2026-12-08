@@ -33,10 +33,12 @@
   <div class="monster-details">
     <div class="close-paragraphs">
         <p>
-            <strong>{{ monster.size }} <a href="{{ monster.type.get_absolute_url }}">{% localized monster.type 'name' %}</a>
+            {% localized_value monster.size 'name' as size_name %}
+            {% localized_value monster.type 'name' as type_name %}
+            <strong>{{ size_name|catalog_gettext }} <a href="{{ monster.type.get_absolute_url }}">{{ type_name|catalog_gettext }}</a>
                 {% if monster_subtypes %}
                     ({% for subtype in monster_subtypes %}{% if not forloop.first %}
-                    , {% endif %}<a href="{{ subtype.get_absolute_url }}">{% localized subtype 'name' %}</a>{% endfor %})
+                    , {% endif %}{% localized_value subtype 'name' as subtype_name %}<a href="{{ subtype.get_absolute_url }}">{{ subtype_name|catalog_gettext }}</a>{% endfor %})
                 {% endif %}
             </strong>
         </p>
@@ -61,8 +63,8 @@
 
         <p>
             <strong>{% translate 'Armor class:' %}</strong> {{ monster.armor_class }},
-            touch {{ monster.touch_armor_class|empty_as_dash }},
-            flat-footed {{ monster.flat_footed_armor_class|empty_as_dash }}
+            {% translate 'touch' %} {{ monster.touch_armor_class|empty_as_dash }},
+            {% translate 'flat-footed' %} {{ monster.flat_footed_armor_class|empty_as_dash }}
         </p>
 
         <p><strong>{% translate 'Base Attack/Grapple:' %}</strong> {{ monster.base_attack|plus_minus }}/{{ monster.grapple|plus_minus }} </p>
@@ -83,22 +85,22 @@
 
         <p>
             <strong>{% translate 'Saves:' %}</strong>
-            Fort {{ monster.fort_save|plus_minus }}
+            {{ stat_abbr.fort }} {{ monster.fort_save|plus_minus }}
             {% if monster.fort_save_extra %}({{ monster.fort_save_extra }}){% endif %}
-            Ref {{ monster.reflex_save|plus_minus }}
+            {{ stat_abbr.ref }} {{ monster.reflex_save|plus_minus }}
             {% if monster.reflex_save_extra %}({{ monster.reflex_save_extra }}){% endif %}
-            Will {{ monster.will_save|plus_minus }}
+            {{ stat_abbr.will }} {{ monster.will_save|plus_minus }}
             {% if monster.will_save_extra %}({{ monster.will_save_extra }}){% endif %}
         </p>
 
         <p>
             <strong>{% translate 'Abilities:' %}</strong>
-            Str {{ monster.str }},
-            Dex {{ monster.dex }},
-            Con {{ monster.con|empty_as_dash }},
-            Int {{ monster.int }},
-            Wis {{ monster.wis }},
-            Cha {{ monster.cha }}
+            {{ stat_abbr.str }} {{ monster.str }},
+            {{ stat_abbr.dex }} {{ monster.dex }},
+            {{ stat_abbr.con }} {{ monster.con|empty_as_dash }},
+            {{ stat_abbr.int }} {{ monster.int }},
+            {{ stat_abbr.wis }} {{ monster.wis }},
+            {{ stat_abbr.cha }} {{ monster.cha }}
         </p>
 
         {% if monster_skills %}
@@ -142,8 +144,8 @@
             <p><strong>{% translate 'Advancement:' %}</strong> {{ monster.advancement }}</p>
         {% endif %}
 
-        {% if monster.level_adjustment %}
-            <p><strong>{% translate 'Level adjustment:' %}</strong> {{ monster.level_adjustment|plus_minus }}</p>
+        {% if level_adjustment != None %}
+            <p><strong>{% translate 'Level adjustment:' %}</strong> {{ level_adjustment|plus_minus }}</p>
         {% endif %}
     </div>
 
