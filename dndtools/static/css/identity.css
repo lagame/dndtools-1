@@ -34,10 +34,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   box-shadow: 0 1px 12px #6750a40d;
   backdrop-filter: blur(16px);
 }
-.site-header .header-inner { justify-content: space-between; }
-.brand { order: 0; }
-.navigation-toggle { order: 1; }
-.header-search { order: 2; }
+.site-header .header-inner { justify-content: flex-start; }
+.navigation-toggle { order: 0; }
+.brand { order: 1; }
+.header-search { order: 4; margin-left: auto; }
 .brand, .brand:hover { color: var(--ink); }
 .brand strong { font-family: Inter, system-ui, sans-serif; font-weight: 800; letter-spacing: -.04em; }
 .brand strong span { color: #6750a4; font-weight: 800; }
@@ -154,12 +154,12 @@ input:focus, select:focus, textarea:focus { border-color: #6750a4; }
 
 @media (max-width: 900px) {
   .catalog-sidebar { top: 0; max-height: none; }
-  .site-header .header-inner { flex-direction: row; align-items: center; gap: .6rem; }
-  .header-search { flex-basis: 100%; }
+  .site-header .header-inner { flex-direction: row; align-items: center; gap: .55rem; }
+  .header-search { flex-basis: 100%; margin-left: 0; }
 }
 @media (max-width: 600px) {
-  .brand strong { font-size: 1.3rem; }
-  .navigation-toggle { margin-left: auto; }
+  .brand strong { font-size: 1.25rem; }
+  .navigation-toggle { margin-left: 0; }
   .home-hero { display: flex; min-height: 0; padding: 2rem 1.2rem; }
   .home-hero .hero-mark { width: 62px; height: 62px; border-radius: 18px; }
   .home-hero h1 { font-size: clamp(2rem, 8vw, 2.6rem); }

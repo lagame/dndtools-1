@@ -40,13 +40,13 @@ from dndproject import settings as project_settings
 class ForumNavigationTests(TestCase):
     @override_settings(FORUM_ENABLED=False)
     def test_forum_link_is_hidden_without_local_forum(self):
-        self.assertNotContains(self.client.get('/'), 'class="forum-nav-link"')
+        self.assertNotContains(self.client.get('/'), 'class="forum-menu-link"')
         self.assertNotContains(self.client.get('/'), '/forum/app.php/my-dnd')
 
     @override_settings(FORUM_ENABLED=True)
     def test_forum_link_uses_local_gateway_in_both_languages(self):
-        self.assertContains(self.client.get('/'), 'class="forum-nav-link" href="/forum/">Forum</a>')
-        self.assertContains(self.client.get('/pt-br/'), 'class="forum-nav-link" href="/forum/">Fórum</a>')
+        self.assertContains(self.client.get('/'), 'class="forum-menu-link" href="/forum/">Forum</a>')
+        self.assertContains(self.client.get('/pt-br/'), 'class="forum-menu-link" href="/forum/">Fórum</a>')
         self.assertContains(self.client.get('/'), 'href="/forum/app.php/my-dnd"')
         self.assertContains(self.client.get('/pt-br/'), 'href="/forum/app.php/my-dnd"')
 

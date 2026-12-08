@@ -155,7 +155,7 @@ def main():
                     brand_box = page.locator('.site-header .brand').bounding_box()
                     menu_box = page.locator('#navigation-toggle').bounding_box()
                     theme_box = picker.bounding_box()
-                    assert brand_box['x'] < menu_box['x']
+                    assert menu_box['x'] < brand_box['x']
                     assert theme_box['y'] > menu_box['y'] or menu_box['x'] < theme_box['x']
                     assert page.locator('#identity-stylesheet').evaluate('(link) => link.hasAttribute("href")') == (theme == 'standard')
                     assert page.evaluate("localStorage.getItem('dnd_theme_v2')") == theme
@@ -331,14 +331,14 @@ def main():
             expect(portuguese.get_by_role('heading', name='Sua privacidade')).to_be_visible()
             assert portuguese.url == BASE + '/pt-br/'
             expect(portuguese.get_by_role('heading', name='Toda aventura começa com uma descoberta.')).to_be_visible()
-            assert portuguese.get_by_role('navigation', name='Idioma').get_by_role('link', name='PT-BR').get_attribute('aria-current') == 'page'
+            assert portuguese.get_by_role('navigation', name='Idioma').get_by_role('link', name='Português (Brasil)').get_attribute('aria-current') == 'page'
             portuguese.get_by_role('button', name='Entendi').click()
             assert visit(portuguese, '/pt-br/rules/alignment-and-description/').status == 200
             expect(portuguese.get_by_role('heading', name='Tendência e descrição')).to_be_visible()
             expect(portuguese.get_by_role('navigation', name='Seções do catálogo').get_by_role(
                 'link', name='Tendência e descrição')).to_have_attribute('aria-current', 'page')
             assert portuguese.locator('text=1,45 m').count() > 0
-            portuguese.get_by_role('navigation', name='Idioma').get_by_role('link', name='EN').click()
+            portuguese.get_by_role('navigation', name='Idioma').get_by_role('link', name='English').click()
             assert portuguese.url == BASE + '/rules/alignment-and-description/'
             expect(portuguese.get_by_role('heading', name='Alignment and description')).to_be_visible()
             assert portuguese.context.cookies(BASE)[0]['name'] == 'django_language'

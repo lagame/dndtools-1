@@ -2,6 +2,11 @@
   <strong>{% translate 'Browse the catalog' %}</strong>
   <button id="navigation-close" class="navigation-close" type="button" aria-label="{% translate 'Close menu' %}">{% translate 'Close' %} <span aria-hidden="true">×</span></button>
 </div>
+{% if forum_enabled %}
+<div class="navigation-extras">
+  <a class="forum-menu-link" href="/forum/">{% translate 'Forum' %}</a>
+</div>
+{% endif %}
 <nav aria-label="{% translate 'Catalog sections' %}">
   {% include 'dnd/navigation_nodes.html' with nodes=catalog_navigation %}
 </nav>
