@@ -2,7 +2,7 @@
 from django import template
 from decimal import Decimal
 from django.utils.safestring import mark_safe
-from django.utils.translation import get_language
+from django.utils.translation import get_language, gettext
 import dndproject.settings
 from dnd.utilities import int_with_commas
 
@@ -99,6 +99,14 @@ def catalog_weight_pounds(value):
         return format_kilograms(pounds_to_kg(value))
     text = format(Decimal(str(value)).normalize(), 'f').rstrip('0').rstrip('.')
     return '%s lb.' % text
+
+
+@register.filter
+def catalog_gettext(value):
+    """Translate a closed catalog label (size/type) via gettext, keeping unknowns intact."""
+    if value is None or value == '':
+        return value
+    return gettext(str(value))
 
 
 register.filter('boolean_as_img', _boolean_as_img)

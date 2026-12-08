@@ -3176,7 +3176,7 @@ msgstr "Bônus base de ataque racial:"
 
 #: templates/dnd/races/race_detail.html:152
 msgid "Racial Base Saves:"
-msgstr "Salvaguardas raciais base:"
+msgstr "Resistências raciais base:"
 
 #: templates/dnd/races/race_detail.html:172
 msgid "Racial Traits"
@@ -3204,7 +3204,7 @@ msgstr "Mago (dados de vida × 1/2)"
 
 #: templates/dnd/races/race_type_detail.html:43
 msgid "Fort Save:"
-msgstr "Salvaguarda de Fortitude:"
+msgstr "Resistência de Fortitude:"
 
 #: templates/dnd/races/race_type_detail.html:45
 #: templates/dnd/races/race_type_detail.html:52
@@ -3220,11 +3220,11 @@ msgstr "Boa"
 
 #: templates/dnd/races/race_type_detail.html:50
 msgid "Reflex Save:"
-msgstr "Salvaguarda de Reflexos:"
+msgstr "Resistência de Reflexos:"
 
 #: templates/dnd/races/race_type_detail.html:57
 msgid "Will Save:"
-msgstr "Salvaguarda de Vontade:"
+msgstr "Resistência de Vontade:"
 
 #: templates/dnd/races/race_type_detail.html:65
 msgid "Races with this Type"
@@ -3240,15 +3240,15 @@ msgstr "Bônus de ataque"
 
 #: templates/dnd/races/race_type_table.html:12
 msgid "Good Fort Save"
-msgstr "Boa salvaguarda de Fortitude"
+msgstr "Boa resistência de Fortitude"
 
 #: templates/dnd/races/race_type_table.html:13
 msgid "Good Reflex Save"
-msgstr "Boa salvaguarda de Reflexos"
+msgstr "Boa resistência de Reflexos"
 
 #: templates/dnd/races/race_type_table.html:14
 msgid "Good Will Save"
-msgstr "Boa salvaguarda de Vontade"
+msgstr "Boa resistência de Vontade"
 
 #: templates/dnd/races/races_in_rulebook.html:16
 msgid "Races in"
@@ -4417,3 +4417,84 @@ msgstr "Poderes (%(mantle)s)"
 
 msgid "Powers of this mantle"
 msgstr "Poderes deste manto"
+
+msgid "touch"
+msgstr "toque"
+
+msgid "flat-footed"
+msgstr "surpreso"
+
+msgid "View full-size illustration"
+msgstr "Ver ilustração em tamanho real"
+
+msgid "Fine"
+msgstr "Mínimo"
+
+msgid "Diminutive"
+msgstr "Minúsculo"
+
+msgid "Tiny"
+msgstr "Miúdo"
+
+msgid "Small"
+msgstr "Pequeno"
+
+msgid "Medium"
+msgstr "Médio"
+
+msgid "Large"
+msgstr "Grande"
+
+msgid "Huge"
+msgstr "Enorme"
+
+msgid "Gargantuan"
+msgstr "Imenso"
+
+msgid "Colossal"
+msgstr "Colossal"
+
+msgid "Aberration"
+msgstr "Aberração"
+
+msgid "Animal"
+msgstr "Animal"
+
+msgid "Construct"
+msgstr "Constructo"
+
+msgid "Dragon"
+msgstr "Dragão"
+
+msgid "Elemental"
+msgstr "Elemental"
+
+msgid "Fey"
+msgstr "Fada"
+
+msgid "Giant"
+msgstr "Gigante"
+
+msgid "Humanoid"
+msgstr "Humanoide"
+
+msgid "Magical Beast"
+msgstr "Besta mágica"
+
+msgid "Monstrous Humanoid"
+msgstr "Humanoide monstruoso"
+
+msgid "Ooze"
+msgstr "Lodo"
+
+msgid "Outsider"
+msgstr "Extra-planar"
+
+msgid "Plant"
+msgstr "Planta"
+
+msgid "Undead"
+msgstr "Morto-vivo"
+
+msgid "Vermin"
+msgstr "Verme"

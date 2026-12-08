@@ -10,6 +10,41 @@ from dnd.models import Rulebook, Monster, MonsterType, MonsterSubtype
 from dnd.views import is_3e_edition, permanent_redirect_view, permanent_redirect_object
 
 
+def _safe_level_adjustment(value, max_abs=20):
+    """Hide clearly invalid imported values (e.g. page numbers like 155)."""
+    try:
+        parsed = int(value)
+    except (TypeError, ValueError):
+        return None
+    return parsed if abs(parsed) <= max_abs else None
+
+
+def _localized_monster_abbreviations(language_code):
+    if language_code == 'pt-br':
+        return {
+            'fort': 'Fort',
+            'ref': 'Ref',
+            'will': 'Von',
+            'str': 'For',
+            'dex': 'Des',
+            'con': 'Con',
+            'int': 'Int',
+            'wis': 'Sab',
+            'cha': 'Car',
+        }
+    return {
+        'fort': 'Fort',
+        'ref': 'Ref',
+        'will': 'Will',
+        'str': 'Str',
+        'dex': 'Dex',
+        'con': 'Con',
+        'int': 'Int',
+        'wis': 'Wis',
+        'cha': 'Cha',
+    }
+
+
 @menu_item(MenuItem.BESTIARY)
 @submenu_item(MenuItem.Bestiary.MONSTERS)
 def monster_type_list(request):
@@ -124,6 +159,8 @@ def monster_detail(request, rulebook_slug, rulebook_id, monster_slug, monster_id
     monster_subtypes = monster.subtypes.all()
     monster_skills = monster.skills.select_related('skill').all()
     monster_feats = monster.feats.select_related('feat', 'feat__rulebook').all()
+    level_adjustment = _safe_level_adjustment(monster.level_adjustment)
+    stat_abbr = _localized_monster_abbreviations(getattr(request, 'LANGUAGE_CODE', 'en-us'))
 
 
     return render_to_response('dnd/monsters/monster_detail.html',
@@ -135,6 +172,8 @@ def monster_detail(request, rulebook_slug, rulebook_id, monster_slug, monster_id
                                   'monster_subtypes': monster_subtypes,
                                   'monster_skills': monster_skills,
                                   'monster_feats': monster_feats,
+                                  'level_adjustment': level_adjustment,
+                                  'stat_abbr': stat_abbr,
                                   'i_like_it_url': request.build_absolute_uri(),
                                   'inaccurate_url': request.build_absolute_uri(),
                                   'display_3e_warning': is_3e_edition(monster.rulebook.dnd_edition),
