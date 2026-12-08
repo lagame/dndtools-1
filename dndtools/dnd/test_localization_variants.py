@@ -185,6 +185,31 @@ class VariantTranslationTests(TestCase):
             self.assertContains(en, text)
         self.assertNotContains(en, '+155')
 
+    def test_monster_index_filter_matches_portuguese_and_english_names(self):
+        size = RaceSize.objects.create(name='Large', order=2)
+        monster_type = MonsterType.objects.create(name='Magical Beast', slug='magical-beast')
+        manticore = Monster.objects.create(
+            rulebook=self.book, size=size, type=monster_type, name='Manticore',
+            slug='manticore', hit_dice='6d10+24 (57 hp)', initiative=2, armor_class='17',
+            touch_armor_class=11, flat_footed_armor_class=15, base_attack=6, grapple=15,
+            attack='claws +10 melee (2d4+5)', full_attack='2 claws +10 melee (2d4+5)',
+            space=10, reach=5, fort_save=9, reflex_save=7, will_save=3, str=20, dex=15,
+            con=19, int=7, wis=12, cha=9, challenge_rating=5)
+        self.translate(manticore, {'name': 'Manticora'})
+        detail = manticore.get_absolute_url()
+        params = {'name': 'Manticora', 'rulebook__slug': self.book.slug, '_filter': '1'}
+        listing = self.client.get('/pt-br/monsters/', params).content.decode()
+        self.assertIn('Manticora', listing)
+        self.assertIn(detail, listing)
+        english_query = self.client.get(
+            '/pt-br/monsters/', {'name': 'manticore', 'rulebook__slug': self.book.slug, '_filter': '1'}
+        ).content.decode()
+        self.assertIn(detail, english_query)
+        english_locale = self.client.get(
+            '/monsters/', {'name': 'Manticora', 'rulebook__slug': self.book.slug, '_filter': '1'}
+        ).content.decode()
+        self.assertNotIn(detail, english_locale)
+
     def test_flat_footed_glossary_publishes_desprevenido_and_renders_description(self):
         condition = RuleCondition.objects.create(
             name='Flat-Footed',

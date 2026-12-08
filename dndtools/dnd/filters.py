@@ -123,17 +123,24 @@ def property_choices():
     return _localized_item_choices(ItemProperty.objects.all())
 
 
-class ItemNameFilter(CatalogCharFilter):
+class TranslatedCatalogNameFilter(CatalogCharFilter):
+    """Match English catalog names and approved PT-BR translation payloads."""
+
     def filter(self, qs, value):
         if not value or get_language() != 'pt-br':
             return super().filter(qs, value)
         from dnd.search import COLLATION, _translated_results
 
-        translated_ids = [pk for (resource, pk) in _translated_results(value, names_only=True)
-                          if resource == 'Item']
+        resource = qs.model._meta.object_name
+        translated_ids = [pk for (name, pk) in _translated_results(value, names_only=True)
+                          if name == resource]
         alias = f'_catalog_ci_{self.creation_counter}'
         return qs.alias(**{alias: Collate(F(self.name), COLLATION)}).filter(
             Q(**{f'{alias}__contains': value}) | Q(pk__in=translated_ids))
+
+
+# Backward-compatible alias used by ItemFilter.
+ItemNameFilter = TranslatedCatalogNameFilter
 
 
 def feat_category_choices():
@@ -500,7 +507,7 @@ class DeityFilter(django_filters2.FilterSet):
 
 
 class MonsterFilter(django_filters2.FilterSet):
-    name = CatalogCharFilter(
+    name = TranslatedCatalogNameFilter(
         lookup_type='icontains', label=_('Monster name')
     )
     rulebook__slug = django_filters2.ChoiceFilter(
