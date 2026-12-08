@@ -210,6 +210,13 @@ class VariantTranslationTests(TestCase):
         ).content.decode()
         self.assertNotIn(detail, english_locale)
 
+        # Stale source_digest must not hide the published PT name from filters.
+        PublishedTranslation.objects.filter(
+            resource='Monster', target_pk=manticore.pk, locale='pt-br'
+        ).update(source_digest='0' * 64)
+        stale_listing = self.client.get('/pt-br/monsters/', params).content.decode()
+        self.assertIn(detail, stale_listing)
+
     def test_flat_footed_glossary_publishes_desprevenido_and_renders_description(self):
         condition = RuleCondition.objects.create(
             name='Flat-Footed',
