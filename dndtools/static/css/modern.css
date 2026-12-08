@@ -112,10 +112,11 @@ pre { max-width: 100%; overflow-x: auto; }
 }
 .catalog-portrait-trigger img { display: block; max-width: 100%; height: auto; }
 .catalog-lightbox {
+  box-sizing: border-box;
   position: relative;
-  width: min(96vw, 56rem);
-  max-width: 96vw;
-  max-height: 96vh;
+  width: fit-content;
+  max-width: 95vw;
+  max-height: 95vh;
   margin: auto;
   padding: 1rem;
   border: 1px solid var(--line);
@@ -128,10 +129,11 @@ pre { max-width: 100%; overflow-x: auto; }
 .catalog-lightbox-figure { margin: 0; text-align: center; }
 .catalog-lightbox-image {
   display: block;
-  max-width: min(92vw, 52rem);
-  max-height: calc(96vh - 4rem);
+  max-width: calc(95vw - 2rem);
+  max-height: calc(95vh - 4rem);
   width: auto;
   height: auto;
+  object-fit: contain;
   margin: 0 auto;
 }
 .catalog-lightbox-close {
