@@ -124,16 +124,24 @@ def property_choices():
 
 
 class TranslatedCatalogNameFilter(CatalogCharFilter):
-    """Match English catalog names and approved PT-BR translation payloads."""
+    """Match English names and published PT-BR name payloads (even if digest is stale)."""
 
     def filter(self, qs, value):
         if not value or get_language() != 'pt-br':
             return super().filter(qs, value)
-        from dnd.search import COLLATION, _translated_results
+        from django.db.models import CharField
+        from django.db.models.fields.json import KeyTextTransform
+        from django.db.models.functions import Cast
+        from dnd.search import COLLATION
 
         resource = qs.model._meta.object_name
-        translated_ids = [pk for (name, pk) in _translated_results(value, names_only=True)
-                          if name == resource]
+        # Name filters should find the published PT label even when other fields
+        # changed and invalidated source_digest (display may still fall back to EN).
+        translated_ids = list(
+            PublishedTranslation.objects.filter(resource=resource, locale='pt-br').alias(
+                _pt_name=Collate(Cast(KeyTextTransform('name', 'payload'), CharField()), COLLATION)
+            ).filter(_pt_name__contains=value).values_list('target_pk', flat=True)
+        )
         alias = f'_catalog_ci_{self.creation_counter}'
         return qs.alias(**{alias: Collate(F(self.name), COLLATION)}).filter(
             Q(**{f'{alias}__contains': value}) | Q(pk__in=translated_ids))
