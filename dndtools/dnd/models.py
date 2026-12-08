@@ -1,13 +1,13 @@
 # -*- coding: utf-8 -*-
 
-from PIL import Image
 from datetime import date
 from django.contrib.auth.models import User
-from django.db import models, transaction
+from django.db import models
 from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
 from django.utils.translation import pgettext, pgettext_lazy
 
+from dnd.catalog_images import save_with_catalog_portrait
 from dnd.utilities import update_html_cache_attributes
 
 
@@ -168,12 +168,33 @@ class CharacterClass(models.Model):
         blank=True,
     )
 
+    # noinspection PyMethodParameters,PyUnusedLocal
+    def image_filename(instance, filename):
+        return 'character_class/%d.jpg' % instance.id
+
+    # noinspection PyMethodParameters,PyUnusedLocal
+    def image_original_filename(instance, filename):
+        return 'character_class/%d_original.jpg' % instance.id
+
+    image = models.ImageField(
+        upload_to=image_filename,
+        blank=True,
+        null=True,
+        help_text='Displayed art (improved when available). Auto-resized to 500px * 500px max, jpeg only plz.',
+    )
+    image_original = models.ImageField(
+        upload_to=image_original_filename,
+        blank=True,
+        null=True,
+        help_text='Original book art kept when improved art replaces image.',
+    )
+
     class Meta:
         ordering = ['name', ]
 
     def save(self, *args, **kwargs):
         update_html_cache_attributes(self, 'short_description')
-        super(CharacterClass, self).save(*args, **kwargs)
+        save_with_catalog_portrait(self, models.Model.save, *args, **kwargs)
 
     def __str__(self):
         return self.name
@@ -1608,31 +1629,26 @@ class Monster(models.Model):
     def image_filename(instance, filename):
         return 'monster/%d.jpg' % instance.id
 
+    # noinspection PyMethodParameters,PyUnusedLocal
+    def image_original_filename(instance, filename):
+        return 'monster/%d_original.jpg' % instance.id
+
     image = models.ImageField(
         upload_to=image_filename,
         blank=True,
         null=True,
-        help_text='auto-resized to 500px * 500px max, jpeg only plz.',
+        help_text='Displayed art (improved when available). Auto-resized to 500px * 500px max, jpeg only plz.',
+    )
+    image_original = models.ImageField(
+        upload_to=image_original_filename,
+        blank=True,
+        null=True,
+        help_text='Original book art kept when improved art replaces image.',
     )
 
     def save(self, *args, **kwargs):
         update_html_cache_attributes(self, 'description', 'combat')
-        resize_image = bool(self.image and not self.image._committed)
-        pending_image = self.image if self.image and not self.pk and not self.image._committed else None
-        with transaction.atomic():
-            if pending_image:
-                self.image = None
-            super(Monster, self).save(*args, **kwargs)
-            if pending_image:
-                self.image = pending_image
-                super(Monster, self).save(update_fields=['image'])
-
-            # resize
-            if resize_image:
-                filename = self.image.path
-                with Image.open(filename) as image:
-                    image.thumbnail((500, 500), Image.Resampling.LANCZOS)
-                    image.save(filename)
+        save_with_catalog_portrait(self, models.Model.save, *args, **kwargs)
 
     class Meta:
         unique_together = (("name", "rulebook",))
@@ -1926,31 +1942,26 @@ class Race(models.Model):
     def image_filename(instance, filename):
         return 'race/%d.jpg' % instance.id
 
+    # noinspection PyMethodParameters,PyUnusedLocal
+    def image_original_filename(instance, filename):
+        return 'race/%d_original.jpg' % instance.id
+
     image = models.ImageField(
         upload_to=image_filename,
         blank=True,
         null=True,
-        help_text='auto-resized to 500px * 500px max, jpeg only plz.',
+        help_text='Displayed art (improved when available). Auto-resized to 500px * 500px max, jpeg only plz.',
+    )
+    image_original = models.ImageField(
+        upload_to=image_original_filename,
+        blank=True,
+        null=True,
+        help_text='Original book art kept when improved art replaces image.',
     )
 
     def save(self, *args, **kwargs):
         update_html_cache_attributes(self, 'description', 'combat', 'racial_traits')
-        resize_image = bool(self.image and not self.image._committed)
-        pending_image = self.image if self.image and not self.pk and not self.image._committed else None
-        with transaction.atomic():
-            if pending_image:
-                self.image = None
-            super(Race, self).save(*args, **kwargs)
-            if pending_image:
-                self.image = pending_image
-                super(Race, self).save(update_fields=['image'])
-
-            # resize
-            if resize_image:
-                filename = self.image.path
-                with Image.open(filename) as image:
-                    image.thumbnail((500, 500), Image.Resampling.LANCZOS)
-                    image.save(filename)
+        save_with_catalog_portrait(self, models.Model.save, *args, **kwargs)
 
     class Meta:
         unique_together = (("name", "rulebook",))

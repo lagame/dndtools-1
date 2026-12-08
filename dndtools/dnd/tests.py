@@ -1,5 +1,6 @@
 from io import BytesIO
 import json
+import os
 import re
 from datetime import date
 from hashlib import sha256
@@ -1252,8 +1253,18 @@ class CatalogSmokeTests(TestCase):
             Image.new('RGB', (800, 400), color='red').save(replacement, format='JPEG')
             race.image = SimpleUploadedFile('replacement.jpg', replacement.getvalue(), content_type='image/jpeg')
             race.save()
+            race.refresh_from_db()
             with Image.open(race.image.path) as saved:
                 self.assertEqual(saved.size, (500, 250))
+            self.assertTrue(race.image_original.name.endswith(f'race/{race.pk}_original.jpg'))
+            self.assertTrue(os.path.isfile(race.image_original.path))
+            self.assertEqual(race.image.name, f'race/{race.pk}.jpg')
+            preferred = self.client.get(race.get_absolute_url())
+            self.assertContains(preferred, f'data-theme-src="/media/race/{race.pk}.jpg"')
+            self.client.cookies['dnd_prefer_original_art'] = '1'
+            original_view = self.client.get(race.get_absolute_url())
+            self.assertContains(original_view, f'data-theme-src="/media/race/{race.pk}_original.jpg"')
+            self.assertContains(original_view, f'data-catalog-lightbox="/media/race/{race.pk}_original.jpg"')
 
     def test_race_text_update_does_not_require_or_rewrite_existing_image(self):
         size = RaceSize.objects.create(name='Medium', order=1)
@@ -1263,7 +1274,7 @@ class CatalogSmokeTests(TestCase):
         Race.objects.filter(pk=race.pk).update(image='race/missing.jpg')
         race.refresh_from_db()
         race.racial_traits = 'Corrected racial rule.'
-        with patch('dnd.models.Image.open', side_effect=AssertionError('Text update touched image')):
+        with patch('dnd.catalog_images.Image.open', side_effect=AssertionError('Text update touched image')):
             race.save()
         race.refresh_from_db()
         self.assertEqual(race.image.name, 'race/missing.jpg')
@@ -1299,8 +1310,43 @@ class CatalogSmokeTests(TestCase):
             Image.new('RGB', (800, 400), color='orange').save(replacement, format='JPEG')
             monster.image = SimpleUploadedFile('replacement.jpg', replacement.getvalue(), content_type='image/jpeg')
             monster.save()
+            monster.refresh_from_db()
             with Image.open(monster.image.path) as saved:
                 self.assertEqual(saved.size, (500, 250))
+            self.assertTrue(monster.image_original.name.endswith(f'monster/{monster.pk}_original.jpg'))
+            self.assertTrue(os.path.isfile(monster.image_original.path))
+            self.assertEqual(monster.image.name, f'monster/{monster.pk}.jpg')
+            preferred = self.client.get(monster.get_absolute_url())
+            self.assertContains(preferred, f'data-theme-src="/media/monster/{monster.pk}.jpg"')
+            self.client.cookies['dnd_prefer_original_art'] = '1'
+            original_view = self.client.get(monster.get_absolute_url())
+            self.assertContains(original_view, f'data-theme-src="/media/monster/{monster.pk}_original.jpg"')
+            self.assertContains(original_view, f'data-catalog-lightbox="/media/monster/{monster.pk}_original.jpg"')
+
+    def test_character_class_image_archives_original_and_honors_preference(self):
+        buffer = BytesIO()
+        Image.new('RGB', (600, 600), color='purple').save(buffer, format='JPEG')
+        upload = SimpleUploadedFile('portrait.jpg', buffer.getvalue(), content_type='image/jpeg')
+        with TemporaryDirectory() as media_dir, override_settings(MEDIA_ROOT=media_dir), \
+                patch.object(project_settings, 'MEDIA_ROOT', media_dir):
+            character_class = CharacterClass.objects.create(
+                name='Test Class', slug='test-class', prestige=False, image=upload)
+            self.assertEqual(character_class.image.name, f'character_class/{character_class.pk}.jpg')
+            detail = self.client.get(character_class.get_absolute_url())
+            self.assertContains(detail, 'class="class-profile class-profile-illustrated"')
+            self.assertContains(detail, f'data-theme-src="/media/character_class/{character_class.pk}.jpg"')
+            replacement = BytesIO()
+            Image.new('RGB', (800, 400), color='yellow').save(replacement, format='JPEG')
+            character_class.image = SimpleUploadedFile(
+                'replacement.jpg', replacement.getvalue(), content_type='image/jpeg')
+            character_class.save()
+            character_class.refresh_from_db()
+            self.assertTrue(os.path.isfile(character_class.image_original.path))
+            self.client.cookies['dnd_prefer_original_art'] = '1'
+            original_view = self.client.get(character_class.get_absolute_url())
+            self.assertContains(
+                original_view,
+                f'data-theme-src="/media/character_class/{character_class.pk}_original.jpg"')
 
     def test_monster_text_update_does_not_require_or_rewrite_existing_image(self):
         size = RaceSize.objects.create(name='Medium', order=1)
@@ -1315,7 +1361,7 @@ class CatalogSmokeTests(TestCase):
         Monster.objects.filter(pk=monster.pk).update(image='monster/missing.jpg')
         monster.refresh_from_db()
         monster.description = 'Corrected monster lore.'
-        with patch('dnd.models.Image.open', side_effect=AssertionError('Text update touched image')):
+        with patch('dnd.catalog_images.Image.open', side_effect=AssertionError('Text update touched image')):
             monster.save()
         monster.refresh_from_db()
         self.assertEqual(monster.image.name, 'monster/missing.jpg')

@@ -20,13 +20,13 @@
 {% block admin_edit %}<a href="{% url 'admin:dnd_race_change' race.id %}">{% translate 'EDIT' %}</a>{% endblock %}
 
 {% block content %}
-{% available_catalog_image race.image as portrait_url %}
+{% preferred_catalog_image race as portrait_url %}
 <div class="race-profile{% if portrait_url %} race-profile-illustrated{% endif %}">
   <header>
     <h2>{% localized race 'name' %}</h2>
     <p>(<a href="{{ rulebook.get_absolute_url }}">{% localized rulebook 'name' %}</a>{% if race.page != None %}, p. {{ race.page }}{% endif %})</p>
   </header>
-    {% if race.image %}
+    {% if portrait_url %}
       {% localized race 'name' as portrait_alt %}
       {% include 'dnd/includes/catalog_portrait.html' with portrait_url=portrait_url portrait_class='race-portrait' alt_text=portrait_alt only %}
     {% endif %}

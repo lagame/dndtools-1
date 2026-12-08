@@ -3,7 +3,7 @@
 {% block content %}
 <article class="privacy-policy" lang="{% if privacy_language == 'pt' %}pt-BR{% else %}en{% endif %}">
   <h1>{% if privacy_language == 'pt' %}Privacidade e cookies{% else %}Privacy and cookies{% endif %}</h1>
-  <p>{% if privacy_language == 'pt' %}Atualizado em 30 de novembro de 2026{% else %}Updated November 30, 2026{% endif %}</p>
+  <p>{% if privacy_language == 'pt' %}Atualizado em 8 de dezembro de 2026{% else %}Updated December 8, 2026{% endif %}</p>
   <nav aria-label="Policy languages"><a href="?lang=pt" {% if privacy_language == 'pt' %}aria-current="page"{% endif %}>Português (Brasil)</a><a href="?lang=en" {% if privacy_language == 'en' %}aria-current="page"{% endif %}>English</a></nav>
 
   {% if privacy_language == 'pt' %}
@@ -17,11 +17,12 @@
     <p>O fórum usa uma conta e cookies de sessão próprios para cadastro, participação e acesso ao My D&amp;D. O My D&amp;D guarda o nome das coleções privadas e os tipos e identificadores das fichas que você escolhe salvar; os nomes e links das fichas são consultados no catálogo quando a coleção é aberta. Outros membros não podem acessar suas coleções. Você pode remover fichas e coleções na própria página. A exclusão da conta do fórum também remove suas coleções e referências; cópias de segurança podem retê-las até expirar o prazo de retenção dos backups.</p>
 
     <h3>Cookies e armazenamento no navegador</h3>
-    <p>O site não usa cookies de publicidade, medição de audiência ou perfilamento. A escolha de idioma usa um cookie funcional, criado quando você troca de idioma. O antigo cookie <code>top_news</code>, que marcava notícias lidas, foi desativado e é removido quando o navegador volta ao site.</p>
+    <p>O site não usa cookies de publicidade, medição de audiência ou perfilamento. A escolha de idioma usa um cookie funcional, criado quando você troca de idioma. A preferência de arte original do catálogo usa um cookie funcional definido no My D&amp;D. O antigo cookie <code>top_news</code>, que marcava notícias lidas, foi desativado e é removido quando o navegador volta ao site.</p>
     <table><thead><tr><th>Nome</th><th>Finalidade</th><th>Duração</th></tr></thead><tbody>
       <tr><td data-label="Nome"><code>sessionid</code></td><td data-label="Finalidade">Sessão de administradores autenticados; não é criado para leitura pública comum.</td><td data-label="Duração">Até 14 dias.</td></tr>
       <tr><td data-label="Nome"><code>csrftoken</code></td><td data-label="Finalidade">Proteção de formulários contra requisições indevidas.</td><td data-label="Duração">Até 1 ano.</td></tr>
       <tr><td data-label="Nome"><code>django_language</code></td><td data-label="Finalidade">Lembra o idioma escolhido por você; sem escolha, a página inicial considera a preferência do navegador.</td><td data-label="Duração">Até 1 ano.</td></tr>
+      <tr><td data-label="Nome"><code>dnd_prefer_original_art</code></td><td data-label="Finalidade">Quando definido no My D&amp;D, o catálogo prefere a arte original do livro em vez da versão melhorada, se ambas existirem.</td><td data-label="Duração">Até 1 ano, ou até você desativar a preferência.</td></tr>
       <tr><td data-label="Nome"><code>dnd_privacy_notice_v1</code><small>armazenamento local</small></td><td data-label="Finalidade">Lembra que você dispensou o aviso, somente após clicar em “Entendi”.</td><td data-label="Duração">Válido por 180 dias; removido na próxima visita após expirar ou ao limpar os dados do navegador.</td></tr>
       <tr><td data-label="Nome"><code>dnd_theme_v2</code><small>armazenamento local</small></td><td data-label="Finalidade">Lembra o visual que você escolheu: Standard, Modern, Simple, Petroleo ou Dark. A escolha não é enviada ao servidor.</td><td data-label="Duração">Até você escolher outro visual ou limpar os dados do navegador.</td></tr>
     </tbody></table>
@@ -42,12 +43,13 @@
     <p>The forum uses its own account and session cookies for registration, participation and My D&amp;D access. My D&amp;D stores your private collection names and the types and IDs of catalog entries you choose to save; entry names and links are retrieved from the catalog when you open a collection. Other members cannot access your collections. You can remove entries and collections on the page. Deleting your forum account also removes your collections and references; backups may retain them until the backup retention period ends.</p>
 
     <h3>Cookies and browser storage</h3>
-    <p>We do not use advertising, audience measurement or profiling cookies. Your language choice uses a functional cookie, set when you switch languages. The old <code>top_news</code> cookie, which marked read news, has been retired and is removed when your browser returns to the site.</p>
+    <p>We do not use advertising, audience measurement or profiling cookies. Your language choice uses a functional cookie, set when you switch languages. The catalog original-art preference uses a functional cookie set from My D&amp;D. The old <code>top_news</code> cookie, which marked read news, has been retired and is removed when your browser returns to the site.</p>
     <table><thead><tr><th>Name</th><th>Purpose</th><th>Lifetime</th></tr></thead><tbody>
       <tr><td data-label="Name"><code>sessionid</code></td><td data-label="Purpose">Authenticated administrator session; not created for ordinary public browsing.</td><td data-label="Lifetime">Up to 14 days.</td></tr>
       <tr><td data-label="Name"><code>csrftoken</code></td><td data-label="Purpose">Protects forms against unwanted requests.</td><td data-label="Lifetime">Up to 1 year.</td></tr>
       <tr><td data-label="Name"><code>django_language</code></td><td data-label="Purpose">Remembers your chosen language; without a choice, the homepage considers your browser preference.</td><td data-label="Lifetime">Up to 1 year.</td></tr>
-      <tr><td data-label="Name"><code>dnd_privacy_notice_v1</code><small>local storage</small></td><td data-label="Purpose">Remembers that you dismissed the notice, only after you click “Got it”.</td><td data-label="Lifetime">Valid for 180 days; removed on your next visit after expiry or when you clear browser data.</td></tr>
+            <tr><td data-label="Name"><code>dnd_prefer_original_art</code></td><td data-label="Purpose">When set from My D&amp;D, the catalog prefers original book art over improved replacements when both exist.</td><td data-label="Duration">Up to 1 year, or until you turn the preference off.</td></tr>
+<tr><td data-label="Name"><code>dnd_privacy_notice_v1</code><small>local storage</small></td><td data-label="Purpose">Remembers that you dismissed the notice, only after you click “Got it”.</td><td data-label="Lifetime">Valid for 180 days; removed on your next visit after expiry or when you clear browser data.</td></tr>
       <tr><td data-label="Name"><code>dnd_theme_v2</code><small>local storage</small></td><td data-label="Purpose">Remembers your chosen appearance: Standard, Modern, Simple, Petroleo or Dark. The choice is not sent to the server.</td><td data-label="Lifetime">Until you choose another appearance or clear browser data.</td></tr>
     </tbody></table>
     <p>Cloudflare may set security cookies when its protection features are triggered. See <a href="https://developers.cloudflare.com/fundamentals/reference/policies-compliances/cloudflare-cookies/">Cloudflare's cookie documentation</a> and <a href="https://www.cloudflare.com/privacypolicy/">privacy policy</a>.</p>
