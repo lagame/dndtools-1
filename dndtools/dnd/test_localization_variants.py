@@ -167,8 +167,9 @@ class VariantTranslationTests(TestCase):
             slug='filcher', hit_dice='5d8 (22 hp)', initiative=8, armor_class='17',
             touch_armor_class=14, flat_footed_armor_class=13, base_attack=3, grapple=3,
             attack='bite +3 melee (1d4)', full_attack='bite +3 melee (1d4)', space=5,
-            reach=5, fort_save=1, reflex_save=5, will_save=5, str=10, dex=18, con=11,
-            int=7, wis=12, cha=10, challenge_rating=3, level_adjustment=155)
+            reach=5, special_attacks='-', fort_save=1, reflex_save=5, will_save=5,
+            str=10, dex=18, con=11, int=7, wis=12, cha=10, challenge_rating=3,
+            level_adjustment=155)
         self.assertIsNone(_safe_level_adjustment(155))
         self.assertEqual(_safe_level_adjustment(4), 4)
         self.assertEqual(_localized_monster_abbreviations('pt-br')['will'], 'Von')
@@ -180,10 +181,16 @@ class VariantTranslationTests(TestCase):
         self.assertNotContains(pt, 'surpreso 13')
         self.assertNotContains(pt, '+155')
         self.assertNotContains(pt, 'Salvaguarda')
+        self.assertContains(pt, 'Ajuste de nível')
+        self.assertContains(pt, 'Perícias:')
+        self.assertContains(pt, 'Talentos:')
+        self.assertNotContains(pt, 'Ataques especiais:')
         en = self.client.get(monster.get_absolute_url(), follow=True)
-        for text in ('Medium', 'Aberration', 'touch 14', 'flat-footed 13', 'Will +5', 'Str 10'):
+        for text in ('Medium', 'Aberration', 'touch 14', 'flat-footed 13', 'Will +5', 'Str 10',
+                     'Level adjustment:', 'Skills:', 'Feats:'):
             self.assertContains(en, text)
         self.assertNotContains(en, '+155')
+        self.assertNotContains(en, 'Special Attacks:')
 
     def test_monster_index_filter_matches_portuguese_and_english_names(self):
         size = RaceSize.objects.create(name='Large', order=2)
@@ -210,12 +217,15 @@ class VariantTranslationTests(TestCase):
         ).content.decode()
         self.assertNotIn(detail, english_locale)
 
-        # Stale source_digest must not hide the published PT name from filters.
+        # Stale source_digest must not hide the published PT name from filters
+        # or from the list/table display via {% localized %}.
         PublishedTranslation.objects.filter(
             resource='Monster', target_pk=manticore.pk, locale='pt-br'
         ).update(source_digest='0' * 64)
         stale_listing = self.client.get('/pt-br/monsters/', params).content.decode()
         self.assertIn(detail, stale_listing)
+        self.assertIn('Manticora', stale_listing)
+        self.assertNotIn('>Manticore<', stale_listing)
 
     def test_flat_footed_glossary_publishes_desprevenido_and_renders_description(self):
         condition = RuleCondition.objects.create(

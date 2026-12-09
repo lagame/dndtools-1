@@ -46,9 +46,10 @@ SORT_COLUMNS = {
 def _approved_names(model):
     rows = PublishedTranslation.objects.filter(resource=model.__name__, locale='pt-br')
     objects = model.objects.in_bulk([row.target_pk for row in rows])
+    # Prefer published PT names for list/sort even when digests are stale from
+    # unrelated EN edits (matches TranslatedCatalogNameFilter + localized name).
     return {row.target_pk: row.payload['name'] for row in rows
-            if row.target_pk in objects and 'name' in row.payload
-            and row.source_digest == source_digest(objects[row.target_pk], translation=True)}
+            if row.target_pk in objects and 'name' in row.payload}
 
 
 def _display_name(queryset, path):

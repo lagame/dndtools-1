@@ -64,11 +64,11 @@
 
         <p><strong>{% translate 'Space/Reach:' %}</strong> {{ monster.space|catalog_distance_feet }}/{{ monster.reach|catalog_distance_feet }}</p>
 
-        {% if monster.special_attacks %}
+        {% if monster.special_attacks and monster.special_attacks != '-' and monster.special_attacks != '—' %}
             <p><strong>{% translate 'Special Attacks:' %}</strong> {{ monster.special_attacks }}</p>
         {% endif %}
 
-        {% if monster.special_qualities %}
+        {% if monster.special_qualities and monster.special_qualities != '-' and monster.special_qualities != '—' %}
             <p><strong>{% translate 'Special Qualities:' %}</strong> {{ monster.special_qualities }}</p>
         {% endif %}
 
@@ -92,24 +92,28 @@
             {{ stat_abbr.cha }} {{ monster.cha }}
         </p>
 
-        {% if monster_skills %}
-            <p>
-                <strong>{% translate 'Skills:' %}</strong>
+        <p>
+            <strong>{% translate 'Skills:' %}</strong>
+            {% if monster_skills %}
                 {% for monster_skill in monster_skills %}
                     <a href="{{ monster_skill.skill.get_absolute_url_mobile }}">{{ monster_skill.skill.name }}</a>
                     {% if monster_skill.extra %}({{ monster_skill.extra }}){% endif %}
                     {{ monster_skill.ranks|plus_minus }}{% if not forloop.last %}, {% endif %}
                 {% endfor %}
-            </p>
-        {% endif %}
+            {% else %}
+                —
+            {% endif %}
+        </p>
 
-        {% if monster_feats %}
-            <p>
-                <strong>{% translate 'Feats:' %}</strong>
+        <p>
+            <strong>{% translate 'Feats:' %}</strong>
+            {% if monster_feats %}
                 {% for monster_feat in monster_feats %}{% if not forloop.first %}, {% endif %}
                     <a href="{{ monster_feat.feat.get_absolute_url_mobile }}">{{ monster_feat.feat.name }}</a>{% if monster_feat.extra %} ({{ monster_feat.extra }}){% endif %}{% endfor %}
-            </p>
-        {% endif %}
+            {% else %}
+                —
+            {% endif %}
+        </p>
 
         {% if monster.environment %}
             <p><strong>{% translate 'Environment:' %}</strong> {{ monster.environment }}</p>
@@ -133,9 +137,7 @@
             <p><strong>{% translate 'Advancement:' %}</strong> {{ monster.advancement }}</p>
         {% endif %}
 
-        {% if level_adjustment != None %}
-            <p><strong>{% translate 'Level adjustment:' %}</strong> {{ level_adjustment|plus_minus }}</p>
-        {% endif %}
+        <p><strong>{% translate 'Level adjustment:' %}</strong> {% if level_adjustment != None %}{{ level_adjustment|plus_minus }}{% else %}—{% endif %}</p>
     </div>
 
     <br/>

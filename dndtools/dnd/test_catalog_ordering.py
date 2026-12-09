@@ -56,11 +56,13 @@ class CatalogOrderingTests(TestCase):
         self.assertEqual(list(desc.values_list('name', flat=True)),
                          ['Apple', 'Zebra', 'Lemon', 'Blank'])
 
-    def test_stale_translation_falls_back_and_unknown_order_is_ignored(self):
+    def test_stale_translation_keeps_published_name_and_unknown_order_is_ignored(self):
+        # EN rename invalidates digest; sort still uses published PT name ("Bola").
         Item.objects.filter(pk=self.zebra.pk).update(name='Aardvark')
         rows = Item.objects.filter(rulebook=self.book)
         sorted_rows, _ = order_catalog(rows, self.request({'order': 'name'}))
-        self.assertEqual(sorted_rows.first().name, 'Aardvark')
+        self.assertEqual(list(sorted_rows.values_list('name', flat=True)),
+                         ['Blank', 'Aardvark', 'Apple', 'Lemon'])
         untouched, key = order_catalog(rows, self.request({'order': 'rulebook__id;drop'}))
         self.assertEqual(key, '')
         self.assertEqual(untouched.query.order_by, rows.query.order_by)

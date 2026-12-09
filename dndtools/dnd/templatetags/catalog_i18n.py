@@ -13,7 +13,7 @@ from dnd.utilities import update_html_cache_attributes
 register = template.Library()
 
 
-def translation_payload(context, obj):
+def translation_payload(context, obj, *, require_fresh=True):
     """Return current published fields, sharing translation rows across the request."""
     request = context.get('request')
     if (request is None or getattr(request, 'LANGUAGE_CODE', 'en-us') != 'pt-br'
@@ -27,15 +27,21 @@ def translation_payload(context, obj):
         cache[resource] = {row.target_pk: row for row in PublishedTranslation.objects.filter(
             resource=resource, locale='pt-br')}
     row = cache[resource].get(obj.pk)
-    if row and row.source_digest == source_digest(obj, translation=True):
-        return row.payload
-    return None
+    if not row:
+        return None
+    if require_fresh and row.source_digest != source_digest(obj, translation=True):
+        return None
+    return row.payload
 
 
 @register.simple_tag(takes_context=True)
 def localized(context, obj, field):
     values = translation_payload(context, obj)
     original = obj.get(field, '') if isinstance(obj, dict) else getattr(obj, field, '')
+    # Listings should keep the published PT name even when other EN fields
+    # invalidated source_digest (search already ignores digest freshness).
+    if field == 'name' and not values:
+        values = translation_payload(context, obj, require_fresh=False)
     value = values.get(field, original) if values else original
     if field == 'name' and value != original:
         return '%s (%s: %s)' % (value, gettext('Original EN'), original)
