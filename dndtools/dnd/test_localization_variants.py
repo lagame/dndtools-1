@@ -11,7 +11,11 @@ from dnd.models import (CharacterClass, CharacterClassVariant, DndEdition, Feat,
                         Monster, MonsterType, Race, RaceSize, RaceSpeed, RaceSpeedType,
                         PublishedTranslation, Rulebook, RuleCondition, Skill, SkillVariant,
                         TextFeatPrerequisite)
-from dnd.monsters.views import _localized_monster_abbreviations, _safe_level_adjustment
+from dnd.monsters.views import (
+    _display_monster_intelligence,
+    _localized_monster_abbreviations,
+    _safe_level_adjustment,
+)
 
 
 class VariantTranslationTests(TestCase):
@@ -174,6 +178,18 @@ class VariantTranslationTests(TestCase):
         self.assertEqual(_safe_level_adjustment(4), 4)
         self.assertEqual(_localized_monster_abbreviations('pt-br')['will'], 'Von')
         self.assertEqual(_localized_monster_abbreviations('pt-br')['str'], 'For')
+        vermin_type = MonsterType.objects.create(name='Vermin', slug='vermin-mindless')
+        vermin = Monster.objects.create(
+            rulebook=self.book, size=size, type=vermin_type, name='Stag Beetle Test',
+            slug='stag-beetle-test', hit_dice='7d8+21 (52 hp)', initiative=0, armor_class='19',
+            touch_armor_class=9, flat_footed_armor_class=19, base_attack=5, grapple=15,
+            attack='bite', full_attack='bite', space=10, reach=5, fort_save=8, reflex_save=2,
+            will_save=2, str=23, dex=10, con=17, int=0, wis=10, cha=9, challenge_rating=4)
+        self.assertIsNone(_display_monster_intelligence(vermin))
+        self.assertEqual(_display_monster_intelligence(monster), 7)
+        vermin_en = self.client.get(vermin.get_absolute_url(), follow=True)
+        self.assertContains(vermin_en, 'Int —')
+        self.assertNotContains(vermin_en, 'Int 0')
         pt = self.client.get('/pt-br' + monster.get_absolute_url(), follow=True)
         for text in ('Médio', 'Aberração', 'toque 14', 'desprevenido 13', 'Von +5',
                      'For 10', 'Des 18', 'Sab 12', 'Car 10', 'Resistências:'):
