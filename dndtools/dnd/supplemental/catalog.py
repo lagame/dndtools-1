@@ -4,7 +4,8 @@ from django.core.exceptions import ObjectDoesNotExist
 from django.utils.translation import gettext_lazy as _, ngettext
 
 from dnd.models import (AuraDetail, InvocationDetail, ManeuverDetail,
-                        MonstrousTraitDetail, MysteryDetail, PsionicPowerDetail)
+                        MonstrousTraitDetail, MysteryDetail, PsionicPowerDetail,
+                        SpecialAbilityDetail)
 from dnd.templatetags.catalog_i18n import localized_value
 
 
@@ -15,7 +16,10 @@ DETAILS = {
     'auras': ('aura_detail', AuraDetail),
     'maneuvers': ('maneuver_detail', ManeuverDetail),
     'monstrous-traits': ('trait_detail', MonstrousTraitDetail),
+    'special-abilities': ('ability_detail', SpecialAbilityDetail),
 }
+
+CREATURE_LINKED_KINDS = frozenset(('monstrous-traits', 'special-abilities'))
 
 DISPLAY = {
     'mysteries': (('path', _('Path')), ('grade', _('Grade')),
@@ -41,6 +45,9 @@ DISPLAY = {
     'monstrous-traits': (('ability_type', _('Ability type')), ('role', _('Role')),
                          ('monsters', _('Monsters')), ('activation', _('Activation')),
                          ('uses', _('Uses')), ('save_dc', _('Save DC'))),
+    'special-abilities': (('ability_type', _('Ability type')), ('role', _('Role')),
+                          ('monsters', _('Monsters')), ('activation', _('Activation')),
+                          ('uses', _('Uses')), ('save_dc', _('Save DC'))),
 }
 
 FACETS = {
@@ -49,7 +56,9 @@ FACETS = {
     'psionics': ('discipline', 'power_points', 'class_levels', 'power_level', 'specialty', 'mantle', 'access'),
     'auras': ('character_class', 'monster'),
     'maneuvers': ('discipline', 'maneuver_level', 'maneuver_type'),
-    'monstrous-traits': ('ability_type', 'role', 'monsters'),
+    # Index filters for traits/abilities: type/role first; creature type beats a giant monster select.
+    'monstrous-traits': ('ability_type', 'role', 'monster_type'),
+    'special-abilities': ('ability_type', 'role', 'monster_type'),
 }
 
 PSIONIC_CLASS_LABELS = {

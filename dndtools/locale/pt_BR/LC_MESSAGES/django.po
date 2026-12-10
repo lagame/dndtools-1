@@ -1038,6 +1038,18 @@ msgstr "Tesouro"
 msgid "Combat"
 msgstr "Combate"
 
+msgid "Special Attacks"
+msgstr "Ataques especiais"
+
+msgid "Combat rules for D&D 3.5, starting with special attacks from the Player’s Handbook."
+msgstr "Regras de combate de D&D 3.5, começando pelos ataques especiais do Livro do Jogador."
+
+msgid "Special attack options used in combat, such as sunder, trip, and disarm."
+msgstr "Opções de ataque especial usadas em combate, como Separar, Derrubar e Desarmar."
+
+msgid "No special attacks published yet."
+msgstr "Nenhum ataque especial publicado ainda."
+
 #: dnd/editorial.py:155
 msgid "Racial traits"
 msgstr "Traços raciais"
@@ -1468,7 +1480,7 @@ msgstr "Pontos de perícia por nível (intervalo)"
 
 #: dnd/filters.py:275
 msgid "Class feature"
-msgstr "Característica de classe"
+msgstr "Habilidade de classe"
 
 #: dnd/filters.py:279
 msgid "Hit die (range)"
@@ -3351,6 +3363,9 @@ msgstr "Biblioteca"
 msgid "Find spells, feats, classes, books and more."
 msgstr "Encontre magias, talentos, classes, livros e muito mais."
 
+msgid "Find spells, feats, classes, books and more. Class features appear under Classes."
+msgstr "Encontre magias, talentos, classes, livros e muito mais. Habilidades de classe aparecem em Classes."
+
 #: templates/dnd/search.html:9
 msgid "Search terms"
 msgstr "Termos de busca"
@@ -4498,3 +4513,33 @@ msgstr "Morto-vivo"
 
 msgid "Vermin"
 msgstr "Verme"
+
+msgid "Names only"
+msgstr "Somente nomes"
+
+msgid "Searching…"
+msgstr "Buscando…"
+
+msgid "No suggestions. Press Enter to search all content."
+msgstr "Nenhuma sugestão. Pressione Enter para buscar em todo o conteúdo."
+
+msgid "Suggestions unavailable. Press Enter to search the catalog."
+msgstr "Sugestões indisponíveis. Pressione Enter para buscar no catálogo."
+
+msgid "Skip matches that only appear in descriptions."
+msgstr "Ignora ocorrências que aparecem só nas descrições."
+
+msgid "Hold Ctrl or Cmd to select more than one edition."
+msgstr "Segure Ctrl ou Cmd para selecionar mais de uma edição."
+
+msgid "Select one or more editions. Leave empty to search all."
+msgstr "Selecione uma ou mais edições. Deixe vazio para buscar em todas."
+
+msgid "Match mode"
+msgstr "Modo de busca"
+
+msgid "Mention"
+msgstr "Menção"
+
+msgid "No matches for “%(query)s”. Try another name, category, or edition."
+msgstr "Nenhum resultado para “%(query)s”. Tente outro nome, categoria ou edição."

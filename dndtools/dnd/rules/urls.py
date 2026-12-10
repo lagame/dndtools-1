@@ -14,6 +14,19 @@ urlpatterns = patterns(
         name='alignment_and_description',
     ),
 
+    # Combat hierarchy (dndtools.one-style): /rules/combat/special-attacks/…
+    url(r'^combat/$', 'combat_index', name='combat_index'),
+    url(
+        r'^combat/special-attacks/$',
+        'combat_special_attack_list',
+        name='combat_special_attack_list',
+    ),
+    url(
+        r'^combat/special-attacks/(?P<rule_slug>[^/]+)--(?P<rule_id>\d+)/$',
+        'combat_special_attack_detail',
+        name='combat_special_attack_detail',
+    ),
+
     # rules list
     url(
         r'^$',
@@ -21,7 +34,7 @@ urlpatterns = patterns(
         name='rule_list',
     ),
 
-    # rules
+    # legacy book-scoped rule pages (redirect when the rule has a section path)
     url(
         r'^(?P<rulebook_slug>[^/]+)--(?P<rulebook_id>\d+)/(?P<rule_slug>[^/]+)--(?P<rule_id>\d+)/$',
         'rule_detail',

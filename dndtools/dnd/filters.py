@@ -7,8 +7,8 @@ from django.utils.translation import gettext_lazy as _
 from django.utils.translation import get_language
 from dnd.models import (
     Spell, DndEdition, SpellSchool, SpellSubSchool, SpellDescriptor, FeatCategory,
-    CharacterClass, CharacterClassVariant, Rulebook, Domain, Feat, Skill, Item, Language, Race, Monster, RaceType, ItemSlot,
-    ItemProperty, PublishedTranslation, Deity, Rule, CreatureTemplate)
+    CharacterClass, CharacterClassVariant, Rulebook, Domain, Feat, Skill, Item, Language, Race, Monster, MonsterType,
+    RaceType, ItemSlot, ItemProperty, PublishedTranslation, Deity, Rule, CreatureTemplate)
 from dnd.filters_fields import CatalogCharFilter, FeatMultiPrerequisiteFieldFilter
 
 
@@ -55,9 +55,8 @@ def feat_choices(unknown_entry=True):
 
 
 def spell_level_choices():
-    spell_level_choices = [(i, i) for i in range(0, 10)]
-
-    return spell_level_choices
+    # String values so GET params ("1") validate; int choices were silently dropped.
+    return [(str(i), str(i)) for i in range(0, 10)]
 
 
 def character_class_choices():
@@ -127,7 +126,7 @@ class TranslatedCatalogNameFilter(CatalogCharFilter):
     """Match English names and published PT-BR name payloads (even if digest is stale)."""
 
     def filter(self, qs, value):
-        if not value or get_language() != 'pt-br':
+        if not value:
             return super().filter(qs, value)
         from django.db.models import CharField
         from django.db.models.fields.json import KeyTextTransform
@@ -135,8 +134,9 @@ class TranslatedCatalogNameFilter(CatalogCharFilter):
         from dnd.search import COLLATION
 
         resource = qs.model._meta.object_name
-        # Name filters should find the published PT label even when other fields
-        # changed and invalidated source_digest (display may still fall back to EN).
+        # Always match published PT labels too, including on the English UI, so
+        # Portuguese queries keep working regardless of active language.
+        # Display may still fall back to EN when the digest is stale.
         translated_ids = list(
             PublishedTranslation.objects.filter(resource=resource, locale='pt-br').alias(
                 _pt_name=Collate(Cast(KeyTextTransform('name', 'payload'), CharField()), COLLATION)
@@ -156,7 +156,7 @@ def feat_category_choices():
 
 
 class SpellFilter(django_filters2.FilterSet):
-    name = CatalogCharFilter(
+    name = TranslatedCatalogNameFilter(
         lookup_type='icontains', label=_('Spell name')
     )
     # noinspection PyShadowingBuiltins
@@ -412,7 +412,7 @@ class RulebookFilter(django_filters2.FilterSet):
 
 
 class FeatFilter(django_filters2.FilterSet):
-    name = CatalogCharFilter(
+    name = TranslatedCatalogNameFilter(
         lookup_type='icontains', label=_('Feat name')
     )
     feat_categories__slug = django_filters2.MultipleChoiceFilter(
@@ -530,6 +530,34 @@ class MonsterFilter(django_filters2.FilterSet):
         model = Monster
         fields = [
             'name', 'rulebook__slug', 'rulebook__dnd_edition__slug', ]
+
+
+class LinkedMonsterFilter(django_filters2.FilterSet):
+    """Monster list scoped to a trait/ability M2M, with the same PT name search."""
+
+    name = TranslatedCatalogNameFilter(
+        lookup_type='icontains', label=_('Monster name')
+    )
+    rulebook__slug = django_filters2.ChoiceFilter(label=_('Rulebook'), choices=[])
+    type__slug = django_filters2.ChoiceFilter(label=_('Tipo de criatura'), choices=[])
+
+    class Meta:
+        model = Monster
+        fields = ['name', 'rulebook__slug', 'type__slug']
+
+    def __init__(self, data=None, queryset=None, *args, **kwargs):
+        super().__init__(data, queryset=queryset, *args, **kwargs)
+        base = queryset if queryset is not None else Monster.objects.none()
+        book_ids = base.values_list('rulebook_id', flat=True).distinct()
+        type_ids = base.values_list('type_id', flat=True).distinct()
+        books = Rulebook.objects.filter(pk__in=book_ids).order_by('name')
+        types = MonsterType.objects.filter(pk__in=type_ids).order_by('name')
+        self.filters['rulebook__slug'].extra['choices'] = (
+            [('', _('All'))] + [(book.slug, book.name) for book in books]
+        )
+        self.filters['type__slug'].extra['choices'] = (
+            [('', _('All'))] + [(kind.slug, kind.name) for kind in types]
+        )
 
 
 class RaceFilter(django_filters2.FilterSet):

@@ -2358,6 +2358,10 @@ class StaticPage(models.Model):
 
 
 class Rule(models.Model):
+    # Hierarchical placement under /rules/… (empty = legacy book-scoped rule page).
+    SECTION_COMBAT = 'combat'
+    SUBSECTION_SPECIAL_ATTACKS = 'special-attacks'
+
     name = models.CharField(
         blank=False,
         max_length=64,
@@ -2387,6 +2391,18 @@ class Rule(models.Model):
         blank=True,
         null=True,
     )
+    section = models.CharField(
+        max_length=32,
+        blank=True,
+        db_index=True,
+        help_text='Optional rules section path segment, e.g. "combat".',
+    )
+    subsection = models.CharField(
+        max_length=32,
+        blank=True,
+        db_index=True,
+        help_text='Optional rules subsection path segment, e.g. "special-attacks".',
+    )
 
     def __str__(self):
         return "%s (%s)" % (self.name, self.rulebook.name)
@@ -2395,28 +2411,43 @@ class Rule(models.Model):
         update_html_cache_attributes(self, 'body')
         super(Rule, self).save(*args, **kwargs)
 
-    @models.permalink
-    def get_absolute_url(self):
+    @property
+    def is_combat_special_attack(self):
         return (
-            'rule_detail', (),
-            {
-                'rule_slug': self.slug,
-                'rule_id': self.id,
-                'rulebook_slug': self.rulebook.slug,
-                'rulebook_id': self.rulebook.id,
-            }
+            self.section == self.SECTION_COMBAT
+            and self.subsection == self.SUBSECTION_SPECIAL_ATTACKS
         )
 
-    @models.permalink
-    def get_absolute_url_mobile(self):
-        return (
-            'rule_detail_mobile', (),
-            {
+    def get_absolute_url(self):
+        if self.is_combat_special_attack:
+            return reverse(
+                'combat_special_attack_detail',
+                kwargs={'rule_slug': self.slug, 'rule_id': self.id},
+            )
+        return reverse(
+            'rule_detail',
+            kwargs={
                 'rule_slug': self.slug,
                 'rule_id': self.id,
                 'rulebook_slug': self.rulebook.slug,
                 'rulebook_id': self.rulebook.id,
-            }
+            },
+        )
+
+    def get_absolute_url_mobile(self):
+        if self.is_combat_special_attack:
+            return reverse(
+                'combat_special_attack_detail_mobile',
+                kwargs={'rule_slug': self.slug, 'rule_id': self.id},
+            )
+        return reverse(
+            'rule_detail_mobile',
+            kwargs={
+                'rule_slug': self.slug,
+                'rule_id': self.id,
+                'rulebook_slug': self.rulebook.slug,
+                'rulebook_id': self.rulebook.id,
+            },
         )
 
 
@@ -2478,6 +2509,7 @@ class SupplementalEntry(models.Model):
         ('auras', _('Auras')),
         ('maneuvers', _('Martial maneuvers')),
         ('monstrous-traits', _('Monstrous traits')),
+        ('special-abilities', _('Habilidades especiais')),
     )
     kind = models.CharField(max_length=24, choices=KINDS)
     rulebook = models.ForeignKey(Rulebook, on_delete=models.PROTECT)
@@ -2654,6 +2686,20 @@ class MonstrousTraitDetail(models.Model):
     ability_type = models.CharField(max_length=2, choices=TYPES, blank=True)
     role = models.CharField(max_length=8, choices=ROLES, blank=True)
     monsters = models.ManyToManyField(Monster, blank=True, related_name='supplemental_traits')
+    activation = models.CharField(max_length=100, blank=True)
+    uses = models.CharField(max_length=100, blank=True)
+    save_dc = models.CharField(max_length=100, blank=True)
+
+
+class SpecialAbilityDetail(models.Model):
+    """DMG-style special ability (Ex/Su/Sp) with optional creature index, like dndtools.one."""
+
+    entry = models.OneToOneField(SupplementalEntry, on_delete=models.CASCADE, related_name='ability_detail')
+    TYPES = (('Ex', _('Extraordinary')), ('Su', _('Supernatural')), ('Sp', _('Spell-like')))
+    ROLES = (('attack', _('Special attack')), ('quality', _('Special quality')))
+    ability_type = models.CharField(max_length=2, choices=TYPES, blank=True)
+    role = models.CharField(max_length=8, choices=ROLES, blank=True)
+    monsters = models.ManyToManyField(Monster, blank=True, related_name='supplemental_abilities')
     activation = models.CharField(max_length=100, blank=True)
     uses = models.CharField(max_length=100, blank=True)
     save_dc = models.CharField(max_length=100, blank=True)

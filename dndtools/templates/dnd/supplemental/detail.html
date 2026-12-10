@@ -1,5 +1,6 @@
 {% extends 'dnd/layout.html' %}
 {% load catalog_i18n %}
+{% load catalog_sort %}
 {% load i18n catalog_html %}
 {% block title %}{% localized entry 'name' %}{% endblock %}
 {% block meta_description %}{% localized entry 'name' %} · {{ label }} · {% localized entry.rulebook 'name' %}{% endblock %}
@@ -13,4 +14,29 @@
 {% if entry.prerequisites %}<h2>{% translate 'Prerequisites' %}</h2><p>{{ entry.prerequisites|linebreaksbr }}</p>{% endif %}
 <h2>{% translate 'Mechanics' %}</h2><div class="nice-textile">{{ entry.mechanics_html|safe_catalog_html }}</div>
 {% if entry.description %}<h2>{% translate 'Description' %}</h2><div class="nice-textile">{{ entry.description_html|safe_catalog_html }}</div>{% endif %}
+
+{% if creatures is not None %}
+<h2>{% translate 'Criaturas com este traço' %}</h2>
+{% include "dnd/filter_form.html" %}
+{{ paginator.print_navigation }}
+<table class="common catalog-sortable" tabindex="0">
+  <tr>
+    {% sortable_header paginator 'name' 'Monster name' %}
+    {% sortable_header paginator 'type' 'Tipo de criatura' %}
+    {% sortable_header paginator 'book' 'Rulebook name' %}
+    {% sortable_header paginator 'edition' 'Edition' %}
+  </tr>
+  {% for monster in creatures %}
+  <tr>
+    <td><a href="{{ monster.get_absolute_url }}">{% localized monster 'name' %}</a></td>
+    <td>{% if monster.type %}<a href="{{ monster.type.get_absolute_url }}">{% localized_value monster.type 'name' %}</a>{% else %}—{% endif %}</td>
+    <td><a href="{{ monster.rulebook.get_absolute_url }}">{% localized monster.rulebook 'name' %}</a></td>
+    <td>{% if monster.rulebook.dnd_edition %}<a href="{{ monster.rulebook.dnd_edition.get_absolute_url }}">{% localized_value monster.rulebook.dnd_edition 'name' %}</a>{% else %}—{% endif %}</td>
+  </tr>
+  {% empty %}
+  <tr><td colspan="4">{% translate 'Nenhuma criatura ligada a este traço ainda.' %}</td></tr>
+  {% endfor %}
+</table>
+{{ paginator.print_navigation }}
+{% endif %}
 {% endblock %}

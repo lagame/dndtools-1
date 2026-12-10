@@ -31,5 +31,10 @@ def localize_record(request, obj):
                 if hasattr(obj, html_field):
                     preserve_source = isinstance(obj, SupplementalEntry) and obj.kind == 'psionics'
                     update_html_cache_attributes(obj, (field, html_field), normalize_source=not preserve_source)
+    # Optional print-page override (Devir LdJ pagination often differs from EN PHB).
+    if 'page' in row.payload and hasattr(obj, 'page'):
+        page = row.payload.get('page')
+        if page is not None and page != '':
+            obj.page = int(page)
     obj._dnd_locale_fallback = False
     return False

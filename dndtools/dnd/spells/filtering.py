@@ -121,8 +121,26 @@ def _linked_levels(queryset, model, relation, levels, prefix):
     return queryset.filter(**{prefix + '_match': True})
 
 
+def _name_contains(queryset, value):
+    """Match English spell names and published PT-BR labels (contains)."""
+    from django.db.models import CharField
+    from django.db.models.fields.json import KeyTextTransform
+    from django.db.models.functions import Cast
+    from dnd.models import PublishedTranslation
+
+    translated_ids = list(
+        PublishedTranslation.objects.filter(resource='Spell', locale='pt-br').alias(
+            _pt_name=Collate(Cast(KeyTextTransform('name', 'payload'), CharField()), COLLATION)
+        ).filter(_pt_name__contains=value).values_list('target_pk', flat=True)
+    )
+    return queryset.alias(_filter_name=Collate(F('name'), COLLATION)).filter(
+        Q(_filter_name__contains=value) | Q(pk__in=translated_ids))
+
+
 def filter_spells(queryset, data):
-    for field in ('name', 'casting_time', 'range', 'duration', 'description'):
+    if data.get('name'):
+        queryset = _name_contains(queryset, data['name'])
+    for field in ('casting_time', 'range', 'duration', 'description'):
         if data.get(field):
             queryset = queryset.alias(**{f'_filter_{field}': Collate(F(field), COLLATION)}).filter(
                 **{f'_filter_{field}__contains': data[field]})
@@ -156,17 +174,12 @@ def filter_spells(queryset, data):
                   'arcane_focus_component', 'divine_focus_component', 'xp_component', 'verified'):
         if data.get(field):
             queryset = queryset.filter(**{field: data[field] == 'true'})
-    sort = data.get('sort')
-    if sort == '-name':
-        return queryset.order_by('-name', 'pk')
-    if sort == 'book':
-        return queryset.order_by('rulebook__name', 'name', 'pk')
-    if sort == 'school':
-        return queryset.order_by('school__name', 'name', 'pk')
-    if sort == 'level':
+    # Name / book / school sorts are applied in order_catalog (PT-aware for names).
+    # Only class-level sort needs the annotated subquery here.
+    if data.get('sort') == 'level':
         levels = SpellClassLevel.objects.filter(spell_id=OuterRef('pk'))
         if data.get('class_levels__slug') not in ('', None, MISSING):
             levels = levels.filter(character_class__slug=data['class_levels__slug'])
         return queryset.annotate(_sort_level=Coalesce(Subquery(
             levels.order_by('level').values('level')[:1]), 99)).order_by('_sort_level', 'name', 'pk')
-    return queryset.order_by('name', 'pk')
+    return queryset
