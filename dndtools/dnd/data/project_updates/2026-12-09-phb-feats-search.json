@@ -1,0 +1,15 @@
+{
+  "published": "2026-12-09",
+  "match_titles": [
+    "PHB feats, bilingual search, special abilities",
+    "Talentos do PHB, busca bilíngue e habilidades"
+  ],
+  "en": {
+    "title": "PHB feats, bilingual search, special abilities",
+    "body": "Since yesterday's Monster Manual drop, the *Player's Handbook v.3.5* feat shelf got a full Devir pass: *109* glossary names live in search and on the pages, PT-BR prose cleaned of English bleed, and Textile links tying feats, skills, conditions, and spells together.\n\nSearch got sharper too -- Portuguese queries find English records (and the reverse), class features show up with a clear badge, and *Ataque Furtivo* / *Sneak Attack* lands where you expect. Special abilities are a real catalog now, with a Sneak Attack page in the \"How to play\" style: \"Sneak Attack\":/reference/special-abilities/sneak-attack--583/.\n\nAlso tidied the sidebar: current page highlights correctly, *Rules* sits under *How to play* (not under rulebooks), and expandable folders only toggle on the label or chevron -- so links like *Feats* still navigate.\n\nBrowse the book: \"Player's Handbook feats\":/feats/players-handbook-v35--6/."
+  },
+  "pt_br": {
+    "title": "Talentos do PHB, busca bilíngue e habilidades",
+    "body": "Depois do Monster Manual de ontem, a prateleira de talentos do *Livro do Jogador v.3.5* ganhou passagem Devir de ponta a ponta: *109* nomes do glossário na busca e nas páginas, prosa PT-BR limpa de resíduo em inglês, e links Textile amarrando talentos, perícias, condições e magias.\n\nA busca também afiou -- consulta em português acha o registro em inglês (e o contrário), habilidades de classe aparecem com selo claro, e *Ataque Furtivo* / *Sneak Attack* cai onde se espera. Habilidades especiais viraram catálogo de verdade, com página de Ataque Furtivo no estilo \"Como jogar\": \"Ataque Furtivo\":/pt-br/reference/special-abilities/sneak-attack--583/.\n\nE o menu lateral ficou mais limpo: a página atual marca certo, *Regras* ficou em *Como jogar* (não em Livros), e pastas só expandem no rótulo ou na setinha -- assim links como *Talentos* continuam navegando.\n\nAbra o livro: \"Talentos do Livro do Jogador\":/pt-br/feats/players-handbook-v35--6/."
+  }
+}
