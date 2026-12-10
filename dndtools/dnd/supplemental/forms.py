@@ -16,6 +16,7 @@ REQUIRED_DETAILS = {
     'auras': ('radius',),
     'maneuvers': ('discipline', 'maneuver_level', 'maneuver_type'),
     'monstrous-traits': ('ability_type', 'role', 'monsters'),
+    'special-abilities': ('ability_type', 'role', 'monsters'),
 }
 
 
@@ -166,7 +167,7 @@ def typed_form(kind):
                 for field in detail_model._meta.fields:
                     if field.name not in ('id', 'entry'):
                         initial['detail_' + field.name] = getattr(detail, field.name)
-                if kind == 'monstrous-traits':
+                if kind in ('monstrous-traits', 'special-abilities'):
                     initial['detail_monsters'] = list(detail.monsters.values_list('pk', flat=True))
                 if kind == 'psionics':
                     initial['detail_accesses'] = format_accesses(detail)
@@ -188,7 +189,7 @@ def typed_form(kind):
         linked_monsters = []
         if kind == 'auras' and values.get('detail_monster'):
             linked_monsters = [values['detail_monster']]
-        elif kind == 'monstrous-traits':
+        elif kind in ('monstrous-traits', 'special-abilities'):
             linked_monsters = values.get('detail_monsters', [])
         if any(monster.rulebook.dnd_edition.system != 'DnD 3.5' for monster in linked_monsters):
             self.add_error('detail_monster' if kind == 'auras' else 'detail_monsters',
@@ -204,7 +205,7 @@ def typed_form(kind):
                 setattr(detail, field.name, self.cleaned_data['detail_' + field.name])
         detail.full_clean()
         detail.save()
-        if kind == 'monstrous-traits':
+        if kind in ('monstrous-traits', 'special-abilities'):
             detail.monsters.set(self.cleaned_data['detail_monsters'])
         if kind == 'psionics':
             classes, mantles = self.psionic_accesses

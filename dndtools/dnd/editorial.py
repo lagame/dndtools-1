@@ -274,7 +274,7 @@ def source_digest(obj, *, translation=False):
                 if field.name in ('id', 'entry'):
                     continue
                 values['detail_' + field.name] = getattr(detail, field.attname)
-            if obj.kind == 'monstrous-traits':
+            if obj.kind in ('monstrous-traits', 'special-abilities'):
                 values['detail_monsters'] = sorted(detail.monsters.values_list('pk', flat=True))
             if obj.kind == 'psionics':
                 class_levels = list(detail.class_levels.values_list(

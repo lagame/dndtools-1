@@ -7,42 +7,12 @@ from dnd.filters import MonsterFilter
 from dnd.mobile.dnd_paginator import DndMobilePaginator
 from dnd.mobile.views import permanent_redirect_object_mobile
 from dnd.models import Monster, Rulebook
+from dnd.monsters.views import (
+    _display_monster_intelligence,
+    _localized_monster_abbreviations,
+    _safe_level_adjustment,
+)
 from dnd.views import is_3e_edition, permanent_redirect_view
-
-
-def _safe_level_adjustment(value, max_abs=20):
-    """Hide clearly invalid imported values (e.g. page numbers like 155)."""
-    try:
-        parsed = int(value)
-    except (TypeError, ValueError):
-        return None
-    return parsed if abs(parsed) <= max_abs else None
-
-
-def _localized_monster_abbreviations(language_code):
-    if language_code == 'pt-br':
-        return {
-            'fort': 'Fort',
-            'ref': 'Ref',
-            'will': 'Von',
-            'str': 'For',
-            'dex': 'Des',
-            'con': 'Con',
-            'int': 'Int',
-            'wis': 'Sab',
-            'cha': 'Car',
-        }
-    return {
-        'fort': 'Fort',
-        'ref': 'Ref',
-        'will': 'Will',
-        'str': 'Str',
-        'dex': 'Dex',
-        'con': 'Con',
-        'int': 'Int',
-        'wis': 'Wis',
-        'cha': 'Cha',
-    }
 
 
 @menu_item("races_monsters")
@@ -126,6 +96,7 @@ def monster_detail_mobile(request, rulebook_slug, rulebook_id, monster_slug, mon
     monster_skills = monster.skills.select_related('skill').all()
     monster_feats = monster.feats.select_related('feat', 'feat__rulebook').all()
     level_adjustment = _safe_level_adjustment(monster.level_adjustment)
+    monster_int = _display_monster_intelligence(monster)
     stat_abbr = _localized_monster_abbreviations(getattr(request, 'LANGUAGE_CODE', 'en-us'))
 
     return render_to_response('dnd/mobile/monsters/monster_detail.html',
@@ -138,6 +109,7 @@ def monster_detail_mobile(request, rulebook_slug, rulebook_id, monster_slug, mon
                                   'monster_skills': monster_skills,
                                   'monster_feats': monster_feats,
                                   'level_adjustment': level_adjustment,
+                                  'monster_int': monster_int,
                                   'stat_abbr': stat_abbr,
                                   'i_like_it_url': request.build_absolute_uri(),
                                   'inaccurate_url': request.build_absolute_uri(),

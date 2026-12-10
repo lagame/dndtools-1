@@ -6,13 +6,23 @@ from django.shortcuts import get_object_or_404, redirect, render
 from django.utils.translation import gettext_lazy as _
 
 from dnd.character_classes.power_lists import BY_MANTLE, mantle_rules
-from dnd.models import PsionicClassLevel, PsionicMantleLevel, SupplementalEntry
+from dnd.dnd_paginator import DndPaginator
+from dnd.filters import LinkedMonsterFilter
+from dnd.models import Monster, MonsterType, PsionicClassLevel, PsionicMantleLevel, SupplementalEntry
 from dnd.catalog_ordering import order_catalog, search_book_names
-from dnd.supplemental.catalog import DETAILS, DISPLAY, FACETS, displayed_details, psionic_class_label
+from dnd.supplemental.catalog import (
+    CREATURE_LINKED_KINDS, DETAILS, DISPLAY, FACETS, displayed_details, psionic_class_label,
+)
 from dnd.templatetags.catalog_i18n import localized_value, translation_payload
 
 
 PSIONIC_ACCESS_RELATED = ('psionic_detail__class_levels__character_class', 'psionic_detail__mantle_levels')
+SPECIAL_ABILITIES_INTRO = _(
+    'Uma habilidade especial \u00e9 extraordin\u00e1ria, similar a magia ou sobrenatural. '
+    'Habilidades extraordin\u00e1rias (Ex) n\u00e3o s\u00e3o m\u00e1gicas; similares a magia (Sp) '
+    'funcionam como magias; sobrenaturais (Su) s\u00e3o m\u00e1gicas, mas n\u00e3o similares a magia. '
+    'Ver Dungeon Master\'s Guide v.3.5, p. 289.'
+)
 
 
 def _label(kind):
@@ -79,7 +89,7 @@ def index(request, kind):
                .select_related(*related).order_by('name', 'pk'))
     if kind == 'psionics':
         entries = entries.prefetch_related(*PSIONIC_ACCESS_RELATED)
-    elif kind == 'monstrous-traits':
+    elif kind in CREATURE_LINKED_KINDS:
         entries = entries.prefetch_related(relation + '__monsters')
     book_ids = SupplementalEntry.objects.filter(kind=kind).values_list('rulebook_id', flat=True).distinct()
     from dnd.models import Rulebook
@@ -100,12 +110,22 @@ def index(request, kind):
     if kind == 'psionics':
         labels.update(class_levels=_('Class'), power_level=_('Level'), specialty=_('Psion specialty'),
                       mantle=_('Mantle'), access=_('Mantle progression'))
+    if kind in CREATURE_LINKED_KINDS:
+        labels = dict(labels)
+        labels['monster_type'] = _('Tipo de criatura')
     for name in FACETS[kind]:
-        field = None if name in psionic_choices or name in ('class_levels', 'monsters') else model._meta.get_field(name)
+        field = None if name in psionic_choices or name in ('class_levels', 'monsters', 'monster_type') else model._meta.get_field(name)
         if kind == 'psionics' and name == 'power_points':
             options = _psionic_point_options(model)
         elif name in psionic_choices:
             options = psionic_choices[name]
+        elif name == 'monster_type':
+            type_ids = model.objects.values_list('monsters__type_id', flat=True).distinct()
+            types = MonsterType.objects.filter(pk__in=type_ids).order_by('name')
+            options = [
+                (str(obj.pk), localized_value({'request': request}, obj, 'name'))
+                for obj in types
+            ]
         elif field and field.choices:
             options = [(str(value), label) for value, label in field.choices]
         elif field and isinstance(field, models.ForeignKey):
@@ -121,7 +141,6 @@ def index(request, kind):
             classes = CharacterClass.objects.filter(pk__in=ids).order_by('name')
             options = [(str(obj.pk), psionic_class_label({'request': request}, obj)) for obj in classes]
         else:
-            from dnd.models import Monster
             ids = model.objects.values_list('monsters__pk', flat=True).distinct()
             options = [(str(obj.pk), str(obj)) for obj in Monster.objects.filter(pk__in=ids).order_by('name')]
         selected = request.GET.get(name, '')
@@ -130,13 +149,16 @@ def index(request, kind):
                 psionic_filters[name] = int(selected)
             elif name in psionic_choices:
                 psionic_filters[name] = selected
+            elif name == 'monster_type':
+                entries = entries.filter(**{'%s__monsters__type_id' % relation: int(selected)}).distinct()
             else:
                 lookup = '%s__%s' % (relation, name)
                 if name == 'monsters' or (field and isinstance(field, models.ForeignKey)):
                     lookup += '__pk'
                 entries = entries.filter(**{lookup: selected}).distinct()
         elif selected and (name == 'class_levels' or name in psionic_choices
-                           or (kind == 'auras' and name == 'character_class')):
+                           or (kind == 'auras' and name == 'character_class')
+                           or name == 'monster_type'):
             # A stale class or access link must not open the entire catalog.
             entries = entries.none()
         facets.append({'name': name, 'label': labels.get(name, _('Class')),
@@ -148,7 +170,7 @@ def index(request, kind):
         detail_field = {
             'mysteries': 'path', 'invocations': 'grade', 'psionics': 'discipline',
             'auras': 'character_class__name', 'maneuvers': 'discipline',
-            'monstrous-traits': 'ability_type',
+            'monstrous-traits': 'ability_type', 'special-abilities': 'ability_type',
         }[kind]
         entries = entries.order_by(F(relation + '__' + detail_field).desc(nulls_last=True)
                                    if order.startswith('-') else
@@ -170,7 +192,28 @@ def index(request, kind):
         'order': order,
         'entries': page, 'books': books, 'selected_book': book,
         'facets': facets, 'page_size': page_size, 'querystring': querystring,
+        'kind_intro': SPECIAL_ABILITIES_INTRO if kind == 'special-abilities' else '',
     })
+
+
+def _creature_linked_filters(request, entry):
+    """Creature index for traits/abilities — same filter/sort/paging as monster lists."""
+    relation = DETAILS.get(entry.kind, (None,))[0]
+    detail = getattr(entry, relation, None) if relation else None
+    if detail is None:
+        return {'creatures': None}
+    creatures = detail.monsters.select_related(
+        'rulebook', 'type', 'rulebook__dnd_edition'
+    ).order_by('name', 'pk')
+    linked_filter = LinkedMonsterFilter(request.GET, queryset=creatures)
+    paginator = DndPaginator(linked_filter.qs, request)
+    return {
+        'creatures': paginator.items(),
+        'filter': linked_filter,
+        'paginator': paginator,
+        'form_submitted': 1 if '_filter' in request.GET else 0,
+        'monster_list': paginator.items(),
+    }
 
 
 def detail(request, kind, slug, entry_id):
@@ -180,12 +223,25 @@ def detail(request, kind, slug, entry_id):
         entries = entries.prefetch_related(*PSIONIC_ACCESS_RELATED)
     elif kind == 'auras':
         entries = entries.select_related('aura_detail__character_class', 'aura_detail__monster')
+    elif kind in CREATURE_LINKED_KINDS:
+        relation = DETAILS[kind][0]
+        entries = entries.prefetch_related(
+            '%s__monsters__rulebook' % relation, '%s__monsters__type' % relation)
     entry = get_object_or_404(entries, pk=entry_id, kind=kind)
     if slug != entry.slug:
         return redirect(entry.get_absolute_url(), permanent=True)
     from dnd.localization import localize_record
     fallback = localize_record(request, entry)
-    return render(request, 'dnd/supplemental/detail.html', {
+    typed = displayed_details(entry, request)
+    context = {
         'entry': entry, 'label': label,
-        'typed_details': displayed_details(entry, request),
-        'translation_fallback': fallback})
+        'typed_details': typed,
+        'translation_fallback': fallback,
+    }
+    if kind in CREATURE_LINKED_KINDS:
+        # Long monster lists belong in the filterable table, not the summary dl.
+        context['typed_details'] = [
+            (name, value, url) for name, value, url in typed if name != _('Monsters')
+        ]
+        context.update(_creature_linked_filters(request, entry))
+    return render(request, 'dnd/supplemental/detail.html', context)

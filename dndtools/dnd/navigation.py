@@ -9,8 +9,21 @@ from dnd.models import DndEdition
 
 LABELS = {
     'Rulebooks': _('Rulebooks'), 'All rulebooks': _('All rulebooks'),
-    'Editions': _('Editions'), 'Rules': _('Rules'), 'Conditions': _('Conditions'),
+    'Editions': _('Editions'),     'Rules': _('Rules'), 'Conditions': _('Conditions'),
     'Alignment and description': _('Alignment and description'),
+    'How to play': _('Como jogar'),
+    'Special abilities': _('Habilidades especiais'),
+    'Special Attacks': _('Special Attacks'),
+    'Using skills': _('Usando perícias'),
+    'Psionic powers': _('Poderes psiônicos'),
+    'Deities defined': _('Divindades'),
+    'Equipment and special materials': _('Equipamento e materiais especiais'),
+    'Basic': _('Básico'),
+    'Carrying, movement and exploration': _('Carga, movimento e exploração'),
+    'Combat': _('Combat'),
+    'Surroundings': _('Ambiente'),
+    'Traps': _('Armadilhas'),
+    'Treasure': _('Tesouro'),
     'Character Options': _('Character Options'), 'Classes': _('Classes'),
     'Feats': _('Feats'), 'Feat categories': _('Feat categories'),
     'Traits': _('Traits'), 'Flaws': _('Flaws'), 'Skill tricks': _('Skill tricks'),
@@ -29,7 +42,8 @@ LABELS = {
     'Items': _('Items'), 'Magical items': _('Magical items'),
     'Items by rulebook': _('Items by rulebook'),
     'Mundane / alchemical': _('Mundane / alchemical'),
-    'Contacts': _('Contacts'), 'News': _('News'), 'Contact us': _('Contact us'),
+    'Contacts': _('Contacts'), 'News': _('News'), 'Search': _('Search'),
+    'Contact us': _('Contact us'),
     'Help': _('Help'),
     'Maintainer': _('Maintainer'), 'Android': _('Android'), 'My D&D': _('My D&D'),
 }
@@ -56,14 +70,27 @@ def catalog_navigation(request):
             ]))
 
     items = [
+        _link('Search', 'search'),
         _link('Rulebooks', 'rulebook_list', children=[
             _link('All rulebooks', 'rulebook_list'),
             _link('Editions', 'edition_list', children=edition_groups),
+        ]),
+        # Rules/conditions live here (like dndtools.one), not under Rulebooks.
+        _link('How to play', 'supplemental_index', kwargs={'kind': 'special-abilities'}, children=[
             _link('Rules', 'rule_list', children=[
                 _link('Conditions', 'rule_condition_list'),
                 _link('Alignment and description', 'alignment_and_description',
                       in_section=getattr(request, 'submenu_item', None) == MenuItem.Rulebooks.ALIGNMENT_DESCRIPTION),
+                _link('Combat', 'combat_index', children=[
+                    _link('Special Attacks', 'combat_special_attack_list'),
+                ]),
             ]),
+            _link('Basic', planned=True),
+            _link('Carrying, movement and exploration', planned=True),
+            _link('Special abilities', 'supplemental_index', kwargs={'kind': 'special-abilities'}),
+            _link('Surroundings', planned=True),
+            _link('Traps', planned=True),
+            _link('Treasure', planned=True),
         ]),
         _link('Character Options', 'character_class_list', children=[
             _link('Classes', 'character_class_list',
@@ -112,8 +139,9 @@ def catalog_navigation(request):
             _link('Items by rulebook', 'item_list_by_rulebook'),
             _link('Mundane / alchemical', url=reverse('item_index') + '?type=MUN&_filter=1'),
         ]),
+        # News is site updates (home), not a contact — keep it a top-level entry.
+        _link('News', 'index'),
         _link('Contacts', 'contact', children=[
-            _link('News', 'index'),
             _link('Help', 'help'),
             _link('Contact us', 'contact'),
             _link('Maintainer', 'staff'),
@@ -125,6 +153,34 @@ def catalog_navigation(request):
 
     path = request.path
     next_id = 0
+    # News points at the site index; that URL prefixes every localized page
+    # (/pt-br/search/, /pt-br/feats/, …) and must never count as a section root.
+    home_url = reverse('index').rstrip('/')
+
+    def under(url):
+        """True when path is this URL or a deeper page in the same section."""
+        if not url:
+            return False
+        if path == url:
+            return True
+        if url.rstrip('/') == home_url:
+            return False
+        prefix = url if url.endswith('/') else url + '/'
+        return path.startswith(prefix)
+
+    def collect_urls(nodes, bucket):
+        for node in nodes:
+            if node['url']:
+                bucket.append(node['url'])
+            collect_urls(node['children'], bucket)
+
+    catalog_urls = []
+    collect_urls(items, catalog_urls)
+    # Longest matching catalog URL wins — avoids /rules/ stealing /rules/conditions/.
+    deepest = ''
+    for url in catalog_urls:
+        if under(url) and len(url) > len(deepest):
+            deepest = url
 
     def mark(nodes):
         nonlocal next_id
@@ -133,12 +189,22 @@ def catalog_navigation(request):
             node['id'] = 'catalog-nav-%d' % next_id
             mark(node['children'])
             node['current'] = None
-            if path == node['url'] and not any(child['current'] == 'page' for child in node['children']):
+            child_is_page = any(child['current'] == 'page' for child in node['children'])
+            child_covers = any(under(child['url']) for child in node['children'])
+            if path == node['url'] and not child_is_page:
                 node['current'] = 'page'
             elif node['in_section']:
                 node['current'] = 'location'
+            elif (
+                node['url']
+                and node['url'] == deepest
+                and path != node['url']
+                and not child_covers
+            ):
+                # Detail under a leaf index (e.g. special-abilities/sneak-attack).
+                node['current'] = 'location'
             node['active'] = bool(node['current']) or any(child['active'] for child in node['children'])
-            if node['url'] and node['children'] and path.startswith(node['url']):
+            if under(node['url']) and node['children']:
                 node['active'] = True
 
     mark(items)

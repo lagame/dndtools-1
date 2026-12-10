@@ -22,6 +22,28 @@ class MenuItem:
         RULES = "rules"
         ALIGNMENT_DESCRIPTION = "alignment_description"
 
+    HOW_TO_PLAY = "how_to_play"
+
+    class HowToPlay:
+        def __init__(self):
+            pass
+
+        RULES = "how_to_play_rules"
+        CONDITIONS = "how_to_play_conditions"
+        CLASSES = "how_to_play_classes"
+        SKILLS = "how_to_play_skills"
+        MAGIC = "how_to_play_magic"
+        PSIONICS = "how_to_play_psionics"
+        DEITIES = "how_to_play_deities"
+        SPECIAL_ABILITIES = "special_abilities"
+        EQUIPMENT = "how_to_play_equipment"
+        BASIC = "how_to_play_basic"
+        CARRYING = "how_to_play_carrying"
+        COMBAT = "how_to_play_combat"
+        SURROUNDINGS = "how_to_play_surroundings"
+        TRAPS = "how_to_play_traps"
+        TREASURE = "how_to_play_treasure"
+
     CHARACTER_OPTIONS = "character_options"
 
     class CharacterOptions:

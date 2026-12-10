@@ -8,10 +8,14 @@ from django.utils import translation
 
 from dnd.editorial import source_digest
 from dnd.models import (CharacterClass, CharacterClassVariant, DndEdition, Feat, Item,
-                        Monster, MonsterType, Race, RaceSize, RaceSpeed, RaceSpeedType,
-                        PublishedTranslation, Rulebook, RuleCondition, Skill, SkillVariant,
-                        TextFeatPrerequisite)
-from dnd.monsters.views import _localized_monster_abbreviations, _safe_level_adjustment
+                        Monster, MonsterType, MonstrousTraitDetail, Race, RaceSize, RaceSpeed,
+                        RaceSpeedType, PublishedTranslation, Rulebook, RuleCondition, Skill,
+                        SkillVariant, SupplementalEntry, TextFeatPrerequisite)
+from dnd.monsters.views import (
+    _display_monster_intelligence,
+    _localized_monster_abbreviations,
+    _safe_level_adjustment,
+)
 
 
 class VariantTranslationTests(TestCase):
@@ -124,6 +128,28 @@ class VariantTranslationTests(TestCase):
         self.assertNotContains(self.client.get('/pt-br' + feat.get_absolute_url()),
                                'Apenas no 1º nível ou treinamento especial')
 
+    def test_feat_page_uses_devir_override_only_in_portuguese(self):
+        """EN PHB page stays on the record; PT can show LdJ page via payload.page."""
+        feat = Feat.objects.create(
+            rulebook=self.book, name='Blind-Fight', slug='blind-fight-page',
+            description='Fight without sight.', benefit='Reroll concealment.', page=89,
+        )
+        self.translate(feat, {
+            'name': 'Lutar às Cegas',
+            'description': feat.description,
+            'benefit': feat.benefit,
+            'page': 98,
+        })
+        pt = self.client.get('/pt-br' + feat.get_absolute_url())
+        self.assertContains(pt, 'Lutar às Cegas')
+        self.assertContains(pt, 'p. 98')
+        self.assertNotContains(pt, 'p. 89')
+        en = self.client.get(feat.get_absolute_url())
+        self.assertContains(en, 'Blind-Fight')
+        self.assertContains(en, 'p. 89')
+        feat.refresh_from_db()
+        self.assertEqual(feat.page, 89)
+
     def test_race_localizes_size_speed_and_distinct_space_and_reach(self):
         size = RaceSize.objects.create(name='Medium', order=1)
         land = RaceSpeedType.objects.create(name='Land')
@@ -174,6 +200,18 @@ class VariantTranslationTests(TestCase):
         self.assertEqual(_safe_level_adjustment(4), 4)
         self.assertEqual(_localized_monster_abbreviations('pt-br')['will'], 'Von')
         self.assertEqual(_localized_monster_abbreviations('pt-br')['str'], 'For')
+        vermin_type = MonsterType.objects.create(name='Vermin', slug='vermin-mindless')
+        vermin = Monster.objects.create(
+            rulebook=self.book, size=size, type=vermin_type, name='Stag Beetle Test',
+            slug='stag-beetle-test', hit_dice='7d8+21 (52 hp)', initiative=0, armor_class='19',
+            touch_armor_class=9, flat_footed_armor_class=19, base_attack=5, grapple=15,
+            attack='bite', full_attack='bite', space=10, reach=5, fort_save=8, reflex_save=2,
+            will_save=2, str=23, dex=10, con=17, int=0, wis=10, cha=9, challenge_rating=4)
+        self.assertIsNone(_display_monster_intelligence(vermin))
+        self.assertEqual(_display_monster_intelligence(monster), 7)
+        vermin_en = self.client.get(vermin.get_absolute_url(), follow=True)
+        self.assertContains(vermin_en, 'Int —')
+        self.assertNotContains(vermin_en, 'Int 0')
         pt = self.client.get('/pt-br' + monster.get_absolute_url(), follow=True)
         for text in ('Médio', 'Aberração', 'toque 14', 'desprevenido 13', 'Von +5',
                      'For 10', 'Des 18', 'Sab 12', 'Car 10', 'Resistências:'):
@@ -251,3 +289,42 @@ class VariantTranslationTests(TestCase):
         self.assertContains(page, 'Desprevenido')
         self.assertContains(page, 'criatura desprevenida')
         self.assertNotContains(page, 'Surpreso')
+
+    def test_trait_creature_list_matches_monster_catalog_search_and_sort(self):
+        size = RaceSize.objects.create(name='Large', order=2)
+        vermin = MonsterType.objects.create(name='Vermin', slug='vermin')
+        stag = Monster.objects.create(
+            rulebook=self.book, size=size, type=vermin, name='Giant Stag Beetle',
+            slug='giant-stag-beetle', hit_dice='7d8+21 (52 hp)', initiative=0, armor_class='19',
+            touch_armor_class=9, flat_footed_armor_class=19, base_attack=5, grapple=15,
+            attack='Bite +10 melee (4d6+9)', full_attack='Bite +10 melee (4d6+9)',
+            space=10, reach=5, fort_save=8, reflex_save=2, will_save=2, str=23, dex=10,
+            con=17, int=0, wis=10, cha=9, challenge_rating=4)
+        bee = Monster.objects.create(
+            rulebook=self.book, size=size, type=vermin, name='Giant Bee',
+            slug='giant-bee', hit_dice='3d8 (13 hp)', initiative=2, armor_class='14',
+            touch_armor_class=12, flat_footed_armor_class=12, base_attack=2, grapple=4,
+            attack='Sting +3 melee (1d4+2)', full_attack='Sting +3 melee (1d4+2)',
+            space=5, reach=5, fort_save=3, reflex_save=5, will_save=2, str=11, dex=14,
+            con=11, int=0, wis=12, cha=9, challenge_rating=1)
+        self.translate(stag, {'name': 'Besouro-Cervo Gigante'})
+        entry = SupplementalEntry.objects.create(
+            kind='monstrous-traits', rulebook=self.book, name='Vermin Traits',
+            slug='vermin-traits', page=1, mechanics='Mindless.', description='Bugs.')
+        detail = MonstrousTraitDetail.objects.create(
+            entry=entry, ability_type='Ex', role='quality')
+        detail.monsters.set([stag, bee])
+        url = entry.get_absolute_url()
+        listing = self.client.get('/pt-br' + url).content.decode()
+        self.assertIn('order=name', listing)
+        self.assertIn('order=type', listing)
+        self.assertIn('order=book', listing)
+        self.assertIn('Besouro-Cervo Gigante', listing)
+        self.assertIn('Giant Bee', listing)
+        pt_search = self.client.get(
+            '/pt-br' + url, {'name': 'besouro', '_filter': '1'}
+        ).content.decode()
+        self.assertIn('Besouro-Cervo Gigante', pt_search)
+        self.assertIn(stag.get_absolute_url(), pt_search)
+        self.assertNotIn(bee.get_absolute_url(), pt_search)
+        self.assertIn('1 resultado encontrado.', pt_search)

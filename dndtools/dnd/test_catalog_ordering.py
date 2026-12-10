@@ -47,6 +47,16 @@ class CatalogOrderingTests(TestCase):
         descending, _ = order_catalog(rows, self.request({'order': '-name'}))
         self.assertEqual(list(descending.values_list('name', flat=True))[0], 'Lemon')
 
+    def test_pt_br_defaults_to_translated_name_sort(self):
+        rows = Item.objects.filter(rulebook=self.book)
+        sorted_rows, key = order_catalog(rows, self.request({}))
+        self.assertEqual(key, 'name')
+        self.assertEqual(list(sorted_rows.values_list('name', flat=True)),
+                         ['Blank', 'Zebra', 'Apple', 'Lemon'])
+        english, key_en = order_catalog(rows, self.request({}, 'en-us'))
+        self.assertEqual(key_en, '')
+        self.assertEqual(english.query.order_by, rows.query.order_by)
+
     def test_cost_sort_groups_gp_bonus_and_empty(self):
         rows = Item.objects.filter(rulebook=self.book)
         asc, _ = order_catalog(rows, self.request({'order': 'cost'}))

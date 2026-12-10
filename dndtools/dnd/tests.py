@@ -1053,6 +1053,33 @@ class CatalogSmokeTests(TestCase):
         self.assertEqual(self.client.get('/m/skills/by-rulebooks/')['Location'],
                          reverse('skills_list_by_rulebook'))
 
+    def test_news_is_top_level_not_under_contacts(self):
+        home = self.client.get('/pt-br/')
+        self.assertEqual(home.status_code, 200)
+        html = home.content.decode()
+        news_mark = '<a href="/pt-br/" aria-current="page">Notícias</a>'
+        self.assertIn(news_mark, html)
+        # Contatos must not wrap Notícias anymore.
+        contacts_pos = html.find('>Contatos</a>')
+        news_pos = html.find(news_mark)
+        self.assertNotEqual(contacts_pos, -1)
+        self.assertNotEqual(news_pos, -1)
+        help_pos = html.find('href="/pt-br/help/"', contacts_pos)
+        self.assertNotEqual(help_pos, -1)
+        # News link appears before Contatos in the catalog tree.
+        self.assertLess(news_pos, contacts_pos)
+        # Contatos children start at Help, not News.
+        self.assertGreater(help_pos, contacts_pos)
+
+    def test_search_marks_search_menu_not_news(self):
+        search = self.client.get('/pt-br/search/', {'q': 'Iron Will'})
+        self.assertEqual(search.status_code, 200)
+        html = search.content.decode()
+        self.assertIn('<a href="/pt-br/search/" aria-current="page">Buscar</a>', html)
+        self.assertNotIn('aria-current="page">Notícias</a>', html)
+        self.assertNotIn('aria-current="location">Notícias</a>', html)
+        self.assertIn('>Notícias</a>', html)
+
     def test_classes_navigation_marks_the_index_and_the_section_on_detail_pages(self):
         character_class = CharacterClass.objects.create(name='Psychic Warrior', slug='psychic-warrior', prestige=False)
         CharacterClassVariant.objects.create(character_class=character_class, rulebook=self.spell.rulebook)
@@ -1067,6 +1094,94 @@ class CatalogSmokeTests(TestCase):
                 section = f'<a href="{index_url}" aria-current="location">Classes</a>'
                 self.assertContains(detail, section, html=True)
                 self.assertNotContains(self.client.get(prefix + '/reference/psionics/'), section, html=True)
+
+    def test_special_abilities_navigation_marks_section_on_detail_pages(self):
+        from dnd.models import SpecialAbilityDetail
+        entry = SupplementalEntry.objects.create(
+            kind='special-abilities', rulebook=self.spell.rulebook,
+            name='Sneak Attack', slug='sneak-attack',
+            mechanics='Extra precision damage.', description='',
+        )
+        SpecialAbilityDetail.objects.create(entry=entry, ability_type='Ex', role='attack')
+        # LABELS uses msgid "Habilidades especiais" for this node in both UIs.
+        label = 'Habilidades especiais'
+        for prefix in ('', '/pt-br'):
+            with self.subTest(prefix=prefix):
+                index_url = prefix + '/reference/special-abilities/'
+                index = self.client.get(index_url)
+                self.assertContains(
+                    index, f'<a href="{index_url}" aria-current="page">{label}</a>', html=True)
+
+                detail = self.client.get(f'{index_url}sneak-attack--{entry.pk}/')
+                section = f'<a href="{index_url}" aria-current="location">{label}</a>'
+                self.assertContains(detail, section, html=True)
+                self.assertNotContains(
+                    self.client.get(prefix + '/reference/psionics/'), section, html=True)
+
+    def test_rules_live_under_how_to_play_not_rulebooks(self):
+        page = self.client.get('/pt-br/rulebooks/')
+        html = page.content.decode()
+        books = html[html.find('>Livros</a>'):html.find('>Como jogar</a>')]
+        how = html[html.find('>Como jogar</a>'):html.find('>Opções de personagem</a>')]
+        self.assertNotIn('>Regras</a>', books)
+        self.assertNotIn('>Condições</a>', books)
+        self.assertIn('>Regras</a>', how)
+        self.assertIn('>Condições</a>', how)
+        self.assertIn('>Habilidades especiais</a>', how)
+        self.assertIn('>Combate</a>', how)
+        self.assertIn('>Ataques especiais</a>', how)
+        for label in ('Classes', 'Magia', 'Divindades', 'Usando perícias'):
+            self.assertNotIn(f'>{label}</a>', how)
+
+        conditions = self.client.get('/pt-br/rules/conditions/')
+        self.assertContains(
+            conditions,
+            '<a href="/pt-br/rules/conditions/" aria-current="page">Condições</a>',
+            html=True,
+        )
+        self.assertNotContains(
+            conditions,
+            '<a href="/pt-br/rules/" aria-current="location">Regras</a>',
+            html=True,
+        )
+
+    def test_combat_special_attack_url_menu_and_breadcrumb(self):
+        from dnd.models import Rule
+
+        rule = Rule.objects.create(
+            name='Sunder',
+            slug='sunder',
+            body='You can sunder a held weapon.',
+            rulebook=self.spell.rulebook,
+            page_from=158,
+            section=Rule.SECTION_COMBAT,
+            subsection=Rule.SUBSECTION_SPECIAL_ATTACKS,
+        )
+        url = '/rules/combat/special-attacks/sunder--%d/' % rule.pk
+        self.assertEqual(rule.get_absolute_url(), url)
+
+        detail = self.client.get('/pt-br' + url)
+        self.assertEqual(detail.status_code, 200)
+        self.assertContains(detail, 'Sunder')
+        html = detail.content.decode()
+        crumbs = html[html.find('id="breadcrumbs"'):html.find('id="site_content"')]
+        self.assertIn('href="/pt-br/rules/"', crumbs)
+        self.assertIn('href="/pt-br/rules/combat/"', crumbs)
+        self.assertIn('href="/pt-br/rules/combat/special-attacks/"', crumbs)
+        self.assertIn('href="/pt-br%s"' % url, crumbs)
+
+        # Legacy book-scoped URL permanently redirects to the combat path.
+        legacy = self.client.get(
+            '/rules/%s--%d/sunder--%d/' % (
+                rule.rulebook.slug, rule.rulebook_id, rule.pk,
+            ),
+        )
+        self.assertEqual(legacy.status_code, 301)
+        self.assertEqual(legacy['Location'], url)
+
+        menu_page = self.client.get('/pt-br/rules/combat/special-attacks/')
+        self.assertContains(menu_page, 'href="/pt-br/rules/combat/special-attacks/"')
+        self.assertContains(menu_page, 'aria-current="page"')
 
     def test_search_is_accent_insensitive_and_suggests_real_urls(self):
         spell = Spell.objects.create(
@@ -1084,6 +1199,46 @@ class CatalogSmokeTests(TestCase):
         self.assertIn(spell.get_absolute_url(), [item['url'] for item in suggestions.json()['results']])
         self.assertEqual(self.client.get(reverse('search_suggest'), {'q': 'a'}).json(), {'results': []})
         self.assertEqual(self.client.get(reverse('search'), {'q': 'arcane', 'category': 'bogus'}).status_code, 400)
+
+    def test_search_filters_by_edition_and_names_only(self):
+        other_edition = DndEdition.objects.create(name='Other Edition', system='3.5', slug='other-edition')
+        other_book = Rulebook.objects.create(
+            dnd_edition=other_edition, name='Other Handbook', abbr='OH', slug='other-handbook')
+        other = Spell.objects.create(
+            rulebook=other_book, school=self.spell.school,
+            name='Arcane Twin', slug='arcane-twin', description='Another flame.',
+            verbal_component=False, somatic_component=False, material_component=False,
+            arcane_focus_component=False, divine_focus_component=False, xp_component=False,
+            meta_breath_component=False, true_name_component=False,
+        )
+        body_hit = Spell.objects.create(
+            rulebook=self.spell.rulebook, school=self.spell.school,
+            name='Silent Spark', slug='silent-spark',
+            description='Mentions Arcane Ember in the body.',
+            verbal_component=False, somatic_component=False, material_component=False,
+            arcane_focus_component=False, divine_focus_component=False, xp_component=False,
+            meta_breath_component=False, true_name_component=False,
+        )
+        edition_slug = self.spell.rulebook.dnd_edition.slug
+        filtered = self.client.get(reverse('search'), {
+            'q': 'Arcane', 'category': 'spells', 'edition': edition_slug,
+        })
+        self.assertEqual(filtered.status_code, 200)
+        self.assertContains(filtered, self.spell.get_absolute_url())
+        self.assertNotContains(filtered, other.get_absolute_url())
+        self.assertContains(filtered, 'name="edition"')
+        self.assertContains(filtered, 'edition-checkboxes')
+        self.assertContains(filtered, 'Names only')
+        self.assertContains(filtered, 'type="checkbox"')
+        names_only = self.client.get(reverse('search'), {
+            'q': 'Arcane Ember', 'category': 'spells', 'names_only': '1',
+        })
+        self.assertContains(names_only, self.spell.get_absolute_url())
+        self.assertNotContains(names_only, body_hit.get_absolute_url())
+        self.assertEqual(
+            self.client.get(reverse('search'), {'q': 'Arcane', 'edition': 'no-such'}).status_code,
+            400,
+        )
 
     def test_public_suggestions_are_small_and_expose_no_record_body(self):
         for index in range(10):
@@ -1103,6 +1258,73 @@ class CatalogSmokeTests(TestCase):
         self.assertEqual(set(response.json()['results'][0]),
                          {'title', 'original_title', 'url', 'category', 'book', 'edition'})
         self.assertNotIn('Private body', response.content.decode())
+
+    def test_portuguese_search_finds_class_features_and_localizes_suggest_status(self):
+        reviewer = User.objects.create(username='search-pt-reviewer')
+        rogue = CharacterClass.objects.create(name='Rogue', slug='test-rogue', prestige=False)
+        variant = CharacterClassVariant.objects.create(
+            character_class=rogue, rulebook=self.spell.rulebook,
+            class_features='Sneak Attack: extra dice of damage.',
+        )
+        ability = SupplementalEntry.objects.create(
+            kind='special-abilities', rulebook=self.spell.rulebook,
+            name='Sneak Attack', slug='sneak-attack',
+            mechanics='Extra precision damage.', description='',
+        )
+        PublishedTranslation.objects.create(
+            resource='CharacterClass', target_pk=rogue.pk, locale='pt-br',
+            payload={'name': 'Ladino'}, source_digest='stale-on-purpose',
+            author=reviewer, reviewer=reviewer,
+        )
+        PublishedTranslation.objects.create(
+            resource='SupplementalEntry', target_pk=ability.pk, locale='pt-br',
+            payload={'name': 'Ataque Furtivo'}, source_digest='stale-on-purpose',
+            author=reviewer, reviewer=reviewer,
+        )
+        pt_search = self.client.get('/pt-br/search/', {'q': 'Ataque Furtivo'})
+        self.assertEqual(pt_search.status_code, 200)
+        self.assertContains(pt_search, variant.get_absolute_url())
+        self.assertContains(pt_search, ability.get_absolute_url())
+        furtivo = self.client.get('/pt-br/search/', {'q': 'Furtivo'})
+        self.assertContains(furtivo, variant.get_absolute_url())
+        home = self.client.get('/pt-br/')
+        self.assertContains(home, 'Nenhuma sugestão. Pressione Enter para buscar em todo o conteúdo.')
+        self.assertContains(home, 'Buscando…')
+
+    def test_suggest_localizes_alias_hit_even_when_pt_title_differs(self):
+        """PT query → EN alias → related EN name must still show published PT title."""
+        reviewer = User.objects.create(username='suggest-alias-reviewer')
+        iron_will = Feat.objects.create(
+            rulebook=self.spell.rulebook, name='Iron Will', slug='iron-will-alias',
+            description='Strong will.', benefit='+2 Will',
+        )
+        tower = SupplementalEntry.objects.create(
+            kind='psionics', rulebook=self.spell.rulebook,
+            name='Tower of Iron Will', slug='tower-of-iron-will-alias',
+            mechanics='Psionic defense.', description='',
+        )
+        PublishedTranslation.objects.create(
+            resource='Feat', target_pk=iron_will.pk, locale='pt-br',
+            payload={'name': 'Vontade de Ferro', 'description': iron_will.description,
+                     'benefit': iron_will.benefit},
+            source_digest='stale-on-purpose', author=reviewer, reviewer=reviewer,
+        )
+        PublishedTranslation.objects.create(
+            resource='SupplementalEntry', target_pk=tower.pk, locale='pt-br',
+            payload={'name': 'Torre da Vontade Férrea', 'mechanics': tower.mechanics,
+                     'description': ''},
+            source_digest='stale-on-purpose', author=reviewer, reviewer=reviewer,
+        )
+        query = {'q': 'Vontade de Ferro'}
+        suggest = self.client.get('/pt-br' + reverse('search_suggest'), query)
+        self.assertEqual(suggest.status_code, 200)
+        titles = {item['title'] for item in suggest.json()['results']}
+        self.assertIn('Vontade de Ferro', titles)
+        self.assertIn('Torre da Vontade Férrea', titles)
+        self.assertNotIn('Tower of Iron Will', titles)
+        full = self.client.get('/pt-br/search/', query)
+        self.assertContains(full, 'Torre da Vontade Férrea')
+        self.assertNotContains(full, '>Tower of Iron Will<')
 
     def test_crawlers_can_discover_catalog_without_legacy_feed(self):
         robots = self.client.get('/robots.txt')

@@ -445,7 +445,11 @@ class RuleAdmin(CatalogModelAdmin):
     search_fields = ('name', )
     list_display = (
         'name',
+        'section',
+        'subsection',
+        'rulebook',
     )
+    list_filter = ('section', 'subsection', 'rulebook')
 
 
 class LanguageAdmin(CatalogModelAdmin):

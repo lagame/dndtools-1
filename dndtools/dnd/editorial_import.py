@@ -55,6 +55,8 @@ EXAMPLE_FIELDS = {
     'maneuvers': {'detail_discipline': 'Desert Wind', 'detail_maneuver_type': 'strike', 'detail_maneuver_level': 1},
     'monstrous-traits': {'detail_ability_type': 'Ex', 'detail_role': 'attack',
                         'detail_monsters': ['Example monster']},
+    'special-abilities': {'detail_ability_type': 'Ex', 'detail_role': 'quality',
+                          'detail_monsters': ['Example monster']},
 }
 
 
