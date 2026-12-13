@@ -109,6 +109,16 @@ for public/private visibility, translated content, query counts and ETags.
 
 ## Production verification without diagnostic email floods
 
+Run the standalone checker from the operator's machine; it uses only HTTPS GET,
+never imports Django and never opens a production database or SMTP connection:
+
+```sh
+python scripts/check_public_pages.py /pt-br/ /pt-br/news/35/
+```
+
+It rejects absolute and protocol-relative input URLs before network access.
+Failed HTTP requests fail the command rather than reporting a successful check.
+
 Prefer ordinary public HTTP GETs for live smoke checks. Do not run the complete
 test suite against production data. Django's `Client()` defaults to the synthetic
 host `testserver`; using it from a production shell does not automatically enable
