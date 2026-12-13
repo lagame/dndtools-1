@@ -6,6 +6,7 @@ from django.test import override_settings
 
 from dnd.editorial import source_digest
 from dnd.models import NewsEntry, PublishedTranslation
+from dnd.news import news_today
 from dnd.test_news import NewsTestCase, upload
 
 
@@ -48,14 +49,14 @@ class NewsFeedTests(NewsTestCase):
                 self.assertNotIn('<iframe', body)
 
     def test_private_future_and_legacy_entries_are_excluded_and_recent_entries_are_bounded(self):
-        for values in ({'enabled': False}, {'published': date.today() + timedelta(days=1)},
+        for values in ({'enabled': False}, {'published': news_today() + timedelta(days=1)},
                        {'published': date(2010, 1, 1)}):
             NewsEntry.objects.create(title='Not in the feed', body='Private body',
-                published=values.get('published', date.today()), enabled=values.get('enabled', True))
+                published=values.get('published', news_today()), enabled=values.get('enabled', True))
         response = self.client.get('/feed/')
         self.assertNotContains(response, 'Private body')
         for index in range(24):
-            NewsEntry.objects.create(title='Post %s' % index, body='Public', published=date.today())
+            NewsEntry.objects.create(title='Post %s' % index, body='Public', published=news_today())
         root = ET.fromstring(self.client.get('/feed/').content)
         self.assertEqual(len(root.findall('./channel/item')), 20)
 
@@ -98,7 +99,7 @@ class NewsFeedTests(NewsTestCase):
         Site.objects.get_current()  # Isolate catalog queries from the framework's site cache.
         self.addCleanup(Site.objects.clear_cache)
         for index in range(8):
-            NewsEntry.objects.create(title='Untranslated %s' % index, body='Original', published=date.today())
+            NewsEntry.objects.create(title='Untranslated %s' % index, body='Original', published=news_today())
         with self.assertNumQueries(2):
             response = self.client.get('/pt-br/feed/')
         self.assertContains(response, 'Novidade traduzida')

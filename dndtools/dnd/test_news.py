@@ -1,9 +1,10 @@
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from io import BytesIO, StringIO
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
+from zoneinfo import ZoneInfo
 
 from PIL import Image
 from django.conf import settings
@@ -12,12 +13,12 @@ from django.contrib.auth.models import Permission, User
 from django.core.exceptions import ValidationError
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.core.management import call_command, CommandError
-from django.test import RequestFactory, TestCase, override_settings
+from django.test import RequestFactory, SimpleTestCase, TestCase, override_settings
 from django.utils.text import Truncator
 
 from dnd.editorial import source_digest
 from dnd.models import NewsEntry, PublishedTranslation
-from dnd.news import NewsEntryForm, news_excerpt
+from dnd.news import NewsEntryForm, news_excerpt, news_today
 from dnd.news_images import prepare_news_image
 
 
@@ -29,11 +30,22 @@ def upload(size=(1200, 800), suffix=b''):
     return SimpleUploadedFile('source.jpg', stream.getvalue() + suffix, content_type='image/jpeg')
 
 
+class NewsDateTests(SimpleTestCase):
+    def test_publication_day_uses_sao_paulo_at_utc_midnight(self):
+        for hour, expected in [(0, date(2026, 12, 13)), (3, date(2026, 12, 14))]:
+            with self.subTest(utc_hour=hour):
+                instant = datetime(2026, 12, 14, hour, 30, tzinfo=timezone.utc)
+                with patch('dnd.news.datetime', wraps=datetime) as clock:
+                    clock.now.return_value = instant.astimezone(ZoneInfo('America/Sao_Paulo'))
+                    self.assertEqual(news_today(), expected)
+                    clock.now.assert_called_once_with(ZoneInfo('America/Sao_Paulo'))
+
+
 class NewsTestCase(TestCase):
     @classmethod
     def setUpTestData(cls):
         cls.owner = User.objects.create_superuser(settings.ADMINS[0][0], settings.ADMINS[0][1], 'test-owner-only')
-        cls.entry = NewsEntry.objects.create(published=date.today(), title='A new post', body='Original news.')
+        cls.entry = NewsEntry.objects.create(published=news_today(), title='A new post', body='Original news.')
 
     def setUp(self):
         self.directory = TemporaryDirectory()
@@ -113,8 +125,8 @@ class NewsTests(NewsTestCase):
         self.assertNotContains(self.client.get(self.entry.get_absolute_url()), 'data-news-frame')
 
     def test_hidden_or_scheduled_news_cannot_be_read_or_used_by_forum(self):
-        for values in ({'enabled': False}, {'published': date.today() + timedelta(days=1)}):
-            hidden = NewsEntry.objects.create(published=values.get('published', date.today()), enabled=values.get('enabled', True), title='Not public', body='Private draft')
+        for values in ({'enabled': False}, {'published': news_today() + timedelta(days=1)}):
+            hidden = NewsEntry.objects.create(published=values.get('published', news_today()), enabled=values.get('enabled', True), title='Not public', body='Private draft')
             self.assertEqual(self.client.get(hidden.get_absolute_url()).status_code, 404)
             self.assertEqual(self.client.get('/forum-record/news/%s/' % hidden.pk).status_code, 404)
             self.assertNotContains(self.client.get('/'), 'Private draft')
@@ -190,7 +202,7 @@ class NewsTests(NewsTestCase):
                 prepare_news_image(upload())
 
     def test_alt_text_is_required_by_the_owner_form(self):
-        form = NewsEntryForm({'published': date.today(), 'title': 'New', 'body': 'Text', 'enabled': True}, files={'featured_image': upload()})
+        form = NewsEntryForm({'published': news_today(), 'title': 'New', 'body': 'Text', 'enabled': True}, files={'featured_image': upload()})
         self.assertFalse(form.is_valid())
         self.assertIn('featured_image_alt', form.errors)
 
@@ -198,7 +210,7 @@ class NewsTests(NewsTestCase):
         from django.urls import reverse
         self.client.force_login(self.owner)
         response = self.client.post(reverse('admin:dnd_newsentry_add'), {
-            'published': date.today().isoformat(), 'title': 'Owner post', 'body': 'A new image.', 'enabled': 'on',
+            'published': news_today().isoformat(), 'title': 'Owner post', 'body': 'A new image.', 'enabled': 'on',
             'featured_image': upload(), 'featured_image_alt': 'A blue illustration', '_save': 'Save',
         })
         self.assertEqual(response.status_code, 302)
@@ -207,7 +219,7 @@ class NewsTests(NewsTestCase):
         self.assertLessEqual(Path(entry.featured_image.path).stat().st_size, 128 * 1024)
         with self.captureOnCommitCallbacks(execute=True):
             response = self.client.post(reverse('admin:dnd_newsentry_change', args=[entry.pk]), {
-                'published': date.today().isoformat(), 'title': entry.title, 'body': entry.body,
+                'published': news_today().isoformat(), 'title': entry.title, 'body': entry.body,
                 'enabled': 'on', 'featured_image-clear': 'on', 'featured_image_alt': '', '_save': 'Save',
             })
         self.assertEqual(response.status_code, 302)
@@ -218,7 +230,7 @@ class NewsTests(NewsTestCase):
         self.entry.featured_image = upload()
         self.entry.save()
         first = Path(self.entry.featured_image.path)
-        shared = NewsEntry.objects.create(published=date.today(), title='Shared', body='Text', featured_image=self.entry.featured_image.name)
+        shared = NewsEntry.objects.create(published=news_today(), title='Shared', body='Text', featured_image=self.entry.featured_image.name)
         with self.captureOnCommitCallbacks(execute=True):
             self.entry.featured_image = upload((200, 100))
             self.entry.save()
@@ -244,7 +256,7 @@ class PublishNewsTests(NewsTestCase):
     def setUp(self):
         super().setUp()
         self.path = Path(self.directory.name) / 'post.json'
-        self.payload = {'key': 'qa-news', 'published': date.today().isoformat(),
+        self.payload = {'key': 'qa-news', 'published': news_today().isoformat(),
                         'en': {'title': 'News', 'body': 'A "spell":/spells/.'},
                         'pt_br': {'title': 'Notícia', 'body': 'Uma "magia":/pt-br/spells/.'}}
 
