@@ -93,3 +93,44 @@ migration package is reapplied.
 The Simple theme keeps its established text-only contract: news images use the
 shared deferred loader and collapse their column in Simple. Other themes retain
 the approved thumbnail layout, and no-script pages still show the same image.
+
+
+## UTC publication boundary regression
+
+News publication uses `America/Sao_Paulo`, independently of the host timezone.
+All news and publisher test fixtures must use `news_today()` for publication
+and scheduling dates, rather than `date.today()`. Between 00:00 and 02:59 UTC,
+a UTC runner is one calendar day ahead of the publication timezone. This used
+to hide fixtures as future posts (13 failures and 3 errors in CI run 303).
+The focused date regression also checks 00:30 and 03:30 UTC.
+
+Run the news tests with `TZ=UTC` as well as the full suite. Keep the assertions
+for public/private visibility, translated content, query counts and ETags.
+
+## Production verification without diagnostic email floods
+
+Prefer ordinary public HTTP GETs for live smoke checks. Do not run the complete
+test suite against production data. Django's `Client()` defaults to the synthetic
+host `testserver`; using it from a production shell does not automatically enable
+the test runner's in-memory email backend. Repeated invalid hosts can therefore
+send real `DisallowedHost` emails through the production SMTP configuration.
+
+Do not add `testserver` or `*` to the production host allowlist, disable host
+validation, or silence real production error notifications to fix such probes.
+If a read-only in-process probe is necessary, scope its email backend override
+and provide the actual configured host explicitly:
+
+```python
+from django.conf import settings
+from django.test import Client, override_settings
+
+with override_settings(EMAIL_BACKEND='django.core.mail.backends.locmem.EmailBackend'):
+    response = Client(enforce_csrf_checks=True).get(
+        '/pt-br/', HTTP_HOST=settings.PUBLIC_HOST, secure=True)
+    assert response.status_code == 200
+```
+
+This changes settings only in that diagnostic process and only for the duration
+of the context. Do not persist these diagnostic overrides in the running site's
+configuration. Never save production error email bodies or SMTP settings in
+repository artifacts; retain only a sanitized diagnosis.
