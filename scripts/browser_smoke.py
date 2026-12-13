@@ -311,14 +311,14 @@ def main():
             assert visit(simple_page, '/').status == 200
             assert not simple_page.locator('#identity-stylesheet').evaluate('(link) => link.hasAttribute("href")')
             assert simple_page.locator('#site-icon').get_attribute('href') == 'data:,'
-            assert simple_page.locator('img[data-theme-src]').get_attribute('src') is None
+            assert simple_page.locator('img[data-theme-src]').evaluate_all('(images) => images.every(image => !image.hasAttribute("src"))')
             assert not any(request.resource_type in ('image', 'font') or 'identity.css' in request.url
                            for request in simple_requests)
             with simple_page.expect_request(lambda request: request.resource_type == 'image' and request.url.endswith('/static/favicon.ico?theme-image-test=1')):
                 simple_page.get_by_role('combobox', name='Site theme').select_option('modern')
-            assert simple_page.locator('img[data-theme-src]').get_attribute('src') == '/static/favicon.ico?theme-image-test=1'
+            assert simple_page.locator('img[data-theme-src="/static/favicon.ico?theme-image-test=1"]').get_attribute('src') == '/static/favicon.ico?theme-image-test=1'
             simple_page.get_by_role('combobox', name='Site theme').select_option('simple')
-            assert simple_page.locator('img[data-theme-src]').get_attribute('src') is None
+            assert simple_page.locator('img[data-theme-src]').evaluate_all('(images) => images.every(image => !image.hasAttribute("src"))')
             simple_page.close()
             without_js = browser.new_page(java_script_enabled=False, locale='en-US')
             fallback_requests = []
