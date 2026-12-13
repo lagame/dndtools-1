@@ -1,11 +1,22 @@
 {% extends "dnd/deities/deity_layout.html" %}
 {% load i18n %}
+{% load catalog_i18n %}
 
-{% block title %}Deities{% endblock %}
+{% block title %}{% if pantheon %}{% localized pantheon 'name' %}{% elif portfolio %}{% localized portfolio 'name' %}{% else %}{% translate 'Deities' %}{% endif %}{% endblock %}
+
+{% block breadcrumbs %}
+ &raquo; <a href="{% url 'deity_list' %}">{% translate 'Deities' %}</a>
+ {% if pantheon %}&raquo; <a href="{% url 'pantheon_list' %}">{% translate 'Pantheons' %}</a>
+ &raquo; <a href="{{ pantheon.get_absolute_url }}">{% localized pantheon 'name' %}</a>{% endif %}
+ {% if portfolio %}&raquo; <a href="{% url 'deity_portfolio_list' %}">{% translate 'Portfolios' %}</a>
+ &raquo; <a href="{{ portfolio.get_absolute_url }}">{% localized portfolio 'name' %}</a>{% endif %}
+{% endblock %}
 
 {% block content %}
 
 <h2>{% translate 'Deities' %}</h2>
+{% if pantheon %}<h3>{% localized pantheon 'name' %}</h3>{% endif %}
+{% if portfolio %}<h3>{% localized portfolio 'name' %}</h3>{% endif %}
 
 {% include "dnd/filter_form.html" %}
 

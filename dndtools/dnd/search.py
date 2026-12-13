@@ -16,7 +16,7 @@ from dnd.models import (
     Rule, Rulebook, RuleCondition, Skill, Spell, SpellDescriptor, SpellSchool,
     SpellSubSchool,
     CreatureTemplate, SupplementalEntry,
-    PublishedTranslation,
+    PublishedTranslation, Pantheon, DeityPortfolio,
 )
 
 
@@ -40,7 +40,9 @@ SOURCES = (
     ('editions', _('Editions'), DndEdition, 'name', (), ()),
     ('domains', _('Domains'), Domain, 'name', (), ()),
     ('languages', _('Languages'), Language, 'name', (), ()),
-    ('deities', _('Deities'), Deity, 'name', ('description',), ()),
+    ('deities', _('Deities'), Deity, 'name', ('description', 'portfolio', 'favored_weapons', 'pantheons__name'), ()),
+    ('pantheons', _('Pantheons'), Pantheon, 'name', (), ()),
+    ('portfolios', _('Portfolios'), DeityPortfolio, 'name', (), ()),
     ('rules', _('Rules'), Rule, 'name', ('body',), ('rulebook__dnd_edition',)),
     ('conditions', _('Conditions'), RuleCondition, 'name', ('description',), ()),
     ('schools', _('Spell schools'), SpellSchool, 'name', (), ()),
@@ -199,6 +201,8 @@ def _matches(source, queries, names_only=False, translated_ids=(), name_ids=(),
     if translated_ids:
         matches |= Q(pk__in=translated_ids)
     queryset = model.objects.select_related(*related).alias(**aliases).filter(matches)
+    if key == 'deities':
+        queryset = queryset.distinct()
     if edition_slugs:
         lookup = EDITION_LOOKUPS.get(key)
         if not lookup:

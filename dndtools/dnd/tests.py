@@ -273,6 +273,11 @@ class CatalogSmokeTests(TestCase):
 
     @override_settings(PUBLIC_HOST='dndtools.quest')
     def test_sitemap_uses_public_domain_and_contains_catalog_entries(self):
+        from django.contrib.sites.models import Site
+        # Transactional tests may flush migration-created Site data.
+        Site.objects.update_or_create(pk=settings.SITE_ID, defaults={'domain': settings.PUBLIC_HOST, 'name': 'D&D Tools'})
+        Site.objects.clear_cache()
+        self.addCleanup(Site.objects.clear_cache)
         character_class = CharacterClass.objects.create(name='Test Wizard', slug='test-wizard', prestige=False)
         variant = CharacterClassVariant.objects.create(
             character_class=character_class, rulebook=self.spell.rulebook)
@@ -591,8 +596,20 @@ class CatalogSmokeTests(TestCase):
         self.assertIn('8.000 po', listing)
         self.assertIn('<option value="held">Empunhado</option>', listing)
         self.assertIn('<option value="armor">Armadura</option>', listing)
-        english_listing = self.client.get('/items/', {'name': 'Vigor', '_filter': '1'}).content.decode()
-        self.assertNotIn('stamina-test--', english_listing)
+        english_response = self.client.get('/items/', {'name': 'Vigor', '_filter': '1'})
+        english_listing = english_response.content.decode()
+        # Search accepts either language; presentation follows the page language.
+        self.assertContains(english_response, item.get_absolute_url())
+        self.assertContains(english_response, f'<a href="{path}">Stamina</a>', html=True)
+        self.assertNotContains(english_response, f'<a href="{path}">Vigor</a>', html=True)
+        self.assertNotIn('8.000 po', english_listing)
+        self.assertIn('8,000 gp', english_listing)
+        self.assertNotIn('<option value="held">Empunhado</option>', english_listing)
+        self.assertIn(f'<option value="held">{slot.name}</option>', english_listing)
+        for prefix, label in (('', 'Stamina'), ('/pt-br', 'Vigor')):
+            with self.subTest(original_name_search_language=prefix or 'en-us'):
+                by_original = self.client.get(prefix + '/items/', {'name': 'Stamina', '_filter': '1'})
+                self.assertContains(by_original, f'<a href="{prefix}{path}">{label}</a>', html=True)
         switch_back = self.client.get('/language/', {
             'language': 'en-us', 'next': '/pt-br' + path})
         self.assertEqual(switch_back['Location'], path)
@@ -1103,10 +1120,9 @@ class CatalogSmokeTests(TestCase):
             mechanics='Extra precision damage.', description='',
         )
         SpecialAbilityDetail.objects.create(entry=entry, ability_type='Ex', role='attack')
-        # LABELS uses msgid "Habilidades especiais" for this node in both UIs.
-        label = 'Habilidades especiais'
         for prefix in ('', '/pt-br'):
             with self.subTest(prefix=prefix):
+                label = 'Habilidades especiais'
                 index_url = prefix + '/reference/special-abilities/'
                 index = self.client.get(index_url)
                 self.assertContains(
@@ -1201,7 +1217,7 @@ class CatalogSmokeTests(TestCase):
         self.assertEqual(self.client.get(reverse('search'), {'q': 'arcane', 'category': 'bogus'}).status_code, 400)
 
     def test_search_filters_by_edition_and_names_only(self):
-        other_edition = DndEdition.objects.create(name='Other Edition', system='3.5', slug='other-edition')
+        other_edition = DndEdition.objects.create(name='Other Edition', system='3.5', slug='other-edition', core=False)
         other_book = Rulebook.objects.create(
             dnd_edition=other_edition, name='Other Handbook', abbr='OH', slug='other-handbook')
         other = Spell.objects.create(
@@ -1230,6 +1246,13 @@ class CatalogSmokeTests(TestCase):
         self.assertContains(filtered, 'edition-checkboxes')
         self.assertContains(filtered, 'Names only')
         self.assertContains(filtered, 'type="checkbox"')
+        both_editions = self.client.get(reverse('search'), {
+            'q': 'Arcane', 'category': 'spells', 'edition': [edition_slug, other_edition.slug],
+        })
+        self.assertContains(both_editions, self.spell.get_absolute_url())
+        self.assertContains(both_editions, other.get_absolute_url())
+        full_text = self.client.get(reverse('search'), {'q': 'Arcane Ember', 'category': 'spells'})
+        self.assertContains(full_text, body_hit.get_absolute_url())
         names_only = self.client.get(reverse('search'), {
             'q': 'Arcane Ember', 'category': 'spells', 'names_only': '1',
         })

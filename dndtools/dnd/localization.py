@@ -12,8 +12,10 @@ def localize_record(request, obj):
         return False
     if hasattr(obj, '_dnd_locale_fallback'):
         return obj._dnd_locale_fallback
-    row = PublishedTranslation.objects.filter(
-        resource=obj._meta.object_name, target_pk=obj.pk, locale='pt-br').first()
+    resource = obj._meta.object_name
+    cached = getattr(request, '_catalog_translations', {})
+    row = (cached[resource].get(obj.pk) if resource in cached else
+           PublishedTranslation.objects.filter(resource=resource, target_pk=obj.pk, locale='pt-br').first())
     if row is None or row.source_digest != source_digest(obj, translation=True):
         obj._dnd_locale_fallback = True
         return True

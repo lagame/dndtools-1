@@ -505,8 +505,8 @@ class RuleFilter(django_filters2.FilterSet):
 
 
 class DeityFilter(django_filters2.FilterSet):
-    name = CatalogCharFilter(
-        lookup_type='icontains'
+    name = TranslatedCatalogNameFilter(
+        lookup_type='icontains', label=_('Deity name')
     )
 
     class Meta:

@@ -1,16 +1,27 @@
 {% load i18n %}
 {% load catalog_i18n %}
 {% load catalog_sort %}
+{% load catalog_html %}
 {# inner table is used if no pagination is required #}
 {% load custom_filters %}
 
 <table tabindex="0" {% if nostyle %}{% else %}class="common catalog-sortable"{% endif %}>
 <tr>
   {% sortable_header paginator 'name' 'Deity name' %}
+  <th>{% translate 'Alignment' %}</th>
+  <th>{% translate 'Pantheons' %}</th>
+  <th>{% translate 'Portfolio' %}</th>
+  <th>{% translate 'Favored weapon' %}</th>
+  <th>{% translate 'Rulebooks' %}</th>
 </tr>
     {% for deity in deity_list %}
         <tr>
-            <td><a href="{{ deity.get_absolute_url }}">{% localized deity 'name' %}</a></td>
+            <td><a href="{{ deity.get_absolute_url }}" title="{{ deity.name }}">{% localized_value deity 'name' %}</a></td>
+            <td>{% if deity.alignments %}{% localized_value deity 'alignments' %}{% else %}{{ deity.alignment }}{% endif %}</td>
+            <td>{% for pantheon in deity.pantheons.all %}<a href="{{ pantheon.get_absolute_url }}" title="{{ pantheon.name }}">{% localized_value pantheon 'name' %}</a>{% if not forloop.last %}, {% endif %}{% endfor %}</td>
+            <td>{% localized_html deity 'portfolio' %}</td>
+            <td>{% if deity.favored_weapons %}{% localized_html deity 'favored_weapons' %}{% elif deity.favored_weapon %}<a href="{{ deity.favored_weapon.get_absolute_url }}">{% localized_value deity.favored_weapon 'name' %}</a>{% else %}—{% endif %}</td>
+            <td>{% for book in deity.catalog_source_books %}<a href="{{ book.get_absolute_url }}">{% localized_value book 'name' %}</a>{% if not forloop.last %}, {% endif %}{% empty %}—{% endfor %}</td>
         </tr>
-    {% endfor %}
+    {% empty %}<tr><td colspan="6">{% translate 'No results found.' %}</td></tr>{% endfor %}
 </table>

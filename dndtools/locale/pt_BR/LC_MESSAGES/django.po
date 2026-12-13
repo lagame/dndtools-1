@@ -4543,3 +4543,273 @@ msgstr "Menção"
 
 msgid "No matches for “%(query)s”. Try another name, category, or edition."
 msgstr "Nenhum resultado para “%(query)s”. Tente outro nome, categoria ou edição."
+
+#: news
+msgid "Site author"
+msgstr "Autor do site"
+
+#: news
+msgid "Open this post"
+msgstr "Abrir postagem"
+
+#: news
+msgid "Loading reactions and comments…"
+msgstr "Carregando reações e comentários…"
+
+#: news
+msgid "Open reactions and comments"
+msgstr "Abrir reações e comentários"
+
+#: news
+msgid "Reactions and comments: %(title)s"
+msgstr "Reações e comentários: %(title)s"
+
+#: news
+msgid "Featured image"
+msgstr "Imagem de destaque"
+
+#: news
+msgid "Image description"
+msgstr "Descrição da imagem"
+
+#: news
+msgid "Describe the featured image for readers who cannot see it."
+msgstr "Descreva a imagem de destaque para quem não pode vê-la."
+
+#: news
+msgid "Choose an image smaller than 8 MiB."
+msgstr "Escolha uma imagem com menos de 8 MiB."
+
+#: news
+msgid "Choose a static JPEG, PNG or WebP image."
+msgstr "Escolha uma imagem estática JPEG, PNG ou WebP."
+
+#: news
+msgid "Choose an image with at most 20 million pixels."
+msgstr "Escolha uma imagem com até 20 milhões de pixels."
+
+#: news
+msgid "This file could not be decoded as an image."
+msgstr "Não foi possível decodificar este arquivo como imagem."
+
+#: news
+msgid "This image could not be reduced to 128 KiB. Choose another image."
+msgstr "Não foi possível reduzir esta imagem a 128 KiB. Escolha outra imagem."
+
+#: news
+msgid "Static JPEG, PNG or WebP up to 8 MiB. Stored as a thumbnail of at most 960 × 640 pixels and 128 KiB; the original is not kept."
+msgstr "JPEG, PNG ou WebP estático de até 8 MiB. Armazenado como miniatura de até 960 × 640 pixels e 128 KiB; o original não é mantido."
+
+#: news
+msgid "Image description (PT-BR)"
+msgstr "Descrição da imagem (PT-BR)"
+
+#: news
+msgid "Describe the featured image in Brazilian Portuguese."
+msgstr "Descreva a imagem de destaque em português do Brasil."
+
+msgid "D&D Tools — Project updates"
+msgstr "D&D Tools — Atualizações do projeto"
+
+msgid "News, translations and updates from the D&D Tools catalog."
+msgstr "Notícias, traduções e atualizações do catálogo D&D Tools."
+
+msgid "React and comment on the website"
+msgstr "Reaja e comente no site"
+
+msgid "Follow via RSS"
+msgstr "Seguir por RSS"
+
+msgid "Receive new posts in your feed reader. No site account needed."
+msgstr "Receba novas postagens no seu leitor de feeds. Não é preciso ter conta no site."
+
+msgid "Feed address"
+msgstr "Endereço do feed"
+
+msgid "Feed link copied."
+msgstr "Link do feed copiado."
+
+msgid "Select and copy the address above."
+msgstr "Selecione e copie o endereço acima."
+
+msgid "Copy RSS link"
+msgstr "Copiar link RSS"
+
+msgid "Open RSS"
+msgstr "Abrir RSS"
+
+msgid "D&D Tools news (RSS)"
+msgstr "Notícias D&D Tools (RSS)"
+
+msgid "D&D Tools news (Atom)"
+msgstr "Notícias D&D Tools (Atom)"
+
+
+msgid "Section"
+msgstr "Seção"
+
+
+msgid "Subsection"
+msgstr "Subseção"
+
+
+msgid "Retry"
+msgstr "Tentar novamente"
+
+
+msgid "Take 10"
+msgstr "Escolher 10"
+
+
+msgid "Take 20"
+msgstr "Escolher 20"
+
+
+msgid "Allowed"
+msgstr "Permitido"
+
+
+msgid "Conditional"
+msgstr "Condicional"
+
+
+msgid "Check conditions"
+msgstr "Condições do teste"
+
+
+msgid "Check rules source"
+msgstr "Fonte das regras do teste"
+
+
+msgid "Check conditions (PT-BR)"
+msgstr "Condições do teste (PT-BR)"
+
+
+#: dnd/deities
+msgid "All deities"
+msgstr "Todas as divindades"
+
+
+#: dnd/deities
+msgid "Pantheons"
+msgstr "Panteões"
+
+
+#: dnd/deities
+msgid "Pantheon"
+msgstr "Panteão"
+
+
+#: dnd/deities
+msgid "Portfolio"
+msgstr "Portfólio"
+
+
+#: dnd/deities
+msgid "Portfolios"
+msgstr "Portfólios"
+
+
+#: editorial form labels
+msgid "Alignments"
+msgstr "Tendências"
+
+
+#: editorial form labels
+msgid "Favored weapons"
+msgstr "Armas favoritas"
+
+
+#: editorial form labels
+msgid "Source URL"
+msgstr "URL da fonte"
+
+
+#: editorial form labels
+msgid "Source references"
+msgstr "Referências de fontes"
+
+
+#: editorial form labels
+msgid "Domain references"
+msgstr "Referências de domínios"
+
+
+#: editorial form labels
+msgid "Spell references"
+msgstr "Referências de magias"
+
+
+#: deity catalog filters
+msgid "Name or keyword"
+msgstr "Nome ou palavra-chave"
+
+
+#: deity catalog filters
+msgid "Pantheon name"
+msgstr "Nome do panteão"
+
+
+#: deity catalog filters
+msgid "Portfolio name"
+msgstr "Nome do portfólio"
+
+
+#: deity catalog filters
+msgid "Minimum number of deities"
+msgstr "Quantidade mínima de divindades"
+
+
+#: deity catalog filters
+msgid "Maximum number of deities"
+msgstr "Quantidade máxima de divindades"
+
+
+#: deity catalog filters
+msgid "The maximum must be greater than or equal to the minimum."
+msgstr "O valor máximo deve ser maior ou igual ao mínimo."
+
+
+#: deity catalog filters
+msgid "Lawful good"
+msgstr "Leal e Bom"
+
+
+#: deity catalog filters
+msgid "Neutral good"
+msgstr "Neutro e Bom"
+
+
+#: deity catalog filters
+msgid "Chaotic good"
+msgstr "Caótico e Bom"
+
+
+#: deity catalog filters
+msgid "Lawful neutral"
+msgstr "Leal e Neutro"
+
+
+#: deity catalog filters
+msgid "Neutral"
+msgstr "Neutro"
+
+
+#: deity catalog filters
+msgid "Chaotic neutral"
+msgstr "Caótico e Neutro"
+
+
+#: deity catalog filters
+msgid "Lawful evil"
+msgstr "Leal e Mau"
+
+
+#: deity catalog filters
+msgid "Neutral evil"
+msgstr "Neutro e Mau"
+
+
+#: deity catalog filters
+msgid "Chaotic evil"
+msgstr "Caótico e Mau"

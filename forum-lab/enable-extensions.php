@@ -12,7 +12,7 @@ $phpEx = 'php';
 require $phpbb_root_path . 'common.' . $phpEx;
 
 $extensions = $phpbb_container->get('ext.manager');
-$collections_migration = '\\dndtools\\discussions\\migrations\\add_collections';
+$collections_migration = '\\dndtools\\discussions\\migrations\\add_news_social';
 if ($extensions->is_enabled('dndtools/discussions') &&
     $phpbb_container->get('migrator')->migration_state($collections_migration) === false)
 {

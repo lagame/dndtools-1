@@ -28,7 +28,7 @@ LABELS = {
     'Feats': _('Feats'), 'Feat categories': _('Feat categories'),
     'Traits': _('Traits'), 'Flaws': _('Flaws'), 'Skill tricks': _('Skill tricks'),
     'Skills': _('Skills'), 'Skills by rulebook': _('Skills by rulebook'),
-    'Deities': _('Deities'), 'Languages': _('Languages'), 'Magic': _('Magic'),
+    'Deities': _('Deities'), 'All deities': _('All deities'), 'Pantheons': _('Pantheons'), 'Portfolios': _('Portfolios'), 'Languages': _('Languages'), 'Magic': _('Magic'),
     'Spells': _('Spells'), 'Spells by rulebook': _('Spells by rulebook'),
     'Spell schools': _('Spell schools'), 'Descriptors': _('Descriptors'),
     'Domains': _('Domains'), 'Shadow casting': _('Shadow casting'),
@@ -105,7 +105,14 @@ def catalog_navigation(request):
             _link('Skills', 'skill_list', children=[
                 _link('Skills by rulebook', 'skills_list_by_rulebook'),
             ]),
-            _link('Deities', 'deity_list'),
+            _link('Deities', 'deity_list', children=[
+                _link('All deities', 'deity_list',
+                      in_section=getattr(request, 'deity_section', '') == 'deities'),
+                _link('Pantheons', 'pantheon_list',
+                      in_section=getattr(request, 'deity_section', '') == 'pantheons'),
+                _link('Portfolios', 'deity_portfolio_list',
+                      in_section=getattr(request, 'deity_section', '') == 'portfolios'),
+            ]),
             _link('Languages', 'language_index'),
         ]),
         _link('Magic', 'spell_index', children=[

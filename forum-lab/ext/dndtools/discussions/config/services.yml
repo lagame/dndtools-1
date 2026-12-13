@@ -1,4 +1,15 @@
 services:
+    dndtools.discussions.news_store:
+        class: dndtools\discussions\service\news_store
+        arguments: ['@dbal.conn', '%tables.dndtools.news_reactions%', '%tables.dndtools.news_comments%']
+    dndtools.discussions.news:
+        class: dndtools\discussions\controller\news_controller
+        arguments: ['@auth', '@dbal.conn', '@controller.helper', '@request', '@template', '@user', '@dndtools.discussions.news_store']
+    dndtools.discussions.news_cleanup:
+        class: dndtools\discussions\event\news_cleanup_listener
+        arguments: ['@dbal.conn', '%tables.dndtools.news_reactions%', '%tables.dndtools.news_comments%']
+        tags:
+            - { name: event.listener }
     dndtools.discussions.controller:
         class: dndtools\discussions\controller\record_controller
         arguments: ['@auth', '@dbal.conn', '@controller.helper', '@template', '@user', '%tables.dndtools.record_topics%']
@@ -16,6 +27,8 @@ services:
         tags:
             - { name: event.listener }
 parameters:
+    tables.dndtools.news_reactions: '%core.table_prefix%dnd_news_reactions'
+    tables.dndtools.news_comments: '%core.table_prefix%dnd_news_comments'
     tables.dndtools.record_topics: '%core.table_prefix%dnd_record_topics'
     tables.dndtools.collections: '%core.table_prefix%dnd_collections'
     tables.dndtools.collection_items: '%core.table_prefix%dnd_collection_items'

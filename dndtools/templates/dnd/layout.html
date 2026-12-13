@@ -9,6 +9,8 @@
   {% elif not use_canonical_link %}<link rel="canonical" href="{{ seo_canonical_url }}">{% endif %}
   {% if seo_bilingual and not request.GET %}<link rel="alternate" hreflang="en" href="{{ seo_english_url }}"><link rel="alternate" hreflang="pt-BR" href="{{ seo_portuguese_url }}">{% endif %}
   <title>{% block title %}{% translate 'Home' %}{% endblock %} | D&amp;D Tools</title>
+  <link rel="alternate" type="application/rss+xml" title="{% translate 'D&D Tools news (RSS)' %}" href="{{ seo_origin }}{% url 'news_rss' %}">
+  <link rel="alternate" type="application/atom+xml" title="{% translate 'D&D Tools news (Atom)' %}" href="{{ seo_origin }}{% url 'news_atom' %}">
   <link id="site-icon" rel="icon" href="data:," data-href="{% static 'favicon.ico' %}">
   <link rel="stylesheet" href="{% versioned_static 'css/modern.css' %}">
   <link id="identity-stylesheet" rel="stylesheet" data-href="{% versioned_static 'css/identity.css' %}">

@@ -8,6 +8,8 @@ from django.utils.safestring import mark_safe
 from django.utils.translation import gettext as _
 
 
+from dnd.templatetags.catalog_i18n import localized
+
 register = template.Library()
 
 
@@ -43,6 +45,29 @@ def catalog_breadcrumb_json_ld(context):
     if not request or request.GET or context.get('translation_fallback'):
         return ''
     route = getattr(request.resolver_match, 'url_name', None)
+    if route in ('deity_list', 'deity_detail', 'pantheon_list', 'pantheon_detail',
+                 'deity_portfolio_list', 'deity_portfolio_detail'):
+        origin = context['seo_origin']
+        entries = []
+        def add(name, url):
+            entries.append({'@type': 'ListItem', 'position': len(entries) + 1,
+                            'name': str(name), 'item': origin + url})
+        add(_('Home'), reverse('index'))
+        add(_('Deities'), reverse('deity_list'))
+        if route in ('pantheon_list', 'pantheon_detail'):
+            add(_('Pantheons'), reverse('pantheon_list'))
+            if route == 'pantheon_detail':
+                obj = context['pantheon']
+                add(localized(context, obj, 'name'), obj.get_absolute_url())
+        elif route == 'deity_detail':
+            obj = context['deity']
+            add(localized(context, obj, 'name'), obj.get_absolute_url())
+        elif route in ('deity_portfolio_list', 'deity_portfolio_detail'):
+            add(_('Portfolios'), reverse('deity_portfolio_list'))
+            if route == 'deity_portfolio_detail':
+                obj = context['portfolio']
+                add(localized(context, obj, 'name'), obj.get_absolute_url())
+        return _json_ld({'@context': 'https://schema.org', '@type': 'BreadcrumbList', 'itemListElement': entries})
     if route in _INDEXES:
         category_route = route
         name = _(str(_INDEXES[route]))

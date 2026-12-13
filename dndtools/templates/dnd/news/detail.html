@@ -1,0 +1,6 @@
+{% extends 'dnd/index_layout.html' %}
+{% load i18n versioned_static %}
+{% block title %}{{ news_entry.title }}{% endblock %}
+{% block extra_link %}<link rel="stylesheet" href="{% versioned_static 'css/news.css' %}"><script defer src="{% versioned_static 'js/news-social.js' %}"></script>{% endblock %}
+{% block breadcrumbs %} » <a href="{% url 'index' %}#update-heading">{% translate 'Project updates' %}</a>{% endblock %}
+{% block content %}<div class="news-detail-page">{% include 'dnd/news/card.html' %}</div>{% endblock %}

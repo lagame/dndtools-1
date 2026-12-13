@@ -32,6 +32,8 @@ SORT_COLUMNS = {
     'FeatCategory': {'name': 'name'},
     'Language': {'name': 'name'},
     'Deity': {'name': 'name'},
+    'Pantheon': {'name': 'name', 'deities': 'deity_count'},
+    'DeityPortfolio': {'name': 'name', 'deities': 'deity_count'},
     'Rule': {'name': 'name'},
     'RaceType': {'name': 'name', 'hit_die': 'hit_die_size',
                  'attack': 'base_attack_type', 'fort': 'base_fort_save_type',
@@ -90,6 +92,8 @@ def order_catalog(queryset, request):
             path = SORT_COLUMNS[queryset.model.__name__]['name']
         else:
             return queryset, ''
+    if path == 'deity_count':
+        return queryset.order_by('-deity_count' if descending else 'deity_count', 'pk'), key
     if path == 'cost':
         queryset = queryset.alias(
             _cost_group=Case(When(price_gp__isnull=False, then=Value(0)),

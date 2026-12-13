@@ -283,8 +283,8 @@ class SkillAdmin(CatalogModelAdmin):
 
 
 class SkillVariantAdmin(CatalogModelAdmin):
-    list_display = ('id', 'skill', 'rulebook', )
-    list_filter = ('skill', 'rulebook', )
+    list_display = ('id', 'skill', 'rulebook', 'retry_status', 'take_10_status', 'take_20_status')
+    list_filter = ('rulebook__dnd_edition', 'rulebook', 'retry_status', 'take_10_status', 'take_20_status')
 
 
 class SpecialFeatPrerequisiteAdmin(CatalogModelAdmin):
@@ -428,10 +428,34 @@ class RaceSpeedTypeAdmin(CatalogModelAdmin):
 
 
 class NewsEntryAdmin(CatalogModelAdmin):
+    from dnd.news import NewsEntryForm
+    form = NewsEntryForm
+    readonly_fields = ('featured_image_preview', 'publication_key')
     list_display = (
         'title', 'published', 'enabled',
     )
     date_hierarchy = 'published'
+
+    def save_model(self, request, obj, form, change):
+        super().save_model(request, obj, form, change)
+        translation = form.published_translation
+        if translation:
+            payload = dict(translation.payload)
+            if obj.featured_image:
+                payload['featured_image_alt'] = form.cleaned_data['featured_image_alt_pt_br']
+            else:
+                payload.pop('featured_image_alt', None)
+            translation.payload = payload
+            # Preserve freshness of the translated title/body, including any existing staleness.
+            translation.save(update_fields=['payload'])
+
+    @admin.display(description=_('Featured image'))
+    def featured_image_preview(self, obj):
+        from django.utils.html import format_html
+        if obj.featured_image:
+            return format_html('<img src="{}" alt="{}" style="max-width:360px;max-height:220px;object-fit:contain">',
+                               obj.featured_image.url, obj.featured_image_alt)
+        return '—'
 
 
 class StaticPageAdmin(CatalogModelAdmin):

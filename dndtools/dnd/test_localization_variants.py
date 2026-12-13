@@ -253,7 +253,9 @@ class VariantTranslationTests(TestCase):
         english_locale = self.client.get(
             '/monsters/', {'name': 'Manticora', 'rulebook__slug': self.book.slug, '_filter': '1'}
         ).content.decode()
-        self.assertNotIn(detail, english_locale)
+        self.assertIn(detail, english_locale)
+        self.assertIn('>Manticore</a>', english_locale)
+        self.assertNotIn('>Manticora</a>', english_locale)
 
         # Stale source_digest must not hide the published PT name from filters
         # or from the list/table display via {% localized %}.
