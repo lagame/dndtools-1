@@ -11,7 +11,7 @@ from django.views.decorators.http import require_GET
 from dnd.localization import localize_record
 from dnd.menu import menu_item, submenu_item, MenuItem
 from dnd.models import NewsEntry
-from dnd.news import news_today
+from dnd.news import news_excerpt, news_today
 
 
 RECENT_NEWS_CUTOFF = date(2026, 1, 1)
@@ -32,6 +32,7 @@ def get_home_news_entries(request):
     )
     for entry in recent_news_entries:
         localize_record(request, entry)
+        entry.excerpt = news_excerpt(entry.body_html)
     for entry in legacy_news_entries:
         localize_record(request, entry)
     return recent_news_entries, legacy_news_entries

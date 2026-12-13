@@ -13,10 +13,11 @@ from django.core.exceptions import ValidationError
 from django.core.files.uploadedfile import SimpleUploadedFile
 from django.core.management import call_command, CommandError
 from django.test import RequestFactory, TestCase, override_settings
+from django.utils.text import Truncator
 
 from dnd.editorial import source_digest
 from dnd.models import NewsEntry, PublishedTranslation
-from dnd.news import NewsEntryForm
+from dnd.news import NewsEntryForm, news_excerpt
 from dnd.news_images import prepare_news_image
 
 
@@ -43,6 +44,44 @@ class NewsTestCase(TestCase):
 
 
 class NewsTests(NewsTestCase):
+    def test_home_previews_opening_paragraph_and_keeps_full_localized_article(self):
+        self.entry.body = 'Opening *paragraph* about the moon.\n\nh2. Full details\n\nExclusive article detail.'
+        self.entry.featured_image = prepare_news_image(upload())
+        self.entry.featured_image_alt = 'The moon'
+        self.entry.save()
+        PublishedTranslation.objects.create(resource='NewsEntry', target_pk=self.entry.pk, locale='pt-br',
+            payload={'title': 'Notícia da Lua', 'body': 'Abertura sobre a *lua*.\n\nh2. Detalhes completos\n\nDetalhe exclusivo do artigo.'},
+            source_digest=source_digest(self.entry, translation=True), author=self.owner, reviewer=self.owner)
+        for prefix, intro, hidden, label in [('', 'Opening paragraph about the moon.', 'Exclusive article detail.', 'Read full article'),
+                ('/pt-br', 'Abertura sobre a lua.', 'Detalhe exclusivo do artigo.', 'Ler notícia completa')]:
+            with self.subTest(language=prefix or 'en-us'):
+                home = self.client.get(prefix + '/')
+                self.assertContains(home, intro)
+                self.assertNotContains(home, hidden)
+                self.assertContains(home, 'news-preview-thumbnail')
+                self.assertContains(home, self.entry.featured_image.url)
+                self.assertContains(home, label)
+                self.assertContains(home, 'href="%s%s"' % (prefix, self.entry.get_absolute_url()))
+                detail = self.client.get(prefix + self.entry.get_absolute_url())
+                self.assertContains(detail, hidden)
+                self.assertNotContains(detail, 'news-excerpt')
+        self.entry.refresh_from_db()
+        self.assertIn('Exclusive article detail.', self.entry.body)
+
+    def test_excerpt_handles_html_boundaries_entities_and_limits(self):
+        self.assertEqual(news_excerpt('<p>Moon &amp; <strong>stars</strong>.</p><p>More details.</p>'), 'Moon & stars.')
+        self.assertEqual(news_excerpt('<table><tr><td>Moon</td><td>Stars</td></tr></table>'), 'Moon Stars')
+        self.assertEqual(news_excerpt('<p></p><p>Moon<script>alert(1)</script></p>'), 'Moon')
+        excerpt = news_excerpt('<p>' + 'moon ' * 150 + '</p>')
+        self.assertEqual(excerpt, Truncator('moon ' * 150).words(48))
+        self.assertEqual(news_excerpt('<p>' + 'x' * 500 + '</p>'), 'x' * 500)
+        self.assertIn('Tools', news_excerpt('<p>' + 'word ' * 46 + 'D&amp;D Tools remaining words</p>'))
+
+    def test_home_preview_without_image_keeps_a_link_and_has_no_empty_thumbnail(self):
+        response = self.client.get('/')
+        self.assertContains(response, 'news-preview-copy')
+        self.assertNotContains(response, 'news-preview-thumbnail')
+        self.assertContains(response, self.entry.get_absolute_url())
 
     def test_only_owner_can_publish_even_if_staff_has_model_permissions(self):
         member = User.objects.create_user('editor', is_staff=True)
@@ -61,7 +100,10 @@ class NewsTests(NewsTestCase):
             detail = self.client.get(prefix + self.entry.get_absolute_url())
             self.assertContains(detail, 'data-news-frame')
             self.assertContains(detail, '/forum/app.php/news/%s?dnd_lang=%s' % (self.entry.pk, language))
-            self.assertContains(self.client.get(prefix + '/'), 'id="news-%s"' % self.entry.pk)
+            home = self.client.get(prefix + '/')
+            self.assertContains(home, 'id="news-%s"' % self.entry.pk)
+            self.assertContains(home, '&amp;compact=1')
+            self.assertNotContains(detail, '&amp;compact=1')
         self.assertEqual(self.client.post(self.entry.get_absolute_url(), {'title': 'Hacked'}).status_code, 405)
         self.entry.refresh_from_db()
         self.assertEqual(self.entry.title, 'A new post')

@@ -1,6 +1,8 @@
 """Public news permalink and the owner's publication form."""
 
 from datetime import datetime
+from html import unescape
+import re
 from zoneinfo import ZoneInfo
 
 from django import forms
@@ -9,14 +11,27 @@ from django.http import HttpResponseRedirect
 from django.shortcuts import get_object_or_404, render
 from django.views.decorators.http import require_GET
 from django.utils.translation import gettext_lazy as _
+from django.utils.text import Truncator
+from django.utils.html import strip_tags
 
 from dnd.localization import localize_record
 from dnd.models import NewsEntry
 from dnd.news_images import prepare_news_image
+from dnd.templatetags.catalog_html import safe_catalog_html
 
 
 def news_today():
     return datetime.now(ZoneInfo('America/Sao_Paulo')).date()
+
+
+def news_excerpt(body_html):
+    """Use the opening paragraph as plain text; keep the full article at its URL."""
+    clean = str(safe_catalog_html(body_html))
+    paragraphs = re.findall(r'<p\b[^>]*>(.*?)</p>', clean, re.I | re.S)
+    source = next((paragraph for paragraph in paragraphs if strip_tags(paragraph).strip()), clean)
+    text = strip_tags(re.sub(r'</(?:p|div|li|td|th|tr|h[1-6])\s*>|<br\s*/?>', ' ', source, flags=re.I))
+    text = ' '.join(unescape(text).split())
+    return Truncator(text).words(48)
 
 
 class NewsEntryForm(forms.ModelForm):

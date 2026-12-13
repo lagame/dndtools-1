@@ -53,6 +53,7 @@ class news_controller
         $status = 200;
         $draft = '';
         $open = $this->request->variable('comments', 0) === 1;
+        $compact = $this->request->variable('compact', 0) === 1;
         if ($this->request->server('REQUEST_METHOD') === 'POST')
         {
             $action = $this->request->variable('action', '');
@@ -96,8 +97,9 @@ class news_controller
         }
         add_form_key('dnd_news_' . $id);
         $params = ['id' => $id, 'dnd_lang' => $pt ? 'pt-br' : 'en-us'];
+        if ($compact) $params['compact'] = 1;
         $this->template->assign_vars([
-            'DND_PT' => $pt, 'NEWS_NAME' => $record['name'], 'NEWS_ID' => $id,
+            'DND_PT' => $pt, 'NEWS_NAME' => $record['name'], 'NEWS_ID' => $id, 'NEWS_COMPACT' => $compact,
             'NEWS_ACTION' => $this->helper->route('dndtools_news_social', $params),
             'NEWS_PATH' => $path, 'NEWS_LOGGED_IN' => (bool) $uid, 'NEWS_CAN_COMMENT' => (bool) $can_comment,
             'NEWS_OWNER' => (bool) $owner, 'NEWS_OPEN' => $open, 'NEWS_DRAFT' => $draft,

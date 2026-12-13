@@ -1,4 +1,33 @@
 (() => {
+  // Fit complete words to the visible preview; CSS remains the no-script fallback.
+  const excerpts = [...document.querySelectorAll('.news-excerpt')];
+  const previewWords = new WeakMap(excerpts.map(node => [node, node.textContent.trim().split(/\s+/)]));
+  const previewWidths = new WeakMap();
+  function fitExcerpt(node) {
+    const words = previewWords.get(node);
+    const style = getComputedStyle(node);
+    const maximum = parseFloat(style.lineHeight) * parseInt(style.webkitLineClamp, 10);
+    node.textContent = words.join(' ');
+    if (node.scrollHeight <= maximum + 1) return;
+    const truncated = count => words.slice(0, count).join(' ').replace(/[.,;:!?…]+$/u, '') + '…';
+    let low = 0, high = words.length;
+    while (low < high) {
+      const count = Math.ceil((low + high) / 2);
+      node.textContent = truncated(count);
+      if (node.scrollHeight <= maximum + 1) low = count;
+      else high = count - 1;
+    }
+    node.textContent = truncated(low);
+  }
+  if (excerpts.length) {
+    const previewSize = new ResizeObserver(entries => entries.forEach(({target, contentRect}) => {
+      if (previewWidths.get(target) === contentRect.width) return;
+      previewWidths.set(target, contentRect.width);
+      fitExcerpt(target);
+    }));
+    excerpts.forEach(node => previewSize.observe(node));
+    document.fonts.ready.then(() => excerpts.forEach(fitExcerpt));
+  }
   document.querySelectorAll('[data-copy-feed]').forEach(button => {
     button.addEventListener('click', async () => {
       const panel = button.closest('.news-follow-panel');
@@ -55,7 +84,9 @@
       const frame = frames.find(x => x.contentWindow === event.source);
       if (!frame || !Number.isFinite(event.data.height)) return;
       clearTimeout(frame.newsLoadTimer);
-      frame.style.height = `${Math.max(100, Math.min(16000, event.data.height))}px`;
+      const compact = frame.closest('[data-news-widget]').classList.contains('news-widget-compact');
+      frame.classList.toggle('is-expanded', compact && event.data.expanded === true);
+      frame.style.height = `${Math.max(compact ? 44 : 100, Math.min(16000, event.data.height))}px`;
       frame.closest('[data-news-widget]').classList.remove('is-failed');
       frame.closest('[data-news-widget]').classList.add('is-ready');
       sendTheme(frame);
@@ -67,7 +98,7 @@
   try { storedTheme = localStorage.getItem('dnd_theme_v2'); } catch (_) { /* Use the default palette. */ }
   document.documentElement.dataset.theme = themes.has(storedTheme) ? storedTheme : 'standard';
   const reportHeight = () => {
-    if (window.parent !== window) window.parent.postMessage({type: 'dnd-news-height', height: Math.ceil(document.body.getBoundingClientRect().height)}, location.origin);
+    if (window.parent !== window) window.parent.postMessage({type: 'dnd-news-height', height: Math.ceil(document.body.getBoundingClientRect().height), expanded: !!document.querySelector('.news-social-compact .news-reaction-picker[open]')}, location.origin);
   };
   window.addEventListener('message', event => {
     if (event.origin === location.origin && event.source === window.parent && event.data?.type === 'dnd-news-theme' && themes.has(event.data.theme)) {
@@ -75,6 +106,7 @@
     }
   });
   new ResizeObserver(reportHeight).observe(document.body);
+  document.addEventListener('toggle', reportHeight, true);
   window.addEventListener('load', reportHeight);
   reportHeight();
   let busy = false;
@@ -136,14 +168,14 @@
     const panel = document.getElementById('news-social');
     if (form.hasAttribute('data-delete') && !confirm(panel.dataset.deleteConfirm)) return;
     const data = new FormData(form);
-    data.set('comments_open', panel.querySelector('.news-comments-toggle').getAttribute('aria-expanded') === 'true' ? '1' : '0');
+    data.set('comments_open', panel.querySelector('.news-comments-toggle')?.getAttribute('aria-expanded') === 'true' ? '1' : '0');
     replacePanel(form.getAttribute('action'), {method: 'POST', body: data}, form);
   });
   document.addEventListener('click', event => {
     if (event.target.closest('[data-news-reload]')) {
       const panel = document.getElementById('news-social');
       const url = new URL(panel.querySelector('form')?.getAttribute('action') || location.href, location.href);
-      if (!panel.querySelector('#news-comments').hidden) url.searchParams.set('comments', '1');
+      if (panel.querySelector('#news-comments')?.hidden === false) url.searchParams.set('comments', '1');
       replacePanel(url.href, {}, null);
     }
     const toggle = event.target.closest('.news-comments-toggle');

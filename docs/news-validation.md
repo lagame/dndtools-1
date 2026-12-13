@@ -68,3 +68,24 @@ was required.
 Browser QA uses Chrome. Real-user authenticated interaction, load testing and
 other browser engines are not claimed. The VPS root partition remains low on
 space; retention and unrelated-service cleanup require a separate operations task.
+
+
+## Approved follow-up
+
+The local publisher stages input inside a private one-off app container and retrieves
+backups as the host operator before removal. Four transport regressions cover
+preview, recovery order, failed publication and retained recovery on copy failure.
+Native Linux validation used operator UID 12345 and app UID 10001 with private
+0700/0600 files; preview, apply and idempotent repetition passed.
+
+News cards now show an image beside a plain-text preview, up to 48 complete words
+and four visible lines. The compact footer retains seven interactive reactions
+and counts, while full comments stay on the article. On phones, the image uses
+16:9/170px, categories use two columns, and the RSS control stays beside the
+section heading. The same existing image is cropped through CSS on article pages;
+no additional media file is created.
+
+Local browser checks cover five themes, EN/PT-BR, 320/390/394/639/640/1440px,
+word-boundary fitting, single-row desktop footers, compact mobile footers and
+reaction persistence/removal. All source updates are scoped; no catalog data or
+migration package is reapplied.

@@ -943,13 +943,15 @@ class CatalogSmokeTests(TestCase):
         )
         en_response = self.client.get('/')
         self.assertContains(en_response, 'Psionic powers milestone')
-        self.assertContains(en_response, '<strong>514/514</strong> official powers are now live.')
+        self.assertContains(en_response, '514/514 official powers are now live.')
+        self.assertContains(self.client.get(entry.get_absolute_url()), '<strong>514/514</strong> official powers are now live.')
         self.assertNotContains(en_response, 'Marco de poderes psiônicos')
 
         pt_response = self.client.get('/pt-br/')
         self.assertContains(pt_response, 'Atualizações do projeto')
         self.assertContains(pt_response, 'Marco de poderes psiônicos')
-        self.assertContains(pt_response, '<strong>514/514</strong> poderes oficiais publicados.')
+        self.assertContains(pt_response, '514/514 poderes oficiais publicados.')
+        self.assertContains(self.client.get('/pt-br' + entry.get_absolute_url()), '<strong>514/514</strong> poderes oficiais publicados.')
         self.assertNotContains(pt_response, 'Psionic powers milestone')
 
     def test_publish_project_update_replaces_modest_mic_premium_copy(self):
@@ -957,7 +959,7 @@ class CatalogSmokeTests(TestCase):
 
         username, email = settings.ADMINS[0]
         User.objects.create_superuser(username, email, get_random_string(20))
-        NewsEntry.objects.create(
+        entry = NewsEntry.objects.create(
             published=date(2026, 12, 7),
             title='Magic Item Compendium Premium is complete',
             body=(
@@ -970,7 +972,11 @@ class CatalogSmokeTests(TestCase):
 
         call_command('publish_project_update', '--apply')
 
-        en_response = self.client.get('/')
+        en_home = self.client.get('/')
+        self.assertContains(en_home, 'Epic win on dndtools.quest')
+        self.assertContains(en_home, entry.get_absolute_url())
+        self.assertNotContains(en_home, 'href="/items/magic-item-compendium--73/"')
+        en_response = self.client.get(entry.get_absolute_url())
         self.assertContains(en_response, 'Magic Item Compendium Premium is complete')
         self.assertContains(en_response, 'Epic win on dndtools.quest')
         self.assertContains(
@@ -980,7 +986,11 @@ class CatalogSmokeTests(TestCase):
         self.assertContains(en_response, 'href="/items/magic-item-compendium--73/"')
         self.assertNotContains(en_response, 'pass on dndtools.quest is complete')
 
-        pt_response = self.client.get('/pt-br/')
+        pt_home = self.client.get('/pt-br/')
+        self.assertContains(pt_home, 'Feito épico no dndtools.quest')
+        self.assertContains(pt_home, '/pt-br' + entry.get_absolute_url())
+        self.assertNotContains(pt_home, 'href="/pt-br/items/magic-item-compendium--73/"')
+        pt_response = self.client.get('/pt-br' + entry.get_absolute_url())
         self.assertContains(pt_response, 'Magic Item Compendium Premium completo')
         self.assertContains(pt_response, 'Feito épico no dndtools.quest')
         self.assertContains(

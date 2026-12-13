@@ -4813,3 +4813,13 @@ msgstr "Neutro e Mau"
 #: deity catalog filters
 msgid "Chaotic evil"
 msgstr "Caótico e Mau"
+
+
+#: news preview
+msgid "Read full article"
+msgstr "Ler notícia completa"
+
+
+#: news preview
+msgid "Read full article: %(title)s"
+msgstr "Ler notícia completa: %(title)s"

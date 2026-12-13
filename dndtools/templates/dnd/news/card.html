@@ -1,20 +1,25 @@
 {% load i18n catalog_html %}
-<article class="news-entry news-card" id="news-{{ news_entry.pk }}">
-  <header class="news-card-header">
+<article class="news-entry news-card{% if not news_detail %} news-card-summary{% endif %}" id="news-{{ news_entry.pk }}">
+  {% if news_detail %}<header class="news-card-header">
     <span class="news-publisher-avatar" aria-hidden="true">D20</span>
     <div class="news-publisher"><strong>{{ news_author }}</strong><span>{% translate 'Site author' %}</span><a href="{{ news_entry.get_absolute_url }}"><time datetime="{{ news_entry.published|date:'Y-m-d' }}">{{ news_entry.published }}</time></a></div>
     <div class="news-card-tools">{% if news_detail %}{% include 'dnd/news/follow.html' %}{% else %}<a class="news-permalink" href="{{ news_entry.get_absolute_url }}" aria-label="{% translate 'Open this post' %}" title="{% translate 'Open this post' %}">↗</a>{% endif %}</div>
-  </header>
-  {% if news_detail %}<h1 class="news-post-title">{{ news_entry.title }}</h1>{% else %}<h3><a href="{{ news_entry.get_absolute_url }}">{{ news_entry.title }}</a></h3>{% endif %}
+  </header>{% endif %}
+  {% if news_detail %}<h1 class="news-post-title">{{ news_entry.title }}</h1>
   <div class="news-story{% if news_entry.featured_image %} news-story-with-image{% endif %}">
     <div class="nice-textile news-copy">{{ news_entry.body_html|safe_catalog_html }}</div>
     {% if news_entry.featured_image %}<a class="news-thumbnail" href="{{ news_entry.get_absolute_url }}"><img src="{{ news_entry.featured_image.url }}" alt="{{ news_entry.featured_image_alt }}" loading="lazy" decoding="async" width="480" height="320"></a>{% endif %}
   </div>
-  {% if forum_enabled %}
-  <div class="news-widget" data-news-widget>
-    <p class="news-widget-fallback" role="status"><span>{% translate 'Loading reactions and comments…' %}</span> <button type="button" data-news-retry hidden>{% translate 'Try again' %}</button> <a href="/forum/app.php/news/{{ news_entry.pk }}?dnd_lang={{ request.LANGUAGE_CODE }}" hidden>{% translate 'Open reactions and comments' %}</a></p>
-    <iframe class="news-social-frame" src="/forum/app.php/news/{{ news_entry.pk }}?dnd_lang={{ request.LANGUAGE_CODE }}{% if request.GET.comments == '1' %}&amp;comments=1{% endif %}" title="{% blocktranslate with title=news_entry.title %}Reactions and comments: {{ title }}{% endblocktranslate %}" loading="lazy" data-news-frame></iframe>
-    <noscript><a href="/forum/app.php/news/{{ news_entry.pk }}?dnd_lang={{ request.LANGUAGE_CODE }}">{% translate 'Open reactions and comments' %}</a></noscript>
+  {% else %}
+  <div class="news-preview{% if news_entry.featured_image %} news-preview-with-image{% endif %}">
+    {% if news_entry.featured_image %}<a class="news-preview-thumbnail" href="{{ news_entry.get_absolute_url }}"><img src="{{ news_entry.featured_image.url }}" alt="{{ news_entry.featured_image_alt }}" loading="lazy" decoding="async" width="200" height="150"></a>{% endif %}
+    <div class="news-preview-copy">
+      <div class="news-preview-meta"><span class="news-preview-category">{% translate 'Project updates' %}</span><span>{{ news_author }}</span><time datetime="{{ news_entry.published|date:'Y-m-d' }}">{{ news_entry.published }}</time></div>
+      <h3><a href="{{ news_entry.get_absolute_url }}">{{ news_entry.title }}</a></h3>
+      <p class="news-excerpt">{{ news_entry.excerpt }}</p>
+      <div class="news-preview-footer"><a class="news-read-more" href="{{ news_entry.get_absolute_url }}" aria-label="{% blocktranslate with title=news_entry.title %}Read full article: {{ title }}{% endblocktranslate %}">{% translate 'Read full article' %} <span aria-hidden="true">→</span></a>{% include 'dnd/news/widget.html' %}</div>
+    </div>
   </div>
   {% endif %}
+  {% if news_detail %}{% include 'dnd/news/widget.html' %}{% endif %}
 </article>
