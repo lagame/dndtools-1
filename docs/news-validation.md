@@ -89,3 +89,7 @@ Local browser checks cover five themes, EN/PT-BR, 320/390/394/639/640/1440px,
 word-boundary fitting, single-row desktop footers, compact mobile footers and
 reaction persistence/removal. All source updates are scoped; no catalog data or
 migration package is reapplied.
+
+The Simple theme keeps its established text-only contract: news images use the
+shared deferred loader and collapse their column in Simple. Other themes retain
+the approved thumbnail layout, and no-script pages still show the same image.

@@ -8,11 +8,11 @@
   {% if news_detail %}<h1 class="news-post-title">{{ news_entry.title }}</h1>
   <div class="news-story{% if news_entry.featured_image %} news-story-with-image{% endif %}">
     <div class="nice-textile news-copy">{{ news_entry.body_html|safe_catalog_html }}</div>
-    {% if news_entry.featured_image %}<a class="news-thumbnail" href="{{ news_entry.get_absolute_url }}"><img src="{{ news_entry.featured_image.url }}" alt="{{ news_entry.featured_image_alt }}" loading="lazy" decoding="async" width="480" height="320"></a>{% endif %}
+    {% if news_entry.featured_image %}<a class="news-thumbnail" href="{{ news_entry.get_absolute_url }}"><img data-theme-src="{{ news_entry.featured_image.url }}" alt="{{ news_entry.featured_image_alt }}" loading="lazy" decoding="async" width="480" height="320"><noscript><img src="{{ news_entry.featured_image.url }}" alt="{{ news_entry.featured_image_alt }}" width="480" height="320"></noscript></a>{% endif %}
   </div>
   {% else %}
   <div class="news-preview{% if news_entry.featured_image %} news-preview-with-image{% endif %}">
-    {% if news_entry.featured_image %}<a class="news-preview-thumbnail" href="{{ news_entry.get_absolute_url }}"><img src="{{ news_entry.featured_image.url }}" alt="{{ news_entry.featured_image_alt }}" loading="lazy" decoding="async" width="200" height="150"></a>{% endif %}
+    {% if news_entry.featured_image %}<a class="news-preview-thumbnail" href="{{ news_entry.get_absolute_url }}"><img data-theme-src="{{ news_entry.featured_image.url }}" alt="{{ news_entry.featured_image_alt }}" loading="lazy" decoding="async" width="220" height="165"><noscript><img src="{{ news_entry.featured_image.url }}" alt="{{ news_entry.featured_image_alt }}" width="220" height="165"></noscript></a>{% endif %}
     <div class="news-preview-copy">
       <div class="news-preview-meta"><span class="news-preview-category">{% translate 'Project updates' %}</span><span>{{ news_author }}</span><time datetime="{{ news_entry.published|date:'Y-m-d' }}">{{ news_entry.published }}</time></div>
       <h3><a href="{{ news_entry.get_absolute_url }}">{{ news_entry.title }}</a></h3>
