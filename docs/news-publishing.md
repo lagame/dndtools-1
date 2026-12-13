@@ -55,7 +55,9 @@ py -3 scripts/publish_news.py --file C:\caminho\post.json --target vps --ssh-tar
 
 O script usa `~/.ssh/dndtools_deploy_ed25519` por padrão; `--identity-file` aceita outra chave existente. A verificação da identidade do servidor SSH permanece obrigatória. O acesso precisa operar o Docker e criar, uma única vez, `/var/lib/dndtools/news-ops`, privado e pertencente ao UID 10001. Se esse acesso não estiver configurado, resolva-o com o proprietário; não tente contornar autenticação ou usar credenciais de outro serviço.
 
-O wrapper transmite cópias temporárias do JSON e da imagem e remove sua própria pasta de preparação ao terminar. Os arquivos locais originais não são alterados. Backups e recibos persistem em `%LOCALAPPDATA%\dndtools-backups\news` no laboratório e em `/var/lib/dndtools/news-ops` no VPS, fora da mídia pública e do Git.
+O wrapper transmite cópias temporárias do JSON e da imagem; os originais não são alterados. No modo local, a preparação ocorre dentro de um container temporário, com o usuário normal do aplicativo, sem montar diretórios privados do operador. Backups e recibos são copiados com `docker cp` para o operador antes de remover esse container. Se a cópia falhar, o container é preservado para recuperação e o wrapper informa seu nome.
+
+Backups e recibos persistem em `%LOCALAPPDATA%\dndtools-backups\news` no Windows ou `~/.local/share/dndtools-backups/news` no Linux, e em `/var/lib/dndtools/news-ops` no VPS, fora da mídia pública e do Git. O diretório local usa modo `0700`; o recibo local aponta para o backup recuperado no host. O operador não precisa ter o mesmo UID do usuário `10001` do aplicativo.
 
 O comando canônico também pode ser chamado diretamente dentro do container:
 

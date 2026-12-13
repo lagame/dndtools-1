@@ -12,8 +12,9 @@ from pathlib import Path
 import re
 import shlex
 import subprocess
+import sys
 import tarfile
-from tempfile import TemporaryDirectory
+from uuid import uuid4
 
 
 def staged_files(path):
@@ -36,6 +37,55 @@ def staged_files(path):
     return files
 
 
+def publish_local(files, command, backup):
+    """Stage as the app user; copy private recovery files back as the operator."""
+    backup.mkdir(mode=0o700, parents=True, exist_ok=True)
+    backup.chmod(0o700)
+    container = 'dndtools-news-' + uuid4().hex
+    bootstrap = '''import base64,json,subprocess,sys
+from pathlib import Path
+data=json.load(sys.stdin)
+root=Path('/tmp/dnd-news')
+root.mkdir(mode=0o700)
+recovery=root/'backups'
+recovery.mkdir(mode=0o700)
+for name,content in data['files'].items():
+    path=root/name
+    path.write_bytes(base64.b64decode(content))
+    path.chmod(0o600)
+command=data['command']
+command[command.index('--file')+1]=str(root/'post.json')
+if '--backup-dir' in command:
+    command[command.index('--backup-dir')+1]=str(recovery)
+sys.exit(subprocess.call(command))
+'''
+    payload = json.dumps({'files': {name: base64.b64encode(value).decode() for name, value in files.items()},
+                          'command': command}).encode('utf-8')
+    result = subprocess.run(['docker', 'compose', 'run', '--name', container, '--no-deps', '-T',
+                             'app', 'python', '-c', bootstrap],
+                            cwd=Path(__file__).resolve().parents[1], input=payload, stdout=subprocess.PIPE)
+    if '--apply' in command:
+        # docker cp (without --archive) gives the host copies to the operator.
+        # Keep the stopped container if recovery copying fails after a database write.
+        copied = subprocess.run(['docker', 'cp', container + ':/tmp/dnd-news/backups/.', str(backup)],
+                                stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        if copied.returncode:
+            raise RuntimeError('Could not retrieve news backups. Container ' + container +
+                               ' was retained; copy /tmp/dnd-news/backups before removing it.')
+        if result.returncode == 0:
+            published = json.loads(result.stdout)
+            if published.get('backup'):
+                name = Path(published['backup']).name
+                published['backup'] = str(backup / name)
+                receipt = backup / (name.removesuffix('.before.json') + '.receipt.json')
+                receipt.write_text(json.dumps(published, ensure_ascii=False), encoding='utf-8')
+                receipt.chmod(0o600)
+                result.stdout = json.dumps(published, ensure_ascii=False).encode('utf-8') + b'\n'
+    subprocess.run(['docker', 'rm', container], check=True, stdout=subprocess.PIPE)
+    result.check_returncode()
+    return result.stdout
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--file', type=Path, required=True)
@@ -55,14 +105,7 @@ def main():
         command += ['--apply', '--expected-sha256', args.expected_sha256, '--backup-dir', '/news-backups']
     if args.target == 'local':
         backup = Path(os.environ.get('LOCALAPPDATA', str(Path.home() / '.local/share'))) / 'dndtools-backups/news'
-        backup.mkdir(mode=0o700, parents=True, exist_ok=True)
-        with TemporaryDirectory(prefix='dnd-news-') as directory:
-            folder = Path(directory)
-            for name, content in files.items():
-                (folder / name).write_bytes(content)
-            subprocess.run(['docker', 'compose', 'run', '--rm', '--no-deps', '-T',
-                            '-v', str(folder) + ':/news-input:ro', '-v', str(backup) + ':/news-backups',
-                            'app', *command], cwd=Path(__file__).resolve().parents[1], check=True)
+        sys.stdout.buffer.write(publish_local(files, command, backup))
     else:
         archive = BytesIO()
         with tarfile.open(fileobj=archive, mode='w:gz') as bundle:
