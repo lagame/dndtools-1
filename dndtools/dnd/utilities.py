@@ -31,7 +31,7 @@ def create_links(s):
     Labels can include apostrophes already escaped by Django or a typographic apostrophe.
     Relative and absolute destinations may include a single #fragment for deep links.
     """
-    label = r'&quot;((?:[-\w ():/’]|&#39;|&#x27;)+)&quot;:'
+    label = r'&quot;((?:[-\w ():/’.,+!?\[\]–—]|&#39;|&#x27;|&amp;)+)&quot;:'
     fragment = r'(?:#[-a-z0-9]+)?'
     s = re.sub(
         label + r"/?(?![-a-z0-9/]+://)([-a-z0-9/]+" + fragment + r")",

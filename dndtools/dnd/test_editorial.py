@@ -61,8 +61,9 @@ class EditorialFlowTests(TestCase):
             'maneuvers': {'detail_discipline': 'Desert Wind', 'detail_maneuver_level': 1,
                           'detail_maneuver_type': 'strike'},
             'monstrous-traits': {'detail_ability_type': 'Ex', 'detail_role': 'attack'},
+            'special-abilities': {'detail_ability_type': 'Ex', 'detail_role': 'quality'},
         }[kind]
-        if kind == 'monstrous-traits':
+        if kind in ('monstrous-traits', 'special-abilities'):
             monster = Monster.objects.filter(name='Typed Test Monster').first()
             if monster is None:
                 monster_type = MonsterType.objects.create(name='Test type', slug='test-type')
@@ -242,6 +243,7 @@ class EditorialFlowTests(TestCase):
                     'auras': ('character_class', self.test_class.pk),
                     'maneuvers': ('maneuver_type', 'strike'),
                     'monstrous-traits': ('ability_type', 'Ex'),
+                    'special-abilities': ('ability_type', 'Ex'),
                 }[kind]
                 self.assertContains(self.client.get(reverse('supplemental_index', args=(kind,)),
                                                     {facet[0]: facet[1]}), entry.name)
@@ -287,7 +289,8 @@ class EditorialFlowTests(TestCase):
         monster.save()
         common = {'rulebook': self.book.pk, 'name': 'Invalid source', 'mechanics': 'Effect'}
         for kind, linked in (('auras', {'detail_monster': monster.pk}),
-                             ('monstrous-traits', {'detail_monsters': [monster.pk]})):
+                             ('monstrous-traits', {'detail_monsters': [monster.pk]}),
+                             ('special-abilities', {'detail_monsters': [monster.pk]})):
             with self.subTest(kind=kind):
                 data = common | {'kind': kind} | self._typed_data(kind) | linked
                 form = typed_form(kind)(data)
@@ -929,6 +932,10 @@ class EditorialFlowTests(TestCase):
         search = self.client.get('/pt-br/search/?q=dom+da+sombra')
         self.assertContains(search, 'Dom da Sombra')
         self.assertContains(search, 'Shadow Gift')
+        # Portuguese names must also match on the English UI.
+        english_ui = self.client.get('/search/?q=dom+da+sombra')
+        self.assertContains(english_ui, 'Shadow Gift')
+        self.assertContains(english_ui, entry.get_absolute_url())
 
         entry.mechanics = 'New original effect'
         entry.save()

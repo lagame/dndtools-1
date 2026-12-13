@@ -2,6 +2,7 @@
 {% load i18n %}
 {% load catalog_i18n %}
 {% load catalog_html %}
+{% load deity_links %}
 
 {% block extra_link %}
   {{ block.super }}
@@ -16,6 +17,7 @@
     &raquo; <a href="{% url 'spell_index' %}">{% translate 'Spells' %}</a>
     &raquo; <a href="{% url 'spell_domain_list'  %}">{% translate 'Spell Domains' %}</a>
     &raquo; <a href="{{ spell_domain.get_absolute_url }}">{% localized spell_domain 'name' %}</a>
+    {% if selected_variant %}&raquo; <a href="{{ selected_variant.get_absolute_url }}">{% localized selected_variant.rulebook 'name' %}</a>{% endif %}
 {% endblock %}
 
 {% block admin_edit %}
@@ -29,7 +31,7 @@
 
 <h2>{% localized spell_domain 'name' %}</h2>
 {% if selected_variant %}
-    <p>(<a href="{{ selected_variant.rulebook.get_absolute_url }}">{% localized selected_variant.rulebook 'name' %}</a> variant{% if selected_variant.page %}, p. {{ selected_variant.page }}{% endif %})</p>
+    <p>(<a href="{{ selected_variant.rulebook.get_absolute_url }}">{% localized selected_variant.rulebook 'name' %}</a> · {{ selected_variant.rulebook.dnd_edition.system }}{% if selected_variant.page %}, p. {{ selected_variant.page }}{% endif %})</p>
 
     {% if selected_variant.deities %}
 
@@ -77,6 +79,11 @@
 
 <h2>{% translate 'Spells in' %} {% localized spell_domain 'name' %} {% translate 'domain' %}</h2>
 
-{% include "dnd/spells/spell_table.html" %}
+{% if selected_variant.spell_references %}
+<table class="common"><thead><tr><th>{% translate 'Level' %}</th><th>{% translate 'Spell' %}</th><th>{% translate 'Rulebook' %}</th></tr></thead>
+<tbody>{% get_current_language as language %}{% for spell in selected_variant.spell_references %}<tr>
+<td>{{ spell.level }}</td><td>{% if spell.quest_url %}<a href="{{ spell.quest_url|catalog_locale_url }}">{% endif %}{% if language == 'pt-br' %}{{ spell.name_pt }}{% else %}{{ spell.name }}{% endif %}{% if spell.quest_url %}</a>{% endif %}</td>
+<td>{{ spell.book_name }}</td></tr>{% endfor %}</tbody></table>
+{% else %}{% include "dnd/spells/spell_table.html" %}{% endif %}
 
 {% endblock %}

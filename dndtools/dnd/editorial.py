@@ -27,7 +27,7 @@ RESOURCE_GROUPS = {
                           'CharacterClassVariantRequiresSkill', 'FeatCategory', 'Feat',
                           'SpecialFeatPrerequisite', 'TextFeatPrerequisite',
                           'FeatSpecialFeatPrerequisite', 'FeatRequiresFeat', 'FeatRequiresSkill',
-                          'Skill', 'SkillVariant', 'Deity', 'Language'),
+                          'Skill', 'SkillVariant', 'Deity', 'Pantheon', 'DeityPortfolio', 'Language'),
     _('Magic'): ('Spell', 'SpellClassLevel', 'SpellDomainLevel', 'SpellSchool',
               'SpellSubSchool', 'SpellDescriptor', 'Domain', 'DomainVariant'),
     _('Bestiary'): ('Race', 'RaceSize', 'RaceSpeedType', 'RaceType', 'RaceSpeed',
@@ -52,7 +52,8 @@ RESOURCE_LABELS = {
     'FeatRequiresFeat': _('Feat requirements'),
     'FeatRequiresSkill': _('Feat skill requirements'),
     'Skill': _('Skills'), 'SkillVariant': _('Skill variants'),
-    'Deity': _('Deities'), 'Language': _('Languages'),
+    'Deity': _('Deities'), 'Pantheon': _('Pantheons'), 'Language': _('Languages'),
+    'DeityPortfolio': _('Portfolios'),
     'Spell': _('Spells'), 'SpellClassLevel': _('Spell class levels'),
     'SpellDomainLevel': _('Spell domain levels'),
     'SpellSchool': _('Spell schools'), 'SpellSubSchool': _('Spell subschools'),
@@ -73,6 +74,7 @@ KIND_LABELS = dict(SupplementalEntry.KINDS)
 FIELD_LABELS = {
     'name': _('Name'), 'rulebook': _('Rulebook'), 'dnd_edition': _('Edition'),
     'page': _('Page'), 'page_from': _('First page'), 'page_to': _('Last page'),
+    'section': _('Section'), 'subsection': _('Subsection'),
     'description': _('Description'), 'short_description': _('Short description'),
     'body': _('Rule text'), 'text': _('Text'), 'extra': _('Additional details'),
     'kind': _('Type'), 'type': _('Type'), 'category': _('Category'),
@@ -80,6 +82,10 @@ FIELD_LABELS = {
     'character_class': _('Class'), 'character_class_variant': _('Class variant'),
     'race': _('Race'), 'feat': _('Feat'), 'spell': _('Spell'), 'skill': _('Skill'),
     'monster': _('Monster'), 'domain': _('Domain'), 'school': _('School'),
+    'pantheons': _('Pantheons'), 'portfolios': _('Portfolios'), 'portfolio': _('Portfolio'),
+    'alignments': _('Alignments'), 'favored_weapons': _('Favored weapons'),
+    'source_url': _('Source URL'), 'source_references': _('Source references'),
+    'domain_references': _('Domain references'), 'spell_references': _('Spell references'),
     'sub_school': _('Subschool'), 'size': _('Size'), 'system': _('System'),
     'core': _('Core book'), 'prestige': _('Prestige class'),
     'skill_points': _('Skill points'), 'requirements': _('Requirements'),
@@ -98,6 +104,9 @@ FIELD_LABELS = {
     'armor_check_penalty': _('Armor check penalty'),
     'check_text': _('Check'), 'action': _('Action'),
     'try_again': _('Try again'), 'synergy': _('Synergy'),
+    'retry_status': _('Retry'), 'take_10_status': _('Take 10'), 'take_20_status': _('Take 20'),
+    'check_options_notes': _('Check conditions'), 'check_options_notes_pt_br': _('Check conditions (PT-BR)'),
+    'check_options_source': _('Check rules source'),
     'restriction': _('Restriction'), 'untrained': _('Untrained'),
     'deities_text': _('Deities'), 'requirement': _('Requirement'),
     'granted_power': _('Granted power'), 'granted_power_type': _('Granted power type'),
@@ -168,7 +177,9 @@ UNTRANSLATED_FIELDS = {'slug', 'abbr', 'system', 'kind', 'type', 'year',
                        'url', 'official_url', 'website', 'email', 'code',
                        'icon', 'print_format', 'publication_type', 'isbn',
                        'authors', 'cover_artist', 'publisher', 'format',
-                       'bibliography_url'}
+                       'bibliography_url', 'check_options_source',
+                       'retry_status', 'take_10_status', 'take_20_status'}
+UNTRANSLATED_FIELDS.update({'check_options_notes', 'check_options_notes_pt_br', 'publication_key'})
 
 
 def model_for(resource):
@@ -256,6 +267,9 @@ def translatable_fields(obj):
 def source_digest(obj, *, translation=False):
     if translation:
         values = translatable_fields(obj)
+        if obj._meta.object_name == 'NewsEntry':
+            # Changing a thumbnail description must not invalidate the translated post.
+            values.pop('featured_image_alt', None)
     else:
         fields = editable_form(obj._meta.object_name)().fields
         values = {}
@@ -274,7 +288,7 @@ def source_digest(obj, *, translation=False):
                 if field.name in ('id', 'entry'):
                     continue
                 values['detail_' + field.name] = getattr(detail, field.attname)
-            if obj.kind == 'monstrous-traits':
+            if obj.kind in ('monstrous-traits', 'special-abilities'):
                 values['detail_monsters'] = sorted(detail.monsters.values_list('pk', flat=True))
             if obj.kind == 'psionics':
                 class_levels = list(detail.class_levels.values_list(
@@ -412,6 +426,11 @@ def save_catalog_entry(resource, form, reviewer, *, creating):
         validate_new_edition(resource, form)
         detect_duplicate(resource, form)
     entry = form.save(commit=False)
+    # Optional JSON list fields must retain their non-null model defaults.
+    for field in entry._meta.concrete_fields:
+        if (isinstance(field, models.JSONField) and not field.null and field.has_default()
+                and getattr(entry, field.name) is None):
+            setattr(entry, field.name, field.get_default())
     if creating and hasattr(entry, 'slug') and not entry.slug:
         from django.utils.text import slugify
         model = model_for(resource)

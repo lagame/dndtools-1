@@ -1,3 +1,11 @@
+dndtools_news_social:
+    path: /news/{id}
+    defaults:
+        _controller: dndtools.discussions.news:display
+    requirements:
+        id: \d+
+    methods: [GET, POST]
+
 dndtools_discussions_record:
     path: /record/{kind}/{id}
     defaults:

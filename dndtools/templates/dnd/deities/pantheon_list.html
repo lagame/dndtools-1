@@ -1,0 +1,20 @@
+{% extends "dnd/deities/deity_layout.html" %}
+{% load i18n catalog_i18n catalog_sort %}
+{% block title %}{% if is_portfolio %}{% translate 'Portfolios' %}{% else %}{% translate 'Pantheons' %}{% endif %}{% endblock %}
+{% block breadcrumbs %}
+ &raquo; <a href="{% url 'deity_list' %}">{% translate 'Deities' %}</a>
+ {% if is_portfolio %}&raquo; <a href="{% url 'deity_portfolio_list' %}">{% translate 'Portfolios' %}</a>{% else %}&raquo; <a href="{% url 'pantheon_list' %}">{% translate 'Pantheons' %}</a>{% endif %}
+{% endblock %}
+{% block content %}
+<h2>{% if is_portfolio %}{% translate 'Portfolios' %}{% else %}{% translate 'Pantheons' %}{% endif %}</h2>
+{% include 'dnd/filter_form.html' %}
+{{ paginator.print_navigation }}
+<table class="common catalog-sortable" tabindex="0">
+ <thead><tr>{% if is_portfolio %}{% sortable_header paginator 'name' 'Portfolio' %}{% else %}{% sortable_header paginator 'name' 'Pantheon' %}{% endif %}{% sortable_header paginator 'deities' 'Deities' %}</tr></thead>
+ <tbody>{% for pantheon in pantheon_list %}<tr>
+  <td><a href="{{ pantheon.get_absolute_url }}" title="{{ pantheon.name }}">{% localized_value pantheon 'name' %}</a></td>
+  <td>{{ pantheon.deity_count }}</td>
+ </tr>{% empty %}<tr><td colspan="2">{% translate 'No results found.' %}</td></tr>{% endfor %}</tbody>
+</table>
+{{ paginator.print_navigation }}
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "dnd/rules/rule_layout.html" %}
+{% load i18n %}
+{% load catalog_i18n %}
+
+{% block title %}{% translate 'Special Attacks' %} &ndash; {% translate 'Combat' %}{% endblock %}
+
+{% block breadcrumbs %}
+    &raquo; <a href="{% url 'rule_list' %}">{% translate 'Rules' %}</a>
+    &raquo; <a href="{% url 'combat_index' %}">{% translate 'Combat' %}</a>
+    &raquo; <a href="{% url 'combat_special_attack_list' %}">{% translate 'Special Attacks' %}</a>
+{% endblock %}
+
+{% block content %}
+<h2>{% translate 'Special Attacks' %}</h2>
+<p>{% translate 'Special attack options used in combat, such as sunder, trip, and disarm.' %}</p>
+<table class="catalog-sortable">
+  <thead>
+    <tr>
+      <th scope="col">{% translate 'Name' %}</th>
+      <th scope="col">{% translate 'Rulebook' %}</th>
+      <th scope="col">{% translate 'Page' %}</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for rule in rule_list %}
+    <tr>
+      <td><a href="{{ rule.get_absolute_url }}">{% localized rule 'name' %}</a></td>
+      <td><a href="{{ rule.rulebook.get_absolute_url }}">{% localized rule.rulebook 'name' %}</a></td>
+      <td>{% if rule.page_from %}{{ rule.page_from }}{% if rule.page_to %}&ndash;{{ rule.page_to }}{% endif %}{% else %}—{% endif %}</td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="3">{% translate 'No special attacks published yet.' %}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

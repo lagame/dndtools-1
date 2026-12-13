@@ -90,15 +90,64 @@ def rule_list(request):
                               }, context_instance=RequestContext(request), )
 
 
+@menu_item(MenuItem.HOW_TO_PLAY)
+@submenu_item(MenuItem.HowToPlay.COMBAT)
+def combat_index(request):
+    return render(request, 'dnd/rules/combat_index.html', {
+        'special_attack_count': Rule.objects.filter(
+            section=Rule.SECTION_COMBAT,
+            subsection=Rule.SUBSECTION_SPECIAL_ATTACKS,
+        ).count(),
+    })
+
+
+@menu_item(MenuItem.HOW_TO_PLAY)
+@submenu_item(MenuItem.HowToPlay.COMBAT)
+def combat_special_attack_list(request):
+    attacks = Rule.objects.filter(
+        section=Rule.SECTION_COMBAT,
+        subsection=Rule.SUBSECTION_SPECIAL_ATTACKS,
+    ).select_related('rulebook').order_by('name')
+    return render(request, 'dnd/rules/combat_special_attack_list.html', {
+        'rule_list': attacks,
+    })
+
+
+@menu_item(MenuItem.HOW_TO_PLAY)
+@submenu_item(MenuItem.HowToPlay.COMBAT)
+def combat_special_attack_detail(request, rule_slug, rule_id):
+    rule = get_object_or_404(
+        Rule.objects.select_related('rulebook', 'rulebook__dnd_edition'),
+        pk=rule_id,
+        section=Rule.SECTION_COMBAT,
+        subsection=Rule.SUBSECTION_SPECIAL_ATTACKS,
+    )
+    if rule.slug != rule_slug:
+        return permanent_redirect_object(request, rule)
+    # Use render_to_response so localize_record applies PT-BR body like rule_detail.
+    return render_to_response('dnd/rules/combat_special_attack_detail.html',
+                              {
+                                  'rule': rule,
+                                  'rulebook': rule.rulebook,
+                                  'mantle_powers_url': powers_of_mantle_rule(rule),
+                                  'request': request,
+                                  'i_like_it_url': request.build_absolute_uri(),
+                                  'inaccurate_url': request.build_absolute_uri(),
+                                  'display_3e_warning': is_3e_edition(rule.rulebook.dnd_edition),
+                              }, context_instance=RequestContext(request), )
+
+
 @menu_item(MenuItem.RULEBOOKS)
 @submenu_item(MenuItem.Rulebooks.RULES)
 def rule_detail(request, rulebook_slug, rulebook_id, rule_slug, rule_id):
     rule = get_object_or_404(
         Rule.objects.select_related('rulebook', 'rulebook__dnd_edition'),
         pk=rule_id)
-    if (rule.slug != rule_slug or
-                unicode(rule.rulebook.id) != rulebook_id or
-                rule.rulebook.slug != rulebook_slug):
+    # Hierarchical rules (e.g. combat special attacks) live under /rules/combat/…
+    if rule.is_combat_special_attack or (
+            rule.slug != rule_slug or
+            str(rule.rulebook.id) != str(rulebook_id) or
+            rule.rulebook.slug != rulebook_slug):
         return permanent_redirect_object(request, rule)
 
     return render_to_response('dnd/rules/rule_detail.html',

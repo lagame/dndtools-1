@@ -37,6 +37,10 @@ For code, interface, tests and documentation, use a GitHub pull request. You do 
 
 Never include `.env`, passwords, tokens, database files, backups, uploaded images, or private user data in a commit, PR or Issue. If a task needs the private catalog, arrange access with the maintainer through an [Issue](https://github.com/lagame/dndtools-1/issues), without attaching the data there.
 
+### News posts, reactions and featured thumbnails
+
+For owner-only news publishing, use the structured JSON workflow in [Publishing news](docs/news-publishing.md). It provides an exact EN/PT-BR preview, explicit links, a bounded WebP thumbnail, duplicate protection, private backups and a publication receipt. Readers use their existing forum account for seven reactions and moderated comments; they cannot create news posts. Public RSS and Atom feeds follow the same news records, with separate English and Portuguese URLs and automatic discovery.
+
 ### Direct catalog import for the owner
 
 Only Ronassic, as the owner, can publish a validated file directly. Collaborators with **Add records** permission submit individual proposals for Ronassic's review. Existing direct-import grant values are ignored; they do not authorize publication.

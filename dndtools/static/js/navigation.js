@@ -44,14 +44,28 @@
     body.classList.remove('nav-open');
     sync();
   });
-  sidebar.addEventListener('click', event => {
-    const button = event.target.closest('.navigation-expand');
-    if (!button) return;
+  function toggleExpand(button) {
     const panel = document.getElementById(button.getAttribute('aria-controls'));
+    if (!panel) return;
     const expanded = button.getAttribute('aria-expanded') === 'true';
     button.setAttribute('aria-expanded', String(!expanded));
     panel.hidden = expanded;
     if (expanded && panel.contains(document.activeElement)) button.focus();
+  }
+
+  // Folder-only labels (no href) expand on click. Links with a submenu keep
+  // navigation on the text — only the chevron toggles children.
+  sidebar.addEventListener('click', event => {
+    const button = event.target.closest('.navigation-expand');
+    if (button) {
+      toggleExpand(button);
+      return;
+    }
+    const label = event.target.closest('.navigation-row > .navigation-label');
+    if (!label) return;
+    const expand = label.parentElement.querySelector('.navigation-expand');
+    if (!expand) return;
+    toggleExpand(expand);
   });
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && compact.matches && isOpen()) {

@@ -19,6 +19,23 @@ def _safe_level_adjustment(value, max_abs=20):
     return parsed if abs(parsed) <= max_abs else None
 
 
+# SRD 3.5: Vermin/Ooze are Mindless (Int —). Most Constructs are too.
+# Quest stores Int — as 0 because Monster.int is non-nullable.
+_MINDLESS_TYPES_FOR_INT_DASH = frozenset({'Vermin', 'Ooze', 'Construct'})
+
+
+def _display_monster_intelligence(monster):
+    """Return Int score, or None to render as — for mindless types stored as 0."""
+    try:
+        value = int(monster.int)
+    except (TypeError, ValueError):
+        return None
+    type_name = getattr(getattr(monster, 'type', None), 'name', None)
+    if value == 0 and type_name in _MINDLESS_TYPES_FOR_INT_DASH:
+        return None
+    return value
+
+
 def _localized_monster_abbreviations(language_code):
     if language_code == 'pt-br':
         return {
@@ -160,6 +177,7 @@ def monster_detail(request, rulebook_slug, rulebook_id, monster_slug, monster_id
     monster_skills = monster.skills.select_related('skill').all()
     monster_feats = monster.feats.select_related('feat', 'feat__rulebook').all()
     level_adjustment = _safe_level_adjustment(monster.level_adjustment)
+    monster_int = _display_monster_intelligence(monster)
     stat_abbr = _localized_monster_abbreviations(getattr(request, 'LANGUAGE_CODE', 'en-us'))
 
 
@@ -173,6 +191,7 @@ def monster_detail(request, rulebook_slug, rulebook_id, monster_slug, monster_id
                                   'monster_skills': monster_skills,
                                   'monster_feats': monster_feats,
                                   'level_adjustment': level_adjustment,
+                                  'monster_int': monster_int,
                                   'stat_abbr': stat_abbr,
                                   'i_like_it_url': request.build_absolute_uri(),
                                   'inaccurate_url': request.build_absolute_uri(),

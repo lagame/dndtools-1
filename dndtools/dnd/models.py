@@ -412,6 +412,38 @@ class CharacterClassVariantRequiresSkill(models.Model):
         return '%s → %s (%s ranks)' % (self.character_class_variant, self.skill, self.ranks)
 
 
+class Pantheon(models.Model):
+    name = models.CharField(max_length=64, unique=True)
+    slug = models.SlugField(max_length=64, unique=True)
+    source_url = models.URLField(blank=True)
+
+    class Meta:
+        ordering = ['name']
+
+    def __str__(self):
+        return self.name
+
+    @models.permalink
+    def get_absolute_url(self):
+        return ('pantheon_detail', (), {'pantheon_slug': self.slug})
+
+
+class DeityPortfolio(models.Model):
+    name = models.CharField(max_length=255, unique=True)
+    slug = models.SlugField(max_length=200, unique=True)
+    source_url = models.URLField(blank=True)
+
+    class Meta:
+        ordering = ['name']
+
+    def __str__(self):
+        return self.name
+
+    @models.permalink
+    def get_absolute_url(self):
+        return ('deity_portfolio_detail', (), {'portfolio_slug': self.slug})
+
+
 class Deity(models.Model):
     name = models.CharField(
         max_length=64,
@@ -443,6 +475,17 @@ class Deity(models.Model):
         null=True,
     )
 
+    pantheons = models.ManyToManyField(Pantheon, blank=True, related_name='deities')
+    portfolios = models.ManyToManyField(DeityPortfolio, blank=True, related_name='deities')
+    alignments = models.CharField(max_length=128, blank=True)
+    portfolio = models.TextField(blank=True)
+    portfolio_html = models.TextField(blank=True, editable=False)
+    favored_weapons = models.TextField(blank=True)
+    favored_weapons_html = models.TextField(blank=True, editable=False)
+    source_url = models.URLField(blank=True)
+    source_references = models.JSONField(default=list, blank=True)
+    domain_references = models.JSONField(default=list, blank=True)
+
     class Meta:
         ordering = ['name', ]
         verbose_name_plural = 'deities'
@@ -452,6 +495,7 @@ class Deity(models.Model):
 
     def save(self, *args, **kwargs):
         update_html_cache_attributes(self, 'description')
+        update_html_cache_attributes(self, 'portfolio', 'favored_weapons')
         super(Deity, self).save(*args, **kwargs)
 
     @models.permalink
@@ -509,6 +553,8 @@ class Domain(models.Model):
 
 
 class DomainVariant(models.Model):
+    spell_references = models.JSONField(default=list, blank=True)
+
     domain = models.ForeignKey(
         Domain,
     )
@@ -984,6 +1030,20 @@ class Skill(models.Model):
 
 
 class SkillVariant(models.Model):
+    CHECK_OPTIONS = (
+        ('unknown', _('Not reviewed')),
+        ('yes', _('Allowed')),
+        ('conditional', _('Conditional')),
+        ('no', _('Not allowed')),
+        ('na', _('Not applicable')),
+    )
+    retry_status = models.CharField(max_length=12, choices=CHECK_OPTIONS, default='unknown', verbose_name=_('Retry'))
+    take_10_status = models.CharField(max_length=12, choices=CHECK_OPTIONS, default='unknown', verbose_name=_('Take 10'))
+    take_20_status = models.CharField(max_length=12, choices=CHECK_OPTIONS, default='unknown', verbose_name=_('Take 20'))
+    check_options_notes = models.TextField(blank=True, verbose_name=_('Check conditions'))
+    check_options_notes_pt_br = models.TextField(blank=True, verbose_name=_('Check conditions (PT-BR)'))
+    check_options_source = models.TextField(blank=True, verbose_name=_('Check rules source'))
+
     skill = models.ForeignKey(
         Skill,
     )
@@ -2296,6 +2356,11 @@ class Item(models.Model):
 
 
 class NewsEntry(models.Model):
+    updated_at = models.DateTimeField(auto_now=True, null=True, editable=False)
+    publication_key = models.SlugField(max_length=96, unique=True, null=True, blank=True)
+    featured_image = models.ImageField(upload_to='news/%Y/%m', blank=True, verbose_name=_('Featured image'),
+        help_text=_('Static JPEG, PNG or WebP up to 8 MiB. Stored as a thumbnail of at most 960 × 640 pixels and 128 KiB; the original is not kept.'))
+    featured_image_alt = models.CharField(max_length=240, blank=True, verbose_name=_('Image description'))
     published = models.DateField(
         blank=False,
         null=False,
@@ -2330,7 +2395,19 @@ class NewsEntry(models.Model):
 
     def save(self, *args, **kwargs):
         update_html_cache_attributes(self, 'body')
+        previous = NewsEntry.objects.filter(pk=self.pk).values_list('featured_image', flat=True).first() if self.pk else ''
+        if self.featured_image and not self.featured_image._committed:
+            from dnd.news_images import prepare_news_image
+            if not getattr(self.featured_image.file, '_news_prepared', False):
+                self.featured_image = prepare_news_image(self.featured_image)
         super(NewsEntry, self).save(*args, **kwargs)
+        if previous and previous != self.featured_image.name:
+            from django.db import transaction
+            from dnd.news_images import delete_unused_news_image
+            transaction.on_commit(lambda: delete_unused_news_image(previous))
+
+    def get_absolute_url(self):
+        return reverse('news_detail', kwargs={'news_id': self.pk})
 
 
 class StaticPage(models.Model):
@@ -2358,6 +2435,10 @@ class StaticPage(models.Model):
 
 
 class Rule(models.Model):
+    # Hierarchical placement under /rules/… (empty = legacy book-scoped rule page).
+    SECTION_COMBAT = 'combat'
+    SUBSECTION_SPECIAL_ATTACKS = 'special-attacks'
+
     name = models.CharField(
         blank=False,
         max_length=64,
@@ -2387,6 +2468,18 @@ class Rule(models.Model):
         blank=True,
         null=True,
     )
+    section = models.CharField(
+        max_length=32,
+        blank=True,
+        db_index=True,
+        help_text='Optional rules section path segment, e.g. "combat".',
+    )
+    subsection = models.CharField(
+        max_length=32,
+        blank=True,
+        db_index=True,
+        help_text='Optional rules subsection path segment, e.g. "special-attacks".',
+    )
 
     def __str__(self):
         return "%s (%s)" % (self.name, self.rulebook.name)
@@ -2395,28 +2488,43 @@ class Rule(models.Model):
         update_html_cache_attributes(self, 'body')
         super(Rule, self).save(*args, **kwargs)
 
-    @models.permalink
-    def get_absolute_url(self):
+    @property
+    def is_combat_special_attack(self):
         return (
-            'rule_detail', (),
-            {
-                'rule_slug': self.slug,
-                'rule_id': self.id,
-                'rulebook_slug': self.rulebook.slug,
-                'rulebook_id': self.rulebook.id,
-            }
+            self.section == self.SECTION_COMBAT
+            and self.subsection == self.SUBSECTION_SPECIAL_ATTACKS
         )
 
-    @models.permalink
-    def get_absolute_url_mobile(self):
-        return (
-            'rule_detail_mobile', (),
-            {
+    def get_absolute_url(self):
+        if self.is_combat_special_attack:
+            return reverse(
+                'combat_special_attack_detail',
+                kwargs={'rule_slug': self.slug, 'rule_id': self.id},
+            )
+        return reverse(
+            'rule_detail',
+            kwargs={
                 'rule_slug': self.slug,
                 'rule_id': self.id,
                 'rulebook_slug': self.rulebook.slug,
                 'rulebook_id': self.rulebook.id,
-            }
+            },
+        )
+
+    def get_absolute_url_mobile(self):
+        if self.is_combat_special_attack:
+            return reverse(
+                'combat_special_attack_detail_mobile',
+                kwargs={'rule_slug': self.slug, 'rule_id': self.id},
+            )
+        return reverse(
+            'rule_detail_mobile',
+            kwargs={
+                'rule_slug': self.slug,
+                'rule_id': self.id,
+                'rulebook_slug': self.rulebook.slug,
+                'rulebook_id': self.rulebook.id,
+            },
         )
 
 
@@ -2478,6 +2586,7 @@ class SupplementalEntry(models.Model):
         ('auras', _('Auras')),
         ('maneuvers', _('Martial maneuvers')),
         ('monstrous-traits', _('Monstrous traits')),
+        ('special-abilities', _('Habilidades especiais')),
     )
     kind = models.CharField(max_length=24, choices=KINDS)
     rulebook = models.ForeignKey(Rulebook, on_delete=models.PROTECT)
@@ -2654,6 +2763,20 @@ class MonstrousTraitDetail(models.Model):
     ability_type = models.CharField(max_length=2, choices=TYPES, blank=True)
     role = models.CharField(max_length=8, choices=ROLES, blank=True)
     monsters = models.ManyToManyField(Monster, blank=True, related_name='supplemental_traits')
+    activation = models.CharField(max_length=100, blank=True)
+    uses = models.CharField(max_length=100, blank=True)
+    save_dc = models.CharField(max_length=100, blank=True)
+
+
+class SpecialAbilityDetail(models.Model):
+    """DMG-style special ability (Ex/Su/Sp) with optional creature index, like dndtools.one."""
+
+    entry = models.OneToOneField(SupplementalEntry, on_delete=models.CASCADE, related_name='ability_detail')
+    TYPES = (('Ex', _('Extraordinary')), ('Su', _('Supernatural')), ('Sp', _('Spell-like')))
+    ROLES = (('attack', _('Special attack')), ('quality', _('Special quality')))
+    ability_type = models.CharField(max_length=2, choices=TYPES, blank=True)
+    role = models.CharField(max_length=8, choices=ROLES, blank=True)
+    monsters = models.ManyToManyField(Monster, blank=True, related_name='supplemental_abilities')
     activation = models.CharField(max_length=100, blank=True)
     uses = models.CharField(max_length=100, blank=True)
     save_dc = models.CharField(max_length=100, blank=True)

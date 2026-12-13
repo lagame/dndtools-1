@@ -24,7 +24,7 @@ def public_seo(request):
     origin = 'https://' + settings.PUBLIC_HOST
     route = getattr(request.resolver_match, 'url_name', None)
     bilingual_routes = {
-        'index', 'rulebook_list', 'spell_index', 'feat_index',
+        'index', 'news_detail', 'rulebook_list', 'spell_index', 'feat_index',
         'character_class_list', 'skill_list', 'race_index', 'monster_index',
         'item_index', 'rule_list', 'privacy', 'help',
     }
@@ -56,6 +56,7 @@ def is_admin(request):
 def menu_constants(request):
     return {
         'MenuItem': MenuItem,
+        'news_author': settings.ADMINS[0][0],
         'catalog_navigation': catalog_navigation(request),
         'forum_enabled': settings.FORUM_ENABLED,
     }

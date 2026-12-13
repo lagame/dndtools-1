@@ -17,8 +17,12 @@
       active = -1;
     }
 
-    function showStatus(message) {
-      status.textContent = message;
+    function message(key, fallback) {
+      return form.dataset[key] || fallback;
+    }
+
+    function showStatus(text) {
+      status.textContent = text;
       status.hidden = false;
     }
 
@@ -38,7 +42,7 @@
       const query = input.value.trim();
       hide();
       if (query.length < 2) return;
-      showStatus('Searching…');
+      showStatus(message('msgSearching', 'Searching…'));
       timer = setTimeout(async () => {
         controller = new AbortController();
         try {
@@ -62,12 +66,14 @@
           }
           list.hidden = !data.results.length;
           status.hidden = true;
-          if (!data.results.length) showStatus('No suggestions. Press Enter to search all content.');
+          if (!data.results.length) {
+            showStatus(message('msgEmpty', 'No suggestions. Press Enter to search all content.'));
+          }
           input.setAttribute('aria-expanded', String(data.results.length > 0));
         } catch (error) {
           if (error.name !== 'AbortError' && current === sequence) {
             hide();
-            showStatus('Suggestions unavailable. Press Enter to search the catalog.');
+            showStatus(message('msgError', 'Suggestions unavailable. Press Enter to search the catalog.'));
           }
         }
       }, 250);

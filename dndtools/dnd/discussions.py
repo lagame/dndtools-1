@@ -19,6 +19,14 @@ RECORD_MODELS = {
 
 @require_GET
 def record_metadata(request, kind, record_id):
+    if kind == 'news':
+        from dnd.news import news_today
+        from dnd.models import NewsEntry
+        record = get_object_or_404(NewsEntry, pk=record_id, enabled=True, published__lte=news_today())
+        response = JsonResponse({'name': record.title, 'path': record.get_absolute_url()})
+        # A disabled news item must immediately stop accepting interactions.
+        response['Cache-Control'] = 'no-store'
+        return response
     model_name = RECORD_MODELS.get(kind)
     if not model_name:
         return JsonResponse({'error': 'Unknown record type'}, status=404)

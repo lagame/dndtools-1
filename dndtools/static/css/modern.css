@@ -60,7 +60,26 @@ pre { max-width: 100%; overflow-x: auto; }
 .main-content > :first-child { margin-top: 0; }
 .main-content h2:first-child, .main-content h3:first-child { margin-top: 0; }
 .main-content hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; }
-.report-link { display: block; width: fit-content; margin-left: auto; margin-bottom: .7rem; font-size: .8rem; }
+/* Keep the report action in the top-right without opening a blank row above the title. */
+.report-link {
+  float: right;
+  clear: right;
+  width: fit-content;
+  max-width: min(100%, 16rem);
+  margin: .15rem 0 .35rem 1rem;
+  font-size: .8rem;
+  line-height: 1.25;
+  text-align: right;
+}
+.main-content > .report-link + h1,
+.main-content > .report-link + h2,
+.main-content > .report-link + h3,
+.main-content > .edit + h1,
+.main-content > .edit + h2,
+.main-content > .edit + h3 {
+  margin-top: 0;
+}
+.main-content > .report-link + .edit { clear: right; }
 .edit { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; padding: .6rem .8rem; margin-bottom: 1rem; background: #eef6f8; border-radius: 8px; font-size: .85rem; }
 .class-power-levels { display: flex; flex-wrap: wrap; gap: .45rem 1rem; margin: .5rem 0 1rem; padding: 0; list-style: none; }
 .inline-form { display: inline-flex; margin: 0; }
@@ -201,12 +220,116 @@ textarea { width: min(100%, 40rem); min-height: 8rem; }
 .search-row label { font-size: .85rem; }
 .search-row select { min-width: 150px; }
 .search-row button { border-radius: 6px; }
+.search-filter-panel { margin-top: 0; overflow: clip; }
+.search-catalog-form { margin: 1rem 0 0; min-width: 0; max-width: 100%; }
+.search-filter-grid {
+  display: grid;
+  /* Sidebar layout rarely has room for 4 columns without clipping. */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .9rem 1rem;
+  align-items: start;
+}
+.search-filter-query { grid-column: 1 / -1; }
+.search-catalog-form .filter-field {
+  min-width: 0;
+  max-width: 100%;
+}
+.search-catalog-form .filter-field > input,
+.search-catalog-form .filter-field > select {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.search-catalog-form .filter-field-label,
+.search-catalog-form .filter-field > label:not(.search-check-option) {
+  display: block;
+  margin-bottom: .35rem;
+  font-size: .82rem;
+  font-weight: 700;
+}
+.search-catalog-form .filter-field small {
+  display: block;
+  margin-top: .3rem;
+  color: var(--muted);
+  font-size: .78rem;
+  font-weight: 400;
+  line-height: 1.35;
+}
+.edition-checkboxes {
+  max-height: 9.5rem;
+  overflow: auto;
+  padding: .45rem .55rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  box-sizing: border-box;
+}
+.edition-checkboxes label {
+  display: flex;
+  align-items: flex-start;
+  gap: .45rem;
+  margin: 0;
+  padding: .22rem 0;
+  font-size: .84rem;
+  font-weight: 500;
+  line-height: 1.3;
+  cursor: pointer;
+}
+.edition-checkboxes input {
+  width: auto;
+  margin: .15rem 0 0;
+  flex: none;
+}
+.search-names-only .search-check-option {
+  display: flex;
+  align-items: flex-start;
+  gap: .55rem;
+  margin: 0;
+  padding: .65rem .75rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+  font-weight: 500;
+  box-sizing: border-box;
+  max-width: 100%;
+}
+.search-names-only .search-check-option input {
+  width: auto;
+  margin: .2rem 0 0;
+  flex: none;
+}
+.search-names-only .search-check-option span {
+  display: grid;
+  gap: .2rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.search-names-only .search-check-option strong {
+  font-size: .9rem;
+}
+.search-names-only .search-check-option small {
+  margin: 0;
+}
+.search-catalog-form .filter-actions {
+  margin-top: 1rem;
+  padding-top: .2rem;
+}
+@media (max-width: 700px) {
+  .search-filter-grid { grid-template-columns: minmax(0, 1fr); }
+  .search-filter-query { grid-column: auto; }
+}
+.result-section { margin: 1.4rem 0 1.8rem; }
 .section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; border-bottom: 1px solid var(--line); }
 .section-heading h2 { margin-bottom: .5rem; }
 .section-heading span { color: var(--muted); font-size: .85rem; }
 .result-list { list-style: none; padding: 0; }
-.result-list li { display: flex; justify-content: space-between; gap: 1rem; padding: .6rem 0; border-bottom: 1px solid #e7ecee; }
-.result-list small { color: var(--muted); }
+.result-list li { display: flex; justify-content: space-between; gap: 1rem; padding: .7rem 0; border-bottom: 1px solid #e7ecee; }
+.result-list small { display: block; margin-top: .15rem; color: var(--muted); }
+.result-main { min-width: 0; }
+.result-main > a { font-weight: 700; }
+.result-badge { display: inline-block; margin-left: .45rem; padding: .05rem .4rem; border-radius: 999px; background: #e8eef2; color: #4d6170; font-size: .72rem; font-weight: 700; vertical-align: middle; }
+.search-pagination { display: flex; align-items: center; gap: .8rem; margin-top: .8rem; color: var(--muted); font-size: .9rem; }
 .empty-state { padding: 2rem; border: 1px dashed #c2d0d9; border-radius: 8px; background: #f8faf9; color: var(--muted); }
 
 .home-hero { display: grid; grid-template-columns: 1.4fr .6fr; gap: 1.5rem; align-items: center; padding: 2.2rem; margin: -2.5rem -2.5rem 2rem; background: linear-gradient(125deg, #123149, #1d617c); color: white; border-radius: 12px 12px 0 0; }
@@ -266,6 +389,7 @@ textarea { width: min(100%, 40rem); min-height: 8rem; }
 .navigation-row { display: flex; align-items: stretch; min-height: 44px; border-radius: 6px; }
 .navigation-row:hover { background: #eff5f7; }
 .navigation-row > a, .navigation-label { flex: 1; min-width: 0; display: flex; align-items: center; gap: .4rem; padding: .5rem .6rem; font-size: .86rem; line-height: 1.25; text-decoration: none; color: var(--ink); }
+.navigation-row:has(.navigation-expand) > .navigation-label { cursor: pointer; }
 .navigation-label { color: var(--muted); }
 .navigation-label small { margin-left: auto; color: #7c8894; font-size: .65rem; }
 .navigation-item.is-active > .navigation-row > a { color: #0b5273; font-weight: 700; }

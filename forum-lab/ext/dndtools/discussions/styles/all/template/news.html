@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="{% if DND_PT %}pt-BR{% else %}en{% endif %}">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow"><title>{{ NEWS_NAME|e }}</title>
+  <link rel="stylesheet" href="/static/css/forum.css?v=2">
+  <link rel="stylesheet" href="/static/css/news.css?v=3">
+  <script defer src="/static/js/news-social.js?v=3"></script>
+</head>
+<body class="news-social-document">
+<section id="news-social" class="news-social{% if NEWS_COMPACT %} news-social-compact{% endif %}" aria-label="{{ lang('DND_NEWS_REACTIONS')|e }}"
+  data-news-id="{{ NEWS_ID }}" data-network-error="{{ lang('DND_NEWS_NETWORK')|e }}" data-loading="{{ lang('DND_NEWS_LOADING')|e }}" data-delete-confirm="{{ lang('DND_NEWS_DELETE_CONFIRM')|e }}">
+  <div class="news-social-status" role="status" aria-live="polite">{{ NEWS_NOTICE|e }}</div>
+  <div class="news-social-error" role="alert" {% if not NEWS_ERROR %}hidden{% endif %}><span class="news-error-message">{{ NEWS_ERROR|e }}</span> <button type="button" class="news-text-button" data-news-reload>{{ lang('DND_NEWS_RELOAD') }}</button> <a href="{{ NEWS_LOGIN }}" target="_top">{{ lang('DND_NEWS_LOGIN') }}</a></div>
+  {% if not NEWS_COMPACT %}<div class="news-social-summary" aria-label="{{ lang('DND_NEWS_REACTIONS')|e }}">
+    {% if NEWS_TOTAL %}
+      <span class="news-reaction-totals">
+      {% for reaction in reactions %}{% if reaction.COUNT %}<span title="{{ reaction.LABEL|e }}: {{ reaction.COUNT }}" aria-label="{{ reaction.LABEL|e }}: {{ reaction.COUNT }}"><span aria-hidden="true">{{ reaction.EMOJI }}</span> {{ reaction.COUNT }}</span>{% endif %}{% endfor %}
+      </span>
+      <span class="news-total">{{ NEWS_TOTAL_LABEL|e }}</span>
+    {% else %}<span class="news-empty-reactions">{{ lang('DND_NEWS_FIRST') }}</span>{% endif %}
+  </div>{% endif %}
+  <div class="news-social-actions">
+    <details class="news-reaction-picker">
+      <summary class="news-action {% if NEWS_CURRENT %}is-selected{% endif %}"><span aria-hidden="true">{{ NEWS_CURRENT_EMOJI }}</span> <span class="news-action-label">{{ NEWS_CURRENT_LABEL|e }}</span>{% if NEWS_COMPACT %}<span class="news-total" aria-label="{{ NEWS_TOTAL_LABEL|e }}">{{ NEWS_TOTAL }}</span>{% endif %}</summary>
+      <div class="news-reaction-options">
+      {% for reaction in reactions %}
+        {% if NEWS_LOGGED_IN %}
+        <form method="post" action="{{ NEWS_ACTION }}" data-news-form>
+          {{ S_FORM_TOKEN }}<input type="hidden" name="action" value="react"><input type="hidden" name="reaction" value="{% if not reaction.SELECTED %}{{ reaction.CODE }}{% endif %}">
+          <button class="news-reaction-choice {% if reaction.SELECTED %}is-selected{% endif %}" type="submit" aria-pressed="{% if reaction.SELECTED %}true{% else %}false{% endif %}" aria-label="{{ reaction.LABEL|e }}">
+            <span class="news-emoji" aria-hidden="true">{{ reaction.EMOJI }}</span><span>{{ reaction.LABEL|e }}</span>
+          </button>
+        </form>
+        {% else %}<a class="news-reaction-choice" href="{{ NEWS_LOGIN }}" target="_top"><span class="news-emoji" aria-hidden="true">{{ reaction.EMOJI }}</span><span>{{ reaction.LABEL|e }}</span></a>{% endif %}
+      {% endfor %}
+      </div>
+      <p class="news-help">{{ lang('DND_NEWS_CLEAR') }}</p>
+    </details>
+    {% if NEWS_COMPACT %}<a class="news-action" href="{{ NEWS_PATH }}?comments=1" target="_top"><span class="news-comment-symbol" aria-hidden="true">💬</span><span class="news-action-label">{{ lang('DND_NEWS_COMMENTS') }}</span> <span class="news-count">{{ NEWS_COMMENT_COUNT }}</span></a>{% else %}<button type="button" class="news-action news-comments-toggle" aria-expanded="{% if NEWS_OPEN %}true{% else %}false{% endif %}" aria-controls="news-comments">{{ lang('DND_NEWS_COMMENTS') }} <span class="news-count">{{ NEWS_COMMENT_COUNT }}</span></button>{% endif %}
+  </div>
+  {% if not NEWS_COMPACT %}
+  {% if NEWS_PENDING_COUNT %}<p class="news-pending-count">{{ NEWS_PENDING_COUNT }} {{ lang('DND_NEWS_REVIEW_NEEDED') }}</p>{% endif %}
+  <section id="news-comments" class="news-comments" {% if not NEWS_OPEN %}hidden{% endif %} aria-label="{{ lang('DND_NEWS_COMMENTS')|e }}">
+    {% if NEWS_LOGGED_IN %}
+      {% if NEWS_CAN_COMMENT %}
+      <form method="post" action="{{ NEWS_ACTION }}" class="news-comment-compose" data-news-form>
+        {{ S_FORM_TOKEN }}<input type="hidden" name="action" value="comment"><input type="hidden" name="submission_key" value="{{ NEWS_SUBMISSION_KEY }}">
+        <label for="news-comment-message">{{ lang('DND_NEWS_WRITE') }}</label>
+        <textarea id="news-comment-message" name="message" rows="3" maxlength="2000" required aria-describedby="news-comment-hint">{{ NEWS_DRAFT|e }}</textarea>
+        <div class="news-compose-footer"><small id="news-comment-hint">{{ lang('DND_NEWS_HINT') }}</small><button class="news-primary" type="submit">{{ lang('DND_NEWS_SEND') }}</button></div>
+        <small class="news-help">{{ lang('DND_NEWS_REVIEW') }}</small>
+      </form>
+      {% else %}<p class="news-help">{{ lang('DND_NEWS_BLOCKED') }}</p>{% endif %}
+    {% else %}
+      <div class="news-login-prompt"><p>{{ lang('DND_NEWS_SIGN_IN') }}</p><a class="news-primary" href="{{ NEWS_LOGIN }}" target="_top">{{ lang('DND_NEWS_LOGIN') }}</a> <a href="/forum/ucp.php?mode=register" target="_top">{{ lang('DND_NEWS_REGISTER') }}</a></div>
+    {% endif %}
+    <div class="news-comment-list">
+    {% for comment in comments %}
+      <article class="news-comment" id="comment-{{ comment.ID }}">
+        <span class="news-comment-avatar" aria-hidden="true">{% if comment.AVATAR %}<img src="{{ comment.AVATAR }}" alt="" width="32" height="32" loading="lazy">{% else %}{{ comment.INITIAL|e }}{% endif %}</span>
+        <div class="news-comment-main">
+          <header><a class="news-comment-author" href="{{ comment.PROFILE }}" target="_top">{{ comment.AUTHOR|e }}</a>{% if comment.OWNER %}<span class="news-author-badge">{{ lang('DND_NEWS_OWNER') }}</span>{% endif %}<time datetime="{{ comment.ISO_DATE }}">{{ comment.DATE }}</time>{% if comment.EDITED %}<small>{{ lang('DND_NEWS_EDITED') }}</small>{% endif %}</header>
+          <p class="news-comment-text">{{ comment.MESSAGE|e }}</p>
+          {% if comment.STATUS == 0 %}<p class="news-comment-moderation">{{ lang('DND_NEWS_PENDING') }}</p>{% elseif comment.STATUS == 2 %}<p class="news-comment-moderation">{{ lang('DND_NEWS_HIDDEN') }}</p>{% endif %}
+          <div class="news-comment-tools">
+            {% if comment.CAN_DELETE %}<form method="post" action="{{ NEWS_ACTION }}" data-news-form data-delete>{{ S_FORM_TOKEN }}<input type="hidden" name="action" value="delete"><input type="hidden" name="comment_id" value="{{ comment.ID }}"><button type="submit" class="news-text-button">{{ lang('DND_NEWS_DELETE') }}</button></form>{% endif %}
+            {% if NEWS_OWNER %}
+              <form method="post" action="{{ NEWS_ACTION }}" data-news-form>{{ S_FORM_TOKEN }}<input type="hidden" name="comment_id" value="{{ comment.ID }}"><input type="hidden" name="action" value="{% if comment.STATUS == 1 %}hide{% else %}approve{% endif %}"><button type="submit" class="news-text-button">{% if comment.STATUS == 1 %}{{ lang('DND_NEWS_HIDE') }}{% else %}{{ lang('DND_NEWS_APPROVE') }}{% endif %}</button></form>
+            {% endif %}
+          </div>
+          {% if comment.OWN %}<details class="news-comment-edit"><summary>{{ lang('DND_NEWS_EDIT') }}</summary><form method="post" action="{{ NEWS_ACTION }}" data-news-form>{{ S_FORM_TOKEN }}<input type="hidden" name="action" value="edit"><input type="hidden" name="comment_id" value="{{ comment.ID }}"><label for="edit-{{ comment.ID }}">{{ lang('DND_NEWS_EDIT') }}</label><textarea id="edit-{{ comment.ID }}" name="message" maxlength="2000" required rows="3">{{ comment.MESSAGE|e }}</textarea><button type="submit" class="news-primary">{{ lang('DND_NEWS_SAVE') }}</button></form></details>{% endif %}
+        </div>
+      </article>
+    {% else %}<p class="news-comments-empty">{{ lang('DND_NEWS_EMPTY') }}</p>{% endfor %}
+    </div>
+    {% if NEWS_PAGES > 1 %}<nav class="news-comments-pagination" aria-label="{{ lang('DND_NEWS_COMMENTS')|e }}">{% if NEWS_PREVIOUS %}<a href="{{ NEWS_PREVIOUS }}" data-news-page>{{ lang('DND_NEWS_PREVIOUS') }}</a>{% endif %}<span>{{ lang('DND_NEWS_PAGE') }} {{ NEWS_PAGE }} / {{ NEWS_PAGES }}</span>{% if NEWS_NEXT %}<a href="{{ NEWS_NEXT }}" data-news-page>{{ lang('DND_NEWS_NEXT') }}</a>{% endif %}</nav>{% endif %}
+  </section>
+  <noscript><style>.news-comments{display:block!important}.news-comments[hidden]{display:block!important}.news-comments-toggle{display:none}</style></noscript>
+  {% endif %}
+</section>
+</body></html>

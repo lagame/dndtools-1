@@ -87,7 +87,7 @@
             {{ stat_abbr.str }} {{ monster.str }},
             {{ stat_abbr.dex }} {{ monster.dex }},
             {{ stat_abbr.con }} {{ monster.con|empty_as_dash }},
-            {{ stat_abbr.int }} {{ monster.int }},
+            {{ stat_abbr.int }} {% if monster_int is None %}—{% else %}{{ monster_int }}{% endif %},
             {{ stat_abbr.wis }} {{ monster.wis }},
             {{ stat_abbr.cha }} {{ monster.cha }}
         </p>

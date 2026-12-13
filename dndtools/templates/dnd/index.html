@@ -1,5 +1,6 @@
 {% extends "dnd/index_layout.html" %}
-{% load catalog_html i18n %}
+{% load catalog_html i18n versioned_static %}
+{% block extra_link %}<link rel="stylesheet" href="{% versioned_static 'css/news.css' %}"><script defer src="{% versioned_static 'js/news-social.js' %}"></script>{% endblock %}
 {% block title %}{% translate 'Explore the library' %}{% endblock %}
 {% block content %}
 <section class="home-hero">
@@ -26,13 +27,9 @@
 
 {% if recent_news_entries %}
 <section class="project-update" aria-labelledby="update-heading">
-  <h2 id="update-heading">{% translate 'Project updates' %}</h2>
+  <div class="news-section-heading"><h2 id="update-heading">{% translate 'Project updates' %}</h2>{% include 'dnd/news/follow.html' %}</div>
   {% for news_entry in recent_news_entries %}
-    <article class="news-entry">
-      <span class="eyebrow">{{ news_entry.published }}</span>
-      <h3>{{ news_entry.title }}</h3>
-      <div class="nice-textile">{{ news_entry.body_html|safe_catalog_html }}</div>
-    </article>
+    {% include 'dnd/news/card.html' %}
   {% endfor %}
 </section>
 {% else %}

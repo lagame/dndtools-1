@@ -2,6 +2,7 @@
 {% load i18n %}
 {% load catalog_i18n %}
 {% load catalog_html %}
+{% load deity_links %}
 
 {% block title %}{% localized deity 'name' %} &ndash; Deities{% endblock %}
 
@@ -25,14 +26,37 @@
 </div>
 {% endif %}
 
-{% if deity.alignment %}
+{% if deity.pantheons.exists %}
+<h4>{% translate 'Pantheons' %}</h4>
+<p>{% for pantheon in deity.pantheons.all %}<a href="{{ pantheon.get_absolute_url }}">{% localized pantheon 'name' %}</a>{% if not forloop.last %}, {% endif %}{% endfor %}</p>
+{% endif %}
+{% if deity.portfolio %}<h4>{% translate 'Portfolio' %}</h4><div class="nice-textile">{{ deity.portfolio_html|safe_catalog_html }}</div>{% endif %}
+{% if deity.alignments or deity.alignment %}
 <h4>{% translate 'Alignment' %}</h4>
-<p>{{ deity.alignment }}</p>
+<p>{% firstof deity.alignments deity.alignment %}</p>
 {% endif %}
 
-{% if deity.favored_weapon %}
+{% if deity.favored_weapons %}
+<h4>{% translate 'Favored Weapon' %}</h4><div class="nice-textile">{{ deity.favored_weapons_html|safe_catalog_html }}</div>
+{% elif deity.favored_weapon %}
 <h4>{% translate 'Favored Weapon' %}</h4>
 <p><a href="{{ deity.favored_weapon.get_absolute_url }}">{% localized deity.favored_weapon 'name' %}</a></p>
+{% endif %}
+
+{% if deity.domain_references %}
+{% regroup deity.domain_references|dictsort:'kind' by kind as access_groups %}
+{% for group in access_groups %}
+<h3>{% if group.grouper == 'feat' %}{% translate 'Initiate feats' %}{% elif group.grouper == 'mantle' %}{% translate 'Psionic mantles' %}{% else %}{% translate 'Domains' %}{% endif %}</h3>
+<table class="common"><thead><tr><th>{% translate 'Name' %}</th><th>{% translate 'Rulebook' %}</th><th>{% translate 'Edition' %}</th></tr></thead>
+<tbody>{% get_current_language as language %}{% for domain in group.list %}<tr>
+<td>{% if domain.quest_url %}<a href="{{ domain.quest_url|catalog_locale_url }}">{% endif %}{% if language == 'pt-br' %}{{ domain.name_pt }}{% else %}{{ domain.name }}{% endif %}{% if domain.quest_url %}</a>{% endif %}</td>
+<td>{% for book in domain.rulebooks %}{% if book.quest_url %}<a href="{{ book.quest_url|catalog_locale_url }}">{% endif %}{{ book.name }}{% if book.quest_url %}</a>{% endif %}{% if not forloop.last %}, {% endif %}{% endfor %}</td>
+<td>{% if language == 'pt-br' %}{{ domain.edition_pt }}{% else %}{{ domain.edition }}{% endif %}</td></tr>{% endfor %}</tbody></table>
+{% endfor %}
+{% endif %}
+{% if deity.source_references %}
+<h3>{% translate 'Sources' %}</h3>
+<ul>{% for book in deity.source_references %}<li>{% if book.quest_url %}<a href="{{ book.quest_url|catalog_locale_url }}">{% endif %}{{ book.name }}{% if book.quest_url %}</a>{% endif %}</li>{% endfor %}</ul>
 {% endif %}
 
 {% endblock %}

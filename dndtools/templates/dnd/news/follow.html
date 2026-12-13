@@ -1,0 +1,11 @@
+{% load i18n %}
+<details class="news-follow">
+  <summary><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="19" r="1" fill="currentColor"/><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/></svg><span class="news-follow-label">{% translate 'Follow via RSS' %}</span><span class="news-follow-short" aria-hidden="true">RSS</span></summary>
+  <div class="news-follow-panel">
+    <p>{% translate 'Receive new posts in your feed reader. No site account needed.' %}</p>
+    <label>{% translate 'Feed address' %}<input type="url" readonly value="{{ seo_origin }}{% url 'news_rss' %}" data-news-feed-url></label>
+    <button type="button" data-copy-feed data-copied="{% translate 'Feed link copied.' %}" data-copy-error="{% translate 'Select and copy the address above.' %}">{% translate 'Copy RSS link' %}</button>
+    <span class="news-feed-copy-status" role="status" aria-live="polite"></span>
+    <p class="news-feed-formats"><a href="{% url 'news_rss' %}">{% translate 'Open RSS' %}</a> · <a href="{% url 'news_atom' %}">Atom</a></p>
+  </div>
+</details>

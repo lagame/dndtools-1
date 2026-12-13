@@ -1,0 +1,17 @@
+---
+description: PT-BR catalog search, suggest titles, filters, and list ordering
+globs: dndtools/dnd/search.py,dndtools/dnd/catalog_ordering.py,dndtools/dnd/spells/filtering.py,dndtools/dnd/filters.py,dndtools/dnd/dnd_paginator.py,dndtools/dnd/test_catalog_i18n_guards.py,dndtools/dnd/test_catalog_ordering.py
+alwaysApply: false
+---
+
+# Catalog PT-BR / search guardrails
+
+- **Suggest titles:** After matching rows, load display translations with `_translations_for_objects(model, pks)`. Do not title suggest results only from query-matched `PublishedTranslation` rows — EN alias hits (e.g. "Iron Will" → "Tower of Iron Will") must still show the published PT name.
+- **Full search parity:** `search()` and `search_suggest()` must agree on PT titles for the same hits.
+- **List ordering:** In `pt-br`, default catalog lists (no `?order=`) sort by displayed PT name via `order_catalog`. Never leave Meta `ordering = ['name']` (English) as the only sort users see.
+- **Nav home/News:** `under()` must treat `reverse('index')` as exact-match only. The locale home (`/pt-br/`) prefixes every page and must not mark Notícias active on `/search/`, `/feats/`, etc.
+- **Nav Search:** Keep a top-level `Search`/`Buscar` item pointing at `search`. On `/search/`, that item is `aria-current="page"` — not Notícias.
+- **Spell filters:** Desktop uses `SpellCatalogForm` + `filter_spells`. Name filter must match EN and published PT names. `sort=level` stays annotated in `filter_spells` and must not be overwritten by name sort in `order_catalog`.
+- **Legacy SpellFilter levels:** `spell_level_choices()` values stay strings so GET `"1"` validates.
+
+Regression suite: `dnd.test_catalog_i18n_guards` (plus `dnd.test_catalog_ordering`).

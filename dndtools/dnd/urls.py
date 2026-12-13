@@ -7,6 +7,8 @@ from django.conf.urls.static import static
 from django.contrib.sitemaps.views import sitemap
 from dnd.sitemap import sitemaps
 from dnd.search import search, search_suggest
+from dnd.news import news_detail
+from dnd.news_feeds import news_feed
 from dndproject import settings
 
 urlpatterns = patterns(
@@ -19,6 +21,9 @@ urlpatterns = patterns(
         name='index',
     ),
     url(r'^search/$', search, name='search'),
+    url(r'^news/(?P<news_id>\d+)/$', news_detail, name='news_detail'),
+    url(r'^feed/$', news_feed, name='news_rss'),
+    url(r'^atom/$', news_feed, {'format': 'atom'}, name='news_atom'),
     url(r'^search/suggest/$', search_suggest, name='search_suggest'),
     url(r'^privacy/$', TemplateView.as_view(template_name='dnd/privacy.html'), name='privacy'),
     url(r'^help/$', TemplateView.as_view(template_name='dnd/help.html'), name='help'),

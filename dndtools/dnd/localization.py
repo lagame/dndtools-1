@@ -12,8 +12,10 @@ def localize_record(request, obj):
         return False
     if hasattr(obj, '_dnd_locale_fallback'):
         return obj._dnd_locale_fallback
-    row = PublishedTranslation.objects.filter(
-        resource=obj._meta.object_name, target_pk=obj.pk, locale='pt-br').first()
+    resource = obj._meta.object_name
+    cached = getattr(request, '_catalog_translations', {})
+    row = (cached[resource].get(obj.pk) if resource in cached else
+           PublishedTranslation.objects.filter(resource=resource, target_pk=obj.pk, locale='pt-br').first())
     if row is None or row.source_digest != source_digest(obj, translation=True):
         obj._dnd_locale_fallback = True
         return True
@@ -31,5 +33,10 @@ def localize_record(request, obj):
                 if hasattr(obj, html_field):
                     preserve_source = isinstance(obj, SupplementalEntry) and obj.kind == 'psionics'
                     update_html_cache_attributes(obj, (field, html_field), normalize_source=not preserve_source)
+    # Optional print-page override (Devir LdJ pagination often differs from EN PHB).
+    if 'page' in row.payload and hasattr(obj, 'page'):
+        page = row.payload.get('page')
+        if page is not None and page != '':
+            obj.page = int(page)
     obj._dnd_locale_fallback = False
     return False

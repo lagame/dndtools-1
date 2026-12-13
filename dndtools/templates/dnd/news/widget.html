@@ -1,0 +1,8 @@
+{% load i18n %}
+{% if forum_enabled %}
+<div class="news-widget{% if not news_detail %} news-widget-compact{% endif %}" data-news-widget>
+  <p class="news-widget-fallback" role="status"><span>{% translate 'Loading reactions and comments…' %}</span> <button type="button" data-news-retry hidden>{% translate 'Try again' %}</button> <a href="{{ news_entry.get_absolute_url }}?comments=1" hidden>{% translate 'Open reactions and comments' %}</a></p>
+  <iframe class="news-social-frame" src="/forum/app.php/news/{{ news_entry.pk }}?dnd_lang={{ request.LANGUAGE_CODE }}{% if not news_detail %}&amp;compact=1{% elif request.GET.comments == '1' %}&amp;comments=1{% endif %}" title="{% blocktranslate with title=news_entry.title %}Reactions and comments: {{ title }}{% endblocktranslate %}" loading="lazy" data-news-frame></iframe>
+  <noscript><a href="{{ news_entry.get_absolute_url }}?comments=1">{% translate 'Open reactions and comments' %}</a></noscript>
+</div>
+{% endif %}

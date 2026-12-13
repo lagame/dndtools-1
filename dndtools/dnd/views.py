@@ -11,6 +11,7 @@ from django.views.decorators.http import require_GET
 from dnd.localization import localize_record
 from dnd.menu import menu_item, submenu_item, MenuItem
 from dnd.models import NewsEntry
+from dnd.news import news_excerpt, news_today
 
 
 RECENT_NEWS_CUTOFF = date(2026, 1, 1)
@@ -20,6 +21,7 @@ def get_home_news_entries(request):
     base_qs = NewsEntry.objects.filter(enabled=True).exclude(
         body__icontains='dndtools.eu'
     )
+    base_qs = base_qs.filter(published__lte=news_today())
     recent_news_entries = list(
         base_qs.filter(published__gte=RECENT_NEWS_CUTOFF)
         .order_by('-published', '-id')[:15]
@@ -30,6 +32,7 @@ def get_home_news_entries(request):
     )
     for entry in recent_news_entries:
         localize_record(request, entry)
+        entry.excerpt = news_excerpt(entry.body_html)
     for entry in legacy_news_entries:
         localize_record(request, entry)
     return recent_news_entries, legacy_news_entries

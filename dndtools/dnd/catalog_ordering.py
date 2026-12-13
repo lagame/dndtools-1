@@ -17,7 +17,7 @@ SORT_COLUMNS = {
               'effect': 'effect', 'duration': 'duration', 'range': 'range',
               'components': 'components', 'casting': 'casting_time'},
     'Feat': {'name': 'name', 'description': 'description', 'book': 'rulebook__name'},
-    'Monster': {'name': 'name', 'book': 'rulebook__name',
+    'Monster': {'name': 'name', 'type': 'type__name', 'book': 'rulebook__name',
                 'edition': 'rulebook__dnd_edition__name'},
     'Race': {'name': 'name', 'book': 'rulebook__name',
              'edition': 'rulebook__dnd_edition__name'},
@@ -32,6 +32,8 @@ SORT_COLUMNS = {
     'FeatCategory': {'name': 'name'},
     'Language': {'name': 'name'},
     'Deity': {'name': 'name'},
+    'Pantheon': {'name': 'name', 'deities': 'deity_count'},
+    'DeityPortfolio': {'name': 'name', 'deities': 'deity_count'},
     'Rule': {'name': 'name'},
     'RaceType': {'name': 'name', 'hit_die': 'hit_die_size',
                  'attack': 'base_attack_type', 'fort': 'base_fort_save_type',
@@ -65,11 +67,33 @@ def _display_name(queryset, path):
 
 def order_catalog(queryset, request):
     key = request.GET.get('order', '')
+    # Spell filter form uses ?sort= when table headers do not set ?order=.
+    if not key and queryset.model.__name__ == 'Spell':
+        sort = request.GET.get('sort', '') or ''
+        if sort == 'level':
+            # filter_spells already annotated/ordered by linked class level.
+            return queryset, 'level'
+        if sort in ('-name', 'book', 'school'):
+            key = sort
+        else:
+            key = 'name'
     descending = key.startswith('-')
     column = key.lstrip('-')
     path = SORT_COLUMNS.get(queryset.model.__name__, {}).get(column)
     if not path:
-        return queryset, ''
+        # Default: PT-aware A–Z by displayed name when the view left Meta ordering.
+        if (not key
+                and getattr(request, 'LANGUAGE_CODE', '') == 'pt-br'
+                and 'name' in SORT_COLUMNS.get(queryset.model.__name__, {})
+                and not queryset.query.order_by):
+            key = 'name'
+            descending = False
+            column = 'name'
+            path = SORT_COLUMNS[queryset.model.__name__]['name']
+        else:
+            return queryset, ''
+    if path == 'deity_count':
+        return queryset.order_by('-deity_count' if descending else 'deity_count', 'pk'), key
     if path == 'cost':
         queryset = queryset.alias(
             _cost_group=Case(When(price_gp__isnull=False, then=Value(0)),
