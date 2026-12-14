@@ -27,15 +27,31 @@ def number(value, portuguese=False):
 
 
 NUM = r'[+-]?\d+(?:[.,]\d+)*(?:/\d+)?'
-MEASURE = re.compile(r'(' + NUM + r')\s*[-–]?\s*(feet|foot|ft\.?|miles?|mi\.?|pounds?|lbs?\.?|quilômetros?|quilometros?|km|metros?|m|quilos?|quilogramas?|kg|pés|pé)\b', re.I)
+MEASURE = re.compile(r'(' + NUM + r')\s*[-–]?\s*(feet|foot|ft\.?|miles?|mi\.?|pounds?|lbs?\.?|libras?|quilômetros?|quilometros?|km|metros?|m|quilos?|quilogramas?|kg|pés|pé)\b', re.I)
+DIMENSION = re.compile(r'(' + NUM + r')\s*[-–]?\s*(?:(square|sq\.?|cubic|cu\.?)\s*(?:feet|foot|ft\.?)\b|(?:feet|foot|ft\.?|pés|pé)\s+(quadrados?|cúbicos?|cubicos?)\b)', re.I)
 
 
 def mechanics(text, portuguese=False):
     text = html.unescape(re.sub(r'<[^>]+>', ' ', text))
     text = text.replace('−', '-').replace('–', '-').replace('—', '-')
+    def spaced_sign(match):
+        # A dash between spaced numeric endpoints is a range, not a penalty.
+        if match[1] == '-' and re.search(r'(?<![\w.])\d+(?:[.,]\d+)*\s+$', text[:match.start()]):
+            return match[0]
+        return match[1]
+
+    text = re.sub(r'(?<!\w)([+-])\s+(?=\d)', spaced_sign, text)
     text = re.sub(r'https?://[^\s"<>\]]+', ' ', text)
     text = re.sub(r'(?m)^h[1-6]\.\s+', '', text)
     quantities = []
+
+    def dimension(match):
+        unit = (match[2] or match[3]).lower()
+        unit = 'ft2' if unit.startswith(('sq', 'quad')) else 'ft3'
+        quantities.append((str(number(match[1], portuguese).normalize()), unit))
+        return ' '
+
+    text = DIMENSION.sub(dimension, text)
 
     def quantity(match):
         value, unit = number(match[1], portuguese), match[2].lower().rstrip('.')
@@ -43,7 +59,7 @@ def mechanics(text, portuguese=False):
             value, unit = value * Decimal('.3'), 'm'
         elif unit in ('mile', 'miles', 'mi'):
             value, unit = value * 1600, 'm'
-        elif unit in ('pound', 'pounds', 'lb', 'lbs'):
+        elif unit in ('pound', 'pounds', 'lb', 'lbs', 'libra', 'libras'):
             value, unit = value * Decimal('.5'), 'kg'
         elif unit.startswith(('quilômetro', 'quilometro')) or unit == 'km':
             value, unit = value * 1000, 'm'
@@ -62,7 +78,7 @@ def mechanics(text, portuguese=False):
 
 def links(text):
     found = re.findall(r'https?://[^\s"<>\]]+|(?<=":)/[^\s<>\]]+', html.unescape(text))
-    return collections.Counter(x.replace('/pt-br/', '/') for x in found)
+    return collections.Counter(re.sub(r'(?<=/)[,.;:!?]+$', '', x).replace('/pt-br/', '/') for x in found)
 
 
 def validate(source, payload, limits=None):
