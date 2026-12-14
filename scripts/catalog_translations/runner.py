@@ -121,6 +121,7 @@ somente trechos ausentes, em inglês ou desatualizados em relação à fonte for
 Preserve URLs (pode adicionar /pt-br/ às rotas internas), IDs de referência, código de tendência
 LG/CE/etc., dados como 2d6, sinais de bônus/penalidades, níveis, CD, duração, custos e tabelas.
 Preserve a marcação Textile/HTML e as linhas/colunas de tabela. Não acrescente HTML ativo.
+Não quebre uma linha de tabela em parágrafos: mantenha cada linha e suas células inteiras.
 Medidas táticas podem usar 5 pés=1,5 m; milhas=1,6 km; libras=0,5 kg. Converta apenas escalares
 exatos. Em intervalos/frações/expressões ambíguas, preserve os números e traduza apenas a unidade.
 Não reformate datas numéricas. Use vírgula decimal em PT, preservando números de edição (3.5).

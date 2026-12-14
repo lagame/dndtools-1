@@ -101,5 +101,10 @@ def validate(source, payload, limits=None):
         for pattern in (r'<tr\b', r'(?m)^\s*\|'):
             if len(re.findall(pattern, original, re.I)) != len(re.findall(pattern, translated, re.I)):
                 raise ValueError('Estrutura de tabela alterada: ' + field)
+        if field == 'advancement':
+            source_columns = [line.count('|') for line in original.splitlines() if line.lstrip().startswith('|')]
+            target_columns = [line.count('|') for line in translated.splitlines() if line.lstrip().startswith('|')]
+            if source_columns != target_columns:
+                raise ValueError('Estrutura de colunas da tabela alterada: ' + field)
         if len(original) >= 100 and original.strip() == translated.strip() and len(re.findall(r'\b(the|and|your|you|with|this|that|from)\b', original, re.I)) >= 3:
             raise ValueError('Texto longo mantido em inglês: ' + field)
