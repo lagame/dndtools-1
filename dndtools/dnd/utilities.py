@@ -53,6 +53,19 @@ def create_hr(s):
     return re.sub(u'-{5,}', '<hr/>', s)
 
 
+def normalize_legacy_class_tables(value):
+    """Close legacy Textile header rows before rendering with current Textile."""
+    lines = []
+    for line in value.splitlines(keepends=True):
+        if line.lstrip(' \t').startswith('|'):
+            line = line.lstrip(' \t')
+            line = re.sub(r'[ \t]+(?=\r?$)', '', line, flags=re.M)
+            line = re.sub(r'\|_\.[ \t]*(?=\r?$)', '|', line, flags=re.M)
+            line = re.sub(r'\|[ \t]+(?=_\.)', '|', line)
+        lines.append(line)
+    return ''.join(lines)
+
+
 def update_html_cache_attributes(object, *args, normalize_source=True):
     for attr_name in args:
         if isinstance(attr_name, tuple):
@@ -65,6 +78,10 @@ def update_html_cache_attributes(object, *args, normalize_source=True):
             # Legacy entries store the normalized Textile input.
             value = remove_special_chars(value, strict=True)
             setattr(object, attr_name, value)
+
+        # Keep the persisted source intact; adapt only the rendering input.
+        if attr_name in ('advancement', 'class_features'):
+            value = normalize_legacy_class_tables(value)
 
         # apply textile
         value = escape(value)

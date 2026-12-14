@@ -2,6 +2,8 @@
 {% load i18n %}
 {% load catalog_html %}
 {% load catalog_references %}
+{% load versioned_static %}
+<link rel="stylesheet" href="{% versioned_static 'css/class-tables.css' %}">
 <div class="nice-textile">
     {% if character_class_variant.requirements_html or character_class_variant.required_bab or required_skills or required_feats or required_races %}
         <h4>{% translate 'Requirements' %}</h4>
@@ -90,7 +92,9 @@
 
 <h3>{% translate 'Advancement' %}</h3>
 
+<div class="class-advancement-table" role="region" aria-label="{% translate 'Advancement' %}" tabindex="0">
 {{ character_class_variant.advancement_html|safe_catalog_html }}
+</div>
 </div>
 
 <h3>{% translate 'Class skills' %}</h3>
