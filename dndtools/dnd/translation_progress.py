@@ -3,6 +3,8 @@ import collections
 import json
 import re
 import unicodedata
+from datetime import datetime, timezone as datetime_timezone
+from zoneinfo import ZoneInfo
 
 from django.core.cache import cache
 from django.utils import timezone
@@ -16,6 +18,12 @@ from dnd.models import PublishedTranslation, Rulebook, TranslationWorkerReport
 STATES = {'current': _('Current translation'), 'missing': _('Not translated'),
           'partial': _('Partial translation'), 'stale': _('Source changed'),
           'empty': _('No source text')}
+
+
+def display_time(value):
+    if timezone.is_naive(value):
+        value = timezone.make_aware(value, timezone.get_default_timezone())
+    return value.astimezone(ZoneInfo('America/Sao_Paulo'))
 
 
 def translation_state(obj, row, fields=None):
@@ -79,8 +87,8 @@ def coverage(refresh=False):
                          'translated_name': translated_name,
                          'search': normalized(name + ' ' + translated_name),
                          'books': list(set(book_ids)), 'state': translation_state(obj, row, fields),
-                         'published_at': row.approved_at if row else None})
-    result = {'rows': rows, 'calculated_at': timezone.now()}
+                         'published_at': display_time(row.approved_at) if row else None})
+    result = {'rows': rows, 'calculated_at': display_time(datetime.now(datetime_timezone.utc))}
     cache.set(key, result, 60)
     return result
 
@@ -106,6 +114,7 @@ def report_snapshot(data):
             raise ValueError('Invalid worker count')
         clean[name] = value
     clean['active_batch'] = str(data.get('active_batch', ''))[:80]
+    clean['retained_total'] = int(data.get('retained_total', len(data.get('retained', []))))
     clean['retained'] = []
     for item in data.get('retained', []):
         if item.get('resource') not in RESOURCES or type(item.get('id')) is not int or item['id'] <= 0:

@@ -1,5 +1,6 @@
 {% extends 'admin/base_site.html' %}
 {% load i18n static %}
+{% block content_title %}{% endblock %}
 {% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/translation-central.css' %}">{% endblock %}
 {% block content %}
 <div class="translation-central">
@@ -8,7 +9,7 @@
   <div class="tc-stats">{% for card in cards %}<article class="tc-stat tc-{{ card.state }}"><strong>{{ card.count }}</strong><span>{{ card.label }}</span></article>{% endfor %}</div>
   <div class="tc-progress"><label for="tc-total">{{ percent }}% · {% translate "Current translations among records with source text" %}</label><progress id="tc-total" value="{{ percent }}" max="100">{{ percent }}%</progress></div>
   <section class="tc-panel" aria-labelledby="tc-worker"><h2 id="tc-worker">{% translate "Automatic translation routine" %}</h2>
-  {% if report %}<div class="tc-run"><strong>{% translate "Last reported run" %}: {{ worker_state_label }}</strong><span>{{ report.snapshot.published }} {% translate "published" %} · {{ report.snapshot.batches }} {% translate "batches" %}</span><span class="tc-muted">{% translate "Reported at" %}: {{ report.reported_at|date:'d/m/Y H:i:s' }}</span></div>
+  {% if report %}<div class="tc-run"><strong>{% translate "Last reported run" %}: {{ worker_state_label }}</strong><span>{{ report.snapshot.published }} {% translate "published" %} · {{ report.snapshot.batches }} {% translate "batches" %}</span><span class="tc-muted">{% translate "Reported at" %}: {{ reported_at|date:'d/m/Y H:i:s' }}</span></div>
   {% if worker_stale %}<p role="status">{% translate "No recent worker signal. This does not confirm that the routine is still running." %}</p>{% endif %}
   {% else %}<p>{% translate "No worker report has been synchronized yet. Catalog coverage above comes directly from the database." %}</p>{% endif %}
   <p class="tc-muted">{% translate "Daily schedule: midnight, America/Sao_Paulo. The Windows computer must be on with its user session signed in." %}</p></section>

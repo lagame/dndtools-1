@@ -1,5 +1,6 @@
 {% extends 'admin/base_site.html' %}
 {% load i18n static %}
+{% block content_title %}{% endblock %}
 {% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/translation-central.css' %}">{% endblock %}
 {% block content %}<div class="translation-central">
 <p><a href="{% url 'translation_central' %}">← {% translate "Translation central" %}</a></p><header class="tc-heading"><div><p class="tc-eyebrow">{{ resource_label }} #{{ record_id }}</p><h1>{{ record }}</h1><span class="tc-badge tc-{{ state }}">{{ state_label }}</span></div><div class="tc-actions">{% if not candidate or candidate_fresh %}<a class="button default" href="{% url 'editorial_translate' resource record_id %}{% if candidate %}?candidate_run={{ candidate_run|urlencode }}{% endif %}">{% translate "Prepare editorial correction" %}</a>{% endif %}{% if public_path %}<a href="{{ public_path }}">{% translate "Open English page" %}</a><a href="/pt-br{{ public_path }}">{% translate "Open Portuguese page" %}</a>{% endif %}</div></header>

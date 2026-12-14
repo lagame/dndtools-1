@@ -1,4 +1,4 @@
-from datetime import timedelta
+from datetime import datetime, timedelta, timezone as datetime_timezone
 from unittest.mock import patch
 
 from django.conf import settings
@@ -35,9 +35,9 @@ class TranslationCentralTests(TestCase):
 
     def snapshot(self):
         return {'run_id': '20261214T005426-f1107ddcccb1', 'status': 'completed', 'published': 485,
-                'blocked': 31, 'batches': 66, 'started_at': timezone.now().isoformat(), 'retained': [{
+                'blocked': 31, 'batches': 66, 'started_at': datetime.now(datetime_timezone.utc).isoformat(), 'retained': [{
                     'resource': 'Rulebook', 'id': self.book.pk, 'source_digest': source_digest(self.book, translation=True),
-                    'reason': 'Changed reference', 'retry_after': (timezone.now() + timedelta(days=7)).isoformat(),
+                    'reason': 'Changed reference', 'retry_after': (datetime.now(datetime_timezone.utc) + timedelta(days=7)).isoformat(),
                     'candidate': {'name': 'Candidato privado', 'description': 'Texto candidato.'}}]}
 
     def test_anonymous_and_staff_cannot_read_private_data(self):
@@ -101,7 +101,7 @@ class TranslationCentralTests(TestCase):
 
     def test_retry_eligible_records_are_separated(self):
         data = self.snapshot()
-        data['retained'][0]['retry_after'] = (timezone.now() - timedelta(minutes=1)).isoformat()
+        data['retained'][0]['retry_after'] = (datetime.now(datetime_timezone.utc) - timedelta(minutes=1)).isoformat()
         report_snapshot(data)
         response = self.client.get(reverse('translation_central'))
         self.assertEqual(len(response.context['retry_records']), 1)

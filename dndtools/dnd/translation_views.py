@@ -1,5 +1,6 @@
 """Owner-only translation coverage, retained candidates and EN/PT comparison."""
 import collections
+from datetime import datetime, timezone as datetime_timezone
 from functools import wraps
 
 from django.contrib.admin.views.decorators import staff_member_required
@@ -16,7 +17,7 @@ from django.views.decorators.http import require_GET
 from dnd.editorial import FIELD_LABELS, RESOURCE_LABELS, model_for, owner, source_digest, translatable_fields
 from dnd.models import EditorialProposal, PublishedTranslation, Rulebook, TranslationWorkerReport
 from dnd.translation_glossary import relevant_terms
-from dnd.translation_progress import STATES, coverage, normalized, translation_state
+from dnd.translation_progress import STATES, coverage, normalized, translation_state, display_time
 
 
 def private_view(view):
@@ -48,9 +49,9 @@ def retained_records(report):
     for item in items:
         item = dict(item)
         retry = parse_datetime(item['retry_after'])
-        item['waiting'] = retry > timezone.now()
+        item['waiting'] = retry > datetime.now(datetime_timezone.utc)
         item['resource_label'] = RESOURCE_LABELS[item['resource']]
-        item['retry_date'] = retry
+        item['retry_date'] = display_time(retry)
         obj = objects.get((item['resource'], item['id']))
         if obj is None:
             continue
@@ -131,7 +132,8 @@ def central(request):
                                'interrupted': _('Interrupted'), 'failed': _('Failed')}.get(report.snapshot.get('status')) if report else '',
         'retry_records': [row for row in retained if not row['waiting']],
         'worker_stale': bool(report and report.snapshot.get('status') == 'running' and
-                             (timezone.now() - report.reported_at).total_seconds() > 300),
+                             (datetime.now(datetime_timezone.utc) - display_time(report.reported_at)).total_seconds() > 300),
+        'reported_at': display_time(report.reported_at) if report else None,
     })
 
 
@@ -188,7 +190,7 @@ def correction_initial(request, obj):
         report = get_object_or_404(TranslationWorkerReport, run_id=run_id)
         candidate = next((item for item in report.snapshot.get('retained', [])
                           if item['resource'] == obj._meta.object_name and item['id'] == obj.pk), None)
-        if candidate and candidate['source_digest'] == source_digest(obj, translation=True):
+        if candidate and candidate['candidate'] and candidate['source_digest'] == source_digest(obj, translation=True):
             return candidate['candidate']
         return {}
     row = PublishedTranslation.objects.filter(resource=obj._meta.object_name, target_pk=obj.pk, locale='pt-br').first()

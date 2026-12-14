@@ -220,7 +220,8 @@ def progress_snapshot(status, ledger):
     snapshot = {key: status[key] for key in ('run_id', 'status', 'started_at', 'finished_at',
                                             'published', 'blocked', 'batches', 'active_batch') if key in status}
     retained = {}
-    for key, item in ledger.items():
+    active = sorted(ledger.items(), key=lambda pair: pair[1]['retry_after'], reverse=True)[:1000]
+    for key, item in active:
         resource, pk, digest = key.split(':', 2)
         retained[key] = {'resource': resource, 'id': int(pk), 'source_digest': digest,
                          'reason': item['reason'], 'retry_after': item['retry_after'], 'candidate': {}}
@@ -229,16 +230,30 @@ def progress_snapshot(status, ledger):
             source_path = output.parent / 'source.json'
             if not source_path.is_file():
                 continue
-            source = json.loads(source_path.read_text(encoding='utf-8'))
-            translated = json.loads(output.read_text(encoding='utf-8-sig'))
-            originals = {row['id']: row for row in source['batch']}
-            for row in translated.get('translations', []):
+            try:
+                source = json.loads(source_path.read_text(encoding='utf-8'))
+                translated = json.loads(output.read_text(encoding='utf-8-sig'))
+                originals = {row['id']: row for row in source['batch']}
+                results = translated['translations']
+                if not isinstance(results, list):
+                    continue
+            except (OSError, ValueError, KeyError, TypeError):
+                # Interrupted/invalid historical output must not stop fresh work.
+                continue
+            for row in results:
+                if not isinstance(row, dict) or not isinstance(row.get('id'), int) or not isinstance(row.get('payload'), dict):
+                    continue
                 original = originals.get(row['id'])
                 if original:
                     key = '%s:%s:%s' % (original['resource'], original['id'], original['source_digest'])
                     if key in retained:
                         retained[key]['candidate'] = row['payload']
     snapshot['retained'] = list(retained.values())
+    snapshot['retained_total'] = len(ledger)
+    for item in reversed(snapshot['retained']):
+        if len(json.dumps(snapshot)) <= 1900000:
+            break
+        item['candidate'] = {}
     return snapshot
 
 
@@ -288,6 +303,8 @@ def run(run_id, pilot=False):
                                       'limit': 3 if first else 10, 'max_chars': 10000 if first else 24000,
                                       'progress': progress_snapshot(status, ledger)})
             status['inventory'] = packet['counts']
+            if packet.get('monitor_warning'):
+                emit('O painel não pôde receber esta atualização; a tradução continua e o relatório local permanece salvo.')
             update()
             if not packet['batch']:
                 emit('Não há lote elegível agora. Registros bloqueados continuam registrados para revisão.')

@@ -195,13 +195,23 @@ def restore(data):
 
 def main(data):
     operation = data['operation']
+    monitor_warning = False
     if data.get('progress'):
         from dnd.translation_progress import report_snapshot
-        report = report_snapshot(data['progress'])
+        from django.db import OperationalError, ProgrammingError
+        try:
+            report = report_snapshot(data['progress'])
+        except (ValueError, OperationalError, ProgrammingError):
+            if operation == 'report':
+                raise
+            monitor_warning = True
         if operation == 'report':
             return report
     if operation == 'inventory':
-        return inventory(data)
+        result = inventory(data)
+        if monitor_warning:
+            result['monitor_warning'] = True
+        return result
     if operation == 'preview':
         return preview(data['entries'])
     if operation == 'publish':
