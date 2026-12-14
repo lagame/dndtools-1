@@ -59,3 +59,10 @@ class ClassTableRenderingTests(SimpleTestCase):
         parser = TableStructure(); parser.feed(obj.class_features_html)
         self.assertEqual([len(row) for row in parser.rows], [2, 2])
         self.assertEqual(obj.class_features, source)
+
+    def test_spaced_header_markers_and_trailing_tabs_are_rendered_as_rows(self):
+        source = ' | _. Nível | _. Especial |_.\t\t\n| 1º | Uma habilidade | \t\t\n| 2º | Outra habilidade | \t\n'
+        obj, rows = self.table(source)
+        self.assertEqual([len(row) for row in rows], [2, 2, 2])
+        self.assertTrue(all(cell[0] == 'th' for cell in rows[0]))
+        self.assertEqual(obj.advancement, source)

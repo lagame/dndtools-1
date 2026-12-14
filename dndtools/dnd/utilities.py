@@ -59,7 +59,9 @@ def normalize_legacy_class_tables(value):
     for line in value.splitlines(keepends=True):
         if line.lstrip(' \t').startswith('|'):
             line = line.lstrip(' \t')
+            line = re.sub(r'[ \t]+(?=\r?$)', '', line, flags=re.M)
             line = re.sub(r'\|_\.[ \t]*(?=\r?$)', '|', line, flags=re.M)
+            line = re.sub(r'\|[ \t]+(?=_\.)', '|', line)
         lines.append(line)
     return ''.join(lines)
 
