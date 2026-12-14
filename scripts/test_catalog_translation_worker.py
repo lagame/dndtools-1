@@ -23,6 +23,34 @@ class CatalogTranslationValidationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate({'effect': 'Ref -2'}, {'effect': 'Ref +2'})
 
+    def test_spaces_after_penalty_sign_do_not_change_value(self):
+        validate({'effect': 'A - 5 penalty; Table 8-10.'},
+                 {'effect': 'Penalidade de -5; Tabela 8-10.'})
+        with self.assertRaises(ValueError):
+            validate({'effect': 'A - 5 penalty'}, {'effect': 'Penalidade de +5'})
+
+    def test_textile_link_sentence_punctuation_is_not_part_of_route(self):
+        validate({'body': 'See "Sunder":/rules/sunder--35/, then attack.'},
+                 {'body': 'Veja "Separar":/pt-br/rules/sunder--35/; depois ataque.'})
+        with self.assertRaises(ValueError):
+            validate({'body': 'See "Sunder":/rules/sunder--35/.'},
+                     {'body': 'Veja "Separar":/rules/sunder--36/.'})
+
+    def test_square_and_cubic_feet_preserved_without_linear_conversion(self):
+        for original, translated in [('200 sq. ft./level', '200 pés quadrados/nível'),
+                                      ('10 cu. ft./level', '10 pés cúbicos/nível')]:
+            validate({'area': original}, {'area': translated})
+        with self.assertRaises(ValueError):
+            validate({'area': '200 sq. ft./level'}, {'area': '60 m/nível'})
+        with self.assertRaises(ValueError):
+            validate({'area': '10 cu. ft./level'}, {'area': '10 pés quadrados/nível'})
+
+    def test_portuguese_weight_units_preserve_or_convert_weight(self):
+        validate({'body': '45 pounds'}, {'body': '45 libras'})
+        validate({'body': '500 pounds'}, {'body': '250 quilogramas'})
+        with self.assertRaises(ValueError):
+            validate({'body': '45 pounds'}, {'body': '45 kg'})
+
     def test_swapping_dice_is_rejected(self):
         with self.assertRaises(ValueError):
             validate({'effect': '1d6'}, {'effect': '6d1'})
