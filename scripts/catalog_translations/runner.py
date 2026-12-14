@@ -215,6 +215,48 @@ def check_http(records):
     return checked
 
 
+def progress_snapshot(status, ledger):
+    """Only catalog metadata/candidates leave Windows; never paths or raw CLI logs."""
+    snapshot = {key: status[key] for key in ('run_id', 'status', 'started_at', 'finished_at',
+                                            'published', 'blocked', 'batches', 'active_batch') if key in status}
+    retained = {}
+    active = sorted(ledger.items(), key=lambda pair: pair[1]['retry_after'], reverse=True)[:1000]
+    for key, item in active:
+        resource, pk, digest = key.split(':', 2)
+        retained[key] = {'resource': resource, 'id': int(pk), 'source_digest': digest,
+                         'reason': item['reason'], 'retry_after': item['retry_after'], 'candidate': {}}
+    if retained:
+        for output in sorted((STATE / 'runs').glob('*/*/translation.json')):
+            source_path = output.parent / 'source.json'
+            if not source_path.is_file():
+                continue
+            try:
+                source = json.loads(source_path.read_text(encoding='utf-8'))
+                translated = json.loads(output.read_text(encoding='utf-8-sig'))
+                originals = {row['id']: row for row in source['batch']}
+                results = translated['translations']
+                if not isinstance(results, list):
+                    continue
+            except (OSError, ValueError, KeyError, TypeError):
+                # Interrupted/invalid historical output must not stop fresh work.
+                continue
+            for row in results:
+                if not isinstance(row, dict) or not isinstance(row.get('id'), int) or not isinstance(row.get('payload'), dict):
+                    continue
+                original = originals.get(row['id'])
+                if original:
+                    key = '%s:%s:%s' % (original['resource'], original['id'], original['source_digest'])
+                    if key in retained:
+                        retained[key]['candidate'] = row['payload']
+    snapshot['retained'] = list(retained.values())
+    snapshot['retained_total'] = len(ledger)
+    for item in reversed(snapshot['retained']):
+        if len(json.dumps(snapshot)) <= 1900000:
+            break
+        item['candidate'] = {}
+    return snapshot
+
+
 def run(run_id, pilot=False):
     import msvcrt
     settings = config()
@@ -258,8 +300,11 @@ def run(run_id, pilot=False):
             emit('Consultando pendências e traduções já publicadas...')
             first = not (STATE / 'pilot-completed.json').exists()
             packet = remote(settings, {'operation': 'inventory', 'exclude': excluded,
-                                      'limit': 3 if first else 10, 'max_chars': 10000 if first else 24000})
+                                      'limit': 3 if first else 10, 'max_chars': 10000 if first else 24000,
+                                      'progress': progress_snapshot(status, ledger)})
             status['inventory'] = packet['counts']
+            if packet.get('monitor_warning'):
+                emit('O painel não pôde receber esta atualização; a tradução continua e o relatório local permanece salvo.')
             update()
             if not packet['batch']:
                 emit('Não há lote elegível agora. Registros bloqueados continuam registrados para revisão.')
@@ -343,6 +388,10 @@ def run(run_id, pilot=False):
     finally:
         status['finished_at'] = now()
         update()
+        try:
+            remote(settings, {'operation': 'report', 'progress': progress_snapshot(status, ledger)})
+        except Exception:
+            emit('Não foi possível sincronizar o painel; o estado completo permanece no relatório local.')
         summary = '# Tradução diária D&D Tools\n\n' + '\n'.join('%s: %s' % (key, value) for key, value in status.items()) + '\n'
         (folder / 'RELATORIO.md').write_text(summary, encoding='utf-8')
         (STATE / 'RELATORIO.md').write_text(summary, encoding='utf-8')

@@ -12,6 +12,7 @@ from validation import validate, fingerprint
 from runner import schema
 import runner
 import host_runtime
+import json
 
 
 class CatalogTranslationValidationTests(unittest.TestCase):
@@ -107,6 +108,28 @@ class CatalogTranslationValidationTests(unittest.TestCase):
         with patch.object(runner, 'ZoneInfo', side_effect=ZoneInfoNotFoundError):
             zone = runner.brasilia_timezone()
         self.assertEqual(datetime(2026, 12, 15, tzinfo=zone).utcoffset(), timedelta(hours=-3))
+
+    def test_invalid_historical_output_cannot_break_progress_report(self):
+        with TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            batch = root / 'runs' / 'old-run' / 'batch'
+            batch.mkdir(parents=True)
+            (batch / 'source.json').write_text('{}', encoding='utf-8')
+            (batch / 'translation.json').write_text('{', encoding='utf-8')
+            ledger = {'Spell:1:digest': {'reason': 'Review', 'retry_after': '2026-12-21T00:00:00-03:00'}}
+            with patch.object(runner, 'STATE', root):
+                result = runner.progress_snapshot({'run_id': 'test', 'status': 'running'}, ledger)
+            self.assertEqual(len(result['retained']), 1)
+            self.assertEqual(result['retained'][0]['candidate'], {})
+
+    def test_progress_report_bounds_ledger_without_losing_local_records(self):
+        with TemporaryDirectory() as temporary:
+            ledger = {'Spell:%d:digest' % pk: {'reason': 'Review', 'retry_after': '2026-12-21T00:00:00-03:00'} for pk in range(1, 1002)}
+            with patch.object(runner, 'STATE', Path(temporary)):
+                result = runner.progress_snapshot({'run_id': 'test', 'status': 'running'}, ledger)
+            self.assertEqual(len(result['retained']), 1000)
+            self.assertEqual(result['retained_total'], 1001)
+            self.assertEqual(len(ledger), 1001)
 
     def test_preview_conflict_is_terminal_but_transport_timeout_is_retryable(self):
         request = {'operation': 'publish', 'batch_id': '20261214T000000-abcdef123456', 'entries': []}
