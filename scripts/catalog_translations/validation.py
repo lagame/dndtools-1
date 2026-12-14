@@ -34,7 +34,13 @@ DIMENSION = re.compile(r'(' + NUM + r')\s*[-–]?\s*(?:(square|sq\.?|cubic|cu\.?
 def mechanics(text, portuguese=False):
     text = html.unescape(re.sub(r'<[^>]+>', ' ', text))
     text = text.replace('−', '-').replace('–', '-').replace('—', '-')
-    text = re.sub(r'(?<!\w)([+-])\s+(?=\d)', r'\1', text)
+    def spaced_sign(match):
+        # A dash between spaced numeric endpoints is a range, not a penalty.
+        if match[1] == '-' and re.search(r'(?<![\w.])\d+(?:[.,]\d+)*\s+$', text[:match.start()]):
+            return match[0]
+        return match[1]
+
+    text = re.sub(r'(?<!\w)([+-])\s+(?=\d)', spaced_sign, text)
     text = re.sub(r'https?://[^\s"<>\]]+', ' ', text)
     text = re.sub(r'(?m)^h[1-6]\.\s+', '', text)
     quantities = []

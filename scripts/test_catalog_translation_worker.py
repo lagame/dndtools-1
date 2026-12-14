@@ -29,6 +29,13 @@ class CatalogTranslationValidationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate({'effect': 'A - 5 penalty'}, {'effect': 'Penalidade de +5'})
 
+    def test_spaced_range_separator_is_not_a_negative_endpoint(self):
+        validate({'effect': 'Roll 1 - 6 on the table.'},
+                 {'effect': 'Role de 1 a 6 na tabela.'})
+        with self.assertRaises(ValueError):
+            validate({'effect': 'Roll 1 - 6 on the table.'},
+                     {'effect': 'Role de 1 a 5 na tabela.'})
+
     def test_textile_link_sentence_punctuation_is_not_part_of_route(self):
         validate({'body': 'See "Sunder":/rules/sunder--35/, then attack.'},
                  {'body': 'Veja "Separar":/pt-br/rules/sunder--35/; depois ataque.'})
