@@ -44,6 +44,7 @@ def record(obj, prior):
 
 
 def inventory(data):
+    from dnd.translation_progress import translation_state as classify_translation
     prior = {(r.resource, r.target_pk): r for r in PublishedTranslation.objects.filter(locale='pt-br')}
     counts = collections.Counter()
     pending, glossary = [], []
@@ -66,15 +67,7 @@ def inventory(data):
                 continue
             row = prior.get((resource, obj.pk))
             digest = source_digest(obj, translation=True)
-            status = 'missing' if not row else ('stale' if row.source_digest != digest else 'current')
-            if status == 'current' and any(not row.payload.get(k) for k in fields):
-                status = 'partial'
-            if status == 'current' and any(
-                key != 'name' and len(value) >= 100 and row.payload.get(key, '').strip() == value.strip()
-                and len(re.findall(r'\b(the|and|your|you|with|this|that|from)\b', value, re.I)) >= 3
-                for key, value in fields.items()
-            ):
-                status = 'partial'
+            status = classify_translation(obj, row, fields)
             counts[status] += 1
             if status == 'current':
                 if fields.get('name') and row.payload.get('name'):
@@ -99,7 +92,8 @@ def inventory(data):
         batch.append(record(obj, prior_row))
         chars += size
     text = '\n'.join(v for entry in batch for v in entry['source'].values()).casefold()
-    terms = [pair for pair in glossary if pair[0].casefold() in text][:350]
+    from dnd.translation_glossary import relevant_terms
+    terms = [[term['en'], term['pt']] for term in relevant_terms(text, glossary)]
     return {'counts': dict(counts), 'pending': len(pending), 'batch': batch, 'glossary': terms}
 
 
@@ -201,6 +195,11 @@ def restore(data):
 
 def main(data):
     operation = data['operation']
+    if data.get('progress'):
+        from dnd.translation_progress import report_snapshot
+        report = report_snapshot(data['progress'])
+        if operation == 'report':
+            return report
     if operation == 'inventory':
         return inventory(data)
     if operation == 'preview':

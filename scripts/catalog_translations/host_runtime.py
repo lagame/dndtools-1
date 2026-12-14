@@ -39,7 +39,7 @@ def write_private(path, value):
 
 
 def main(data):
-    if data['operation'] == 'inventory':
+    if data['operation'] in ('inventory', 'report'):
         return django(data)
     batch_id = data['batch_id']
     if not re.fullmatch(r'[0-9]{8}T[0-9]{6}-[a-f0-9]{12}', batch_id):

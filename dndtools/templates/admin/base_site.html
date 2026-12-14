@@ -12,6 +12,7 @@
 {% block usertools %}{% endblock %}
 {% block nav-global %}
     <nav class="editorial-nav-tools" aria-label="{% translate 'Account and language' %}">
+        {% if user.is_superuser %}<a href="{% url 'translation_central' %}">{% translate "Translation central" %}</a>{% endif %}
         {% if user.is_staff %}<a href="{% url 'editorial_dashboard' %}" class="editorial-nav">{% translate "Editorial workspace" %}{% if editorial_queue_count %} <strong>{{ editorial_queue_count }}</strong>{% endif %}</a>{% endif %}
         <span class="editorial-language" aria-label="{% translate 'Interface language' %}"><a href="{% url 'switch_language' %}?language=en-us&amp;next={{ request.get_full_path|urlencode }}" {% if request.LANGUAGE_CODE == 'en-us' %}aria-current="true"{% endif %}>EN</a> · <a href="{% url 'switch_language' %}?language=pt-br&amp;next={{ request.get_full_path|urlencode }}" {% if request.LANGUAGE_CODE == 'pt-br' %}aria-current="true"{% endif %}>PT-BR</a></span>
         {% if user.is_staff and user.has_usable_password %}<a href="{% url 'admin:password_change' %}">{% translate "Change password" %}</a>{% endif %}

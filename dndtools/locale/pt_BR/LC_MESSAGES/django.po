@@ -4823,3 +4823,183 @@ msgstr "Ler notícia completa"
 #: news preview
 msgid "Read full article: %(title)s"
 msgstr "Ler notícia completa: %(title)s"
+
+msgid "Translation central"
+msgstr "Central de traduções"
+
+msgid "Follow catalog coverage, inspect retained records and compare published translations with their original sources."
+msgstr "Acompanhe a cobertura do catálogo, examine registros retidos e compare as traduções publicadas com suas fontes originais."
+
+msgid "Refresh coverage"
+msgstr "Atualizar cobertura"
+
+msgid "Calculated at"
+msgstr "Calculado em"
+
+msgid "Coverage is cached for up to one minute. Published does not mean independently reviewed."
+msgstr "A cobertura é atualizada em até um minuto. Publicado não significa revisado de forma independente."
+
+msgid "Current translations among records with source text"
+msgstr "Traduções atuais entre os registros com texto-fonte"
+
+msgid "Automatic translation routine"
+msgstr "Rotina automática de tradução"
+
+msgid "Last reported run"
+msgstr "Última execução informada"
+
+msgid "published"
+msgstr "publicados"
+
+msgid "batches"
+msgstr "lotes"
+
+msgid "Reported at"
+msgstr "Informado em"
+
+msgid "No recent worker signal. This does not confirm that the routine is still running."
+msgstr "Sem sinal recente da rotina. Isso não confirma que ela continua em execução."
+
+msgid "No worker report has been synchronized yet. Catalog coverage above comes directly from the database."
+msgstr "Nenhum relatório da rotina foi sincronizado ainda. A cobertura acima vem diretamente do banco de dados."
+
+msgid "Daily schedule: midnight, America/Sao_Paulo. The Windows computer must be on with its user session signed in."
+msgstr "Agendamento diário: meia-noite, horário de Brasília. O computador Windows deve estar ligado e com a sessão do usuário conectada."
+
+msgid "Retained for review"
+msgstr "Retidos para revisão"
+
+msgid "These candidates were not published. Open the comparison to inspect the reason and prepare an editorial correction."
+msgstr "Estas propostas de tradução não foram publicadas. Abra a comparação para conferir o motivo e preparar uma correção editorial."
+
+msgid "Record"
+msgstr "Registro"
+
+msgid "Reason"
+msgstr "Motivo"
+
+msgid "Next retry"
+msgstr "Próxima tentativa"
+
+msgid "No unresolved retained records in the latest report."
+msgstr "Nenhum registro retido pendente no último relatório."
+
+msgid "Eligible for a fresh retry"
+msgstr "Liberados para nova tentativa"
+
+msgid "The blocking validator was corrected. These records still need a fresh translation and validation; they are not published by this change."
+msgstr "O validador que causava o bloqueio foi corrigido. Estes registros ainda precisam de nova tradução e validação; esta alteração não os publica."
+
+msgid "Browse translations"
+msgstr "Consultar traduções"
+
+msgid "Name in English or Portuguese"
+msgstr "Nome em inglês ou português"
+
+msgid "All books"
+msgstr "Todos os livros"
+
+msgid "Shared reference records"
+msgstr "Referências compartilhadas"
+
+msgid "All types"
+msgstr "Todos os tipos"
+
+msgid "All statuses"
+msgstr "Todas as situações"
+
+msgid "Recently published"
+msgstr "Publicados recentemente"
+
+msgid "records found"
+msgstr "registros encontrados"
+
+msgid "Type / source"
+msgstr "Tipo / fonte"
+
+msgid "No records match these filters. Try clearing the filters."
+msgstr "Nenhum registro corresponde aos filtros. Tente limpar os filtros."
+
+msgid "Clear filters"
+msgstr "Limpar filtros"
+
+msgid "Coverage by book"
+msgstr "Cobertura por livro"
+
+msgid "A book presentation is only one record. Shared records count once globally and may appear under more than one book."
+msgstr "A apresentação de um livro é apenas um registro. Registros compartilhados contam uma vez no total e podem aparecer em mais de um livro."
+
+msgid "Show book coverage"
+msgstr "Mostrar cobertura dos livros"
+
+msgid "Compare translation"
+msgstr "Comparar tradução"
+
+msgid "Prepare editorial correction"
+msgstr "Preparar correção editorial"
+
+msgid "Open English page"
+msgstr "Abrir página em inglês"
+
+msgid "Open Portuguese page"
+msgstr "Abrir página em português"
+
+msgid "Unpublished candidate"
+msgstr "Tradução candidata não publicada"
+
+msgid "The English source changed after this candidate was generated. It cannot prefill a correction; compare it with the current source first."
+msgstr "A fonte em inglês mudou depois que esta tradução foi gerada. Ela não pode preencher uma correção; compare primeiro com a fonte atual."
+
+msgid "Publication approval may have been automated; compare the text before considering it independently reviewed."
+msgstr "A aprovação da publicação pode ter sido automática; compare o texto antes de considerá-lo revisado de forma independente."
+
+msgid "The source digest changed. The published translation may fall back to English on the public page."
+msgstr "O conteúdo da fonte mudou. A página pública pode exibir o original em inglês no lugar da tradução desatualizada."
+
+msgid "Glossary reference"
+msgstr "Referência do glossário"
+
+msgid "Approved terminology guides the review. Context still matters; this screen does not replace words automatically."
+msgstr "A terminologia aprovada orienta a revisão. O contexto continua importante; esta tela não substitui palavras automaticamente."
+
+msgid "No matching formal glossary terms for this record."
+msgstr "Nenhum termo correspondente do glossário formal para este registro."
+
+msgid "Text is shown safely as source markup so links, tables and mechanical values can be inspected without executing HTML."
+msgstr "O texto é exibido com sua marcação original, de forma segura, para conferir links, tabelas e valores de regras sem executar HTML."
+
+msgid "English source"
+msgstr "Fonte em inglês"
+
+msgid "Portuguese candidate"
+msgstr "Tradução candidata em português"
+
+msgid "Published Portuguese"
+msgstr "Português publicado"
+
+msgid "This field is not translated."
+msgstr "Este campo não está traduzido."
+
+msgid "This record has no source text to translate."
+msgstr "Este registro não tem texto-fonte para tradução."
+
+msgid "Editorial history"
+msgstr "Histórico editorial"
+
+msgid "No editorial proposals for this record."
+msgstr "Nenhuma proposta editorial para este registro."
+
+msgid "Current translation"
+msgstr "Tradução atual"
+
+msgid "Not translated"
+msgstr "Sem tradução"
+
+msgid "Partial translation"
+msgstr "Tradução parcial"
+
+msgid "Source changed"
+msgstr "Fonte alterada"
+
+msgid "No source text"
+msgstr "Sem texto-fonte"

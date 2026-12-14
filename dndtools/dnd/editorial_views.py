@@ -481,6 +481,9 @@ def propose(request, resource, action, target_pk=None):
         form.fields['kind'].initial = kind
         form.fields['kind'].widget = forms.HiddenInput()
     source_form = SourceForm(request.POST or None)
+    if action == 'translate' and request.method == 'GET':
+        from dnd.translation_views import correction_initial
+        form.initial.update(correction_initial(request, target))
     if request.method == 'POST' and (form is None or form.is_valid()) and source_form.is_valid():
         if action == 'create':
             try:

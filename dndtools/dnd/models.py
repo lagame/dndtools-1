@@ -2908,3 +2908,6 @@ class CollaboratorInvite(models.Model):
         return {
             'pending': _('Pending'), 'active': _('Active'), 'revoked': _('Revoked'),
         }.get(self.access_state, self.access_state)
+
+
+from dnd.translation_monitor_models import TranslationWorkerReport  # noqa: E402,F401

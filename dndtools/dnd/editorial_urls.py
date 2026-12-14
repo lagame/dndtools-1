@@ -1,9 +1,12 @@
 from django.urls import path
 from dnd import editorial_views as views
+from dnd import translation_views
 from dnd.item_requirement_editorial import item_requirements_editor
 
 urlpatterns = [
     path('', views.dashboard, name='editorial_dashboard'),
+    path('translations/', translation_views.central, name='translation_central'),
+    path('translations/<str:resource>/<int:target_pk>/', translation_views.comparison, name='translation_comparison'),
     path('switch-account/', views.switch_account, name='editorial_switch_account'),
     path('invite/', views.invite, name='editorial_invite'),
     path('activate/', views.activate, name='editorial_activate'),

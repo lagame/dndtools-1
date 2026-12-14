@@ -5,6 +5,7 @@
 <div class="editorial-workspace">
     {% if is_owner %}
         <div class="editorial-actions">
+            <a href="{% url 'translation_central' %}">{% translate "Translation central" %}</a>
             <a href="#editorial-proposals">{% translate "Proposals" %}</a>
             <a href="#editorial-collaborators">{% translate "Collaborators" %}</a>
         </div>
