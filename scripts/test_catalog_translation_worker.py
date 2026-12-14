@@ -78,6 +78,13 @@ class CatalogTranslationValidationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate({'body': '|one|two|\n|three|four|'}, {'body': '|um|dois|'})
 
+    def test_advancement_cell_cannot_be_wrapped_outside_the_table(self):
+        source = '|_. Level |_. BAB |_. Spells |\n| 1st | +0 | 3 |\n| 2nd | +1 | 4 |\n'
+        translated = '|_. Nível |_. BBA |_. Magias |\n| 1º | +0 | 3 |\n| 2º | +1 | 4 |\n'
+        validate({'advancement': source}, {'advancement': translated})
+        with self.assertRaisesRegex(ValueError, 'colunas'):
+            validate({'advancement': source}, {'advancement': translated.replace('| 1º | +0 | 3 |', '| 1º | +0 |\n3 |')})
+
     def test_untranslated_english_prose_is_rejected(self):
         original = 'The wizard and the warrior can use this book with the other characters in the party. ' * 3
         with self.assertRaises(ValueError):
