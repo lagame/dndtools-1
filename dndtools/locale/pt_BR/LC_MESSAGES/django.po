@@ -5003,3 +5003,12 @@ msgstr "Fonte alterada"
 
 msgid "No source text"
 msgstr "Sem texto-fonte"
+
+msgid "Completed"
+msgstr "Concluída"
+
+msgid "Running"
+msgstr "Em execução"
+
+msgid "Interrupted"
+msgstr "Interrompida"
