@@ -1,6 +1,6 @@
 """Daily operator: export -> read-only Codex -> validate -> backup/publish -> verify."""
 import argparse
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 import importlib.util
 import json
 import os
@@ -13,13 +13,22 @@ import sys
 import threading
 import time
 import uuid
-from zoneinfo import ZoneInfo
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from validation import fingerprint, validate
 
 HERE = Path(__file__).resolve().parent
 STATE = Path(os.environ.get('LOCALAPPDATA', Path.home())) / 'dndtools-catalog-translations'
-TZ = ZoneInfo('America/Sao_Paulo')
+def brasilia_timezone():
+    try:
+        return ZoneInfo('America/Sao_Paulo')
+    except ZoneInfoNotFoundError:
+        # Native Windows Python may lack IANA data. The installer separately
+        # verifies the Windows Brasilia zone used by the actual daily trigger.
+        return timezone(timedelta(hours=-3), 'America/Sao_Paulo')
+
+
+TZ = brasilia_timezone()
 
 
 def now():

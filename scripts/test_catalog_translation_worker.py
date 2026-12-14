@@ -2,10 +2,16 @@ import importlib.util
 from pathlib import Path
 import sys
 import unittest
+from unittest.mock import patch
+from datetime import datetime, timedelta
+from tempfile import TemporaryDirectory
+from zoneinfo import ZoneInfoNotFoundError
 
 sys.path.insert(0, str(Path(__file__).parent / 'catalog_translations'))
 from validation import validate, fingerprint
 from runner import schema
+import runner
+import host_runtime
 
 
 class CatalogTranslationValidationTests(unittest.TestCase):
@@ -61,6 +67,33 @@ class CatalogTranslationValidationTests(unittest.TestCase):
         payload = schema({'name': 'Book', 'description': 'Text'})['properties']['translations']['items']['properties']['payload']
         self.assertFalse(payload['additionalProperties'])
         self.assertEqual(payload['required'], ['name', 'description'])
+
+    def test_windows_without_iana_database_keeps_brasilia_time(self):
+        with patch.object(runner, 'ZoneInfo', side_effect=ZoneInfoNotFoundError):
+            zone = runner.brasilia_timezone()
+        self.assertEqual(datetime(2026, 12, 15, tzinfo=zone).utcoffset(), timedelta(hours=-3))
+
+    def test_preview_conflict_is_terminal_but_transport_timeout_is_retryable(self):
+        request = {'operation': 'publish', 'batch_id': '20261214T000000-abcdef123456', 'entries': []}
+        with TemporaryDirectory() as temporary:
+            base = Path(temporary)
+            backups = base / 'backups'
+            backups.mkdir()
+
+            def mapped_path(value):
+                if value == '/srv/rvn-storage/backups/dndtools':
+                    return backups
+                if value == '/srv/rvn-storage/backups/dndtools/catalog-translations':
+                    return backups / 'catalog-translations'
+                return Path(value)
+
+            with patch.object(host_runtime, 'Path', side_effect=mapped_path), patch.object(host_runtime, 'django', side_effect=RuntimeError('Fonte alterada')):
+                result = host_runtime.main(request)
+                self.assertEqual(result['status'], 'rejected')
+                self.assertEqual(result['records'], [])
+            with patch.object(host_runtime, 'Path', side_effect=mapped_path), patch.object(host_runtime, 'django', side_effect=TimeoutError('Transport interrupted')):
+                with self.assertRaises(TimeoutError):
+                    host_runtime.main(request)
 
 
 if __name__ == '__main__':

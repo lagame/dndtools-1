@@ -71,8 +71,13 @@ def main(data):
     else:
         if min(shutil.disk_usage(root).free, shutil.disk_usage('/').free) < 256 * 1024 ** 2:
             raise RuntimeError('Espaço insuficiente para uma publicação segura.')
-        before = django({'operation': 'preview', 'entries': data['entries']})
         folder.mkdir(mode=0o700, exist_ok=True)
+        try:
+            before = django({'operation': 'preview', 'entries': data['entries']})
+        except RuntimeError as error:
+            result = {'status': 'rejected', 'error': str(error), 'records': []}
+            write_private(folder / 'rejected.json.gz', result)
+            return result
         write_private(folder / 'before.json.gz', before)
         write_private(folder / 'manifest.json.gz', {'manifest_hash': manifest_hash, 'request': data})
     # Replay after a lost response is idempotent in Django, including source/target guards.
