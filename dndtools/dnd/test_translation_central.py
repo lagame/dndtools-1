@@ -9,7 +9,7 @@ from django.urls import reverse
 from django.utils import timezone
 
 from dnd.editorial import source_digest, translatable_fields
-from dnd.models import DndEdition, Rulebook, PublishedTranslation, EditorialProposal, TranslationWorkerReport
+from dnd.models import DndEdition, Rulebook, PublishedTranslation, EditorialProposal, TranslationWorkerReport, CharacterClass, CharacterClassVariant
 from dnd.translation_glossary import relevant_terms
 from dnd.translation_progress import coverage, report_snapshot, translation_state
 
@@ -82,6 +82,14 @@ class TranslationCentralTests(TestCase):
         book_row = next(row for row in result['rows'] if row['resource'] == 'Rulebook' and row['id'] == self.book.pk)
         self.assertEqual(book_row['books'], [self.book.pk])
         self.assertEqual(book_row['state'], 'current')
+
+    def test_coverage_does_not_call_relation_string_methods(self):
+        parent = CharacterClass.objects.create(name='Preview class', slug='preview-class', prestige=False)
+        variant = CharacterClassVariant.objects.create(character_class=parent, rulebook=self.book, class_features='A class feature.')
+        with patch.object(CharacterClassVariant, '__str__', side_effect=AssertionError('Unexpected relation traversal')):
+            result = coverage(refresh=True)
+        row = next(r for r in result['rows'] if r['resource'] == 'CharacterClassVariant' and r['id'] == variant.pk)
+        self.assertEqual(row['name'], 'Preview class')
 
     def test_candidate_is_visible_but_not_published(self):
         report_snapshot(self.snapshot())

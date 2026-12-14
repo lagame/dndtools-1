@@ -73,8 +73,14 @@ def coverage(refresh=False):
             queryset = queryset.select_related(*(relation for relation, _ in DETAILS.values()))
         for obj in queryset.iterator(chunk_size=250):
             fields = translatable_fields(obj)
+            if not fields and resource not in ('CharacterClassVariant', 'DomainVariant', 'SkillVariant'):
+                continue
             row = translations.get((resource, obj.pk))
-            name = fields.get('name') or str(obj)
+            name = fields.get('name')
+            if not name:
+                parent_field = {'CharacterClassVariant': 'character_class', 'DomainVariant': 'domain', 'SkillVariant': 'skill'}.get(resource)
+                parent = getattr(obj, parent_field, None) if parent_field else None
+                name = getattr(parent, 'name', None) or '%s #%s' % (RESOURCE_LABELS[resource], obj.pk)
             book_ids = [obj.pk] if resource == 'Rulebook' else []
             if getattr(obj, 'rulebook_id', None):
                 book_ids.append(obj.rulebook_id)
