@@ -16,6 +16,8 @@ jobs:
         run: python -m unittest discover -s scripts -p test_publish_news.py
       - name: Public HTTPS probe tests
         run: python -m unittest discover -s scripts -p test_check_public_pages.py
+      - name: Catalog translation worker tests
+        run: python -m unittest discover -s scripts -p test_catalog_translation_worker.py
       - name: Start MySQL
         run: docker compose up -d --wait db
       - name: Prepare test database

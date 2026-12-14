@@ -1,0 +1,67 @@
+import importlib.util
+from pathlib import Path
+import sys
+import unittest
+
+sys.path.insert(0, str(Path(__file__).parent / 'catalog_translations'))
+from validation import validate, fingerprint
+from runner import schema
+
+
+class CatalogTranslationValidationTests(unittest.TestCase):
+    def test_preserves_mechanics_and_tactical_metric_conversion(self):
+        validate({'description': 'Range 30 ft.; deals 2d6+3 damage; +2 AC.'},
+                 {'description': 'Alcance 9 m; causa 2d6+3 de dano; +2 CA.'})
+
+    def test_negative_bonus_cannot_turn_positive(self):
+        with self.assertRaises(ValueError):
+            validate({'effect': 'Ref -2'}, {'effect': 'Ref +2'})
+
+    def test_swapping_dice_is_rejected(self):
+        with self.assertRaises(ValueError):
+            validate({'effect': '1d6'}, {'effect': '6d1'})
+
+    def test_thousands_and_decimal_localization(self):
+        validate({'price': '2,000 gp and 1.5 lb.'}, {'price': '2.000 po e 0,75 kg.'})
+
+    def test_exact_internal_links_can_gain_language_prefix(self):
+        validate({'description': 'See "Wizard":/classes/wizard--1/.'},
+                 {'description': 'Veja "Mago":/pt-br/classes/wizard--1/.'})
+
+    def test_invented_link_is_rejected(self):
+        with self.assertRaises(ValueError):
+            validate({'description': 'See https://example.test/a'}, {'description': 'Veja https://example.test/b'})
+
+    def test_table_row_loss_is_rejected(self):
+        with self.assertRaises(ValueError):
+            validate({'body': '|one|two|\n|three|four|'}, {'body': '|um|dois|'})
+
+    def test_untranslated_english_prose_is_rejected(self):
+        original = 'The wizard and the warrior can use this book with the other characters in the party. ' * 3
+        with self.assertRaises(ValueError):
+            validate({'description': original}, {'description': original})
+
+    def test_alignment_codes_cannot_be_translated(self):
+        with self.assertRaises(ValueError):
+            validate({'alignment': 'CE'}, {'alignment': 'CM'})
+
+    def test_missing_extra_empty_and_long_fields_are_rejected(self):
+        for payload in ({}, {'name': ''}, {'name': 'Mago', 'extra': 'extra'}, {'name': 'Mago longo'}):
+            with self.subTest(payload=payload), self.assertRaises(ValueError):
+                validate({'name': 'Wizard'}, payload, {'name': 4})
+
+    def test_active_html_is_rejected(self):
+        with self.assertRaises(ValueError):
+            validate({'body': 'A book'}, {'body': '<script>alert(1)</script>'})
+
+    def test_fingerprint_changes_on_manual_translation_edit(self):
+        self.assertNotEqual(fingerprint({'payload': {'name': 'Mago'}}), fingerprint({'payload': {'name': 'Feiticeiro'}}))
+
+    def test_schema_requires_exact_payload_fields(self):
+        payload = schema({'name': 'Book', 'description': 'Text'})['properties']['translations']['items']['properties']['payload']
+        self.assertFalse(payload['additionalProperties'])
+        self.assertEqual(payload['required'], ['name', 'description'])
+
+
+if __name__ == '__main__':
+    unittest.main()
