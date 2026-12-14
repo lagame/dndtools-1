@@ -8,12 +8,14 @@ class news_store
     private $db;
     private $reactions;
     private $comments;
+    private $spam_guard;
 
-    public function __construct($db, $reactions, $comments)
+    public function __construct($db, $reactions, $comments, $spam_guard)
     {
         $this->db = $db;
         $this->reactions = $reactions;
         $this->comments = $comments;
+        $this->spam_guard = $spam_guard;
     }
 
     private function row($sql)
@@ -83,6 +85,12 @@ class news_store
                         $this->db->sql_transaction('rollback');
                         return 'DND_NEWS_FLOOD';
                     }
+                    $reason = $this->spam_guard->check($user, $message);
+                    if ($reason)
+                    {
+                        $this->db->sql_transaction('rollback');
+                        return $reason;
+                    }
                     $approved = $this->row('SELECT COUNT(*) AS total FROM ' . $this->comments . ' WHERE user_id = ' . $uid . ' AND status = 1');
                     $status = ($owner || empty($user['user_new']) || (int) $approved['total'] >= 3) ? 1 : 0;
                     $this->db->sql_query('INSERT INTO ' . $this->comments . ' ' . $this->db->sql_build_array('INSERT', [
@@ -109,6 +117,12 @@ class news_store
                     $values = ['updated_at' => time()];
                     if ($action === 'edit')
                     {
+                        $reason = $this->spam_guard->check($user, $message, 0, $comment_id, true);
+                        if ($reason)
+                        {
+                            $this->db->sql_transaction('rollback');
+                            return $reason;
+                        }
                         $values['message'] = $message;
                         // Hidden or pending content cannot bypass review by editing.
                         $reviewed = $this->row('SELECT COUNT(*) AS total FROM ' . $this->comments . ' WHERE user_id = ' . $uid . ' AND status = 1');

@@ -66,7 +66,7 @@ class news_controller
                 $error = $this->store->change($id, $this->user->data, $owner, $action,
                     $this->request->variable('reaction', ''), $draft, $this->request->variable('comment_id', 0),
                     $this->request->variable('submission_key', ''));
-                if ($error) $status = $error === 'DND_NEWS_FLOOD' ? 429 : ($error === 'DND_NEWS_NOT_ALLOWED' ? 403 : 422);
+                if ($error) $status = in_array($error, ['DND_NEWS_FLOOD', 'DND_SPAM_RATE'], true) ? 429 : ($error === 'DND_NEWS_NOT_ALLOWED' ? 403 : 422);
                 else { $notice = 'DND_NEWS_SAVED'; $draft = ''; }
             }
             $open = $action !== 'react' || $this->request->variable('comments_open', 0) === 1;

@@ -1,7 +1,15 @@
 services:
+    dndtools.discussions.spam_guard:
+        class: dndtools\discussions\service\spam_guard
+        arguments: ['@dbal.conn', '%tables.dndtools.news_comments%']
+    dndtools.discussions.spam_listener:
+        class: dndtools\discussions\event\spam_listener
+        arguments: ['@request', '@user', '@dndtools.discussions.spam_guard']
+        tags:
+            - { name: event.listener }
     dndtools.discussions.news_store:
         class: dndtools\discussions\service\news_store
-        arguments: ['@dbal.conn', '%tables.dndtools.news_reactions%', '%tables.dndtools.news_comments%']
+        arguments: ['@dbal.conn', '%tables.dndtools.news_reactions%', '%tables.dndtools.news_comments%', '@dndtools.discussions.spam_guard']
     dndtools.discussions.news:
         class: dndtools\discussions\controller\news_controller
         arguments: ['@auth', '@dbal.conn', '@controller.helper', '@request', '@template', '@user', '@dndtools.discussions.news_store']
