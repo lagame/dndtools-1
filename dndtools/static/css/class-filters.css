@@ -1,0 +1,47 @@
+.class-filter-fields { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1.15rem; align-items:start; }
+.class-filter-fields .class-filter-field { min-width:0; }
+.class-filter-fields label { display:block; width:auto; min-width:0; margin:0 0 .45rem; font-weight:600; font-size:.875rem; }
+.class-filter-fields input,.class-filter-fields select { box-sizing:border-box; width:100%; max-width:100%; }
+.class-filter-fields input:focus-visible,.class-filter-fields select:focus-visible { outline:2px solid var(--link,currentColor); outline-offset:2px; }
+.class-filter-fields .class-filter-wide { grid-column:span 2; }
+.class-filter-fields select[multiple] { min-height:8rem; }
+.filter-panel .class-filter-fields select[name="rulebook__dnd_edition__slug"] { min-height:0; height:auto; padding-block:.3rem; }
+.class-filter-fields .class-filter-field:has(input[name$="_0"]) { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:.5rem; }
+.class-filter-fields .class-filter-field:has(input[name$="_0"]) > label,
+.class-filter-fields .class-filter-field:has(input[name$="_0"]) > .errorlist { grid-column:1 / -1; }
+.class-filter-fields .class-filter-skills { min-width:0; margin:0; padding:.8rem; border:1px solid var(--line); border-radius:.5rem; }
+.class-filter-skills legend { padding:0 .35rem; font-size:.875rem; font-weight:600; }
+.class-filter-skills .class-skill-mode { display:flex; align-items:center; gap:.65rem; margin-bottom:.75rem; }
+.class-skill-mode label { margin:0; flex:0 0 auto; }
+.class-skill-mode select { width:auto; max-width:16rem; min-width:0; flex:0 1 auto; }
+.class-skill-selectors { display:grid; gap:.8rem; }
+.class-filter-fields [hidden] { display:none !important; }
+.class-filter-fields .errorlist { color:var(--ink); margin:.3rem 0; padding-left:1rem; }
+.class-filter-fields .class-check-options,.class-alignment-filter { min-width:0; margin:0; padding:.7rem .8rem; border:1px solid var(--line); border-radius:.5rem; }
+.class-check-options legend,.class-alignment-filter > legend { padding:0 .3rem; font-size:.875rem; font-weight:600; }
+.class-check-options > div { display:flex; flex-wrap:wrap; gap:.5rem; }
+.class-check-options > div > div { width:auto; margin:0; }
+.class-check-options label,.class-unresolved-choice { display:flex !important; align-items:center; gap:.4rem; font-weight:400 !important; margin:0 !important; }
+.class-check-options label { min-height:2rem; padding:.1rem; cursor:pointer; }
+.class-check-options input,.class-unresolved-choice input { width:1.1rem !important; height:1.1rem; flex-shrink:0; accent-color:var(--link); }
+.class-alignment-axes { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.75rem; }
+.class-alignment-axes > .class-check-options { padding:.4rem; }
+.class-filter-fields .class-alignment-filter { grid-column:1 / -1; }
+.class-filter-help { margin:.4rem 0 !important; font-size:.8125rem; line-height:1.45; color:var(--muted); }
+.class-reference { position:relative; }
+.reference-enhanced > select { display:none; }
+.class-reference-tags { display:flex; flex-wrap:wrap; gap:.4rem; margin-bottom:.4rem; }
+.class-reference-tags > span { display:inline-flex; align-items:center; gap:.4rem; padding:.25rem .5rem; border:1px solid var(--line); border-radius:.4rem; background:var(--paper); overflow-wrap:anywhere; }
+.class-reference-tags button { padding:0 .3rem; min-width:1.6rem; min-height:1.6rem; background:transparent; color:var(--ink); border:0; font:inherit; cursor:pointer; }
+.class-reference-popup { position:absolute; z-index:20; left:0; right:0; max-height:18rem; overflow:auto; border:1px solid var(--line); border-radius:.4rem; background:var(--paper); color:var(--ink); }
+.class-reference-popup ul { padding:0; margin:0; list-style:none; }
+.class-reference-popup li { display:flex; flex-direction:column; gap:.15rem; padding:.65rem .8rem; cursor:pointer; border-bottom:1px solid var(--line); }
+.class-reference-popup li:hover,.class-reference-popup li[aria-selected="true"] { outline:2px solid var(--link); outline-offset:-2px; }
+.class-reference-popup small { color:var(--muted); }
+.class-reference-more { margin:.5rem; }
+.filter-panel .class-filter-fields .class-reference > select { min-height:0; height:auto; }
+@media(max-width:1000px) { .class-filter-fields { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:639px) {
+  .class-filter-fields { grid-template-columns:minmax(0,1fr); gap:1rem; }
+  .class-filter-fields .class-filter-wide { grid-column:auto; }
+}

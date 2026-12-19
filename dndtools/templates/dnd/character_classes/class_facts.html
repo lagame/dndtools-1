@@ -1,0 +1,17 @@
+{% load i18n %}
+{% if character_class_variant.hit_die != None or character_class_variant.alignment and not character_class.prestige or character_class_variant.starting_gold or character_class_variant.skill_points %}
+<dl class="class-facts">
+    {% if character_class_variant.hit_die != None %}
+    <div><dt>{% translate 'Hit die' %}</dt><dd>d{{ character_class_variant.hit_die }}</dd></div>
+    {% endif %}
+    {% if character_class_variant.alignment and not character_class.prestige %}
+    <div{% if character_class_variant.alignment|length > 45 %} class="class-fact-wide"{% endif %}><dt>{% translate 'Alignment' %}</dt><dd>{{ character_class_variant.alignment }}</dd></div>
+    {% endif %}
+    {% if character_class_variant.starting_gold %}
+    <div><dt>{% translate 'Starting gold' %}</dt><dd>{{ character_class_variant.starting_gold }}</dd></div>
+    {% endif %}
+    {% if character_class_variant.skill_points %}
+    <div><dt>{% translate 'Skill points' %}</dt><dd>{{ character_class_variant.skill_points }} + Int</dd></div>
+    {% endif %}
+</dl>
+{% endif %}

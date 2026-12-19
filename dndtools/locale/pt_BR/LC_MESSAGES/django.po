@@ -5012,3 +5012,102 @@ msgstr "Em execução"
 
 msgid "Interrupted"
 msgstr "Interrompida"
+
+#: dnd/character_classes/filtering.py templates/dnd/character_classes/reference_filter.html
+msgid "Accepted alignment"
+msgstr "Tendência aceita"
+
+#: dnd/character_classes/filtering.py templates/dnd/character_classes/reference_filter.html
+msgid "Also include conditional or unspecified alignments"
+msgstr "Incluir também tendências condicionais ou não informadas"
+
+#: templates/dnd/character_classes/class_filter_fields.html
+msgid "Any"
+msgstr "Qualquer"
+
+#: templates/dnd/character_classes/class_filter_fields.html
+msgid "Both"
+msgstr "Ambas"
+
+#: dnd/character_classes/filtering.py templates/dnd/character_classes/reference_filter.html
+msgid "Chaotic"
+msgstr "Caótico"
+
+#: dnd/character_classes/filtering.py templates/dnd/character_classes/reference_filter.html
+msgid "Good and evil"
+msgstr "Bem e mal"
+
+#: dnd/character_classes/filtering.py templates/dnd/character_classes/reference_filter.html
+msgid "Invalid search request."
+msgstr "Solicitação de busca inválida."
+
+#: dnd/character_classes/filtering.py templates/dnd/character_classes/reference_filter.html
+msgid "Lawful"
+msgstr "Leal"
+
+#: dnd/character_classes/filtering.py templates/dnd/character_classes/reference_filter.html
+msgid "Load more"
+msgstr "Carregar mais"
+
+#: dnd/character_classes/filtering.py templates/dnd/character_classes/reference_filter.html
+msgid "Matches at least one selected combination. Leave an axis empty to accept any value."
+msgstr "Aceita pelo menos uma das combinações selecionadas. Deixe um eixo vazio para aceitar qualquer valor."
+
+#: dnd/filters.py
+msgid "Maximum"
+msgstr "Máximo"
+
+#: dnd/filters.py
+msgid "Minimum"
+msgstr "Mínimo"
+
+#: dnd/character_classes/filtering.py templates/dnd/character_classes/reference_filter.html
+msgid "No matches found."
+msgstr "Nenhum resultado encontrado."
+
+#: dnd/character_classes/filtering.py templates/dnd/character_classes/reference_filter.html
+msgid "Order and chaos"
+msgstr "Ordem e caos"
+
+#: templates/dnd/character_classes/class_filter_fields.html
+msgid "Required skills"
+msgstr "Perícias exigidas"
+
+#: dnd/character_classes/filtering.py templates/dnd/character_classes/reference_filter.html
+msgid "Search by name in Portuguese or English. Select multiple options if needed."
+msgstr "Busque pelo nome em português ou inglês. Selecione várias opções, se necessário."
+
+#: dnd/character_classes/filtering.py templates/dnd/character_classes/reference_filter.html
+msgid "Search unavailable. Try again."
+msgstr "Busca indisponível. Tente novamente."
+
+#: templates/dnd/character_classes/class_filter_fields.html
+msgid "Selected combinations"
+msgstr "Combinações selecionadas"
+
+#: dnd/character_classes/filtering.py templates/dnd/character_classes/reference_filter.html
+msgid "Selected options"
+msgstr "Opções selecionadas"
+
+#: dnd/character_classes/filtering.py templates/dnd/character_classes/reference_filter.html
+msgid "Some restrictions depend on a deity or another choice. These are not assumed to accept every alignment."
+msgstr "Algumas restrições dependem de uma divindade ou outra escolha. Esses casos não são considerados automaticamente compatíveis com todas as tendências."
+
+#: dnd/character_classes/filtering.py templates/dnd/character_classes/reference_filter.html
+msgid "Type to search…"
+msgstr "Digite para buscar…"
+
+#: dnd/filters.py
+msgctxt "Alignment axis"
+msgid "Evil"
+msgstr "Mau"
+
+#: dnd/filters.py
+msgctxt "Alignment axis"
+msgid "Good"
+msgstr "Bom"
+
+#: templates/dnd/character_classes/class_filter_fields.html
+msgctxt "Skill filter type"
+msgid "Class skills"
+msgstr "De classe (possui)"

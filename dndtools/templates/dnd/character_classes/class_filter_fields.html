@@ -1,0 +1,46 @@
+{% load i18n versioned_static %}
+<link rel="stylesheet" href="{% versioned_static 'css/class-filters.css' %}">
+<script defer src="{% versioned_static 'js/class-filters.js' %}"></script>
+{{ filter.form.non_field_errors }}
+<div class="class-filter-fields">
+  {% include 'dnd/character_classes/class_filter_field.html' with field=filter.form.character_class__name %}
+  {% include 'dnd/character_classes/class_filter_field.html' with field=filter.form.rulebook__slug %}
+  {% include 'dnd/character_classes/class_filter_field.html' with field=filter.form.rulebook__dnd_edition__slug %}
+  {% include 'dnd/character_classes/class_filter_field.html' with field=filter.form.character_class__prestige %}
+  <fieldset class="class-check-options"><legend>{% translate 'Hit die' %}</legend>{{ filter.form.hit_die_values.errors }}{{ filter.form.hit_die_values }}</fieldset>
+  <fieldset class="class-check-options"><legend>{% translate 'Skill points' %}</legend>{{ filter.form.skill_point_values.errors }}{{ filter.form.skill_point_values }}</fieldset>
+  {% include 'dnd/character_classes/class_filter_field.html' with field=filter.form.class_features wide=True %}
+  <fieldset class="class-filter-skills class-filter-wide" data-class-skill-filter>
+    <legend>{% translate 'Skills' %}</legend>
+    <div class="class-skill-mode" hidden>
+      <label for="class-skill-mode">{% translate 'Type' %}</label>
+      <select id="class-skill-mode">
+        <option value="class">{% translate 'Class skills' context 'Skill filter type' %}</option>
+        <option value="required">{% translate 'Required skills' %}</option>
+      </select>
+    </div>
+    <div class="class-skill-selectors">
+      <div data-skill-kind="class">{% include 'dnd/character_classes/class_filter_field.html' with field=filter.form.class_skills %}</div>
+      <div data-skill-kind="required">{% include 'dnd/character_classes/class_filter_field.html' with field=filter.form.required_skills__skill %}</div>
+    </div>
+  </fieldset>
+  {% include 'dnd/character_classes/reference_filter.html' with field=filter.form.required_feats__feat query=filter.form.feat_query kind='feat' wide=True %}
+  {% include 'dnd/character_classes/class_filter_field.html' with field=filter.form.required_bab %}
+  {% include 'dnd/character_classes/reference_filter.html' with field=filter.form.required_races__race query=filter.form.race_query kind='race' %}
+  {% include 'dnd/character_classes/class_filter_field.html' with field=filter.form.requirements wide=True %}
+  <fieldset class="class-alignment-filter class-filter-wide" data-alignment-filter>
+    <legend>{% translate 'Accepted alignment' %}</legend>
+    <div class="class-alignment-axes">
+      <fieldset class="class-check-options"><legend>{% translate 'Order and chaos' %}</legend>{{ filter.form.alignment_order.errors }}{{ filter.form.alignment_order }}</fieldset>
+      <fieldset class="class-check-options"><legend>{% translate 'Good and evil' %}</legend>{{ filter.form.alignment_moral.errors }}{{ filter.form.alignment_moral }}</fieldset>
+    </div>
+    <p class="class-filter-help">{% translate 'Matches at least one selected combination. Leave an axis empty to accept any value.' %}</p>
+    <output class="class-filter-help alignment-preview" aria-live="polite" data-caption="{% translate 'Selected combinations' %}"></output>
+    <label class="class-unresolved-choice">{{ filter.form.include_unresolved_alignment }} {{ filter.form.include_unresolved_alignment.label }}</label>
+    <p class="class-filter-help">{% translate 'Some restrictions depend on a deity or another choice. These are not assumed to accept every alignment.' %}</p>
+  </fieldset>
+  {% if filter.form.hit_die.data.0 %}<input type="hidden" name="hit_die_0" value="{{ filter.form.hit_die.data.0 }}">{% endif %}
+  {% if filter.form.hit_die.data.1 %}<input type="hidden" name="hit_die_1" value="{{ filter.form.hit_die.data.1 }}">{% endif %}
+  {% if filter.form.skill_points.data.0 %}<input type="hidden" name="skill_points_0" value="{{ filter.form.skill_points.data.0 }}">{% endif %}
+  {% if filter.form.skill_points.data.1 %}<input type="hidden" name="skill_points_1" value="{{ filter.form.skill_points.data.1 }}">{% endif %}
+</div>
