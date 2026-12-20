@@ -7,7 +7,7 @@ import re
 def approved_terms():
     folder = Path(__file__).parent / 'data' / 'glossary'
     terms = []
-    for filename in ('flat_footed_pt.json', 'phb_feats_pt.json'):
+    for filename in ('flat_footed_pt.json', 'phb_feats_pt.json', 'catalog_terms_pt.json'):
         path = folder / filename
         if not path.is_file():
             continue

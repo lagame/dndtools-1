@@ -1,0 +1,5591 @@
+{
+  "resource": "Catalog",
+  "locale": "pt-br",
+  "source": "Rodada dirigida 19/12/2026; nomes publicados e termos Devir/PHB já usados no catálogo",
+  "entries": [
+    {
+      "en": "Ability Damaged",
+      "pt": "Dano de atributo"
+    },
+    {
+      "en": "Ability Drained",
+      "pt": "Dreno de atributo"
+    },
+    {
+      "en": "Ability Score Loss",
+      "pt": "Perda de valor de atributo"
+    },
+    {
+      "en": "Abjurer Variant",
+      "pt": "Variante de Abjurador"
+    },
+    {
+      "en": "Abolisher",
+      "pt": "Abolidor"
+    },
+    {
+      "en": "Absorbing Shield",
+      "pt": "Escudo Absorvente"
+    },
+    {
+      "en": "Abyssal",
+      "pt": "Abissal"
+    },
+    {
+      "en": "AC Bonus",
+      "pt": "Bônus de CA"
+    },
+    {
+      "en": "Acolyte of the Ego",
+      "pt": "Acólito do Ego"
+    },
+    {
+      "en": "Acolyte of the Skin",
+      "pt": "Acólito da Pele"
+    },
+    {
+      "en": "Actions in Combat and Readying",
+      "pt": "Ações em Combate e Preparar uma Ação"
+    },
+    {
+      "en": "Additional Commander Aura",
+      "pt": "Aura de comandante adicional"
+    },
+    {
+      "en": "Adept Climber",
+      "pt": "Escalador adepto"
+    },
+    {
+      "en": "Adept Wrestling",
+      "pt": "Luta livre adepta"
+    },
+    {
+      "en": "Aerial Avenger",
+      "pt": "Vingador Aéreo"
+    },
+    {
+      "en": "Aerial Reflexes",
+      "pt": "Reflexos Aéreos"
+    },
+    {
+      "en": "Aerial Superiority",
+      "pt": "Superioridade Aérea"
+    },
+    {
+      "en": "Aglarondan Griffonrider",
+      "pt": "Cavaleiro de Grifo Aglarondano"
+    },
+    {
+      "en": "Aid Shugenja",
+      "pt": "Auxiliar shugenja"
+    },
+    {
+      "en": "Akodo Champion",
+      "pt": "Campeão Akodo"
+    },
+    {
+      "en": "Alchemist Savant",
+      "pt": "Sábio Alquimista"
+    },
+    {
+      "en": "Alienist",
+      "pt": "Alienista"
+    },
+    {
+      "en": "alter self",
+      "pt": "alterar-se"
+    },
+    {
+      "en": "Always Ready",
+      "pt": "Sempre pronto"
+    },
+    {
+      "en": "Amulet of Health +2",
+      "pt": "Amuleto da Saúde +2"
+    },
+    {
+      "en": "Amulet of Health +4",
+      "pt": "Amuleto da Saúde +4"
+    },
+    {
+      "en": "Amulet of Might Fists +1",
+      "pt": "Amuleto dos Punhos Poderosos +1"
+    },
+    {
+      "en": "Amulet of Might Fists +2",
+      "pt": "Amuleto dos Punhos Poderosos +2"
+    },
+    {
+      "en": "Amulet of Might Fists +3",
+      "pt": "Amuleto dos Punhos Poderosos +3"
+    },
+    {
+      "en": "Amulet of Might Fists +4",
+      "pt": "Amuleto dos Punhos Poderosos +4"
+    },
+    {
+      "en": "Amulet of Might Fists +5",
+      "pt": "Amuleto dos Punhos Poderosos +5"
+    },
+    {
+      "en": "Amulet of Natural Armor +1",
+      "pt": "Amuleto da Armadura Natural +1"
+    },
+    {
+      "en": "Amulet of Natural Armor +2",
+      "pt": "Amuleto da Armadura Natural +2"
+    },
+    {
+      "en": "Amulet of Natural Armor +3",
+      "pt": "Amuleto da Armadura Natural +3"
+    },
+    {
+      "en": "Amulet of Natural Armor +4",
+      "pt": "Amuleto da Armadura Natural +4"
+    },
+    {
+      "en": "Amulet of Natural Armor +5",
+      "pt": "Amuleto da Armadura Natural +5"
+    },
+    {
+      "en": "Amulet of Proof against Detection and Location",
+      "pt": "Amuleto da Proteção contra Detecção e Localização"
+    },
+    {
+      "en": "Amulet of the Planes",
+      "pt": "Amuleto dos Planos"
+    },
+    {
+      "en": "Anarchic",
+      "pt": "Anárquica"
+    },
+    {
+      "en": "Ancestral Favor",
+      "pt": "Favor ancestral"
+    },
+    {
+      "en": "Ancient Master",
+      "pt": "Mestre Ancestral"
+    },
+    {
+      "en": "Angelic",
+      "pt": "Angélica"
+    },
+    {
+      "en": "Anima Mage",
+      "pt": "Mago Anima"
+    },
+    {
+      "en": "Animal Companion",
+      "pt": "Companheiro Animal"
+    },
+    {
+      "en": "Animal Empathy",
+      "pt": "Empatia animal"
+    },
+    {
+      "en": "Animal Lord",
+      "pt": "Senhor dos Animais"
+    },
+    {
+      "en": "Anointed Knight",
+      "pt": "Cavaleiro Ungido"
+    },
+    {
+      "en": "Antimagic",
+      "pt": "Antimagia"
+    },
+    {
+      "en": "Any chaotic",
+      "pt": "Qualquer caótico"
+    },
+    {
+      "en": "Any evil",
+      "pt": "Qualquer maligno"
+    },
+    {
+      "en": "Any good",
+      "pt": "Qualquer bom"
+    },
+    {
+      "en": "Any lawful",
+      "pt": "Qualquer ordeiro"
+    },
+    {
+      "en": "Any neutral",
+      "pt": "Qualquer neutro"
+    },
+    {
+      "en": "Any nonchaotic",
+      "pt": "Qualquer não caótico"
+    },
+    {
+      "en": "Any nonevil",
+      "pt": "Qualquer não maligno"
+    },
+    {
+      "en": "Any nongood",
+      "pt": "Qualquer não bom"
+    },
+    {
+      "en": "Any nonlawful",
+      "pt": "Qualquer não ordeiro"
+    },
+    {
+      "en": "Ape",
+      "pt": "Símio"
+    },
+    {
+      "en": "Apocalypse Frog Swarm",
+      "pt": "Enxame de Sapos do Apocalipse"
+    },
+    {
+      "en": "Apostle of Peace",
+      "pt": "Apóstolo da Paz"
+    },
+    {
+      "en": "Apparatus of Kwalish",
+      "pt": "Aparato de Kwalish"
+    },
+    {
+      "en": "Aquan",
+      "pt": "Aquan"
+    },
+    {
+      "en": "Arachnomancer",
+      "pt": "Aracnomante"
+    },
+    {
+      "en": "Arcane Archer",
+      "pt": "Arqueiro Arcano"
+    },
+    {
+      "en": "Arcane Backlash",
+      "pt": "Retaliação arcana"
+    },
+    {
+      "en": "Arcane Devotee",
+      "pt": "Devoto Arcano"
+    },
+    {
+      "en": "Arcane Hierophant",
+      "pt": "Hierofante Arcano"
+    },
+    {
+      "en": "Arcane Order",
+      "pt": "Ordem Arcana"
+    },
+    {
+      "en": "Arcanopath Monk",
+      "pt": "Monge Arcanopata"
+    },
+    {
+      "en": "Archivist",
+      "pt": "Arquivista"
+    },
+    {
+      "en": "Archmage",
+      "pt": "Arquimago"
+    },
+    {
+      "en": "Arcing Shot",
+      "pt": "Disparo em arco"
+    },
+    {
+      "en": "Ardent Dilettante",
+      "pt": "Diletante Ardente"
+    },
+    {
+      "en": "Argent Fist",
+      "pt": "Punho Argênteo"
+    },
+    {
+      "en": "Argent Savant",
+      "pt": "Sábio Argênteo"
+    },
+    {
+      "en": "Aristocrat",
+      "pt": "Aristocrata"
+    },
+    {
+      "en": "Armor Training",
+      "pt": "Treinamento com armadura"
+    },
+    {
+      "en": "Armored Ease",
+      "pt": "Facilidade com armadura"
+    },
+    {
+      "en": "Arrow, Alchemist's",
+      "pt": "Flecha do Alquimista"
+    },
+    {
+      "en": "Artificer",
+      "pt": "Artífice"
+    },
+    {
+      "en": "Ashworm Dragoon",
+      "pt": "Dragão do Verme-Cinza"
+    },
+    {
+      "en": "Assassin",
+      "pt": "Assassino"
+    },
+    {
+      "en": "Astral Dancer",
+      "pt": "Dançarino Astral"
+    },
+    {
+      "en": "Asura",
+      "pt": "Asura"
+    },
+    {
+      "en": "Asura Shield",
+      "pt": "Escudo de Asura"
+    },
+    {
+      "en": "Atavist",
+      "pt": "Atavista"
+    },
+    {
+      "en": "augury",
+      "pt": "augúrio"
+    },
+    {
+      "en": "Aura of Confidence",
+      "pt": "Aura de confiança"
+    },
+    {
+      "en": "Aura of Protection",
+      "pt": "Aura de proteção"
+    },
+    {
+      "en": "Aura of Resolve",
+      "pt": "Aura de resolução"
+    },
+    {
+      "en": "Avenging Executioner",
+      "pt": "Carrasco Vingador"
+    },
+    {
+      "en": "Avenging Strike",
+      "pt": "Golpe vingativo"
+    },
+    {
+      "en": "Avoid Reach",
+      "pt": "Evitar alcance"
+    },
+    {
+      "en": "Avoid Thrown Weapons",
+      "pt": "Evitar armas arremessadas"
+    },
+    {
+      "en": "Awesome Blow",
+      "pt": "Golpe Impressionante"
+    },
+    {
+      "en": "Awesome Charge",
+      "pt": "Investida impressionante"
+    },
+    {
+      "en": "Awesome Smite",
+      "pt": "Destruir impressionante"
+    },
+    {
+      "en": "Axiomatic",
+      "pt": "Axiomática"
+    },
+    {
+      "en": "Baboon",
+      "pt": "Babuíno"
+    },
+    {
+      "en": "Badge of Office",
+      "pt": "Insígnia de ofício"
+    },
+    {
+      "en": "Badger",
+      "pt": "Texugo"
+    },
+    {
+      "en": "Bag of Holding I",
+      "pt": "Bolsa de Contenção I"
+    },
+    {
+      "en": "Bag of Holding II",
+      "pt": "Bolsa de Contenção II"
+    },
+    {
+      "en": "Bag of Holding III",
+      "pt": "Bolsa de Contenção III"
+    },
+    {
+      "en": "Bag of Holding IV",
+      "pt": "Bolsa de Contenção IV"
+    },
+    {
+      "en": "Bag of Tricks, Gray",
+      "pt": "Bolsa de Truques, Cinza"
+    },
+    {
+      "en": "Bag of Tricks, Rust",
+      "pt": "Bolsa de Truques, Ferrugem"
+    },
+    {
+      "en": "Bag of Tricks, Tan",
+      "pt": "Bolsa de Truques, Bege"
+    },
+    {
+      "en": "Bakemono",
+      "pt": "Bakemono"
+    },
+    {
+      "en": "Bane of Infidels",
+      "pt": "Flagelo dos Infieis"
+    },
+    {
+      "en": "Banishing",
+      "pt": "Banidora"
+    },
+    {
+      "en": "Barbarian Variant",
+      "pt": "Variante de Bárbaro"
+    },
+    {
+      "en": "Bard Variant",
+      "pt": "Variante de Bardo"
+    },
+    {
+      "en": "Bardic Sage",
+      "pt": "Sábio Bárdico"
+    },
+    {
+      "en": "Bariaur",
+      "pt": "Bariaur"
+    },
+    {
+      "en": "Bat",
+      "pt": "Morcego"
+    },
+    {
+      "en": "Battle Dancer",
+      "pt": "Dançarino de Batalha"
+    },
+    {
+      "en": "Battle Maiden",
+      "pt": "Donzela de Batalha"
+    },
+    {
+      "en": "Battle Sorcerer",
+      "pt": "Feiticeiro de Batalha"
+    },
+    {
+      "en": "Battle Trickster",
+      "pt": "Trapaceiro de Batalha"
+    },
+    {
+      "en": "Battlecast",
+      "pt": "Conjuração de batalha"
+    },
+    {
+      "en": "Battlesmith",
+      "pt": "Ferreiro de Batalha"
+    },
+    {
+      "en": "Battlesong",
+      "pt": "Canção de batalha"
+    },
+    {
+      "en": "Bayushi Deceiver",
+      "pt": "Enganador Bayushi"
+    },
+    {
+      "en": "Bead of Force",
+      "pt": "Conta de Força"
+    },
+    {
+      "en": "Bear Form",
+      "pt": "Forma de urso"
+    },
+    {
+      "en": "Bear Warrior",
+      "pt": "Guerreiro Urso"
+    },
+    {
+      "en": "Bear, Black",
+      "pt": "Urso Negro"
+    },
+    {
+      "en": "Bear, Brown",
+      "pt": "Urso Marrom"
+    },
+    {
+      "en": "Bear, Polar",
+      "pt": "Urso Polar"
+    },
+    {
+      "en": "Beast Heart Adept",
+      "pt": "Adepto do Coração da Fera"
+    },
+    {
+      "en": "Beastmaster",
+      "pt": "Senhor das Feras"
+    },
+    {
+      "en": "Beholder Mage",
+      "pt": "Mago Observador"
+    },
+    {
+      "en": "Beloved of Valarian",
+      "pt": "Bem-amada de Valarian"
+    },
+    {
+      "en": "Belt of Dwarvenkind",
+      "pt": "Cinto da Espécie Anã"
+    },
+    {
+      "en": "Belt of Giant Strength +4",
+      "pt": "Cinto da Força do Gigante +4"
+    },
+    {
+      "en": "Belt of Giant Strength +6",
+      "pt": "Cinto da Força do Gigante +6"
+    },
+    {
+      "en": "Belt, monk's",
+      "pt": "Cinto do Monge"
+    },
+    {
+      "en": "Bereft",
+      "pt": "Despojado"
+    },
+    {
+      "en": "Berronar Valkyrie (Paladin)",
+      "pt": "Valquíria de Berronar (Paladino)"
+    },
+    {
+      "en": "Best Effort",
+      "pt": "Melhor esforço"
+    },
+    {
+      "en": "Binder",
+      "pt": "Vinculador"
+    },
+    {
+      "en": "Binding Oath",
+      "pt": "Juramento vinculante"
+    },
+    {
+      "en": "Bird of Prey",
+      "pt": "Ave de rapina"
+    },
+    {
+      "en": "Bison",
+      "pt": "Bisão"
+    },
+    {
+      "en": "Black Blood Cultist",
+      "pt": "Cultista do Sangue Negro"
+    },
+    {
+      "en": "Black Dog",
+      "pt": "Cão Negro"
+    },
+    {
+      "en": "Black Flame Zealot",
+      "pt": "Fanático da Chama Negra"
+    },
+    {
+      "en": "Blackguard",
+      "pt": "Guarda Negro"
+    },
+    {
+      "en": "Blackwater",
+      "pt": "Água Negra"
+    },
+    {
+      "en": "Blade Bravo",
+      "pt": "Bravo da Lâmina"
+    },
+    {
+      "en": "Blade Dancer",
+      "pt": "Dançarino de Lâminas"
+    },
+    {
+      "en": "Blade of Orien",
+      "pt": "Lâmina de Orien"
+    },
+    {
+      "en": "Blessed of Gruumsh",
+      "pt": "Abençoado de Gruumsh"
+    },
+    {
+      "en": "Blightbringer",
+      "pt": "Portador da Praga"
+    },
+    {
+      "en": "Blinded",
+      "pt": "Cego"
+    },
+    {
+      "en": "Blindsight and Blindsense",
+      "pt": "Visão cega e sentido cego"
+    },
+    {
+      "en": "Blood Magus",
+      "pt": "Magus do Sangue"
+    },
+    {
+      "en": "Bloodclaw Master",
+      "pt": "Mestre da Garra Sangrenta"
+    },
+    {
+      "en": "Bloodhound",
+      "pt": "Sabujo"
+    },
+    {
+      "en": "Bloodscaled Fury",
+      "pt": "Fúria de Escamas Sangrentas"
+    },
+    {
+      "en": "Bloodstorm Blade",
+      "pt": "Lâmina da Tempestade Sangrenta"
+    },
+    {
+      "en": "Bloody Blade",
+      "pt": "Lâmina ensanguentada"
+    },
+    {
+      "en": "Bloody Murder",
+      "pt": "Assassinato sangrento"
+    },
+    {
+      "en": "Blown Away",
+      "pt": "Arremessado"
+    },
+    {
+      "en": "Boar",
+      "pt": "Javali"
+    },
+    {
+      "en": "Bonded Summoner",
+      "pt": "Invocador Vinculado"
+    },
+    {
+      "en": "Bone Knight",
+      "pt": "Cavaleiro de Osso"
+    },
+    {
+      "en": "Bonus Domain",
+      "pt": "Domínio adicional"
+    },
+    {
+      "en": "Bonus Exalted Feat",
+      "pt": "Talento exaltado adicional"
+    },
+    {
+      "en": "Bonus Feat",
+      "pt": "Talento Adicional"
+    },
+    {
+      "en": "Bonus Feats",
+      "pt": "Talentos Adicionais"
+    },
+    {
+      "en": "Born Flyer",
+      "pt": "Voador Nato"
+    },
+    {
+      "en": "Bow of the Solars",
+      "pt": "Arco dos Solares"
+    },
+    {
+      "en": "Bravery of the Chosen",
+      "pt": "Bravura do escolhido"
+    },
+    {
+      "en": "Breath Weapon",
+      "pt": "Arma de sopro"
+    },
+    {
+      "en": "Brilliant Energy",
+      "pt": "Energia Brilhante"
+    },
+    {
+      "en": "Brilliant Strategy",
+      "pt": "Estratégia brilhante"
+    },
+    {
+      "en": "Brimstone Speaker",
+      "pt": "Orador do Enxofre"
+    },
+    {
+      "en": "Bringer of Vengeance",
+      "pt": "Portador da vingança"
+    },
+    {
+      "en": "Broken One (Monk)",
+      "pt": "Partido (Monge)"
+    },
+    {
+      "en": "Brutal Strike",
+      "pt": "Golpe brutal"
+    },
+    {
+      "en": "Burst of Speed",
+      "pt": "Surto de velocidade"
+    },
+    {
+      "en": "Cabinet Trickster",
+      "pt": "Trapaceiro do Gabinete"
+    },
+    {
+      "en": "Camel",
+      "pt": "Camelo"
+    },
+    {
+      "en": "Cancer Mage",
+      "pt": "Mago do Câncer"
+    },
+    {
+      "en": "Cannith Wand Adept",
+      "pt": "Adepto de Varinhas Cannith"
+    },
+    {
+      "en": "Captivating Melody",
+      "pt": "Melodia cativante"
+    },
+    {
+      "en": "Caster's Shield",
+      "pt": "Escudo do Conjurador"
+    },
+    {
+      "en": "Cataclysm Mage",
+      "pt": "Mago do Cataclismo"
+    },
+    {
+      "en": "Catch Weapon",
+      "pt": "Apanhar arma"
+    },
+    {
+      "en": "Cavalier",
+      "pt": "Cavaleiro"
+    },
+    {
+      "en": "Cavelord",
+      "pt": "Senhor das Cavernas"
+    },
+    {
+      "en": "Cavestalker",
+      "pt": "Espreitador das Cavernas"
+    },
+    {
+      "en": "Celestia",
+      "pt": "Celéstia"
+    },
+    {
+      "en": "Celestial Blade",
+      "pt": "Lâmina Celestial"
+    },
+    {
+      "en": "Celestial Mace",
+      "pt": "Maça Celestial"
+    },
+    {
+      "en": "Celestial Mystic",
+      "pt": "Místico Celestial"
+    },
+    {
+      "en": "Censure Devil",
+      "pt": "Censurar diabo"
+    },
+    {
+      "en": "Chameleon",
+      "pt": "Camaleão"
+    },
+    {
+      "en": "Champion of Corellon Larethian",
+      "pt": "Campeão de Corellon Larethian"
+    },
+    {
+      "en": "Champion of Gwynharwyf",
+      "pt": "Campeão de Gwynharwyf"
+    },
+    {
+      "en": "Chaos Mantle — Granted Ability",
+      "pt": "Manto do Caos — Habilidade concedida"
+    },
+    {
+      "en": "Chaotician",
+      "pt": "Caótico"
+    },
+    {
+      "en": "Charm and Compulsion",
+      "pt": "Encanto e compulsão"
+    },
+    {
+      "en": "Checked",
+      "pt": "Impedido"
+    },
+    {
+      "en": "Cheetah",
+      "pt": "Guepardo"
+    },
+    {
+      "en": "Child of Night",
+      "pt": "Filho da Noite"
+    },
+    {
+      "en": "Chromatic Dragon",
+      "pt": "Dragão Cromático"
+    },
+    {
+      "en": "Church Inquisitor",
+      "pt": "Inquisidor da Igreja"
+    },
+    {
+      "en": "Church of Lolth",
+      "pt": "Igreja de Lolth"
+    },
+    {
+      "en": "Church of the Silver Flame",
+      "pt": "Igreja da Chama Prateada"
+    },
+    {
+      "en": "Cipher Adept",
+      "pt": "Adepto Cifra"
+    },
+    {
+      "en": "Citadel Elite",
+      "pt": "Elite da Cidadela"
+    },
+    {
+      "en": "Citadel Training",
+      "pt": "Treinamento da Cidadela"
+    },
+    {
+      "en": "Claw of the Sun and the Ankh (Paladin)",
+      "pt": "Garra do Sol e do Ankh (Paladino)"
+    },
+    {
+      "en": "Cleave",
+      "pt": "Trespassar"
+    },
+    {
+      "en": "Cleric Variant",
+      "pt": "Variante de Clérigo"
+    },
+    {
+      "en": "Clever Wrestling",
+      "pt": "Luta Astuta"
+    },
+    {
+      "en": "Cloaked Dancer",
+      "pt": "Dançarino Encoberto"
+    },
+    {
+      "en": "Cloistered Cleric",
+      "pt": "Clérigo Enclausurado"
+    },
+    {
+      "en": "Close Combat Shot",
+      "pt": "Disparo em combate próximo"
+    },
+    {
+      "en": "Cloud Anchorite",
+      "pt": "Anacoreta das Nuvens"
+    },
+    {
+      "en": "Coiled Cabalist",
+      "pt": "Cabalista Espiralado"
+    },
+    {
+      "en": "Cold Immunity",
+      "pt": "Imunidade a frio"
+    },
+    {
+      "en": "Combat Medic",
+      "pt": "Médico de Combate"
+    },
+    {
+      "en": "Combat Trapsmith",
+      "pt": "Ferreiro de Armadilhas de Combate"
+    },
+    {
+      "en": "Communication Mantle — Granted Ability",
+      "pt": "Manto da Comunicação — Habilidade concedida"
+    },
+    {
+      "en": "Competition",
+      "pt": "Competição"
+    },
+    {
+      "en": "Conflict Mantle — Granted Ability",
+      "pt": "Manto do Conflito — Habilidade concedida"
+    },
+    {
+      "en": "Confused",
+      "pt": "Confuso"
+    },
+    {
+      "en": "Conjurer Variant",
+      "pt": "Variante de Conjurador"
+    },
+    {
+      "en": "Consecrated Harrier",
+      "pt": "Perseguidor Consagrado"
+    },
+    {
+      "en": "Consumption Mantle — Granted Ability",
+      "pt": "Manto do Consumo — Habilidade concedida"
+    },
+    {
+      "en": "Contemplative",
+      "pt": "Contemplativo"
+    },
+    {
+      "en": "Corpsestrike",
+      "pt": "Golpe cadavérico"
+    },
+    {
+      "en": "Corrupt Avenger",
+      "pt": "Vingador Corrupto"
+    },
+    {
+      "en": "Corrupt Magic",
+      "pt": "Magia Corrupta"
+    },
+    {
+      "en": "Corruption and Madness Mantle — Granted Ability",
+      "pt": "Manto da Corrupção e Loucura — Habilidade concedida"
+    },
+    {
+      "en": "Counter Grapple",
+      "pt": "Contra-agarrar"
+    },
+    {
+      "en": "Counter Stance",
+      "pt": "Postura de contra-ataque"
+    },
+    {
+      "en": "Coure",
+      "pt": "Coure"
+    },
+    {
+      "en": "Cover",
+      "pt": "Cobertura"
+    },
+    {
+      "en": "Cowering",
+      "pt": "Encolhido de medo"
+    },
+    {
+      "en": "Cragtop Archer",
+      "pt": "Arqueiro do Topo do Penhasco"
+    },
+    {
+      "en": "Creation Mantle — Granted Ability",
+      "pt": "Manto da Criação — Habilidade concedida"
+    },
+    {
+      "en": "Crescent Moon Knight (Paladin)",
+      "pt": "Cavaleiro da Lua Crescente (Paladino)"
+    },
+    {
+      "en": "Crimson Scourge",
+      "pt": "Flagelo Carmesim"
+    },
+    {
+      "en": "Crinti Shadow Marauder",
+      "pt": "Saqueador Sombrio Crinti"
+    },
+    {
+      "en": "Crocodile",
+      "pt": "Crocodilo"
+    },
+    {
+      "en": "Crocodile, Giant",
+      "pt": "Crocodilo Gigante"
+    },
+    {
+      "en": "Crusader",
+      "pt": "Cruzado"
+    },
+    {
+      "en": "Cryokineticist",
+      "pt": "Criocineticista"
+    },
+    {
+      "en": "Crypt Warden",
+      "pt": "Guardião da Cripta"
+    },
+    {
+      "en": "Cultist of the Shattered Peak",
+      "pt": "Cultista do Pico Estilhaçado"
+    },
+    {
+      "en": "Cure Lycanthropy",
+      "pt": "Curar licantropia"
+    },
+    {
+      "en": "Cyran Avenger",
+      "pt": "Vingador Cyrano"
+    },
+    {
+      "en": "Cyre Scout",
+      "pt": "Batedor de Cyre"
+    },
+    {
+      "en": "Daggerspell Guardians",
+      "pt": "Guardiões Daggerspell"
+    },
+    {
+      "en": "Daggerspell Mage",
+      "pt": "Mago Daggerspell"
+    },
+    {
+      "en": "Daggerspell Shaper",
+      "pt": "Moldador Daggerspell"
+    },
+    {
+      "en": "Daidoji Bodyguard",
+      "pt": "Guarda-Costas Daidoji"
+    },
+    {
+      "en": "Daisho Proficiency",
+      "pt": "Proficiência em daisho"
+    },
+    {
+      "en": "Damage Reduction",
+      "pt": "Redução de dano"
+    },
+    {
+      "en": "Dancing with the Fortunes",
+      "pt": "Dançando com as Fortunas"
+    },
+    {
+      "en": "Dark Hunter",
+      "pt": "Caçador Sombrio"
+    },
+    {
+      "en": "Dark Lantern",
+      "pt": "Lanterna Sombria"
+    },
+    {
+      "en": "Dark Scholar",
+      "pt": "Erudito Sombrio"
+    },
+    {
+      "en": "Darkness",
+      "pt": "Escuridão"
+    },
+    {
+      "en": "Darkrunner",
+      "pt": "Corredor Sombrio"
+    },
+    {
+      "en": "Darksong Knight (Fighter)",
+      "pt": "Cavaleiro do Canto Sombrio (Guerreiro)"
+    },
+    {
+      "en": "Darkvision",
+      "pt": "Visão no escuro"
+    },
+    {
+      "en": "Darkwood Buckler",
+      "pt": "Broquel de Madeira Negra"
+    },
+    {
+      "en": "Darkwood Shield",
+      "pt": "Escudo de Madeira Negra"
+    },
+    {
+      "en": "Darkwood Stalker",
+      "pt": "Espreitador do Bosque Sombrio"
+    },
+    {
+      "en": "Dart of the Phoenix",
+      "pt": "Dardo da Fênix"
+    },
+    {
+      "en": "Dawncaller",
+      "pt": "Arauto da Aurora"
+    },
+    {
+      "en": "Day of Mourning",
+      "pt": "Dia do Luto"
+    },
+    {
+      "en": "daylight",
+      "pt": "luz do dia"
+    },
+    {
+      "en": "Dazed",
+      "pt": "Pasmo"
+    },
+    {
+      "en": "Dazzled",
+      "pt": "Ofuscado"
+    },
+    {
+      "en": "Deadly Charge",
+      "pt": "Investida mortal"
+    },
+    {
+      "en": "Deafened",
+      "pt": "Ensurdecido"
+    },
+    {
+      "en": "Death Attacks",
+      "pt": "Ataques mortais"
+    },
+    {
+      "en": "Death Delver",
+      "pt": "Explorador da Morte"
+    },
+    {
+      "en": "Death Mantle — Granted Ability",
+      "pt": "Manto da Morte — Habilidade concedida"
+    },
+    {
+      "en": "Death's Chosen",
+      "pt": "Escolhido da Morte"
+    },
+    {
+      "en": "Deathbound",
+      "pt": "Vínculo com a Morte"
+    },
+    {
+      "en": "Deathless",
+      "pt": "Imortal"
+    },
+    {
+      "en": "Deathly Power",
+      "pt": "Poder mortífero"
+    },
+    {
+      "en": "deathwatch",
+      "pt": "visão da morte"
+    },
+    {
+      "en": "Deception Mantle — Granted Ability",
+      "pt": "Manto do Engano — Habilidade concedida"
+    },
+    {
+      "en": "Deep Diviner",
+      "pt": "Adivinho das Profundezas"
+    },
+    {
+      "en": "Deepstone Sentinel",
+      "pt": "Sentinela da Pedra Profunda"
+    },
+    {
+      "en": "Deepwarden",
+      "pt": "Guardião das Profundezas"
+    },
+    {
+      "en": "Deepwood Sniper",
+      "pt": "Atirador da Floresta Profunda"
+    },
+    {
+      "en": "Defend the Weak",
+      "pt": "Defender os fracos"
+    },
+    {
+      "en": "Defender of Sealtiel",
+      "pt": "Defensor de Sealtiel"
+    },
+    {
+      "en": "Defensive Blow",
+      "pt": "Golpe defensivo"
+    },
+    {
+      "en": "Defensive Strike",
+      "pt": "Golpe defensivo"
+    },
+    {
+      "en": "Defiant",
+      "pt": "Desafiante"
+    },
+    {
+      "en": "Deflect Attack",
+      "pt": "Desviar ataque"
+    },
+    {
+      "en": "Dehydratated",
+      "pt": "Desidratado"
+    },
+    {
+      "en": "Demonbinder",
+      "pt": "Vinculador de Demônios"
+    },
+    {
+      "en": "Demonologist",
+      "pt": "Demonologista"
+    },
+    {
+      "en": "Demonwrecker",
+      "pt": "Arrasador de Demônios"
+    },
+    {
+      "en": "Demonwrecker Arcane",
+      "pt": "Arrasador de Demônios Arcano"
+    },
+    {
+      "en": "Deneith Warden",
+      "pt": "Guardião Deneith"
+    },
+    {
+      "en": "Dervish",
+      "pt": "Dervixe"
+    },
+    {
+      "en": "Desperate Fury",
+      "pt": "Fúria desesperada"
+    },
+    {
+      "en": "Destruction Mantle — Granted Ability",
+      "pt": "Manto da Destruição — Habilidade concedida"
+    },
+    {
+      "en": "detect evil",
+      "pt": "detectar o mal"
+    },
+    {
+      "en": "detect thoughts",
+      "pt": "detectar pensamentos"
+    },
+    {
+      "en": "Devastating Grapple",
+      "pt": "Agarrar devastador"
+    },
+    {
+      "en": "Devilhusk",
+      "pt": "Pele de Diabo"
+    },
+    {
+      "en": "Devoted Bodyguards",
+      "pt": "Guarda-costas dedicados"
+    },
+    {
+      "en": "Devoted Defender",
+      "pt": "Defensor Dedicado"
+    },
+    {
+      "en": "Diabolan",
+      "pt": "Diabolan"
+    },
+    {
+      "en": "Diaboli Tail Code",
+      "pt": "Código de Cauda Diaboli"
+    },
+    {
+      "en": "Diabolic",
+      "pt": "Diabólico"
+    },
+    {
+      "en": "Diabolist",
+      "pt": "Diabolista"
+    },
+    {
+      "en": "Diamond Dragon",
+      "pt": "Dragão Diamante"
+    },
+    {
+      "en": "Diamond Soul",
+      "pt": "Alma de diamante"
+    },
+    {
+      "en": "dimension door",
+      "pt": "porta dimensional"
+    },
+    {
+      "en": "Diopsid",
+      "pt": "Diopsid"
+    },
+    {
+      "en": "Dirgesinger",
+      "pt": "Cantor de Lamentos"
+    },
+    {
+      "en": "Disabled",
+      "pt": "Incapacitado"
+    },
+    {
+      "en": "Discern Lies",
+      "pt": "Discernir mentiras"
+    },
+    {
+      "en": "Disciple of Ashardalon",
+      "pt": "Discípulo de Ashardalon"
+    },
+    {
+      "en": "Disciple of Asmodeus",
+      "pt": "Discípulo de Asmodeus"
+    },
+    {
+      "en": "Disciple of Baalzebul",
+      "pt": "Discípulo de Baalzebul"
+    },
+    {
+      "en": "Disciple of Dispater",
+      "pt": "Discípulo de Dispater"
+    },
+    {
+      "en": "Disciple of Mammon",
+      "pt": "Discípulo de Mammon"
+    },
+    {
+      "en": "Disciple of Mephistopheles",
+      "pt": "Discípulo de Mephistopheles"
+    },
+    {
+      "en": "Disciple of the Eye",
+      "pt": "Discípulo do Olho"
+    },
+    {
+      "en": "Disciple of the Word",
+      "pt": "Discípulo da Palavra"
+    },
+    {
+      "en": "Disciple of Thrym",
+      "pt": "Discípulo de Thrym"
+    },
+    {
+      "en": "Disease",
+      "pt": "Doença"
+    },
+    {
+      "en": "disguise self",
+      "pt": "disfarçar-se"
+    },
+    {
+      "en": "Dispassionate Watcher of Chronepsis",
+      "pt": "Observador Imparcial de Chronepsis"
+    },
+    {
+      "en": "Divine Agent",
+      "pt": "Agente Divino"
+    },
+    {
+      "en": "Divine Bard",
+      "pt": "Bardo Divino"
+    },
+    {
+      "en": "Divine Champion",
+      "pt": "Campeão Divino"
+    },
+    {
+      "en": "Divine Crusader",
+      "pt": "Cruzado Divino"
+    },
+    {
+      "en": "Divine Disciple",
+      "pt": "Discípulo Divino"
+    },
+    {
+      "en": "Divine Oracle",
+      "pt": "Oráculo Divino"
+    },
+    {
+      "en": "Divine Prankster",
+      "pt": "Brincalhão Divino"
+    },
+    {
+      "en": "Divine Seeker",
+      "pt": "Buscador Divino"
+    },
+    {
+      "en": "Divine Strike",
+      "pt": "Golpe divino"
+    },
+    {
+      "en": "Diviner Variant",
+      "pt": "Variante de Adivinho"
+    },
+    {
+      "en": "Diving Charge",
+      "pt": "Investida em Mergulho"
+    },
+    {
+      "en": "Domain Wizard",
+      "pt": "Mago de Domínio"
+    },
+    {
+      "en": "Donkey",
+      "pt": "Jumento"
+    },
+    {
+      "en": "Doomlord",
+      "pt": "Senhor da Perdição"
+    },
+    {
+      "en": "Dracolyte",
+      "pt": "Dracólito"
+    },
+    {
+      "en": "Draconic",
+      "pt": "Dracônico"
+    },
+    {
+      "en": "Draconic Breath",
+      "pt": "Sopro dracônico"
+    },
+    {
+      "en": "Draconic Senses",
+      "pt": "Sentidos dracônicos"
+    },
+    {
+      "en": "Dragon Ascendant",
+      "pt": "Dragão Ascendente"
+    },
+    {
+      "en": "Dragon Below",
+      "pt": "Dragão Inferior"
+    },
+    {
+      "en": "Dragon Descendant",
+      "pt": "Descendente de Dragão"
+    },
+    {
+      "en": "Dragon Devotee",
+      "pt": "Devoto do Dragão"
+    },
+    {
+      "en": "Dragon Disciple",
+      "pt": "Discípulo do Dragão"
+    },
+    {
+      "en": "Dragon Lord",
+      "pt": "Senhor dos Dragões"
+    },
+    {
+      "en": "Dragon Prophet",
+      "pt": "Profeta Dragão"
+    },
+    {
+      "en": "Dragon Rider",
+      "pt": "Cavaleiro de Dragão"
+    },
+    {
+      "en": "Dragon Samurai",
+      "pt": "Samurai Dragão"
+    },
+    {
+      "en": "Dragonfire Adept",
+      "pt": "Adepto do Fogo Dracônico"
+    },
+    {
+      "en": "Dragonfire Strike",
+      "pt": "Golpe de fogo dracônico"
+    },
+    {
+      "en": "Dragonheart Mage",
+      "pt": "Mago Coração de Dragão"
+    },
+    {
+      "en": "Dragonkith",
+      "pt": "Dragonkith"
+    },
+    {
+      "en": "dragonmark",
+      "pt": "marca dracônica"
+    },
+    {
+      "en": "Dragonmark Heir",
+      "pt": "Herdeiro da Marca Dracônica"
+    },
+    {
+      "en": "Dragonrider",
+      "pt": "Montador de Dragão"
+    },
+    {
+      "en": "Dragonriding",
+      "pt": "Montaria dracônica"
+    },
+    {
+      "en": "Dragonslayer",
+      "pt": "Matador de Dragões"
+    },
+    {
+      "en": "Dragonsong Lyrist",
+      "pt": "Lirista da Canção Dracônica"
+    },
+    {
+      "en": "Dragonstalker",
+      "pt": "Espreitador de Dragões"
+    },
+    {
+      "en": "Dread Blade",
+      "pt": "Lâmina do pavor"
+    },
+    {
+      "en": "Dread Commando",
+      "pt": "Comando do Terror"
+    },
+    {
+      "en": "Dread Fang of Lolth",
+      "pt": "Presa Terrível de Lolth"
+    },
+    {
+      "en": "Dread Pirate",
+      "pt": "Pirata Terrível"
+    },
+    {
+      "en": "Dread Witch",
+      "pt": "Bruxa do Pavor"
+    },
+    {
+      "en": "Drow Judicator",
+      "pt": "Judicador Drow"
+    },
+    {
+      "en": "Drow Sign Language",
+      "pt": "Linguagem de Sinais Drow"
+    },
+    {
+      "en": "Druid Variant",
+      "pt": "Variante de Druida"
+    },
+    {
+      "en": "Druidic Avenger",
+      "pt": "Vingador Druídico"
+    },
+    {
+      "en": "Drunken Master",
+      "pt": "Mestre Bêbado"
+    },
+    {
+      "en": "Dual Stance",
+      "pt": "Postura dupla"
+    },
+    {
+      "en": "Duelist",
+      "pt": "Duelista"
+    },
+    {
+      "en": "Dungeon Delver",
+      "pt": "Explorador de Masmorras"
+    },
+    {
+      "en": "Dungeon Lord",
+      "pt": "Senhor da Masmorra"
+    },
+    {
+      "en": "Duraak'ash",
+      "pt": "Duraak'ash"
+    },
+    {
+      "en": "Dvati",
+      "pt": "Dvati"
+    },
+    {
+      "en": "Dwarven",
+      "pt": "Anão"
+    },
+    {
+      "en": "Dwarven Defender",
+      "pt": "Defensor Anão"
+    },
+    {
+      "en": "Dweomerkeeper",
+      "pt": "Guardião do Dweomer"
+    },
+    {
+      "en": "Dying",
+      "pt": "Morrendo"
+    },
+    {
+      "en": "Eagle",
+      "pt": "Águia"
+    },
+    {
+      "en": "Earth Dreamer",
+      "pt": "Sonhador da Terra"
+    },
+    {
+      "en": "Easy Luck",
+      "pt": "Sorte fácil"
+    },
+    {
+      "en": "Ebonmar Infiltrator",
+      "pt": "Infiltrador de Ebonmar"
+    },
+    {
+      "en": "Effigy Master",
+      "pt": "Mestre das Efígies"
+    },
+    {
+      "en": "Eldeen Ranger",
+      "pt": "Ranger de Eldeen"
+    },
+    {
+      "en": "Eldritch Disciple",
+      "pt": "Discípulo Eldritch"
+    },
+    {
+      "en": "Eldritch Knight",
+      "pt": "Cavaleiro Arcano"
+    },
+    {
+      "en": "Eldritch Theurge",
+      "pt": "Teurgo Eldritch"
+    },
+    {
+      "en": "Elemental Master",
+      "pt": "Mestre Elemental"
+    },
+    {
+      "en": "Elemental Savant",
+      "pt": "Sábio Elemental"
+    },
+    {
+      "en": "Elemental Scion of Zilargo",
+      "pt": "Rebento Elemental de Zilargo"
+    },
+    {
+      "en": "Elemental Warrior",
+      "pt": "Guerreiro Elemental"
+    },
+    {
+      "en": "Elements Mantle — Granted Ability",
+      "pt": "Manto dos Elementos — Habilidade concedida"
+    },
+    {
+      "en": "Elephant",
+      "pt": "Elefante"
+    },
+    {
+      "en": "Elven",
+      "pt": "Élfico"
+    },
+    {
+      "en": "Emancipated Spawn",
+      "pt": "Prole Emancipada"
+    },
+    {
+      "en": "Embrace Emotion",
+      "pt": "Abraçar a emoção"
+    },
+    {
+      "en": "Emissary of Barachiel",
+      "pt": "Emissário de Barachiel"
+    },
+    {
+      "en": "Empower Spell",
+      "pt": "Potencializar Magia"
+    },
+    {
+      "en": "Empyreal",
+      "pt": "Empírea"
+    },
+    {
+      "en": "Enchanter Variant",
+      "pt": "Variante de Encantador"
+    },
+    {
+      "en": "Endurance",
+      "pt": "Tolerância"
+    },
+    {
+      "en": "Enemy of Strife",
+      "pt": "Inimigo da discórdia"
+    },
+    {
+      "en": "Enemy Region",
+      "pt": "Região inimiga"
+    },
+    {
+      "en": "Energy Affinity",
+      "pt": "Afinidade com energia"
+    },
+    {
+      "en": "Energy Drain and Negative Levels",
+      "pt": "Dreno de energia e níveis negativos"
+    },
+    {
+      "en": "Energy Drained",
+      "pt": "Dreno de energia"
+    },
+    {
+      "en": "Energy Mantle — Granted Ability",
+      "pt": "Manto da Energia — Habilidade concedida"
+    },
+    {
+      "en": "Energy Substitution",
+      "pt": "Substituição de energia"
+    },
+    {
+      "en": "Enfeebling",
+      "pt": "Enfraquecedora"
+    },
+    {
+      "en": "Enhance Attribute",
+      "pt": "Aprimorar atributo"
+    },
+    {
+      "en": "Enhanced Accuracy",
+      "pt": "Precisão aprimorada"
+    },
+    {
+      "en": "Enhanced Capacity",
+      "pt": "Capacidade aprimorada"
+    },
+    {
+      "en": "Enhanced Spawn",
+      "pt": "Crias aprimoradas"
+    },
+    {
+      "en": "Enhanced Spell Area",
+      "pt": "Área de magia aprimorada"
+    },
+    {
+      "en": "Enhanced Summoning",
+      "pt": "Invocação aprimorada"
+    },
+    {
+      "en": "Enlightened Fist",
+      "pt": "Punho Iluminado"
+    },
+    {
+      "en": "Enlightened Spirit",
+      "pt": "Espírito Iluminado"
+    },
+    {
+      "en": "Entangled",
+      "pt": "Enredado"
+    },
+    {
+      "en": "Entropomancer",
+      "pt": "Entropomante"
+    },
+    {
+      "en": "Envenom Blade",
+      "pt": "Envenenar lâmina"
+    },
+    {
+      "en": "Ephemeral Exemplar",
+      "pt": "Exemplar Efêmero"
+    },
+    {
+      "en": "Epic Barbarian",
+      "pt": "Bárbaro Épico"
+    },
+    {
+      "en": "Equal Footing",
+      "pt": "Em pé de igualdade"
+    },
+    {
+      "en": "Escalation Mage",
+      "pt": "Mago da Escalada"
+    },
+    {
+      "en": "Eternal Blade",
+      "pt": "Lâmina Eterna"
+    },
+    {
+      "en": "Eternal Order (Paladin)",
+      "pt": "Ordem Eterna (Paladino)"
+    },
+    {
+      "en": "Eternal Vigor",
+      "pt": "Vigor eterno"
+    },
+    {
+      "en": "Etherealness",
+      "pt": "Existência etérea"
+    },
+    {
+      "en": "Eunuch Warlock",
+      "pt": "Bruxo Eunuco"
+    },
+    {
+      "en": "Evangelist",
+      "pt": "Evangelista"
+    },
+    {
+      "en": "Evasion",
+      "pt": "Evasão"
+    },
+    {
+      "en": "Evasion and Improved Evasion",
+      "pt": "Evasão e Evasão aprimorada"
+    },
+    {
+      "en": "Everbright Blessing",
+      "pt": "Bênção semprebrilhante"
+    },
+    {
+      "en": "Evereskan Tomb Guardian",
+      "pt": "Guardião de Tumbas de Evereska"
+    },
+    {
+      "en": "Evil Mantle — Granted Ability",
+      "pt": "Manto do Mal — Habilidade concedida"
+    },
+    {
+      "en": "Evoker Variant",
+      "pt": "Variante de Evocador"
+    },
+    {
+      "en": "Exalted",
+      "pt": "Exaltada"
+    },
+    {
+      "en": "Exalted Arcanist",
+      "pt": "Arcanista Exaltado"
+    },
+    {
+      "en": "Exemplar",
+      "pt": "Exemplar"
+    },
+    {
+      "en": "Exhausted",
+      "pt": "Exausto"
+    },
+    {
+      "en": "Exorcist of the Silver Flame",
+      "pt": "Exorcista da Chama Prateada"
+    },
+    {
+      "en": "Exotic Weapon Master",
+      "pt": "Mestre de Arma Exótica"
+    },
+    {
+      "en": "Expanded Healing",
+      "pt": "Cura expandida"
+    },
+    {
+      "en": "Extend Spell",
+      "pt": "Estender Magia"
+    },
+    {
+      "en": "Extended Enchantment",
+      "pt": "Encantamento estendido"
+    },
+    {
+      "en": "Extended Precision",
+      "pt": "Precisão estendida"
+    },
+    {
+      "en": "Extra Domain Slot",
+      "pt": "Espaço de domínio extra"
+    },
+    {
+      "en": "Extra Fortune",
+      "pt": "Fortuna extra"
+    },
+    {
+      "en": "Extra Teleportation",
+      "pt": "Teleporte extra"
+    },
+    {
+      "en": "Extreme Action",
+      "pt": "Ação extrema"
+    },
+    {
+      "en": "Extreme Explorer",
+      "pt": "Explorador Extremo"
+    },
+    {
+      "en": "Extreme Hustle",
+      "pt": "Corrida extrema"
+    },
+    {
+      "en": "Eye of Gruumsh",
+      "pt": "Olho de Gruumsh"
+    },
+    {
+      "en": "Eye of Horus-re",
+      "pt": "Olho de Hórus-Ré"
+    },
+    {
+      "en": "Eye of Lolth",
+      "pt": "Olho de Lolth"
+    },
+    {
+      "en": "Eyes of the Hawk",
+      "pt": "Olhos do falcão"
+    },
+    {
+      "en": "Factotum",
+      "pt": "Factótum"
+    },
+    {
+      "en": "Fang of Lolth",
+      "pt": "Presa de Lolth"
+    },
+    {
+      "en": "Fang of Sseth",
+      "pt": "Presa de Sseth"
+    },
+    {
+      "en": "Fang Scarab",
+      "pt": "Escaravelho da Presa"
+    },
+    {
+      "en": "Fangshields Barbarian",
+      "pt": "Bárbaro dos Escudos-Presa"
+    },
+    {
+      "en": "Fangshields Druid",
+      "pt": "Druida dos Escudos-Presa"
+    },
+    {
+      "en": "Fangshields Ranger",
+      "pt": "Ranger dos Escudos-Presa"
+    },
+    {
+      "en": "Far Realm",
+      "pt": "Reino Distante"
+    },
+    {
+      "en": "Far Shot",
+      "pt": "Tiro Longo"
+    },
+    {
+      "en": "Fascinated",
+      "pt": "Fascinado"
+    },
+    {
+      "en": "Fast Charge",
+      "pt": "Investida rápida"
+    },
+    {
+      "en": "Fast Flight",
+      "pt": "Voo rápido"
+    },
+    {
+      "en": "Fast Healing",
+      "pt": "Cura acelerada"
+    },
+    {
+      "en": "Fate Mantle — Granted Ability",
+      "pt": "Manto do Destino — Habilidade concedida"
+    },
+    {
+      "en": "Fatemaker",
+      "pt": "Fazedor de Destino"
+    },
+    {
+      "en": "Fatespinner",
+      "pt": "Tecelão do Destino"
+    },
+    {
+      "en": "Fatigued",
+      "pt": "Fatigado"
+    },
+    {
+      "en": "Favored Enemy",
+      "pt": "Inimigo Predileto"
+    },
+    {
+      "en": "Favored Soul",
+      "pt": "Alma Favorecida"
+    },
+    {
+      "en": "Favorite Trick",
+      "pt": "Truque predileto"
+    },
+    {
+      "en": "Fear",
+      "pt": "Medo"
+    },
+    {
+      "en": "Fearless",
+      "pt": "Intrépido"
+    },
+    {
+      "en": "Feathered Wings",
+      "pt": "Asas Emplumadas"
+    },
+    {
+      "en": "Feline",
+      "pt": "Felino"
+    },
+    {
+      "en": "Fell the Leviathan",
+      "pt": "Abater o leviatã"
+    },
+    {
+      "en": "Feral Form",
+      "pt": "Forma ferina"
+    },
+    {
+      "en": "Feral Power",
+      "pt": "Poder ferino"
+    },
+    {
+      "en": "Feral Rage",
+      "pt": "Fúria ferina"
+    },
+    {
+      "en": "Fiend-blooded",
+      "pt": "Sangue Infernal"
+    },
+    {
+      "en": "Fiendbinder",
+      "pt": "Vinculador de Ímpios"
+    },
+    {
+      "en": "Fighter Variant",
+      "pt": "Variante de Guerreiro"
+    },
+    {
+      "en": "Final Reforging",
+      "pt": "Reforja final"
+    },
+    {
+      "en": "Final Stand",
+      "pt": "Última resistência"
+    },
+    {
+      "en": "Fire Immunity",
+      "pt": "Imunidade a fogo"
+    },
+    {
+      "en": "Fire Stride",
+      "pt": "Passo de fogo"
+    },
+    {
+      "en": "Firemane Aura",
+      "pt": "Aura juba de fogo"
+    },
+    {
+      "en": "Firre",
+      "pt": "Firre"
+    },
+    {
+      "en": "Fist of Dal Quor",
+      "pt": "Punho de Dal Quor"
+    },
+    {
+      "en": "Fist of Hextor",
+      "pt": "Punho de Hextor"
+    },
+    {
+      "en": "Fist of Raziel",
+      "pt": "Punho de Raziel"
+    },
+    {
+      "en": "Fist of the Forest",
+      "pt": "Punho da Floresta"
+    },
+    {
+      "en": "Flaming",
+      "pt": "Flamejante"
+    },
+    {
+      "en": "Flaming Burst",
+      "pt": "Explosão Flamejante"
+    },
+    {
+      "en": "Fleet Runner of Ehlonna",
+      "pt": "Corredor Ágil de Ehlonna"
+    },
+    {
+      "en": "Fleshwarper",
+      "pt": "Deformador de Carne"
+    },
+    {
+      "en": "Flux Adept",
+      "pt": "Adepto do Fluxo"
+    },
+    {
+      "en": "Flyby Attack",
+      "pt": "Ataque de Passagem"
+    },
+    {
+      "en": "Flying Lion",
+      "pt": "Leão voador"
+    },
+    {
+      "en": "Fochlucan Lyrist",
+      "pt": "Menestrel Fochlucan"
+    },
+    {
+      "en": "Foe Hunter",
+      "pt": "Caçador de Inimigos"
+    },
+    {
+      "en": "Foot Talons",
+      "pt": "Garras dos pés"
+    },
+    {
+      "en": "Force Mantle — Granted Ability",
+      "pt": "Manto da Força — Habilidade concedida"
+    },
+    {
+      "en": "Force Missile Mage",
+      "pt": "Mago do Míssil de Força"
+    },
+    {
+      "en": "Forest Reeve",
+      "pt": "Meirinho da Floresta"
+    },
+    {
+      "en": "Forsaker",
+      "pt": "Renegado"
+    },
+    {
+      "en": "Fortune's Favorite",
+      "pt": "Favorito da fortuna"
+    },
+    {
+      "en": "Fortune's Friend",
+      "pt": "Amigo da Fortuna"
+    },
+    {
+      "en": "Freedom Mantle — Granted Ability",
+      "pt": "Manto da Liberdade — Habilidade concedida"
+    },
+    {
+      "en": "Frenzied Berserker",
+      "pt": "Berserker Frenético"
+    },
+    {
+      "en": "Frightened",
+      "pt": "Amedrontado"
+    },
+    {
+      "en": "Frightful Presence",
+      "pt": "Presença aterradora"
+    },
+    {
+      "en": "Frost Mage",
+      "pt": "Mago do Gelo"
+    },
+    {
+      "en": "Frostrager",
+      "pt": "Furioso do Gelo"
+    },
+    {
+      "en": "Full Mounted Attack",
+      "pt": "Ataque total montado"
+    },
+    {
+      "en": "Gaseous Form",
+      "pt": "Forma gasosa"
+    },
+    {
+      "en": "Gatecrasher",
+      "pt": "Rompeportais"
+    },
+    {
+      "en": "Gatekeeper Mystagogue",
+      "pt": "Mistagogo Guardião do Portão"
+    },
+    {
+      "en": "Gauntlets of Ogre Power",
+      "pt": "Manoplas do Poder do Ogro"
+    },
+    {
+      "en": "Gaze Attacks",
+      "pt": "Ataques de olhar"
+    },
+    {
+      "en": "Geomancer",
+      "pt": "Geomante"
+    },
+    {
+      "en": "Geometer",
+      "pt": "Geômetra"
+    },
+    {
+      "en": "Ghost Mind",
+      "pt": "Mente Fantasma"
+    },
+    {
+      "en": "Ghost Sight",
+      "pt": "Visão Fantasma"
+    },
+    {
+      "en": "Ghost Step",
+      "pt": "Passo Fantasma"
+    },
+    {
+      "en": "Ghost Strike",
+      "pt": "Golpe Fantasma"
+    },
+    {
+      "en": "Ghost Touch",
+      "pt": "Toque Fantasmagórico"
+    },
+    {
+      "en": "Ghost Walk",
+      "pt": "Caminhada Fantasma"
+    },
+    {
+      "en": "Ghost-faced Killer",
+      "pt": "Matador de Face Fantasma"
+    },
+    {
+      "en": "Ghostwalker",
+      "pt": "Andarilho Fantasma"
+    },
+    {
+      "en": "Giant Praying Mantis",
+      "pt": "Louva-a-Deus Gigante"
+    },
+    {
+      "en": "Giant Wasp",
+      "pt": "Vespa Gigante"
+    },
+    {
+      "en": "Gladiator",
+      "pt": "Gladiador"
+    },
+    {
+      "en": "Glorious Servitor",
+      "pt": "Servo Glorioso"
+    },
+    {
+      "en": "Gnoll",
+      "pt": "Gnoll"
+    },
+    {
+      "en": "Gnome Giant-slayer",
+      "pt": "Matador de Gigantes Gnomo"
+    },
+    {
+      "en": "Goblin",
+      "pt": "Goblin"
+    },
+    {
+      "en": "Golden Cup (Paladin)",
+      "pt": "Cálice Dourado (Paladino)"
+    },
+    {
+      "en": "Golden Lion (Paladin)",
+      "pt": "Leão Dourado (Paladino)"
+    },
+    {
+      "en": "Goliath Liberator",
+      "pt": "Libertador Golias"
+    },
+    {
+      "en": "Good Mantle — Granted Ability",
+      "pt": "Manto do Bem — Habilidade concedida"
+    },
+    {
+      "en": "Grapple",
+      "pt": "Agarrar"
+    },
+    {
+      "en": "Grappling",
+      "pt": "Agarrando"
+    },
+    {
+      "en": "Gray Guard",
+      "pt": "Guarda Cinzento"
+    },
+    {
+      "en": "Gray Hand Enforcer",
+      "pt": "Executor Gray Hand"
+    },
+    {
+      "en": "Great Cleave",
+      "pt": "Trespassar Maior"
+    },
+    {
+      "en": "Great Diplomat",
+      "pt": "Grande Diplomata"
+    },
+    {
+      "en": "Great Leader",
+      "pt": "Grande líder"
+    },
+    {
+      "en": "Great Leap",
+      "pt": "Grande Salto"
+    },
+    {
+      "en": "Great Rift Deep Defender",
+      "pt": "Defensor Profundo da Grande Fenda"
+    },
+    {
+      "en": "Great Sea Corsair",
+      "pt": "Corsário do Grande Mar"
+    },
+    {
+      "en": "Greater Command",
+      "pt": "Comando maior"
+    },
+    {
+      "en": "Greater Ki Dodge",
+      "pt": "Esquiva de Ki Aprimorada"
+    },
+    {
+      "en": "Greater Turning",
+      "pt": "Expulsão maior"
+    },
+    {
+      "en": "Greater Weapon Focus",
+      "pt": "Foco em Arma Maior"
+    },
+    {
+      "en": "Green Star Adept",
+      "pt": "Adepto da Estrela Verde"
+    },
+    {
+      "en": "Guardian Mantle — Granted Ability",
+      "pt": "Manto do Guardião — Habilidade concedida"
+    },
+    {
+      "en": "Guardians of the Green",
+      "pt": "Guardiões do Verde"
+    },
+    {
+      "en": "Halfling Outrider",
+      "pt": "Batedor Halfling"
+    },
+    {
+      "en": "Halruaan Elder",
+      "pt": "Ancião Halruano"
+    },
+    {
+      "en": "Halruaan Magehound",
+      "pt": "Cão-Mago Halruano"
+    },
+    {
+      "en": "Hammer of Moradin",
+      "pt": "Martelo de Moradin"
+    },
+    {
+      "en": "Hand of the Adama",
+      "pt": "Mão do Adama"
+    },
+    {
+      "en": "Hand of the Winged Masters",
+      "pt": "Mão dos Mestres Alados"
+    },
+    {
+      "en": "Harm's Way",
+      "pt": "No caminho do perigo"
+    },
+    {
+      "en": "Harper Agent",
+      "pt": "Agente Harper"
+    },
+    {
+      "en": "Havoc Mage",
+      "pt": "Mago da Devastação"
+    },
+    {
+      "en": "Hawk",
+      "pt": "Falcão"
+    },
+    {
+      "en": "Heart of the Lion",
+      "pt": "Coração do leão"
+    },
+    {
+      "en": "Heavenly Burst",
+      "pt": "Explosão Celestial"
+    },
+    {
+      "en": "Heir of Siberys",
+      "pt": "Herdeiro de Siberys"
+    },
+    {
+      "en": "Hellbreaker",
+      "pt": "Quebrador do Inferno"
+    },
+    {
+      "en": "Hellfire Warlock",
+      "pt": "Bruxo do Fogo Infernal"
+    },
+    {
+      "en": "Hellreaver",
+      "pt": "Saqueador do Inferno"
+    },
+    {
+      "en": "Helpless",
+      "pt": "Indefeso"
+    },
+    {
+      "en": "Hengeyokai",
+      "pt": "Hengeyokai"
+    },
+    {
+      "en": "Henshin Mystic",
+      "pt": "Místico Henshin"
+    },
+    {
+      "en": "Hero's Luck",
+      "pt": "Sorte do herói"
+    },
+    {
+      "en": "Heroic Rapture",
+      "pt": "Êxtase heroico"
+    },
+    {
+      "en": "Heroic Shield",
+      "pt": "Escudo heroico"
+    },
+    {
+      "en": "Heroic Spirit",
+      "pt": "Espírito Heroico"
+    },
+    {
+      "en": "Heroic Success",
+      "pt": "Sucesso heroico"
+    },
+    {
+      "en": "Hexblade",
+      "pt": "Lâmina Maldita"
+    },
+    {
+      "en": "Hexer",
+      "pt": "Enfeitiçador"
+    },
+    {
+      "en": "Hida Defender",
+      "pt": "Defensor Hida"
+    },
+    {
+      "en": "Hidecarved Dragon",
+      "pt": "Dragão de Couro Entalhado"
+    },
+    {
+      "en": "High Elemental Binder",
+      "pt": "Alto Vinculador Elemental"
+    },
+    {
+      "en": "Highland Stalker",
+      "pt": "Espreitador das Terras Altas"
+    },
+    {
+      "en": "Hin Fist",
+      "pt": "Punho Hin"
+    },
+    {
+      "en": "Hollyphant",
+      "pt": "Hollyphant"
+    },
+    {
+      "en": "Holt Warden",
+      "pt": "Guardião do Bosque"
+    },
+    {
+      "en": "Holy Judge (Paladin)",
+      "pt": "Juiz Sagrado (Paladino)"
+    },
+    {
+      "en": "Holy Liberator",
+      "pt": "Libertador Sagrado"
+    },
+    {
+      "en": "Holy Scourge",
+      "pt": "Flagelo Sagrado"
+    },
+    {
+      "en": "Horizon Shot",
+      "pt": "Disparo do horizonte"
+    },
+    {
+      "en": "Horizon Walker",
+      "pt": "Andarilho do Horizonte"
+    },
+    {
+      "en": "Horrors of Thay",
+      "pt": "Horrores de Thay"
+    },
+    {
+      "en": "Horus-Re's Glory",
+      "pt": "Glória de Horus-Re"
+    },
+    {
+      "en": "Hospitaler",
+      "pt": "Hospitalário"
+    },
+    {
+      "en": "House Cannith",
+      "pt": "Casa Cannith"
+    },
+    {
+      "en": "House Ghallanda",
+      "pt": "Casa Ghallanda"
+    },
+    {
+      "en": "House Sivis",
+      "pt": "Casa Sivis"
+    },
+    {
+      "en": "House Status",
+      "pt": "Status da casa"
+    },
+    {
+      "en": "Hover",
+      "pt": "Pairar"
+    },
+    {
+      "en": "Hulking Hurler",
+      "pt": "Arremessador Colossal"
+    },
+    {
+      "en": "Hummingbird",
+      "pt": "Beija-flor"
+    },
+    {
+      "en": "Hunter's Insight",
+      "pt": "Intuição do caçador"
+    },
+    {
+      "en": "Hyena",
+      "pt": "Hiena"
+    },
+    {
+      "en": "Iaijutsu Master",
+      "pt": "Mestre de Iaijutsu"
+    },
+    {
+      "en": "Icy Burst",
+      "pt": "Explosão Gélida"
+    },
+    {
+      "en": "Ignan",
+      "pt": "Ignan"
+    },
+    {
+      "en": "Illithid Body Tamer",
+      "pt": "Domador de Corpos Ilitide"
+    },
+    {
+      "en": "Illithid Savant",
+      "pt": "Sábio Ilitide"
+    },
+    {
+      "en": "Imaskari Vengeance Taker",
+      "pt": "Tomador de Vingança Imaskari"
+    },
+    {
+      "en": "Immobilized",
+      "pt": "Imobilizado"
+    },
+    {
+      "en": "Immunity to Fear",
+      "pt": "Imunidade a medo"
+    },
+    {
+      "en": "Immunity to Scorpion Venom",
+      "pt": "Imunidade a veneno de escorpião"
+    },
+    {
+      "en": "Improved Dragonfire Strike",
+      "pt": "Golpe de fogo dracônico aprimorado"
+    },
+    {
+      "en": "Improved Flight",
+      "pt": "Voo Aprimorado"
+    },
+    {
+      "en": "Improved Foot Talons",
+      "pt": "Garras dos pés aprimoradas"
+    },
+    {
+      "en": "Improved Grapple",
+      "pt": "Agarrar Aprimorado"
+    },
+    {
+      "en": "Improved Natural Attacks",
+      "pt": "Ataques Naturais Aprimorados"
+    },
+    {
+      "en": "Improved Poison Use",
+      "pt": "Uso Aprimorado de Veneno"
+    },
+    {
+      "en": "Improved Range",
+      "pt": "Alcance aprimorado"
+    },
+    {
+      "en": "Improved Shield Bash",
+      "pt": "Ataque com Escudo Aprimorado"
+    },
+    {
+      "en": "Improved Staredown",
+      "pt": "Olhar intimidador aprimorado"
+    },
+    {
+      "en": "Improved Trip",
+      "pt": "Derrubar Aprimorado"
+    },
+    {
+      "en": "Impure Prince",
+      "pt": "Príncipe Impuro"
+    },
+    {
+      "en": "Incandescent Champion",
+      "pt": "Campeão Incandescente"
+    },
+    {
+      "en": "Incarnate",
+      "pt": "Encarnado"
+    },
+    {
+      "en": "Incarnum",
+      "pt": "Incarnum"
+    },
+    {
+      "en": "Incarnum Blade",
+      "pt": "Lâmina de Incarnum"
+    },
+    {
+      "en": "Incorporeal",
+      "pt": "Incorpóreo"
+    },
+    {
+      "en": "Incorporeality",
+      "pt": "Incorporeidade"
+    },
+    {
+      "en": "Increased Multiplier",
+      "pt": "Multiplicador aumentado"
+    },
+    {
+      "en": "Infernal",
+      "pt": "Infernal"
+    },
+    {
+      "en": "Initiate of anhur",
+      "pt": "Iniciado de Anhur"
+    },
+    {
+      "en": "Initiate of bane",
+      "pt": "Iniciado de Bane"
+    },
+    {
+      "en": "Initiate of baravar cloakshadow",
+      "pt": "Iniciado de Baravar Cloakshadow"
+    },
+    {
+      "en": "Initiate of cyric",
+      "pt": "Iniciado de Cyric"
+    },
+    {
+      "en": "Initiate of eilistraee",
+      "pt": "Iniciado de Eilistraee"
+    },
+    {
+      "en": "Initiate of ghaunadaur",
+      "pt": "Iniciado de Ghaunadaur"
+    },
+    {
+      "en": "Initiate of gond",
+      "pt": "Iniciado de Gond"
+    },
+    {
+      "en": "Initiate of gruumsh",
+      "pt": "Iniciado de Gruumsh"
+    },
+    {
+      "en": "Initiate of helm",
+      "pt": "Iniciado de Helm"
+    },
+    {
+      "en": "Initiate of horus-re",
+      "pt": "Iniciado de Horus-Re"
+    },
+    {
+      "en": "Initiate of ilmater",
+      "pt": "Iniciado de Ilmater"
+    },
+    {
+      "en": "Initiate of lathander",
+      "pt": "Iniciado de Lathander"
+    },
+    {
+      "en": "Initiate of malar",
+      "pt": "Iniciado de Malar"
+    },
+    {
+      "en": "Initiate of milil",
+      "pt": "Iniciado de Milil"
+    },
+    {
+      "en": "Initiate of mystra",
+      "pt": "Iniciado de Mystra"
+    },
+    {
+      "en": "Initiate of nature",
+      "pt": "Iniciado da Natureza"
+    },
+    {
+      "en": "Initiate of nobanion",
+      "pt": "Iniciado de Nobanion"
+    },
+    {
+      "en": "Initiate of Pistis Sophia",
+      "pt": "Iniciado de Pistis Sophia"
+    },
+    {
+      "en": "Initiate of selûne",
+      "pt": "Iniciado de Selûne"
+    },
+    {
+      "en": "Initiate of the Draconic Mysteries",
+      "pt": "Iniciado dos Mistérios Dracônicos"
+    },
+    {
+      "en": "Initiate of the holy realm",
+      "pt": "Iniciado do Reino Sagrado"
+    },
+    {
+      "en": "Initiate of the Sevenfold Veil",
+      "pt": "Iniciado do Véu Sétuplo"
+    },
+    {
+      "en": "Initiate of tymora",
+      "pt": "Iniciado de Tymora"
+    },
+    {
+      "en": "Initiate of tyr",
+      "pt": "Iniciado de Tyr"
+    },
+    {
+      "en": "Inquisition",
+      "pt": "Inquisição"
+    },
+    {
+      "en": "Inquisitor",
+      "pt": "Inquisidor"
+    },
+    {
+      "en": "Inquisitor of the Drowning Goddess",
+      "pt": "Inquisidor da Deusa Afogante"
+    },
+    {
+      "en": "Insidious Corruptor",
+      "pt": "Corruptor Insidioso"
+    },
+    {
+      "en": "Inspire Competence",
+      "pt": "Inspirar competência"
+    },
+    {
+      "en": "Inspire Greatness",
+      "pt": "Inspirar grandeza"
+    },
+    {
+      "en": "Inspire Resilience",
+      "pt": "Inspirar resiliência"
+    },
+    {
+      "en": "Instantaneous Change",
+      "pt": "Mudança instantânea"
+    },
+    {
+      "en": "Invisibility",
+      "pt": "Invisibilidade"
+    },
+    {
+      "en": "Invisible",
+      "pt": "Invisível"
+    },
+    {
+      "en": "Invisible Blade",
+      "pt": "Lâmina Invisível"
+    },
+    {
+      "en": "Iron Mind",
+      "pt": "Mente de Ferro"
+    },
+    {
+      "en": "Iron Will",
+      "pt": "Vontade de Ferro"
+    },
+    {
+      "en": "Ironsoul Forgemaster",
+      "pt": "Mestre Forjador Alma de Ferro"
+    },
+    {
+      "en": "Jade Phoenix Mage",
+      "pt": "Mago da Fênix de Jade"
+    },
+    {
+      "en": "Jaunter",
+      "pt": "Jaunter"
+    },
+    {
+      "en": "Jester",
+      "pt": "Bobo da Corte"
+    },
+    {
+      "en": "Jordain Vizier",
+      "pt": "Vizir Jordaini"
+    },
+    {
+      "en": "Justice Mantle — Granted Ability",
+      "pt": "Manto da Justiça — Habilidade concedida"
+    },
+    {
+      "en": "Justice of Weald and Woe",
+      "pt": "Justiça do Bosque e da Desgraça"
+    },
+    {
+      "en": "Justiciar",
+      "pt": "Justiceiro"
+    },
+    {
+      "en": "Justiciar of Tyr",
+      "pt": "Justicia de Tyr"
+    },
+    {
+      "en": "Keeper of the Cerulean Sign",
+      "pt": "Guardião do Sinal Cerúleo"
+    },
+    {
+      "en": "Kensai",
+      "pt": "Kensai"
+    },
+    {
+      "en": "Khelben's Call",
+      "pt": "Chamado de Khelben"
+    },
+    {
+      "en": "Ki Critical",
+      "pt": "Crítico de ki"
+    },
+    {
+      "en": "Ki Damage",
+      "pt": "Dano de ki"
+    },
+    {
+      "en": "Ki Dodge",
+      "pt": "Esquiva de Ki"
+    },
+    {
+      "en": "Ki Focus",
+      "pt": "Foco de Ki"
+    },
+    {
+      "en": "Ki Power",
+      "pt": "Poder de Ki"
+    },
+    {
+      "en": "Ki Whirlwind",
+      "pt": "Redemoinho de ki"
+    },
+    {
+      "en": "Kiai Smite",
+      "pt": "Golpe kiai"
+    },
+    {
+      "en": "King/queen of the Wild",
+      "pt": "Rei/rainha do Selvagem"
+    },
+    {
+      "en": "Kinslayer",
+      "pt": "Matador de Parentes"
+    },
+    {
+      "en": "Kishi Charger",
+      "pt": "Carga Kishi"
+    },
+    {
+      "en": "Knight",
+      "pt": "Cavaleiro"
+    },
+    {
+      "en": "Knight of the Blue Moon",
+      "pt": "Cavaleiro da Lua Azul"
+    },
+    {
+      "en": "Knight of the Crown",
+      "pt": "Cavaleiro da Coroa"
+    },
+    {
+      "en": "Knight of the Flying Hunt",
+      "pt": "Cavaleiro da Caçada Voadora"
+    },
+    {
+      "en": "Knight of the Iron Glacier",
+      "pt": "Cavaleiro da Geleira de Ferro"
+    },
+    {
+      "en": "Knight of the Lily",
+      "pt": "Cavaleiro do Lírio"
+    },
+    {
+      "en": "Knight of the Middle Circle",
+      "pt": "Cavaleiro do Círculo Intermediário"
+    },
+    {
+      "en": "Knight of the Pearl",
+      "pt": "Cavaleiro da Pérola"
+    },
+    {
+      "en": "Knight of the Raven",
+      "pt": "Cavaleiro do Corvo"
+    },
+    {
+      "en": "Knight of the Sacred Seal",
+      "pt": "Cavaleiro do Selo Sagrado"
+    },
+    {
+      "en": "Knight Phantom",
+      "pt": "Cavaleiro Fantasma"
+    },
+    {
+      "en": "Knight Protector",
+      "pt": "Cavaleiro Protetor"
+    },
+    {
+      "en": "Knight Protector of the Great Kingdom",
+      "pt": "Cavaleiro Protetor do Grande Reino"
+    },
+    {
+      "en": "Knocked Down",
+      "pt": "Derrubado"
+    },
+    {
+      "en": "Know Greatest Enemy",
+      "pt": "Conhecer o maior inimigo"
+    },
+    {
+      "en": "Knowledge Mantle — Granted Ability",
+      "pt": "Manto do Conhecimento — Habilidade concedida"
+    },
+    {
+      "en": "Laeral's Intuition",
+      "pt": "Intuição de Laeral"
+    },
+    {
+      "en": "Landforged Walker",
+      "pt": "Caminhante Forjado da Terra"
+    },
+    {
+      "en": "Lasher",
+      "pt": "Açoitador"
+    },
+    {
+      "en": "Law Mantle — Granted Ability",
+      "pt": "Manto da Ordem — Habilidade concedida"
+    },
+    {
+      "en": "Lawful good",
+      "pt": "Leal e bom"
+    },
+    {
+      "en": "Lay on Hands",
+      "pt": "Cura pelas Mãos"
+    },
+    {
+      "en": "Leadership",
+      "pt": "Liderança"
+    },
+    {
+      "en": "Legacy Champion",
+      "pt": "Campeão do Legado"
+    },
+    {
+      "en": "Legendary Captain",
+      "pt": "Capitão Lendário"
+    },
+    {
+      "en": "Legendary Leader",
+      "pt": "Líder Lendário"
+    },
+    {
+      "en": "Legendary Reputation",
+      "pt": "Reputação lendária"
+    },
+    {
+      "en": "Leopard",
+      "pt": "Leopardo"
+    },
+    {
+      "en": "Leskylor",
+      "pt": "Leskylor"
+    },
+    {
+      "en": "Level Loss",
+      "pt": "Perda de nível"
+    },
+    {
+      "en": "Leviathan Hunter",
+      "pt": "Caçador de Leviatãs"
+    },
+    {
+      "en": "Life Mantle — Granted Ability",
+      "pt": "Manto da Vida — Habilidade concedida"
+    },
+    {
+      "en": "Lifedrinker",
+      "pt": "Bebedor de Vidas"
+    },
+    {
+      "en": "Light and Darkness Mantle — Granted Ability",
+      "pt": "Manto da Luz e Escuridão — Habilidade concedida"
+    },
+    {
+      "en": "Lightbringer",
+      "pt": "Portador da Luz"
+    },
+    {
+      "en": "Line of Effect",
+      "pt": "Linha de Efeito"
+    },
+    {
+      "en": "Lion",
+      "pt": "Leão"
+    },
+    {
+      "en": "Lion Legionnaire (Paladin)",
+      "pt": "Legionário Leão (Paladino)"
+    },
+    {
+      "en": "Lion of Talisid",
+      "pt": "Leão de Talisid"
+    },
+    {
+      "en": "Lion's Shield",
+      "pt": "Escudo do Leão"
+    },
+    {
+      "en": "Lizard",
+      "pt": "Lagarto"
+    },
+    {
+      "en": "Locate Possession",
+      "pt": "Localizar possessão"
+    },
+    {
+      "en": "Locust Swarm",
+      "pt": "Enxame de Gafanhotos"
+    },
+    {
+      "en": "Lord of Tides",
+      "pt": "Senhor das Marés"
+    },
+    {
+      "en": "Loredelver",
+      "pt": "Explorador de Saberes"
+    },
+    {
+      "en": "Loremaster",
+      "pt": "Mestre do Conhecimento"
+    },
+    {
+      "en": "Low-Light Vision",
+      "pt": "Visão na penumbra"
+    },
+    {
+      "en": "Luckstealer",
+      "pt": "Ladrão de Sorte"
+    },
+    {
+      "en": "Lucky Strike",
+      "pt": "Golpe de sorte"
+    },
+    {
+      "en": "Luiren Marchwarden",
+      "pt": "Guardião da Fronteira de Luiren"
+    },
+    {
+      "en": "Luminous Assassin, Greater",
+      "pt": "Assassino Luminoso, Maior"
+    },
+    {
+      "en": "Luminous Assassin, Lesser",
+      "pt": "Assassino Luminoso, Menor"
+    },
+    {
+      "en": "Luminous Weapon",
+      "pt": "Arma luminosa"
+    },
+    {
+      "en": "Lupin",
+      "pt": "Lupin"
+    },
+    {
+      "en": "Lurking Terror",
+      "pt": "Terror Espreitador"
+    },
+    {
+      "en": "Lyric Thaumaturge",
+      "pt": "Taumaturgo Lírico"
+    },
+    {
+      "en": "Maenad",
+      "pt": "Maenad"
+    },
+    {
+      "en": "Maester",
+      "pt": "Maester"
+    },
+    {
+      "en": "Mage of the Arcane Order",
+      "pt": "Mago da Ordem Arcana"
+    },
+    {
+      "en": "Magelord",
+      "pt": "Senhor Mago"
+    },
+    {
+      "en": "Magic Mantle — Granted Ability",
+      "pt": "Manto da Magia — Habilidade concedida"
+    },
+    {
+      "en": "Magical Defense",
+      "pt": "Defesa mágica"
+    },
+    {
+      "en": "Magical Trickster",
+      "pt": "Trapaceiro Mágico"
+    },
+    {
+      "en": "Malconvoker",
+      "pt": "Malconvocador"
+    },
+    {
+      "en": "Manta Ray",
+      "pt": "Arraia"
+    },
+    {
+      "en": "Maquar Crusader",
+      "pt": "Cruzado Maquar"
+    },
+    {
+      "en": "Mark of Finding",
+      "pt": "Marca da Localização"
+    },
+    {
+      "en": "Mark of Passage",
+      "pt": "Marca da Passagem"
+    },
+    {
+      "en": "Marshal",
+      "pt": "Marechal"
+    },
+    {
+      "en": "Martial Flurry",
+      "pt": "Rajada marcial"
+    },
+    {
+      "en": "Martial Weapon Proficiency",
+      "pt": "Usar Arma Marcial"
+    },
+    {
+      "en": "Mass Staredown",
+      "pt": "Olhar intimidador em massa"
+    },
+    {
+      "en": "Master Inquisitive",
+      "pt": "Mestre Investigador"
+    },
+    {
+      "en": "Master of Chains",
+      "pt": "Mestre das Correntes"
+    },
+    {
+      "en": "Master of Flies",
+      "pt": "Mestre das Moscas"
+    },
+    {
+      "en": "Master of Many Forms",
+      "pt": "Mestre das Muitas Formas"
+    },
+    {
+      "en": "Master of Masks",
+      "pt": "Mestre das Máscaras"
+    },
+    {
+      "en": "Master of Nine",
+      "pt": "Mestre das Nove"
+    },
+    {
+      "en": "Master of Radiance",
+      "pt": "Mestre da Radiância"
+    },
+    {
+      "en": "Master of Shadow",
+      "pt": "Mestre das Sombras"
+    },
+    {
+      "en": "Master of Shrouds",
+      "pt": "Mestre dos Sudários"
+    },
+    {
+      "en": "Master of the Unseen Hand",
+      "pt": "Mestre da Mão Invisível"
+    },
+    {
+      "en": "Master of the Yuirwood",
+      "pt": "Mestre da Floresta Yuir"
+    },
+    {
+      "en": "Master of Vipers",
+      "pt": "Mestre das Víboras"
+    },
+    {
+      "en": "Master Samurai",
+      "pt": "Mestre Samurai"
+    },
+    {
+      "en": "Master Specialist",
+      "pt": "Mestre Especialista"
+    },
+    {
+      "en": "Master Thrower",
+      "pt": "Mestre Arremessador"
+    },
+    {
+      "en": "Master Transmogrifist",
+      "pt": "Mestre Transmogrifista"
+    },
+    {
+      "en": "Master Vampire",
+      "pt": "Mestre Vampiro"
+    },
+    {
+      "en": "Master's Chosen",
+      "pt": "Escolhido do mestre"
+    },
+    {
+      "en": "Master's Gift",
+      "pt": "Dádiva do mestre"
+    },
+    {
+      "en": "Mastery of Nine",
+      "pt": "Maestria das nove"
+    },
+    {
+      "en": "Maximize Spell",
+      "pt": "Maximizar Magia"
+    },
+    {
+      "en": "Mechanus",
+      "pt": "Mecanus"
+    },
+    {
+      "en": "Medani Prophet",
+      "pt": "Profeta Medani"
+    },
+    {
+      "en": "Menacing Brute",
+      "pt": "Bruto Ameaçador"
+    },
+    {
+      "en": "Mental Power Mantle — Granted Ability",
+      "pt": "Manto do Poder Mental — Habilidade concedida"
+    },
+    {
+      "en": "Merchant Prince",
+      "pt": "Príncipe Mercante"
+    },
+    {
+      "en": "Merciful",
+      "pt": "Misericordiosa"
+    },
+    {
+      "en": "Metallic Dragon",
+      "pt": "Dragão Metálico"
+    },
+    {
+      "en": "Metamagic Trick",
+      "pt": "Truque metamágico"
+    },
+    {
+      "en": "Mighty Cleaving",
+      "pt": "Trespassar Poderoso"
+    },
+    {
+      "en": "Military Knowledge",
+      "pt": "Conhecimento militar"
+    },
+    {
+      "en": "Mindbender",
+      "pt": "Dobrador de Mentes"
+    },
+    {
+      "en": "Mindspy",
+      "pt": "Espião Mental"
+    },
+    {
+      "en": "Mirumoto Niten Master",
+      "pt": "Mestre Niten Mirumoto"
+    },
+    {
+      "en": "Mobility",
+      "pt": "Mobilidade"
+    },
+    {
+      "en": "Momentary Disjunction",
+      "pt": "Disjunção momentânea"
+    },
+    {
+      "en": "Monk of the Enabled Hand",
+      "pt": "Monge da Mão Habilitada"
+    },
+    {
+      "en": "Monk of the Long Death",
+      "pt": "Monge da Morte Longa"
+    },
+    {
+      "en": "Monk Variant",
+      "pt": "Variante de Monge"
+    },
+    {
+      "en": "Monk Variant: Fighting Styles",
+      "pt": "Variante de Monge: Estilos de Luta"
+    },
+    {
+      "en": "Monkey",
+      "pt": "Macaco"
+    },
+    {
+      "en": "Moon Dog",
+      "pt": "Cão Lunar"
+    },
+    {
+      "en": "Moon Guardian",
+      "pt": "Guardião da Lua"
+    },
+    {
+      "en": "Moonsea Skysentinel",
+      "pt": "Sentinela do Céu do Mar da Lua"
+    },
+    {
+      "en": "Moonspeaker",
+      "pt": "Orador da Lua"
+    },
+    {
+      "en": "Moonstar Agent",
+      "pt": "Agente Moonstar"
+    },
+    {
+      "en": "Morninglord of Lathander",
+      "pt": "Senhor da Manhã de Lathander"
+    },
+    {
+      "en": "Mortal Hunter",
+      "pt": "Caçador de Mortais"
+    },
+    {
+      "en": "Mountain Skin",
+      "pt": "Pele da montanha"
+    },
+    {
+      "en": "Mountebank",
+      "pt": "Charlatão"
+    },
+    {
+      "en": "Mountebank (Dragon Compendium)",
+      "pt": "Charlatão (Dragon Compendium)"
+    },
+    {
+      "en": "Mournland",
+      "pt": "Terra do Luto"
+    },
+    {
+      "en": "Mule",
+      "pt": "Mula"
+    },
+    {
+      "en": "Multiattack",
+      "pt": "Multiataque"
+    },
+    {
+      "en": "Mystic",
+      "pt": "Místico"
+    },
+    {
+      "en": "Mystic Fire Knight (Paladin)",
+      "pt": "Cavaleiro do Fogo Místico (Paladino)"
+    },
+    {
+      "en": "Mystic Theurge",
+      "pt": "Teurgo Místico"
+    },
+    {
+      "en": "Mystra's Boon",
+      "pt": "Dádiva de Mystra"
+    },
+    {
+      "en": "Mythic Exemplar",
+      "pt": "Exemplar Mítico"
+    },
+    {
+      "en": "Naga Overlord",
+      "pt": "Suserano Naga"
+    },
+    {
+      "en": "Natural Commander",
+      "pt": "Comandante nato"
+    },
+    {
+      "en": "Natural Invisibility",
+      "pt": "Invisibilidade natural"
+    },
+    {
+      "en": "Natural Link",
+      "pt": "Vínculo Natural"
+    },
+    {
+      "en": "Natural Spell",
+      "pt": "Magia Natural"
+    },
+    {
+      "en": "Natural World Mantle — Granted Ability",
+      "pt": "Manto do Mundo Natural — Habilidade concedida"
+    },
+    {
+      "en": "Nature's Stride",
+      "pt": "Passada da natureza"
+    },
+    {
+      "en": "Nature's Warrior",
+      "pt": "Guerreiro da Natureza"
+    },
+    {
+      "en": "Nauseated",
+      "pt": "Enjoado"
+    },
+    {
+      "en": "Necrocarnate",
+      "pt": "Necroencarnado"
+    },
+    {
+      "en": "Necromancer Variant",
+      "pt": "Variante de Necromante"
+    },
+    {
+      "en": "Nentyar Hunter",
+      "pt": "Caçador Nentyar"
+    },
+    {
+      "en": "Net of Snaring",
+      "pt": "Rede da Captura"
+    },
+    {
+      "en": "Nezumi",
+      "pt": "Nezumi"
+    },
+    {
+      "en": "Night Mask Deathbringer",
+      "pt": "Portador da Morte Night Mask"
+    },
+    {
+      "en": "Nightcloak",
+      "pt": "Manto da Noite"
+    },
+    {
+      "en": "Nightmare Spinner",
+      "pt": "Fiandeiro do Pesadelo"
+    },
+    {
+      "en": "Nightsong Enforcer",
+      "pt": "Executor Nightsong"
+    },
+    {
+      "en": "Nightsong Guild",
+      "pt": "Guilda Nightsong"
+    },
+    {
+      "en": "Nightsong Infiltrator",
+      "pt": "Infiltrador Nightsong"
+    },
+    {
+      "en": "Nine Hells",
+      "pt": "Nove Infernos"
+    },
+    {
+      "en": "Ninja",
+      "pt": "Ninja"
+    },
+    {
+      "en": "Ninja of the Crescent Moon",
+      "pt": "Ninja da Lua Crescente"
+    },
+    {
+      "en": "Ninja Spy",
+      "pt": "Espião Ninja"
+    },
+    {
+      "en": "Niten Technique",
+      "pt": "Técnica niten"
+    },
+    {
+      "en": "No Mercy",
+      "pt": "Sem piedade"
+    },
+    {
+      "en": "Noble",
+      "pt": "Nobre"
+    },
+    {
+      "en": "Noble Heart (Paladin)",
+      "pt": "Coração Nobre (Paladino)"
+    },
+    {
+      "en": "Nosomatic Chirurgeon",
+      "pt": "Cirurgião Nosomatic"
+    },
+    {
+      "en": "Oath of Wrath",
+      "pt": "Juramento de ira"
+    },
+    {
+      "en": "Occult Slayer",
+      "pt": "Matador Oculto"
+    },
+    {
+      "en": "Octopus",
+      "pt": "Polvo"
+    },
+    {
+      "en": "Octopus, Giant",
+      "pt": "Polvo Gigante"
+    },
+    {
+      "en": "Ollam",
+      "pt": "Ollam"
+    },
+    {
+      "en": "One Spirit",
+      "pt": "Um espírito"
+    },
+    {
+      "en": "Oneiromancy",
+      "pt": "Oniromancia"
+    },
+    {
+      "en": "Oozemaster",
+      "pt": "Mestre das Limos"
+    },
+    {
+      "en": "Ordained Champion",
+      "pt": "Campeão Ordenado"
+    },
+    {
+      "en": "Order of the Bow Initiate",
+      "pt": "Iniciado da Ordem do Arco"
+    },
+    {
+      "en": "Osteomancer",
+      "pt": "Osteomante"
+    },
+    {
+      "en": "Outcast Champion",
+      "pt": "Campeão Pária"
+    },
+    {
+      "en": "Outlaw of the Crimson Road",
+      "pt": "Fora-da-lei da Estrada Carmesim"
+    },
+    {
+      "en": "Owl",
+      "pt": "Coruja"
+    },
+    {
+      "en": "Owl Archon",
+      "pt": "Arconte Coruja"
+    },
+    {
+      "en": "Pact-bound Adept",
+      "pt": "Adepto Vinculado ao Pacto"
+    },
+    {
+      "en": "Pain and Suffering Mantle — Granted Ability",
+      "pt": "Manto da Dor e Sofrimento — Habilidade concedida"
+    },
+    {
+      "en": "Paladin of Freedom",
+      "pt": "Paladino da Liberdade"
+    },
+    {
+      "en": "Paladin of Slaughter",
+      "pt": "Paladino da Carnificina"
+    },
+    {
+      "en": "Paladin Variant",
+      "pt": "Paladino (Variante)"
+    },
+    {
+      "en": "Pale Master",
+      "pt": "Mestre Pálido"
+    },
+    {
+      "en": "Panicked",
+      "pt": "Apavorado"
+    },
+    {
+      "en": "Paragnostic Apostle",
+      "pt": "Apóstolo Paragnóstico"
+    },
+    {
+      "en": "Paragnostic Assembly",
+      "pt": "Assembleia Paragnóstica"
+    },
+    {
+      "en": "Paragnostic Initiate",
+      "pt": "Iniciado Paragnóstico"
+    },
+    {
+      "en": "Paralysis",
+      "pt": "Paralisia"
+    },
+    {
+      "en": "Paralyzed",
+      "pt": "Paralisado"
+    },
+    {
+      "en": "Paralyzing",
+      "pt": "Paralisante"
+    },
+    {
+      "en": "Peerless Archer",
+      "pt": "Arqueiro Inigualável"
+    },
+    {
+      "en": "Peregrine Runner",
+      "pt": "Corredor Peregrino"
+    },
+    {
+      "en": "Perfect Form",
+      "pt": "Forma perfeita"
+    },
+    {
+      "en": "Petrified",
+      "pt": "Petrificado"
+    },
+    {
+      "en": "Phoenix Disciple (Monk)",
+      "pt": "Discípulo da Fênix (Monge)"
+    },
+    {
+      "en": "Physical Power Mantle — Granted Ability",
+      "pt": "Manto do Poder Físico — Habilidade concedida"
+    },
+    {
+      "en": "Pinned",
+      "pt": "Imobilizado (Agarrar)"
+    },
+    {
+      "en": "Pious Templar",
+      "pt": "Templário Piedoso"
+    },
+    {
+      "en": "Planar Champion",
+      "pt": "Campeão Planar"
+    },
+    {
+      "en": "Planar Ranger",
+      "pt": "Ranger Planar"
+    },
+    {
+      "en": "Planar Shepherd",
+      "pt": "Pastor Planar"
+    },
+    {
+      "en": "Planeshifter",
+      "pt": "Transpositor Planar"
+    },
+    {
+      "en": "Platinum Knight",
+      "pt": "Cavaleiro de Platina"
+    },
+    {
+      "en": "Poison",
+      "pt": "Veneno"
+    },
+    {
+      "en": "Poison Use",
+      "pt": "Uso de Veneno"
+    },
+    {
+      "en": "Polymorph",
+      "pt": "Polimorfia"
+    },
+    {
+      "en": "Pony",
+      "pt": "Pônei"
+    },
+    {
+      "en": "Pony, War",
+      "pt": "Pônei de Guerra"
+    },
+    {
+      "en": "Portable Hole",
+      "pt": "Buraco Portátil"
+    },
+    {
+      "en": "Portal (Alternative)",
+      "pt": "Portal (Alternativo)"
+    },
+    {
+      "en": "Portal Analysis",
+      "pt": "Análise de portal"
+    },
+    {
+      "en": "Positive Energy Burst",
+      "pt": "Explosão de energia positiva"
+    },
+    {
+      "en": "Potions and Oils",
+      "pt": "Poções e Óleos"
+    },
+    {
+      "en": "Pouncing Ambush",
+      "pt": "Emboscada saltadora"
+    },
+    {
+      "en": "Power of the Dead",
+      "pt": "Poder dos mortos"
+    },
+    {
+      "en": "Prescience",
+      "pt": "Presciência"
+    },
+    {
+      "en": "Prestige Bard",
+      "pt": "Bardo de Prestígio"
+    },
+    {
+      "en": "Prestige Class",
+      "pt": "Classe de prestígio"
+    },
+    {
+      "en": "Prestige Paladin",
+      "pt": "Paladino de Prestígio"
+    },
+    {
+      "en": "Prestige Ranger",
+      "pt": "Ranger de Prestígio"
+    },
+    {
+      "en": "Primal Scholar",
+      "pt": "Erudito Primordial"
+    },
+    {
+      "en": "Prime Underdark Guide",
+      "pt": "Guia Primaz do Subterrâneo"
+    },
+    {
+      "en": "Primeval",
+      "pt": "Primordial"
+    },
+    {
+      "en": "Primeval Form",
+      "pt": "Forma primordial"
+    },
+    {
+      "en": "Primeval Shapechanger",
+      "pt": "Metamorfo primordial"
+    },
+    {
+      "en": "Prone",
+      "pt": "Caído"
+    },
+    {
+      "en": "Prophet of Erathaoi",
+      "pt": "Profeta de Erathaoi"
+    },
+    {
+      "en": "Psibond Agent",
+      "pt": "Agente de Vínculo Psiônico"
+    },
+    {
+      "en": "Psicrystal",
+      "pt": "Psicristal"
+    },
+    {
+      "en": "Psionic Racial Classes",
+      "pt": "Classes raciais psiônicas"
+    },
+    {
+      "en": "Psionics",
+      "pt": "Psiônicos"
+    },
+    {
+      "en": "Psychic Theurge",
+      "pt": "Teurgo Psíquico"
+    },
+    {
+      "en": "Purifier of the Hallowed Doctrine",
+      "pt": "Purificador da Doutrina Sagrada"
+    },
+    {
+      "en": "Purifying Flame",
+      "pt": "Chama purificadora"
+    },
+    {
+      "en": "Purple Dragon Knight",
+      "pt": "Cavaleiro do Dragão Púrpura"
+    },
+    {
+      "en": "Purple Staff (Cleric)",
+      "pt": "Cajado Púrpura (Clérigo)"
+    },
+    {
+      "en": "Quell",
+      "pt": "Quell"
+    },
+    {
+      "en": "Quesar",
+      "pt": "Quesar"
+    },
+    {
+      "en": "Quick Crafting",
+      "pt": "Criação rápida"
+    },
+    {
+      "en": "Quick Rally",
+      "pt": "Reagrupamento rápido"
+    },
+    {
+      "en": "Quori",
+      "pt": "Quori"
+    },
+    {
+      "en": "Quori Mindhunter",
+      "pt": "Caçador Mental Quori"
+    },
+    {
+      "en": "Quori Nightmare",
+      "pt": "Pesadelo Quori"
+    },
+    {
+      "en": "Quth-Maren",
+      "pt": "Quth-Maren"
+    },
+    {
+      "en": "Radiant Servant of Pelor",
+      "pt": "Servo Radiante de Pelor"
+    },
+    {
+      "en": "Rage Mage",
+      "pt": "Mago da Fúria"
+    },
+    {
+      "en": "Raging Vigor",
+      "pt": "Vigor em fúria"
+    },
+    {
+      "en": "Rainbow Servant",
+      "pt": "Servo do Arco-íris"
+    },
+    {
+      "en": "Rallying Cry",
+      "pt": "Grito de reagrupamento"
+    },
+    {
+      "en": "Ranged Precision",
+      "pt": "Precisão à distância"
+    },
+    {
+      "en": "Rapid Change",
+      "pt": "Mudança rápida"
+    },
+    {
+      "en": "Rapid Intimidation",
+      "pt": "Intimidação rápida"
+    },
+    {
+      "en": "Rapid Summoning",
+      "pt": "Invocação rápida"
+    },
+    {
+      "en": "Rat",
+      "pt": "Rato"
+    },
+    {
+      "en": "Raumathari Battlemage",
+      "pt": "Mago de Batalha Raumathari"
+    },
+    {
+      "en": "Ravager",
+      "pt": "Devastador"
+    },
+    {
+      "en": "Raven",
+      "pt": "Corvo"
+    },
+    {
+      "en": "Rays",
+      "pt": "Raios"
+    },
+    {
+      "en": "Reachrunner",
+      "pt": "Corredor das Fronteiras"
+    },
+    {
+      "en": "Reaping Mauler",
+      "pt": "Ceifador Esmagador"
+    },
+    {
+      "en": "Rebuked",
+      "pt": "Repreendido"
+    },
+    {
+      "en": "Recaster",
+      "pt": "Recriador"
+    },
+    {
+      "en": "Red Avenger",
+      "pt": "Vingador Vermelho"
+    },
+    {
+      "en": "Red Falcon (Paladin)",
+      "pt": "Falcão Vermelho (Paladino)"
+    },
+    {
+      "en": "Red Wizard",
+      "pt": "Mago Vermelho"
+    },
+    {
+      "en": "Reforged",
+      "pt": "Reforjado"
+    },
+    {
+      "en": "Reforged Insight",
+      "pt": "Intuição do reforjado"
+    },
+    {
+      "en": "Regeneration",
+      "pt": "Regeneração"
+    },
+    {
+      "en": "Regression",
+      "pt": "Regressão"
+    },
+    {
+      "en": "Renegade Mastermaker",
+      "pt": "Mestre Criador Renegado"
+    },
+    {
+      "en": "Repose Mantle — Granted Ability",
+      "pt": "Manto do Repouso — Habilidade concedida"
+    },
+    {
+      "en": "Resistance to Energy",
+      "pt": "Resistência a energia"
+    },
+    {
+      "en": "Restore the Weave",
+      "pt": "Restaurar a Trama"
+    },
+    {
+      "en": "Revenant Blade",
+      "pt": "Lâmina Revenante"
+    },
+    {
+      "en": "Revered Ancestor",
+      "pt": "Ancestral Reverenciado"
+    },
+    {
+      "en": "Rhek",
+      "pt": "Rhek"
+    },
+    {
+      "en": "Rhinoceros",
+      "pt": "Rinoceronte"
+    },
+    {
+      "en": "Riedran",
+      "pt": "Riedran"
+    },
+    {
+      "en": "Righteous",
+      "pt": "Justa"
+    },
+    {
+      "en": "Rimefire Witch",
+      "pt": "Bruxa do Fogo-Gelo"
+    },
+    {
+      "en": "Ring of Animal Friendship",
+      "pt": "Anel da Amizade Animal"
+    },
+    {
+      "en": "Ring of Blinking",
+      "pt": "Anel do Piscamento"
+    },
+    {
+      "en": "Ring of Chameleon Power",
+      "pt": "Anel do Poder Camaleônico"
+    },
+    {
+      "en": "Ring of Climbing",
+      "pt": "Anel da Escalada"
+    },
+    {
+      "en": "Ring of Clumsiness",
+      "pt": "Anel da Descoordenação"
+    },
+    {
+      "en": "Ring of Counterspells",
+      "pt": "Anel de Contramágica"
+    },
+    {
+      "en": "Ring of Djinni Calling",
+      "pt": "Anel do Chamado do Djinni"
+    },
+    {
+      "en": "Ring of Elemental Command (air)",
+      "pt": "Anel do Comando Elemental (ar)"
+    },
+    {
+      "en": "Ring of Elemental Command (earth)",
+      "pt": "Anel do Comando Elemental (terra)"
+    },
+    {
+      "en": "Ring of Elemental Command (fire)",
+      "pt": "Anel do Comando Elemental (fogo)"
+    },
+    {
+      "en": "Ring of Elemental Command (water)",
+      "pt": "Anel do Comando Elemental (água)"
+    },
+    {
+      "en": "Ring of Evasion",
+      "pt": "Anel da Evasão"
+    },
+    {
+      "en": "Ring of Feather Falling",
+      "pt": "Anel da Queda Suave"
+    },
+    {
+      "en": "Ring of Force Shield",
+      "pt": "Anel do Escudo de Força"
+    },
+    {
+      "en": "Ring of Freedom of Movement",
+      "pt": "Anel da Movimentação Livre"
+    },
+    {
+      "en": "Ring of Friend Shield",
+      "pt": "Anel do Escudo do Companheiro"
+    },
+    {
+      "en": "Ring of Greater Energy Resistance",
+      "pt": "Anel da Resistência a Energia Superior"
+    },
+    {
+      "en": "Ring of Improved Climbing",
+      "pt": "Anel da Escalada Aprimorada"
+    },
+    {
+      "en": "Ring of Improved Jumping",
+      "pt": "Anel do Salto Aprimorado"
+    },
+    {
+      "en": "Ring of Invisibility",
+      "pt": "Anel da Invisibilidade"
+    },
+    {
+      "en": "Ring of Jumping",
+      "pt": "Anel do Salto"
+    },
+    {
+      "en": "Ring of Major Energy Resistance",
+      "pt": "Anel da Resistência a Energia Maior"
+    },
+    {
+      "en": "Ring of Major Spell Storage",
+      "pt": "Anel Maior de Armazenar Magias"
+    },
+    {
+      "en": "Ring of Mind Shielding",
+      "pt": "Anel da Blindagem Mental"
+    },
+    {
+      "en": "Ring of Minor Energy Resistance",
+      "pt": "Anel da Resistência a Energia Menor"
+    },
+    {
+      "en": "Ring of Minor Spell Storing",
+      "pt": "Anel Menor de Armazenar Magias"
+    },
+    {
+      "en": "Ring of Regeneration",
+      "pt": "Anel da Regeneração"
+    },
+    {
+      "en": "Ring of Shooting Stars",
+      "pt": "Anel das Estrelas Cadentes"
+    },
+    {
+      "en": "Ring of Spell Storing",
+      "pt": "Anel de Armazenar Magias"
+    },
+    {
+      "en": "Ring of Spell Turning",
+      "pt": "Anel da Reflexão de Magias"
+    },
+    {
+      "en": "Ring of the Ram",
+      "pt": "Anel do Carneiro"
+    },
+    {
+      "en": "Risen Martyr",
+      "pt": "Mártir Ressurgido"
+    },
+    {
+      "en": "Roaring",
+      "pt": "Rugidora"
+    },
+    {
+      "en": "Rod of Negation",
+      "pt": "Bastão da Negação"
+    },
+    {
+      "en": "Rogue Variant",
+      "pt": "Variante de Ladino"
+    },
+    {
+      "en": "Rokugani",
+      "pt": "Rokugani"
+    },
+    {
+      "en": "Ronin",
+      "pt": "Ronin"
+    },
+    {
+      "en": "Royal Explorer",
+      "pt": "Explorador Real"
+    },
+    {
+      "en": "Ruby Knight Vindicator",
+      "pt": "Vingador Cavaleiro Rubi"
+    },
+    {
+      "en": "Ruby Rose Knight (Paladin)",
+      "pt": "Cavaleiro da Rosa Rubi (Paladino)"
+    },
+    {
+      "en": "Runecaster",
+      "pt": "Lançador de Runas"
+    },
+    {
+      "en": "Runescarred Berserker",
+      "pt": "Berserker Marcado por Runas"
+    },
+    {
+      "en": "Runesmith",
+      "pt": "Ferreiro de Runas"
+    },
+    {
+      "en": "Sacred Exorcist",
+      "pt": "Exorcista Sagrado"
+    },
+    {
+      "en": "Sacred Fist",
+      "pt": "Punho Sagrado"
+    },
+    {
+      "en": "Sacred Purifier",
+      "pt": "Purificador Sagrado"
+    },
+    {
+      "en": "Sacred Strike",
+      "pt": "Golpe sagrado"
+    },
+    {
+      "en": "Sacred Warder of Bahamut",
+      "pt": "Guardião Sagrado de Bahamut"
+    },
+    {
+      "en": "Samurai",
+      "pt": "Samurai"
+    },
+    {
+      "en": "Sanctified",
+      "pt": "Santificado"
+    },
+    {
+      "en": "Sanctified Mind",
+      "pt": "Mente Santificada"
+    },
+    {
+      "en": "Sanctified One",
+      "pt": "Santificado"
+    },
+    {
+      "en": "Sand Shaper",
+      "pt": "Moldador de Areia"
+    },
+    {
+      "en": "Sapphire Hierarch",
+      "pt": "Hierarca Safira"
+    },
+    {
+      "en": "Savage Bard",
+      "pt": "Bardo Selvagem"
+    },
+    {
+      "en": "Savage Grapple",
+      "pt": "Agarrar selvagem"
+    },
+    {
+      "en": "Savant",
+      "pt": "Sábio"
+    },
+    {
+      "en": "Savant Aboleth",
+      "pt": "Sábio Abolete"
+    },
+    {
+      "en": "Scaled Horror",
+      "pt": "Horror Escamado"
+    },
+    {
+      "en": "Scalykind",
+      "pt": "Escamosos"
+    },
+    {
+      "en": "Scar Enforcer",
+      "pt": "Executor da Cicatriz"
+    },
+    {
+      "en": "Scarlet Corsair",
+      "pt": "Corsário Escarlate"
+    },
+    {
+      "en": "Scent",
+      "pt": "Faro"
+    },
+    {
+      "en": "Scion of Dantalion",
+      "pt": "Rebento de Dantalion"
+    },
+    {
+      "en": "Scion of Tem-et-nu",
+      "pt": "Rebento de Tem-et-nu"
+    },
+    {
+      "en": "Scorpion Form",
+      "pt": "Forma de escorpião"
+    },
+    {
+      "en": "Scorpion Heritor",
+      "pt": "Herdeiro do Escorpião"
+    },
+    {
+      "en": "Scorpion Wraith",
+      "pt": "Espectro Escorpião"
+    },
+    {
+      "en": "Scorpion's Instincts",
+      "pt": "Instintos do escorpião"
+    },
+    {
+      "en": "Scorpion's Sense",
+      "pt": "Sentido do escorpião"
+    },
+    {
+      "en": "Scourge Maiden",
+      "pt": "Donzela do Flagelo"
+    },
+    {
+      "en": "Scout",
+      "pt": "Batedor"
+    },
+    {
+      "en": "Scrolls",
+      "pt": "Pergaminhos"
+    },
+    {
+      "en": "Sea Mother Whip",
+      "pt": "Açoite da Mãe do Mar"
+    },
+    {
+      "en": "Sea Witch",
+      "pt": "Bruxa do Mar"
+    },
+    {
+      "en": "see invisibility",
+      "pt": "ver o invisível"
+    },
+    {
+      "en": "Seeker of the Misty Isle",
+      "pt": "Buscador da Ilha Nebulosa"
+    },
+    {
+      "en": "Seeker of the Song",
+      "pt": "Buscador da Canção"
+    },
+    {
+      "en": "sending",
+      "pt": "envio"
+    },
+    {
+      "en": "Sentinel of Bharrai",
+      "pt": "Sentinela de Bharrai"
+    },
+    {
+      "en": "Serene Guardian",
+      "pt": "Guardião Sereno"
+    },
+    {
+      "en": "Serpent Slayer",
+      "pt": "Matador de Serpentes"
+    },
+    {
+      "en": "Shaaryan Hunter",
+      "pt": "Caçador Shaaryano"
+    },
+    {
+      "en": "Shade Hunter",
+      "pt": "Caçador de Sombras"
+    },
+    {
+      "en": "Shadow Adept",
+      "pt": "Adepto das Sombras"
+    },
+    {
+      "en": "Shadow Hunter",
+      "pt": "Caçador das Sombras"
+    },
+    {
+      "en": "Shadow Scout",
+      "pt": "Batedor das Sombras"
+    },
+    {
+      "en": "Shadow Sentinel",
+      "pt": "Sentinela das Sombras"
+    },
+    {
+      "en": "Shadow Sun Ninja",
+      "pt": "Ninja do Sol Sombrio"
+    },
+    {
+      "en": "Shadow Sword (Ranger)",
+      "pt": "Espada Sombria (Ranger)"
+    },
+    {
+      "en": "Shadow Thief of Amn",
+      "pt": "Ladrão das Sombras de Amn"
+    },
+    {
+      "en": "Shadowbane Inquisitor",
+      "pt": "Inquisidor Shadowbane"
+    },
+    {
+      "en": "Shadowbane Stalker",
+      "pt": "Espreitador Shadowbane"
+    },
+    {
+      "en": "Shadowblade",
+      "pt": "Lâmina Sombria"
+    },
+    {
+      "en": "Shadowcaster",
+      "pt": "Conjurador das Sombras"
+    },
+    {
+      "en": "Shadowcraft Mage",
+      "pt": "Mago da Magia das Sombras"
+    },
+    {
+      "en": "Shadowcrafter",
+      "pt": "Artífice das Sombras"
+    },
+    {
+      "en": "Shadowdancer",
+      "pt": "Dançarino das Sombras"
+    },
+    {
+      "en": "Shadowlands",
+      "pt": "Shadowlands"
+    },
+    {
+      "en": "Shadowmind",
+      "pt": "Mente Sombria"
+    },
+    {
+      "en": "Shadowsmith",
+      "pt": "Ferreiro das Sombras"
+    },
+    {
+      "en": "Shadowspy",
+      "pt": "Espião das Sombras"
+    },
+    {
+      "en": "Shadowstriker",
+      "pt": "Golpeador das Sombras"
+    },
+    {
+      "en": "Shaken",
+      "pt": "Abalado"
+    },
+    {
+      "en": "Shaper of Form",
+      "pt": "Moldador da Forma"
+    },
+    {
+      "en": "Shapeshifter",
+      "pt": "Metamorfo de Formas"
+    },
+    {
+      "en": "Sharn Skymage",
+      "pt": "Mago do Céu de Sharn"
+    },
+    {
+      "en": "Sharp-Shooting",
+      "pt": "Tiro Certeiro"
+    },
+    {
+      "en": "Shiba Protector",
+      "pt": "Protetor Shiba"
+    },
+    {
+      "en": "Shield of the Master",
+      "pt": "Escudo do mestre"
+    },
+    {
+      "en": "Shifter Endurance",
+      "pt": "Resistência do metamorfo"
+    },
+    {
+      "en": "Shining Beacon",
+      "pt": "Farol resplandecente"
+    },
+    {
+      "en": "Shining Blade of Heironeous",
+      "pt": "Lâmina Reluzente de Heironeous"
+    },
+    {
+      "en": "Shintao Monk",
+      "pt": "Monge Shintao"
+    },
+    {
+      "en": "Shocking Burst",
+      "pt": "Explosão Elétrica"
+    },
+    {
+      "en": "Shooting Star (Ranger)",
+      "pt": "Estrela Cadente (Ranger)"
+    },
+    {
+      "en": "Shou Disciple",
+      "pt": "Discípulo Shou"
+    },
+    {
+      "en": "Shugenja",
+      "pt": "Shugenja"
+    },
+    {
+      "en": "Sickened",
+      "pt": "Adoecido"
+    },
+    {
+      "en": "Sideslip",
+      "pt": "Deslize lateral"
+    },
+    {
+      "en": "Silver Key",
+      "pt": "Chave de Prata"
+    },
+    {
+      "en": "Silver Pyromancer",
+      "pt": "Piromante Prateado"
+    },
+    {
+      "en": "Singer of Concordance",
+      "pt": "Cantor da Concordância"
+    },
+    {
+      "en": "Singh Rager",
+      "pt": "Furioso Singh"
+    },
+    {
+      "en": "Siren",
+      "pt": "Sereia"
+    },
+    {
+      "en": "Skeletal Minion",
+      "pt": "Lacaio esquelético"
+    },
+    {
+      "en": "Skill Focus",
+      "pt": "Foco em Perícia"
+    },
+    {
+      "en": "Skill Trick",
+      "pt": "Truque de perícia"
+    },
+    {
+      "en": "Skill Tricks",
+      "pt": "Truques de perícia"
+    },
+    {
+      "en": "Skullclan Hunter",
+      "pt": "Caçador do Clã do Crânio"
+    },
+    {
+      "en": "Skylord",
+      "pt": "Senhor do Céu"
+    },
+    {
+      "en": "Skypledged",
+      "pt": "Jurado do Céu"
+    },
+    {
+      "en": "Slaad Brooder",
+      "pt": "Reprodutor Slaad"
+    },
+    {
+      "en": "Slayer of Domiel",
+      "pt": "Matador de Domiel"
+    },
+    {
+      "en": "Sleeper Lock",
+      "pt": "Chave do sono"
+    },
+    {
+      "en": "Slippery Mind",
+      "pt": "Mente escorregadia"
+    },
+    {
+      "en": "Smite Minions of Set",
+      "pt": "Destruir lacaios de Set"
+    },
+    {
+      "en": "Sneak Attack",
+      "pt": "Ataque Furtivo"
+    },
+    {
+      "en": "Social Proficiency",
+      "pt": "Proficiência social"
+    },
+    {
+      "en": "Solar Channeler",
+      "pt": "Canalizador Solar"
+    },
+    {
+      "en": "Sonic Might",
+      "pt": "Poder sônico"
+    },
+    {
+      "en": "Sorcerer/Wizard Variant",
+      "pt": "Variante de Feiticeiro/Mago"
+    },
+    {
+      "en": "Soul Eater",
+      "pt": "Devorador de Almas"
+    },
+    {
+      "en": "Soulborn",
+      "pt": "Alma-Nascida"
+    },
+    {
+      "en": "Soulcaster",
+      "pt": "Conjurador de Almas"
+    },
+    {
+      "en": "Soulguard",
+      "pt": "Guarda da Alma"
+    },
+    {
+      "en": "Sovereign Speaker",
+      "pt": "Orador Soberano"
+    },
+    {
+      "en": "Speak with Dead",
+      "pt": "Falar com os mortos"
+    },
+    {
+      "en": "Speed Climb",
+      "pt": "Escalada Rápida"
+    },
+    {
+      "en": "Spell Resistance",
+      "pt": "Resistência à magia"
+    },
+    {
+      "en": "Spell Secret",
+      "pt": "Segredo de magia"
+    },
+    {
+      "en": "Spell Smite",
+      "pt": "Destruir com magia"
+    },
+    {
+      "en": "Spell Storing",
+      "pt": "Armazenar Magia"
+    },
+    {
+      "en": "Spell Versatility",
+      "pt": "Versatilidade de magia"
+    },
+    {
+      "en": "Spellcarved Soldier",
+      "pt": "Soldado Gravado em Magia"
+    },
+    {
+      "en": "Spellcaster",
+      "pt": "Conjurador"
+    },
+    {
+      "en": "Spellguard of Silverymoon",
+      "pt": "Guarda-Magia de Silverymoon"
+    },
+    {
+      "en": "Spellshatter",
+      "pt": "Estilhaçar magia"
+    },
+    {
+      "en": "Spellsword",
+      "pt": "Espada Mágica"
+    },
+    {
+      "en": "Spellthief",
+      "pt": "Ladrão Arcano"
+    },
+    {
+      "en": "Spellwarp Sniper",
+      "pt": "Atirador Deformador de Magias"
+    },
+    {
+      "en": "Sphere of Annihilation",
+      "pt": "Esfera da Aniquilação"
+    },
+    {
+      "en": "Spined Shield",
+      "pt": "Escudo Espinhoso"
+    },
+    {
+      "en": "Spinemeld Warrior",
+      "pt": "Guerreiro da Espinha Fundida"
+    },
+    {
+      "en": "Spirit Shaman",
+      "pt": "Xamã Espiritual"
+    },
+    {
+      "en": "Spirit Tongue",
+      "pt": "Língua Espiritual"
+    },
+    {
+      "en": "Spontaneous Curing",
+      "pt": "Cura espontânea"
+    },
+    {
+      "en": "Spontaneous Dispelling",
+      "pt": "Dissipar espontâneo"
+    },
+    {
+      "en": "Spontaneous Extend Spell",
+      "pt": "Estender Magia espontâneo"
+    },
+    {
+      "en": "Spontaneous Faith Healing",
+      "pt": "Cura pela fé espontânea"
+    },
+    {
+      "en": "Spontaneous Summoning",
+      "pt": "Invocação espontânea"
+    },
+    {
+      "en": "Spontaneous Trickster",
+      "pt": "Trapaceiro espontâneo"
+    },
+    {
+      "en": "Spur Mount",
+      "pt": "Esporear montaria"
+    },
+    {
+      "en": "Spymaster",
+      "pt": "Mestre dos Espiões"
+    },
+    {
+      "en": "Squid",
+      "pt": "Lula"
+    },
+    {
+      "en": "Squid, Giant",
+      "pt": "Lula Gigante"
+    },
+    {
+      "en": "Squire of Legend",
+      "pt": "Escudeiro da Lenda"
+    },
+    {
+      "en": "Stable",
+      "pt": "Estável"
+    },
+    {
+      "en": "Staggered",
+      "pt": "Cambaleante"
+    },
+    {
+      "en": "Stalker of Kharash",
+      "pt": "Perseguidor de Kharash"
+    },
+    {
+      "en": "Stand Tough",
+      "pt": "Aguentar firme"
+    },
+    {
+      "en": "Staredown",
+      "pt": "Olhar intimidador"
+    },
+    {
+      "en": "status",
+      "pt": "condição"
+    },
+    {
+      "en": "Stealthy Movement",
+      "pt": "Movimento furtivo"
+    },
+    {
+      "en": "Stoneblessed",
+      "pt": "Abençoado pela Pedra"
+    },
+    {
+      "en": "Stonedeath Assassin",
+      "pt": "Assassino Morte de Pedra"
+    },
+    {
+      "en": "Stonelord",
+      "pt": "Senhor da Pedra"
+    },
+    {
+      "en": "Stonespeaker Guardian",
+      "pt": "Guardião Falante das Pedras"
+    },
+    {
+      "en": "Storm Sentry",
+      "pt": "Sentinela da Tempestade"
+    },
+    {
+      "en": "Stormcaster",
+      "pt": "Conjurador de Tempestades"
+    },
+    {
+      "en": "Stormlord",
+      "pt": "Senhor da Tempestade"
+    },
+    {
+      "en": "Stormsinger",
+      "pt": "Cantor da Tempestade"
+    },
+    {
+      "en": "Stormtalon",
+      "pt": "Garra da Tempestade"
+    },
+    {
+      "en": "Stranglehold",
+      "pt": "Estrangulamento"
+    },
+    {
+      "en": "Streetfighter",
+      "pt": "Lutador de Rua"
+    },
+    {
+      "en": "Streetwise",
+      "pt": "Malícia das ruas"
+    },
+    {
+      "en": "Strike From Above",
+      "pt": "Golpe das alturas"
+    },
+    {
+      "en": "Stunned",
+      "pt": "Atordoado"
+    },
+    {
+      "en": "Sublime Chord",
+      "pt": "Acorde Sublime"
+    },
+    {
+      "en": "Sudden Escape",
+      "pt": "Fuga súbita"
+    },
+    {
+      "en": "Sudden Strike",
+      "pt": "Ataque Súbito"
+    },
+    {
+      "en": "Suel Arcanamach",
+      "pt": "Arcanamach Suel"
+    },
+    {
+      "en": "Sun Soul Monk",
+      "pt": "Monge da Alma Solar"
+    },
+    {
+      "en": "Sun's Blessing",
+      "pt": "Bênção do sol"
+    },
+    {
+      "en": "Sunder",
+      "pt": "Separar"
+    },
+    {
+      "en": "Sunmaster",
+      "pt": "Mestre do Sol"
+    },
+    {
+      "en": "Superior Combat Reflexes",
+      "pt": "Reflexos de combate superiores"
+    },
+    {
+      "en": "Superior Weapon Focus",
+      "pt": "Foco em arma superior"
+    },
+    {
+      "en": "Supreme Cleave",
+      "pt": "Trespassar Supremo"
+    },
+    {
+      "en": "Surge of Piety",
+      "pt": "Surto de piedade"
+    },
+    {
+      "en": "Survivor",
+      "pt": "Sobrevivente"
+    },
+    {
+      "en": "Swanmay",
+      "pt": "Donzela-Cisne"
+    },
+    {
+      "en": "Swashbuckler",
+      "pt": "Espadachim"
+    },
+    {
+      "en": "Swift Wing",
+      "pt": "Asa Veloz"
+    },
+    {
+      "en": "Swiftness of the Stag",
+      "pt": "Rapidez do cervo"
+    },
+    {
+      "en": "Sword Archon",
+      "pt": "Arconte da Espada"
+    },
+    {
+      "en": "Sword of Darkness",
+      "pt": "Espada das trevas"
+    },
+    {
+      "en": "Sword of Light",
+      "pt": "Espada de luz"
+    },
+    {
+      "en": "Sword of Righteousness",
+      "pt": "Espada da Retidão"
+    },
+    {
+      "en": "Swordsage",
+      "pt": "Sábio da Espada"
+    },
+    {
+      "en": "Sybil",
+      "pt": "Sibila"
+    },
+    {
+      "en": "Sylvan",
+      "pt": "Silvestre"
+    },
+    {
+      "en": "Tactical Soldier",
+      "pt": "Soldado Tático"
+    },
+    {
+      "en": "Tail of the Scorpion",
+      "pt": "Cauda do escorpião"
+    },
+    {
+      "en": "Tainted Scholar",
+      "pt": "Erudito Maculado"
+    },
+    {
+      "en": "Talisman of the Sphere",
+      "pt": "Talismã da Esfera"
+    },
+    {
+      "en": "Talon of Tiamat",
+      "pt": "Garra de Tiamat"
+    },
+    {
+      "en": "Talontar Blightlord",
+      "pt": "Senhor da Praga Talontar"
+    },
+    {
+      "en": "Tamer of Beasts",
+      "pt": "Domador de Feras"
+    },
+    {
+      "en": "Tattooed Monk",
+      "pt": "Monge Tatuado"
+    },
+    {
+      "en": "Team Initiative Bonus",
+      "pt": "Bônus de iniciativa de equipe"
+    },
+    {
+      "en": "Telepath",
+      "pt": "Telepata"
+    },
+    {
+      "en": "teleport",
+      "pt": "teleporte"
+    },
+    {
+      "en": "Telflammar Shadowlord",
+      "pt": "Senhor das Sombras de Telflamm"
+    },
+    {
+      "en": "Tempest",
+      "pt": "Tempestade"
+    },
+    {
+      "en": "Tempest Defense",
+      "pt": "Defesa da tempestade"
+    },
+    {
+      "en": "Templar",
+      "pt": "Templário"
+    },
+    {
+      "en": "Temple Raider of Olidammara",
+      "pt": "Saqueador de Templos de Olidammara"
+    },
+    {
+      "en": "Tenacious Tracker",
+      "pt": "Rastreador tenaz"
+    },
+    {
+      "en": "Tenebrous Apostate",
+      "pt": "Apóstata de Tenebrous"
+    },
+    {
+      "en": "Terran",
+      "pt": "Terran"
+    },
+    {
+      "en": "Thaumaturgist",
+      "pt": "Taumaturgista"
+    },
+    {
+      "en": "Thayan Gladiator",
+      "pt": "Gladiador Thayano"
+    },
+    {
+      "en": "Thayan Knight",
+      "pt": "Cavaleiro Thayano"
+    },
+    {
+      "en": "Thayan Slaver",
+      "pt": "Escravagista Thayano"
+    },
+    {
+      "en": "The Planes Mantle — Granted Ability",
+      "pt": "Manto dos Planos — Habilidade concedida"
+    },
+    {
+      "en": "Thief of Life",
+      "pt": "Ladrão de Vida"
+    },
+    {
+      "en": "Thief-acrobat",
+      "pt": "Ladrão-acrobata"
+    },
+    {
+      "en": "Thrall of Demogorgon",
+      "pt": "Servo de Demogorgon"
+    },
+    {
+      "en": "Thrall of Graz'zt",
+      "pt": "Servo de Graz'zt"
+    },
+    {
+      "en": "Thrall of Juiblex",
+      "pt": "Servo de Juiblex"
+    },
+    {
+      "en": "Thrall of Orcus",
+      "pt": "Servo de Orcus"
+    },
+    {
+      "en": "Thri-Kreen",
+      "pt": "Thri-kreen"
+    },
+    {
+      "en": "Throne Archon",
+      "pt": "Arconte do Trono"
+    },
+    {
+      "en": "Throwing",
+      "pt": "Arremesso"
+    },
+    {
+      "en": "Thug",
+      "pt": "Rufião"
+    },
+    {
+      "en": "Thunder Guide",
+      "pt": "Guia do Trovão"
+    },
+    {
+      "en": "Thundering",
+      "pt": "Trovejante"
+    },
+    {
+      "en": "Tiger",
+      "pt": "Tigre"
+    },
+    {
+      "en": "Time Mantle — Granted Ability",
+      "pt": "Manto do Tempo — Habilidade concedida"
+    },
+    {
+      "en": "To Hell and Back",
+      "pt": "Ao inferno e de volta"
+    },
+    {
+      "en": "Toad",
+      "pt": "Sapo"
+    },
+    {
+      "en": "Tomb Sense",
+      "pt": "Sentido da tumba"
+    },
+    {
+      "en": "Tomb Warden",
+      "pt": "Guardião de Tumbas"
+    },
+    {
+      "en": "Tongue of the Devil",
+      "pt": "Língua do diabo"
+    },
+    {
+      "en": "Topaz Guardian",
+      "pt": "Guardião Topázio"
+    },
+    {
+      "en": "Total Defense",
+      "pt": "Defesa Total"
+    },
+    {
+      "en": "Totem Barbarian",
+      "pt": "Bárbaro Totêmico"
+    },
+    {
+      "en": "Totem Rager",
+      "pt": "Furioso do Totem"
+    },
+    {
+      "en": "Totemist",
+      "pt": "Totemista"
+    },
+    {
+      "en": "touch of fatigue",
+      "pt": "toque da fadiga"
+    },
+    {
+      "en": "Track Undead",
+      "pt": "Rastrear mortos-vivos"
+    },
+    {
+      "en": "Trained Militia",
+      "pt": "Milícia treinada"
+    },
+    {
+      "en": "Transmutable Memory",
+      "pt": "Memória transmutável"
+    },
+    {
+      "en": "Transmuter Variant",
+      "pt": "Variante de Transmutador"
+    },
+    {
+      "en": "Trapfinding",
+      "pt": "Encontrar Armadilhas"
+    },
+    {
+      "en": "Tremorsense",
+      "pt": "Sentido sísmico"
+    },
+    {
+      "en": "Triadic Knight",
+      "pt": "Cavaleiro da Tríade"
+    },
+    {
+      "en": "Tribal Frenzy",
+      "pt": "Frenesi tribal"
+    },
+    {
+      "en": "Tribal Protector",
+      "pt": "Protetor Tribal"
+    },
+    {
+      "en": "Trickery",
+      "pt": "Enganação"
+    },
+    {
+      "en": "Tricky Defense",
+      "pt": "Defesa engenhosa"
+    },
+    {
+      "en": "Tricky Magic",
+      "pt": "Magia engenhosa"
+    },
+    {
+      "en": "Troubadour of Stars",
+      "pt": "Trovador das Estrelas"
+    },
+    {
+      "en": "True Necromancer",
+      "pt": "Necromante Verdadeiro"
+    },
+    {
+      "en": "True Stealth",
+      "pt": "Furtividade verdadeira"
+    },
+    {
+      "en": "Truenamer",
+      "pt": "Nominador Verdadeiro"
+    },
+    {
+      "en": "Turn Immunity",
+      "pt": "Imunidade à expulsão"
+    },
+    {
+      "en": "Turn Invader",
+      "pt": "Expulsar invasor"
+    },
+    {
+      "en": "Turn Resistance",
+      "pt": "Resistência a expulsão"
+    },
+    {
+      "en": "Turn Undead",
+      "pt": "Expulsar Mortos-vivos"
+    },
+    {
+      "en": "Turned",
+      "pt": "Expulso"
+    },
+    {
+      "en": "Twisted Lord",
+      "pt": "Senhor Distorcido"
+    },
+    {
+      "en": "Two Swords as One",
+      "pt": "Duas espadas como uma"
+    },
+    {
+      "en": "Two-Weapon Spring Attack",
+      "pt": "Ataque em movimento com duas armas"
+    },
+    {
+      "en": "Two-Weapon Versatility",
+      "pt": "Versatilidade com duas armas"
+    },
+    {
+      "en": "Ultimate Magus",
+      "pt": "Mago Supremo"
+    },
+    {
+      "en": "Umbral Disciple",
+      "pt": "Discípulo Umbral"
+    },
+    {
+      "en": "Unbound Scroll",
+      "pt": "Pergaminho Livre"
+    },
+    {
+      "en": "Uncanny Dodge",
+      "pt": "Esquiva Sobrenatural"
+    },
+    {
+      "en": "Uncanny Trickster",
+      "pt": "Trapaceiro Extraordinário"
+    },
+    {
+      "en": "Unconscious",
+      "pt": "Inconsciente"
+    },
+    {
+      "en": "Undead Apotheosis",
+      "pt": "Apoteose morta-viva"
+    },
+    {
+      "en": "Undead Knowledge",
+      "pt": "Conhecimento de mortos-vivos"
+    },
+    {
+      "en": "Undercommon",
+      "pt": "Subterrâneo"
+    },
+    {
+      "en": "Underdark",
+      "pt": "Subterrâneo"
+    },
+    {
+      "en": "Unholy",
+      "pt": "Profana"
+    },
+    {
+      "en": "Unholy Ravager of Tiamat",
+      "pt": "Devastador Profano de Tiamat"
+    },
+    {
+      "en": "Unnatural Aura",
+      "pt": "Aura antinatural"
+    },
+    {
+      "en": "Ur-priest",
+      "pt": "Ur-sacerdote"
+    },
+    {
+      "en": "Urban Ranger",
+      "pt": "Ranger Urbano"
+    },
+    {
+      "en": "Urban Savant",
+      "pt": "Sábio Urbano"
+    },
+    {
+      "en": "Urban Soul",
+      "pt": "Alma Urbana"
+    },
+    {
+      "en": "Urban Tracking",
+      "pt": "Rastreamento urbano"
+    },
+    {
+      "en": "Vadalis Beastkeeper",
+      "pt": "Guardião de Feras Vadalis"
+    },
+    {
+      "en": "Valiant Rescue",
+      "pt": "Resgate valente"
+    },
+    {
+      "en": "Vanara",
+      "pt": "Vanara"
+    },
+    {
+      "en": "Vassal Armor",
+      "pt": "Armadura do Vassalo"
+    },
+    {
+      "en": "Vassal of Bahamut",
+      "pt": "Vassalo de Bahamut"
+    },
+    {
+      "en": "Vengeance Knight",
+      "pt": "Cavaleiro da Vingança"
+    },
+    {
+      "en": "Verdant Lord",
+      "pt": "Senhor Verdejante"
+    },
+    {
+      "en": "Vermin Keeper",
+      "pt": "Guardião de Vermes"
+    },
+    {
+      "en": "Vermin Lord",
+      "pt": "Senhor dos Vermes"
+    },
+    {
+      "en": "Vigilant Aid",
+      "pt": "Auxílio vigilante"
+    },
+    {
+      "en": "Vigilant Eye of Helm (Paladin)",
+      "pt": "Olho Vigilante de Helm (Paladino)"
+    },
+    {
+      "en": "Vigilant Sentinel of Aerenal",
+      "pt": "Sentinela Vigilante de Aerenal"
+    },
+    {
+      "en": "Vigor of the Chosen",
+      "pt": "Vigor do escolhido"
+    },
+    {
+      "en": "Vile darkness",
+      "pt": "Escuridão Vil"
+    },
+    {
+      "en": "Virtuoso",
+      "pt": "Virtuoso"
+    },
+    {
+      "en": "Visionary Seeker",
+      "pt": "Buscador Visionário"
+    },
+    {
+      "en": "Void Disciple",
+      "pt": "Discípulo do Vazio"
+    },
+    {
+      "en": "Voluntary Change",
+      "pt": "Mudança voluntária"
+    },
+    {
+      "en": "Vorpal",
+      "pt": "Vorpal"
+    },
+    {
+      "en": "Walk in Silence",
+      "pt": "Caminhar em silêncio"
+    },
+    {
+      "en": "Walker In the Waste",
+      "pt": "Caminhante no Deserto"
+    },
+    {
+      "en": "War Chanter",
+      "pt": "Cantor de Guerra"
+    },
+    {
+      "en": "War Hulk",
+      "pt": "Colosso de Guerra"
+    },
+    {
+      "en": "War Weaver",
+      "pt": "Tecelão de Guerra"
+    },
+    {
+      "en": "War Wizard of Cormyr",
+      "pt": "Mago de Guerra de Cormyr"
+    },
+    {
+      "en": "Warblade",
+      "pt": "Lâmina de Guerra"
+    },
+    {
+      "en": "Warchief",
+      "pt": "Chefe de Guerra"
+    },
+    {
+      "en": "Warden Archon",
+      "pt": "Arconte Guardião"
+    },
+    {
+      "en": "Warforged",
+      "pt": "Forjado Bélico"
+    },
+    {
+      "en": "Warforged Juggernaut",
+      "pt": "Forjado Bélico Colosso"
+    },
+    {
+      "en": "Warlock",
+      "pt": "Bruxo"
+    },
+    {
+      "en": "Warmaster",
+      "pt": "Mestre de Guerra"
+    },
+    {
+      "en": "Warpriest",
+      "pt": "Sacerdote de Guerra"
+    },
+    {
+      "en": "Warrior of Darkness",
+      "pt": "Guerreiro das Trevas"
+    },
+    {
+      "en": "Warshaper",
+      "pt": "Moldador de Guerra"
+    },
+    {
+      "en": "Wary Swordknight (Paladin)",
+      "pt": "Cavaleiro da Espada Vigilante (Paladino)"
+    },
+    {
+      "en": "Watch Detective",
+      "pt": "Detetive da Guarda"
+    },
+    {
+      "en": "Watery death",
+      "pt": "Morte Aquática"
+    },
+    {
+      "en": "Wavekeeper",
+      "pt": "Guardião das Ondas"
+    },
+    {
+      "en": "Waverider",
+      "pt": "Cavaleiro das Ondas"
+    },
+    {
+      "en": "Wayfarer Guide",
+      "pt": "Guia Viajante"
+    },
+    {
+      "en": "Weapon and Armor Proficiency",
+      "pt": "Proficiência com armas e armaduras"
+    },
+    {
+      "en": "Weapon Focus",
+      "pt": "Foco em Arma"
+    },
+    {
+      "en": "Weapon Master",
+      "pt": "Mestre de Armas"
+    },
+    {
+      "en": "Weapon Master (Kensei)",
+      "pt": "Mestre de Armas (Kensei)"
+    },
+    {
+      "en": "Weavespeak",
+      "pt": "Fala da Trama"
+    },
+    {
+      "en": "Weretouched Master",
+      "pt": "Mestre Weretouched"
+    },
+    {
+      "en": "Whisperknife",
+      "pt": "Faca Sussurrante"
+    },
+    {
+      "en": "Widen Spell",
+      "pt": "Ampliar Magia"
+    },
+    {
+      "en": "Wild Empathy",
+      "pt": "Empatia Selvagem"
+    },
+    {
+      "en": "Wild Fighting",
+      "pt": "Luta selvagem"
+    },
+    {
+      "en": "Wild Mage",
+      "pt": "Mago Selvagem"
+    },
+    {
+      "en": "Wild Plains Offensive",
+      "pt": "Ofensiva das planícies selvagens"
+    },
+    {
+      "en": "Wild Plains Outrider",
+      "pt": "Batedor das Planícies Selvagens"
+    },
+    {
+      "en": "Wild Plains Stalker",
+      "pt": "Espreitador das planícies selvagens"
+    },
+    {
+      "en": "Wild Plains Swiftness",
+      "pt": "Rapidez das planícies selvagens"
+    },
+    {
+      "en": "Wild Senses",
+      "pt": "Sentidos selvagens"
+    },
+    {
+      "en": "wild shape",
+      "pt": "forma selvagem"
+    },
+    {
+      "en": "Wild Shape Hands",
+      "pt": "Mãos da forma selvagem"
+    },
+    {
+      "en": "Wild Soul",
+      "pt": "Alma Selvagem"
+    },
+    {
+      "en": "Wilderness Rogue",
+      "pt": "Ladino da Natureza"
+    },
+    {
+      "en": "Wildrunner",
+      "pt": "Corredor Selvagem"
+    },
+    {
+      "en": "Will of the Chosen",
+      "pt": "Vontade do escolhido"
+    },
+    {
+      "en": "Windrider",
+      "pt": "Cavaleiro do Vento"
+    },
+    {
+      "en": "Windstorm",
+      "pt": "Vendaval"
+    },
+    {
+      "en": "Windwright Captain",
+      "pt": "Capitão Windwright"
+    },
+    {
+      "en": "Winged Shield",
+      "pt": "Escudo Alado"
+    },
+    {
+      "en": "Wingover",
+      "pt": "Virada Aérea"
+    },
+    {
+      "en": "Winterhaunt of Iborighu",
+      "pt": "Assombração Invernal de Iborighu"
+    },
+    {
+      "en": "Witch Hunter",
+      "pt": "Caçador de Bruxas"
+    },
+    {
+      "en": "Witch Slayer",
+      "pt": "Matador de Bruxas"
+    },
+    {
+      "en": "Witchborn Binder",
+      "pt": "Vinculador dos Nascidos da Bruxa"
+    },
+    {
+      "en": "Wizard Variant",
+      "pt": "Variante de Mago"
+    },
+    {
+      "en": "Wolf",
+      "pt": "Lobo"
+    },
+    {
+      "en": "Wonderworker",
+      "pt": "Taumaturgo"
+    },
+    {
+      "en": "Wrath (BE)",
+      "pt": "Cólera (BE)"
+    },
+    {
+      "en": "Wrath (SpC)",
+      "pt": "Cólera (SpC)"
+    },
+    {
+      "en": "Wyrm Wizard",
+      "pt": "Mago Serpe"
+    },
+    {
+      "en": "Yathchol Webrider",
+      "pt": "Cavaleiro da Teia Yathchol"
+    },
+    {
+      "en": "Yuan-ti Cultist",
+      "pt": "Cultista Yuan-ti"
+    },
+    {
+      "en": "Zhentarim Spy",
+      "pt": "Espião Zhentarim"
+    },
+    {
+      "en": "Zulkir's Champion",
+      "pt": "Campeão do zulkir"
+    },
+    {
+      "en": "Zulkir's Defender",
+      "pt": "Defensor do zulkir"
+    },
+    {
+      "en": "Zulkir's Favor",
+      "pt": "Favor do zulkir"
+    }
+  ]
+}
