@@ -331,14 +331,14 @@ def main():
             expect(portuguese.get_by_role('heading', name='Sua privacidade')).to_be_visible()
             assert portuguese.url == BASE + '/pt-br/'
             expect(portuguese.get_by_role('heading', name='Toda aventura começa com uma descoberta.')).to_be_visible()
-            assert portuguese.get_by_role('navigation', name='Idioma').get_by_role('link', name='Português (Brasil)').get_attribute('aria-current') == 'page'
+            assert portuguese.get_by_role('navigation', name='Idioma').get_by_role('button', name='Português (Brasil)').get_attribute('aria-current') == 'page'
             portuguese.get_by_role('button', name='Entendi').click()
             assert visit(portuguese, '/pt-br/rules/alignment-and-description/').status == 200
             expect(portuguese.get_by_role('heading', name='Tendência e descrição')).to_be_visible()
             expect(portuguese.get_by_role('navigation', name='Seções do catálogo').get_by_role(
                 'link', name='Tendência e descrição')).to_have_attribute('aria-current', 'page')
             assert portuguese.locator('text=1,45 m').count() > 0
-            portuguese.get_by_role('navigation', name='Idioma').get_by_role('link', name='English').click()
+            portuguese.get_by_role('navigation', name='Idioma').get_by_role('button', name='English').click()
             assert portuguese.url == BASE + '/rules/alignment-and-description/'
             expect(portuguese.get_by_role('heading', name='Alignment and description')).to_be_visible()
             assert portuguese.context.cookies(BASE)[0]['name'] == 'django_language'

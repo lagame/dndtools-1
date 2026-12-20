@@ -414,7 +414,7 @@ class EditorialFlowTests(TestCase):
         index = reverse('supplemental_index', args=('psionics',))
         filtered = f'{index}?discipline=Clairsentience&class_levels={self.test_class.pk}'
         switch = reverse('switch_language')
-        portuguese = self.client.get(switch, {'language': 'pt-br', 'next': filtered}, follow=True)
+        portuguese = self.client.post(switch, {'language': 'pt-br', 'next': filtered}, follow=True)
         self.assertRedirects(portuguese, '/pt-br' + filtered)
         self.assertContains(portuguese, '<h1>Poderes psiônicos</h1>', html=True)
         self.assertContains(portuguese, '<label for="facet-discipline">Disciplina</label>', html=True)
@@ -423,7 +423,7 @@ class EditorialFlowTests(TestCase):
         self.assertContains(self.client.get('/pt-br' + index, {'q': 'PT Mind Eye'}), entry.get_absolute_url())
         self.assertNotContains(self.client.get(index, {'q': 'PT Mind Eye'}), entry.get_absolute_url())
 
-        english = self.client.get(switch, {'language': 'en-us', 'next': '/pt-br' + filtered}, follow=True)
+        english = self.client.post(switch, {'language': 'en-us', 'next': '/pt-br' + filtered}, follow=True)
         self.assertRedirects(english, filtered)
         self.assertContains(english, '<h1>Psionic powers</h1>', html=True)
         self.assertContains(english, '<label for="facet-discipline">Discipline</label>', html=True)
@@ -665,7 +665,7 @@ class EditorialFlowTests(TestCase):
     def test_portuguese_editorial_navigation_forms_and_login(self):
         self.client.force_login(self.owner)
         dashboard_url = reverse('editorial_dashboard')
-        response = self.client.get(reverse('switch_language'), {
+        response = self.client.post(reverse('switch_language'), {
             'language': 'pt-br', 'next': dashboard_url,
         })
         self.assertEqual(response['Location'], dashboard_url)
@@ -677,7 +677,7 @@ class EditorialFlowTests(TestCase):
         self.assertContains(self.client.get(reverse('editorial_create', args=('CreatureTemplate',))),
                             'Alterações mecânicas')
         self.client.logout()
-        self.client.get(reverse('switch_language'), {
+        self.client.post(reverse('switch_language'), {
             'language': 'pt-br', 'next': reverse('admin:login'),
         })
         login_page = self.client.get(reverse('admin:login'))
@@ -899,17 +899,17 @@ class EditorialFlowTests(TestCase):
                             'Nenhuma condição disponível.')
         self.assertContains(self.client.get('/pt-br/contacts/'), 'Entre em contato com o projeto')
         self.assertContains(self.client.get('/pt-br/contacts/staff/'), 'Ronassic mantém este fork')
-        response = self.client.get(reverse('switch_language'), {
+        response = self.client.post(reverse('switch_language'), {
             'language': 'pt-br', 'next': '/reference/mysteries/?q=arcane',
         })
         self.assertEqual(response['Location'], '/pt-br/reference/mysteries/?q=arcane')
         self.assertEqual(response.cookies[settings.LANGUAGE_COOKIE_NAME].value, 'pt-br')
-        forum_language = self.client.get(reverse('switch_language'), {
+        forum_language = self.client.post(reverse('switch_language'), {
             'language': 'pt-br', 'next': '/forum/viewtopic.php?t=3',
         })
         self.assertEqual(forum_language['Location'], '/forum/viewtopic.php?t=3')
         self.assertEqual(forum_language.cookies[settings.LANGUAGE_COOKIE_NAME].value, 'pt-br')
-        self.assertEqual(self.client.get(reverse('switch_language'), {
+        self.assertEqual(self.client.post(reverse('switch_language'), {
             'language': 'en-us', 'next': 'https://evil.example/',
         })['Location'], '/')
 
@@ -1020,7 +1020,7 @@ class EditorialFlowTests(TestCase):
                 ('pt-br', 'Painel do catálogo', 'Gerenciar', 'Talentos', 'Todo o conteúdo e configurações'),
                 ('en-us', 'Catalog workspace', 'Manage', 'Feats', 'All content and settings')):
             with self.subTest(language=language):
-                self.assertRedirects(self.client.get(reverse('switch_language'), {
+                self.assertRedirects(self.client.post(reverse('switch_language'), {
                     'language': language, 'next': url}), url, fetch_redirect_response=False)
                 page = self.client.get(url)
                 self.assertEqual(page.headers['Content-Language'], language)

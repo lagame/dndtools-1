@@ -1,7 +1,7 @@
 services:
     dndtools.brand.language_listener:
         class: dndtools\brand\event\language_listener
-        arguments: ['@request']
+        arguments: ['@request', '@template']
         tags:
             - { name: event.listener }
     dndtools.brand.avatar_listener:
