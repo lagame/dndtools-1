@@ -14,10 +14,8 @@
             <a class="error-brand" href="{% url 'index' %}">D&amp;D Tools</a>
             <nav class="error-languages" aria-label="{% translate 'Language' %}">
                 {% url 'switch_language' as language_url %}
-                {% with next_path=requested_path|urlencode:'' %}
-                    <a href="{{ language_url }}?language=en-us&amp;next={{ next_path }}" lang="en" {% if active_language == 'en-us' %}aria-current="true"{% endif %}>EN</a>
-                    <a href="{{ language_url }}?language=pt-br&amp;next={{ next_path }}" lang="pt-br" {% if active_language == 'pt-br' %}aria-current="true"{% endif %}>PT-BR</a>
-                {% endwith %}
+                <form method="post" action="{{ language_url }}"><input type="hidden" name="csrfmiddlewaretoken" value="{{ csrf_token }}"><input type="hidden" name="language" value="en-us"><input type="hidden" name="next" value="{{ requested_path }}"><button type="submit" lang="en" {% if active_language == 'en-us' %}aria-current="true"{% endif %}>EN</button></form>
+                <form method="post" action="{{ language_url }}"><input type="hidden" name="csrfmiddlewaretoken" value="{{ csrf_token }}"><input type="hidden" name="language" value="pt-br"><input type="hidden" name="next" value="{{ requested_path }}"><button type="submit" lang="pt-br" {% if active_language == 'pt-br' %}aria-current="true"{% endif %}>PT-BR</button></form>
             </nav>
         </header>
         <main class="error-card">

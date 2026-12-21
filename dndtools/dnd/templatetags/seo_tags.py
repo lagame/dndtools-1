@@ -7,6 +7,7 @@ from django.urls import reverse
 from django.utils.safestring import mark_safe
 from django.utils.translation import gettext as _
 
+from dnd.templatetags.catalog_i18n import localized
 
 from dnd.templatetags.catalog_i18n import localized
 
@@ -86,8 +87,17 @@ def catalog_breadcrumb_json_ld(context):
         {'@type': 'ListItem', 'position': 2, 'name': _(str(_INDEXES[category_route])),
          'item': category_url},
     ]
+    if route == 'item_detail':
+        for category in context['category_path']:
+            entries.append({'@type': 'ListItem', 'position': len(entries) + 1,
+                            'name': str(category['label']), 'item': origin + category['url']})
+        if context['show_book_crumb']:
+            book = context['rulebook']
+            entries.append({'@type': 'ListItem', 'position': len(entries) + 1,
+                            'name': localized(context, book, 'name'),
+                            'item': origin + reverse('items_in_rulebook', args=(book.slug, book.pk))})
     if route in _DETAILS:
-        entries.append({'@type': 'ListItem', 'position': 3, 'name': name,
+        entries.append({'@type': 'ListItem', 'position': len(entries) + 1, 'name': name,
                         'item': context['seo_canonical_url']})
     return _json_ld({'@context': 'https://schema.org', '@type': 'BreadcrumbList',
                      'itemListElement': entries})

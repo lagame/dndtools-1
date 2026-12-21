@@ -5,7 +5,7 @@
 
 <table class="common catalog-sortable" tabindex="0">
 <tr>
-  {% sortable_header paginator 'name' 'Feat name' %}
+  {% if is_skill_trick %}{% sortable_header paginator 'name' 'Skill trick' %}{% else %}{% sortable_header paginator 'name' 'Feat name' %}{% endif %}
   {% sortable_header paginator 'description' 'Short description' %}
   {% sortable_header paginator 'book' 'Rulebook' %}
 </tr>

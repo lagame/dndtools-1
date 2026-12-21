@@ -1,6 +1,6 @@
 {% extends "dnd/items/item_layout.html" %}
 {% load i18n %}
-{% load catalog_i18n %}
+{% load catalog_i18n custom_filters %}
 {% load catalog_html %}
 {% load versioned_static %}
 
@@ -10,8 +10,9 @@
 
 {% block breadcrumbs %}
     &raquo; <a href="{% url 'item_index'  %}">{% translate 'Items' %}</a>
-    &raquo; <a href="{% url 'items_in_rulebook' rulebook_slug=rulebook.slug rulebook_id=rulebook.id  %}">{% localized rulebook 'name' %}</a> (<a href="{{ rulebook.get_absolute_url }}">{% translate 'book' %}</a>)
-    &raquo; <a href="{{ item.get_absolute_url }}">{% localized_value item 'name' %}</a>
+    {% for category in category_path %}&raquo; <a href="{{ category.url }}">{{ category.label }}</a>{% endfor %}
+    {% if show_book_crumb %}&raquo; <a href="{% url 'items_in_rulebook' rulebook_slug=rulebook.slug rulebook_id=rulebook.id %}">{% localized rulebook 'name' %}</a>{% endif %}
+    &raquo; <span aria-current="page">{% localized_value item 'name' %}</span>
 {% endblock %}
 
 {% block record_actions %}{% endblock %}
@@ -57,7 +58,12 @@
 
         {% include 'dnd/items/item_prerequisites.html' %}
 
-        {% if cost_to_create and cost_to_create != '-' %}
+        {% if calculated_cost %}
+            <p><i>{% translate 'Cost to Create:' %}</i>
+                {{ calculated_cost.gp|catalog_thousands_separator }} {% translate 'gp' %},
+                {{ calculated_cost.xp|catalog_thousands_separator }} XP,
+                {% blocktranslate count days=calculated_cost.days %}{{ days }} day{% plural %}{{ days }} days{% endblocktranslate %}.</p>
+        {% elif cost_to_create and cost_to_create != '-' %}
             <p><i>{% translate 'Cost to Create:' %}</i> {% if cost_to_create == 'Varies' %}{% translate 'Varies' %}{% else %}{{ cost_to_create }}{% endif %}.</p>
         {% endif %}
     </div>

@@ -36,28 +36,36 @@
     text-decoration: none;
 }
 
-.error-languages a {
+.error-languages form {
+    margin: 0;
+}
+
+.error-languages button {
     display: inline-block;
     padding: 0.45rem 0.65rem;
     border: 1px solid #d8cbea;
     border-radius: 0.5rem;
+    background: #fff;
     color: #37227d;
+    font: inherit;
     font-size: 0.875rem;
     font-weight: 650;
     text-decoration: none;
+    cursor: pointer;
 }
 
-.error-languages a[aria-current] {
+.error-languages button[aria-current] {
     background: #eee7f8;
     border-color: #634da3;
 }
 
-.error-languages a:hover,
+.error-languages button:hover,
 .error-brand:hover {
     text-decoration: underline;
 }
 
-.error-page a:focus-visible {
+.error-page a:focus-visible,
+.error-page button:focus-visible {
     outline: 3px solid #634da3;
     outline-offset: 3px;
 }

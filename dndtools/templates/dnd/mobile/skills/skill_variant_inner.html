@@ -1,4 +1,5 @@
 {% load catalog_html %}
+{% include 'dnd/skills/check_options.html' with variant=skill_variant %}
 <div class="nice-textile">
     {% if skill_variant.description_html %}
         <h4>Description </h4>

@@ -1,0 +1,12 @@
+{% load i18n catalog_i18n %}
+<dl class="skill-check-options">
+  <dt>{% translate 'Retry' %}</dt><dd>{{ variant.get_retry_status_display }}</dd>
+  <dt>{% translate 'Take 10' %}</dt><dd>{{ variant.get_take_10_status_display }}</dd>
+  <dt>{% translate 'Take 20' %}</dt><dd>{{ variant.get_take_20_status_display }}</dd>
+</dl>
+{% if not compact %}
+{% get_current_language as check_language %}
+{% if check_language == 'pt-br' and variant.check_options_notes_pt_br %}<p>{{ variant.check_options_notes_pt_br }}</p>
+{% elif variant.check_options_notes %}<p>{{ variant.check_options_notes }}</p>{% endif %}
+{% if variant.check_options_source %}<p class="small">{% translate 'Check rules source' %}: {{ variant.check_options_source }}</p>{% endif %}
+{% endif %}

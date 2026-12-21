@@ -63,6 +63,7 @@ def feat_category_detail(request, category_slug):
     return render_to_response('dnd/feats/feat_category_detail.html',
                               {
                                   'feat_category': feat_category,
+                                  'is_skill_trick': feat_category.slug == 'skill-trick',
                                   'feat_list': paginator.items(),
                                   'paginator': paginator,
                                   'request': request,
@@ -109,6 +110,9 @@ def feat_detail(request, rulebook_slug, rulebook_id, feat_slug, feat_id):
         return permanent_redirect_object(request, feat)
 
     feat_category_list = feat.feat_categories.select_related().all()
+    is_skill_trick = any(category.slug == 'skill-trick' for category in feat_category_list)
+    if is_skill_trick:
+        request.submenu_item = MenuItem.CharacterOptions.SKILL_TRICKS
     required_feats = feat.required_feats.select_related('required_feat',
                                                         'required_feat__rulebook').all()
     required_by_feats = feat.required_by_feats.select_related('source_feat',
@@ -124,6 +128,7 @@ def feat_detail(request, rulebook_slug, rulebook_id, feat_slug, feat_id):
     return render_to_response('dnd/feats/feat_detail.html',
                               {
                                   'feat': feat,
+                                  'is_skill_trick': is_skill_trick,
                                   'rulebook': feat.rulebook,
                                   'feat_category_list': feat_category_list,
                                   'required_feats': required_feats,

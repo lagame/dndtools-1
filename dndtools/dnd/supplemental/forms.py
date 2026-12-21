@@ -191,8 +191,14 @@ def typed_form(kind):
             linked_monsters = [values['detail_monster']]
         elif kind in ('monstrous-traits', 'special-abilities'):
             linked_monsters = values.get('detail_monsters', [])
-        if any(monster.rulebook.dnd_edition.system != 'DnD 3.5' for monster in linked_monsters):
-            self.add_error('detail_monster' if kind == 'auras' else 'detail_monsters',
+        link_field = 'detail_monster' if kind == 'auras' else 'detail_monsters'
+        previous = self.initial.get(link_field, []) if self.instance.pk else []
+        if kind == 'auras':
+            previous = [getattr(previous, 'pk', previous)]
+        if any(monster.rulebook.dnd_edition.system != 'DnD 3.5'
+               and not (monster.rulebook.dnd_edition.system == 'DnD 3.0' and monster.pk in previous)
+               for monster in linked_monsters):
+            self.add_error(link_field,
                            _('Linked monsters must come from confirmed D&D 3.5 rulebooks.'))
         if kind == 'psionics':
             _clean_psionic_accesses(self, values)

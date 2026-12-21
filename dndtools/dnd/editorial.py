@@ -72,6 +72,13 @@ RESOURCE_LABELS = {
 }
 KIND_LABELS = dict(SupplementalEntry.KINDS)
 FIELD_LABELS = {
+    'pantheons': _('Pantheons'), 'portfolios': _('Portfolios'), 'portfolio': _('Portfolio'),
+    'alignments': _('Alignments'), 'favored_weapons': _('Favored weapons'),
+    'source_url': _('Source URL'), 'source_references': _('Source references'),
+    'domain_references': _('Domain references'), 'spell_references': _('Spell references'),
+    'retry_status': _('Retry'), 'take_10_status': _('Take 10'), 'take_20_status': _('Take 20'),
+    'check_options_notes': _('Check conditions'), 'check_options_notes_pt_br': _('Check conditions (PT-BR)'),
+    'check_options_source': _('Check rules source'),
     'name': _('Name'), 'rulebook': _('Rulebook'), 'dnd_edition': _('Edition'),
     'page': _('Page'), 'page_from': _('First page'), 'page_to': _('Last page'),
     'section': _('Section'), 'subsection': _('Subsection'),
@@ -345,7 +352,10 @@ def validate_new_edition(resource, form):
             raise forms.ValidationError('New catalog entries must be confirmed D&D 3.5.')
     book = form.cleaned_data.get('rulebook')
     if book and book.dnd_edition.system != 'DnD 3.5':
-        raise forms.ValidationError(_('New catalog entries must use a confirmed D&D 3.5 rulebook.'))
+        if resource != 'Rule':
+            raise forms.ValidationError(_('New catalog entries must use a confirmed D&D 3.5 rulebook.'))
+        if book.dnd_edition.system != 'DnD 3.0':
+            raise forms.ValidationError(_('New rules must use a confirmed D&D 3.0 or 3.5 rulebook.'))
     edition = form.cleaned_data.get('dnd_edition')
     if edition and edition.system != 'DnD 3.5':
         raise forms.ValidationError('New catalog entries must use D&D 3.5.')

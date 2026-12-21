@@ -10,7 +10,14 @@ IGNORED = {'page', 'page_size', '_filter'}
 def _choice_label(field, value):
     if field is None:
         return value
-    for option_value, label in field.choices if hasattr(field, 'choices') else ():
+    if hasattr(field, 'queryset'):
+        try:
+            obj = field.queryset.filter(pk=value).first()
+        except (TypeError, ValueError):
+            return value
+        return field.label_from_instance(obj) if obj is not None else value
+    choices = field.choices if hasattr(field, 'choices') else getattr(field.widget, 'choices', ())
+    for option_value, label in choices:
         if isinstance(label, (list, tuple)):
             for nested_value, nested_label in label:
                 if str(nested_value) == value:
@@ -30,9 +37,18 @@ def filter_chips(context):
         return []
     chips = []
     for key, values in request.GET.lists():
-        if key in IGNORED or key not in form.fields:
+        if key in IGNORED:
             continue
-        field = form.fields[key]
+        field = form.fields.get(key)
+        caption = field.label if field else None
+        if field is None:
+            base, separator, index = key.rpartition('_')
+            parent = form.fields.get(base)
+            widgets = getattr(getattr(parent, 'widget', None), 'widgets', ())
+            if not separator or not index.isdigit() or int(index) >= len(widgets):
+                continue
+            field = parent
+            caption = widgets[int(index)].attrs.get('aria-label', parent.label)
         for value in values:
             if not value or value.lower() == 'false' and field.__class__.__name__ == 'BooleanField':
                 continue
@@ -46,7 +62,7 @@ def filter_chips(context):
             remaining.pop('page', None)
             query = remaining.urlencode()
             chips.append({
-                'label': '%s: %s' % (field.label or key, _choice_label(field, value)),
+                'label': '%s: %s' % (caption or key, _choice_label(field, value)),
                 'url': request.path + ('?' + query if query else ''),
             })
     return chips

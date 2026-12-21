@@ -41,11 +41,11 @@
             {% for speed in monster_speeds %}
                 {% if not forloop.first %}, {% endif %}
                 {% if speed.type.name != "Land" %}
-                    {{ speed.type.name }}
+                    {% localized_value speed.type 'name' %}
                 {% endif %}
                 {{ speed.speed|catalog_distance_feet }}
                 {% if speed.type.extra %}
-                    ({{ speed.type.extra }})
+                    ({% localized_value speed.type 'extra' %})
                 {% endif %}
             {% endfor %}
         </p>

@@ -7,6 +7,7 @@ from django.conf.urls.static import static
 from django.contrib.sitemaps.views import sitemap
 from dnd.sitemap import sitemaps
 from dnd.search import search, search_suggest
+from dnd.items.views import item_index
 from dnd.news import news_detail
 from dnd.news_feeds import news_feed
 from dndproject import settings
@@ -55,6 +56,7 @@ urlpatterns = patterns(
     (r'^reference/', include('dnd.supplemental.urls')),
 
     # Items
+    url(r'^equipment/armor/$', item_index, {'category': 'armor-and-shields'}, name='equipment_armor'),
     (r'^items/', include('dnd.items.urls')),
 
     # Languages

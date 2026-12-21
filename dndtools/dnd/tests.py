@@ -133,11 +133,15 @@ class ErrorPageTests(SimpleTestCase):
                 self.assertIn('no-store', page['Cache-Control'])
 
     def test_language_switch_preserves_the_missing_path(self):
-        page = self.client.get(reverse('switch_language'), {
+        page = self.client.post(reverse('switch_language'), {
             'language': 'en-us', 'next': '/pt-br/missing-page/',
         }, HTTP_ACCEPT_LANGUAGE='pt-BR', follow=True)
         self.assertEqual(page.redirect_chain, [('/missing-page/', 302)])
         self.assertContains(page, '<h1>Page not found</h1>', status_code=404)
+        missing = Client().get('/missing-page/')
+        self.assertContains(missing, 'method="post"', status_code=404)
+        self.assertContains(missing, 'name="language" value="pt-br"', status_code=404)
+        self.assertNotContains(missing, '/language/?language=', status_code=404)
 
 
 class AdminSecurityTests(TestCase):
@@ -340,6 +344,7 @@ class CatalogSmokeTests(TestCase):
         self.assertIn('text/plain', robots['Content-Type'])
         self.assertIn('no-store', robots['Cache-Control'])
         self.assertContains(robots, 'Allow: /')
+        self.assertContains(robots, 'Disallow: /language/')
         self.assertContains(robots, 'Sitemap: https://dndtools.quest/sitemap.xml')
         self.assertEqual(self.client.get('/rss.xml').status_code, 404)
         sitemap = self.client.get('/sitemap.xml')
@@ -572,7 +577,7 @@ class CatalogSmokeTests(TestCase):
                       'This armor looks sturdy.', 'It grants a +1 bonus.',
                       '4,000 gp, 320 XP, 8 days.'):
             self.assertIn(value, english)
-        switch = self.client.get('/language/', {'language': 'pt-br', 'next': path})
+        switch = self.client.post('/language/', {'language': 'pt-br', 'next': path})
         self.assertEqual(switch['Location'], '/pt-br' + path)
         response_pt = self.client.get(switch['Location'])
         portuguese = response_pt.content.decode()
@@ -610,7 +615,7 @@ class CatalogSmokeTests(TestCase):
             with self.subTest(original_name_search_language=prefix or 'en-us'):
                 by_original = self.client.get(prefix + '/items/', {'name': 'Stamina', '_filter': '1'})
                 self.assertContains(by_original, f'<a href="{prefix}{path}">{label}</a>', html=True)
-        switch_back = self.client.get('/language/', {
+        switch_back = self.client.post('/language/', {
             'language': 'en-us', 'next': '/pt-br' + path})
         self.assertEqual(switch_back['Location'], path)
         self.assertIn('This armor looks sturdy.', self.client.get(path).content.decode())
@@ -1132,7 +1137,7 @@ class CatalogSmokeTests(TestCase):
         SpecialAbilityDetail.objects.create(entry=entry, ability_type='Ex', role='attack')
         for prefix in ('', '/pt-br'):
             with self.subTest(prefix=prefix):
-                label = 'Habilidades especiais'
+                label = 'Habilidades especiais' if prefix else 'Special abilities'
                 index_url = prefix + '/reference/special-abilities/'
                 index = self.client.get(index_url)
                 self.assertContains(
@@ -1364,11 +1369,64 @@ class CatalogSmokeTests(TestCase):
         self.assertEqual(robots.status_code, 200)
         self.assertIn('text/plain', robots['Content-Type'])
         self.assertContains(robots, 'Allow: /')
+        self.assertContains(robots, 'Disallow: /language/')
         self.assertContains(robots, 'Sitemap: https://dndtools.quest/sitemap.xml')
         self.assertEqual(self.client.get('/rss.xml').status_code, 404)
         sitemap = self.client.get('/sitemap.xml')
         self.assertEqual(sitemap.status_code, 200)
         self.assertContains(sitemap, self.spell.get_absolute_url())
+
+    def test_language_switch_is_not_a_crawler_trap(self):
+        path = self.spell.get_absolute_url()
+        page = self.client.get(path)
+        self.assertContains(page, 'method="post" action="/language/"')
+        self.assertContains(page, 'name="csrfmiddlewaretoken"')
+        self.assertContains(page, 'name="language" value="pt-br"')
+        self.assertContains(page, 'name="next" value="%s"' % path)
+        self.assertNotContains(page, '/language/?language=')
+        self.assertNotContains(page, 'href="/language/')
+
+        switch = self.client.post('/language/', {'language': 'pt-br', 'next': path})
+        self.assertEqual(switch.status_code, 302)
+        self.assertEqual(switch['Location'], '/pt-br' + path)
+        self.assertEqual(switch['X-Robots-Tag'], 'noindex, nofollow')
+        self.assertEqual(switch.cookies[settings.LANGUAGE_COOKIE_NAME].value, 'pt-br')
+        portuguese = self.client.get(switch['Location'])
+        self.assertEqual(portuguese.status_code, 200)
+        self.assertContains(portuguese, 'method="post" action="/language/"')
+        self.assertNotContains(portuguese, '/language/?language=')
+
+        loop = self.client.post('/language/', {
+            'language': 'pt-br', 'next': '/language/?language=en-us&next=' + path,
+        })
+        self.assertEqual(loop['Location'], '/pt-br/')
+        nested = self.client.get('/language/', {
+            'language': 'en-us', 'next': '/pt-br/language/?next=' + path,
+        })
+        self.assertEqual(nested['Location'], '/')
+        self.assertEqual(nested['X-Robots-Tag'], 'noindex, nofollow')
+        bookmark = self.client.get('/language/', {'language': 'pt-br', 'next': path})
+        self.assertEqual(bookmark['Location'], '/pt-br' + path)
+
+        csrf_client = Client(enforce_csrf_checks=True)
+        self.assertEqual(csrf_client.post('/language/', {
+            'language': 'pt-br', 'next': path,
+        }).status_code, 403)
+        csrf_client.get(path)
+        token = csrf_client.cookies[settings.CSRF_COOKIE_NAME].value
+        allowed = csrf_client.post('/language/', {
+            'language': 'pt-br', 'next': path, 'csrfmiddlewaretoken': token,
+        })
+        self.assertEqual(allowed.status_code, 302)
+        self.assertEqual(allowed['Location'], '/pt-br' + path)
+
+        forum_header = Path(__file__).resolve().parents[2] / (
+            'forum-lab/ext/dndtools/brand/styles/all/template/event/overall_header_body_before.html')
+        if forum_header.exists():
+            forum_markup = forum_header.read_text(encoding='utf-8')
+            self.assertIn('method="post" action="/language/"', forum_markup)
+            self.assertIn('name="csrfmiddlewaretoken"', forum_markup)
+            self.assertIn('rel="nofollow"', forum_markup)
 
     def test_rulebook_filters_and_large_html_page_size(self):
         book = self.spell.rulebook

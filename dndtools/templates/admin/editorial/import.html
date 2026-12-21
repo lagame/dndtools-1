@@ -40,7 +40,7 @@
     {% if preview %}
         <section class="editorial-section" aria-labelledby="import-preview">
             <h2 id="import-preview">{% blocktranslate count count=preview|length %}Review {{ count }} record before publishing{% plural %}Review {{ count }} records before publishing{% endblocktranslate %}</h2>
-            <p>{% translate "This is a preview. No record has been published yet. Check the source, fields and publication rights before publishing." %}</p>
+            <p>{% translate "This is a preview. No record has been published yet. Check the source and fields before publishing." %}</p>
             <ol class="editorial-import-preview">
                 {% for number, row, form in preview %}
                     <li class="editorial-import-record">

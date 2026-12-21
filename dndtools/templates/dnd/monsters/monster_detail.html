@@ -52,11 +52,11 @@
             {% for speed in monster_speeds %}
                 {% if not forloop.first %}, {% endif %}
                 {% if speed.type.name != "Land" %}
-                    {% localized speed.type 'name' %}
+                    {% localized_value speed.type 'name' %}
                 {% endif %}
                 {{ speed.speed|catalog_distance_feet }}
                 {% if speed.type.extra %}
-                    ({{ speed.type.extra }})
+                    ({% localized_value speed.type 'extra' %})
                 {% endif %}
             {% endfor %}
         </p>
@@ -76,11 +76,11 @@
         <p><strong>{% translate 'Space/Reach:' %}</strong> {{ monster.space|catalog_distance_feet }}/{{ monster.reach|catalog_distance_feet }}</p>
 
         {% if monster.special_attacks and monster.special_attacks != '-' and monster.special_attacks != '—' %}
-            <p><strong>{% translate 'Special Attacks:' %}</strong> {{ monster.special_attacks }}</p>
+            <p><strong>{% translate 'Special Attacks:' %}</strong> {{ special_attacks_html }}</p>
         {% endif %}
 
         {% if monster.special_qualities and monster.special_qualities != '-' and monster.special_qualities != '—' %}
-            <p><strong>{% translate 'Special Qualities:' %}</strong> {{ monster.special_qualities }}</p>
+            <p><strong>{% translate 'Special Qualities:' %}</strong> {{ special_qualities_html }}</p>
         {% endif %}
 
         <p>

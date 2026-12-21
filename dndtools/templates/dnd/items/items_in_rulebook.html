@@ -4,11 +4,12 @@
 
 {#{% block extra_link %}<link rel="canonical" href="{% url 'items_in_rulebook' rulebook_slug=rulebook.slug rulebook_id=rulebook.id  %}" />{% endblock %}#}
 
-{% block title %}Items in {% localized rulebook 'name' %}{% endblock %}
+{% block title %}{% translate 'Items in' %} {% localized rulebook 'name' %}{% endblock %}
 
 {% block breadcrumbs %}
     &raquo; <a href="{% url 'item_index' %}">{% translate 'Items' %}</a>
-    &raquo; <a href="{% url 'items_in_rulebook' rulebook_slug=rulebook.slug rulebook_id=rulebook.id  %}">{% localized rulebook 'name' %}</a> (<a href="{{ rulebook.get_absolute_url }}">{% translate 'book' %}</a>)
+    &raquo; <a href="{% url 'item_list_by_rulebook' %}">{% translate 'Items by rulebook' %}</a>
+    &raquo; <span aria-current="page">{% localized rulebook 'name' %}</span>
 {% endblock %}
 
 {% block content %}

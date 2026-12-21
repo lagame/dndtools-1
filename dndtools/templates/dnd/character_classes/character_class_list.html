@@ -18,7 +18,7 @@
 
 <h2>{% translate 'Classes' %}</h2>
 
-{% include "dnd/filter_form.html" %}
+{% include "dnd/filter_form.html" with fields_template="dnd/character_classes/class_filter_fields.html" %}
 
 
 {{ paginator.print_navigation }}

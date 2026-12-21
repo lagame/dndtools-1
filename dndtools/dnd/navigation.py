@@ -5,25 +5,27 @@ from django.conf import settings
 from django.utils.translation import gettext_lazy as _
 
 from dnd.menu import MenuItem
+from dnd.items.categories import BY_BOOK, CATEGORIES, MAGIC, MUNDANE, category_link
 from dnd.models import DndEdition
 
 LABELS = {
+    'All deities': _('All deities'), 'Pantheons': _('Pantheons'), 'Portfolios': _('Portfolios'),
     'Rulebooks': _('Rulebooks'), 'All rulebooks': _('All rulebooks'),
     'Editions': _('Editions'),     'Rules': _('Rules'), 'Conditions': _('Conditions'),
     'Alignment and description': _('Alignment and description'),
-    'How to play': _('Como jogar'),
-    'Special abilities': _('Habilidades especiais'),
+    'How to play': _('How to play'),
+    'Special abilities': _('Special abilities'),
     'Special Attacks': _('Special Attacks'),
     'Using skills': _('Usando perícias'),
     'Psionic powers': _('Poderes psiônicos'),
     'Deities defined': _('Divindades'),
     'Equipment and special materials': _('Equipamento e materiais especiais'),
-    'Basic': _('Básico'),
-    'Carrying, movement and exploration': _('Carga, movimento e exploração'),
+    'Basic': _('Basic'),
+    'Carrying, movement and exploration': _('Carrying, movement and exploration'),
     'Combat': _('Combat'),
-    'Surroundings': _('Ambiente'),
-    'Traps': _('Armadilhas'),
-    'Treasure': _('Tesouro'),
+    'Surroundings': _('Surroundings'),
+    'Traps': _('Traps'),
+    'Treasure': _('Treasure'),
     'Character Options': _('Character Options'), 'Classes': _('Classes'),
     'Feats': _('Feats'), 'Feat categories': _('Feat categories'),
     'Traits': _('Traits'), 'Flaws': _('Flaws'), 'Skill tricks': _('Skill tricks'),
@@ -69,6 +71,13 @@ def catalog_navigation(request):
                 _link(edition.name, url=edition.get_absolute_url()) for edition in matches
             ]))
 
+    selected_item_category = getattr(request, 'item_category', getattr(request, 'submenu_item', None))
+
+    def item_link(key, children=()):
+        link = category_link(key)
+        return _link(link['label'], url=link['url'], children=children,
+                     in_section=selected_item_category == key)
+
     items = [
         _link('Search', 'search'),
         _link('Rulebooks', 'rulebook_list', children=[
@@ -99,11 +108,12 @@ def catalog_navigation(request):
                 _link('Feat categories', 'feat_category_list', children=[
                     _link('Traits', 'feat_category_detail', kwargs={'category_slug': 'trait'}),
                     _link('Flaws', 'feat_category_detail', kwargs={'category_slug': 'flaw'}),
-                    _link('Skill tricks', 'feat_category_detail', kwargs={'category_slug': 'skill-trick'}),
                 ]),
             ]),
             _link('Skills', 'skill_list', children=[
                 _link('Skills by rulebook', 'skills_list_by_rulebook'),
+                _link('Skill tricks', 'feat_category_detail', kwargs={'category_slug': 'skill-trick'},
+                      in_section=getattr(request, 'submenu_item', None) == MenuItem.CharacterOptions.SKILL_TRICKS),
             ]),
             _link('Deities', 'deity_list', children=[
                 _link('All deities', 'deity_list',
@@ -142,9 +152,10 @@ def catalog_navigation(request):
             _link('Templates', 'creature_template_index'),
         ]),
         _link('Items', 'item_index', children=[
-            _link('Magical items', 'item_index'),
-            _link('Items by rulebook', 'item_list_by_rulebook'),
-            _link('Mundane / alchemical', url=reverse('item_index') + '?type=MUN&_filter=1'),
+            *(item_link(key) for key, (_, parent, _) in CATEGORIES.items() if parent is None),
+            item_link(MAGIC, [item_link(key) for key, (_, parent, _) in CATEGORIES.items() if parent == MAGIC]),
+            item_link(BY_BOOK),
+            item_link(MUNDANE),
         ]),
         # News is site updates (home), not a contact — keep it a top-level entry.
         _link('News', 'index'),
@@ -167,6 +178,9 @@ def catalog_navigation(request):
     def under(url):
         """True when path is this URL or a deeper page in the same section."""
         if not url:
+            return False
+        if (getattr(request, 'submenu_item', None) == MenuItem.CharacterOptions.SKILL_TRICKS
+                and url in (reverse('feat_index'), reverse('feat_category_list'))):
             return False
         if path == url:
             return True
@@ -197,7 +211,7 @@ def catalog_navigation(request):
             mark(node['children'])
             node['current'] = None
             child_is_page = any(child['current'] == 'page' for child in node['children'])
-            child_covers = any(under(child['url']) for child in node['children'])
+            child_covers = any(child['active'] or under(child['url']) for child in node['children'])
             if path == node['url'] and not child_is_page:
                 node['current'] = 'page'
             elif node['in_section']:

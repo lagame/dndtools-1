@@ -141,6 +141,21 @@ class EditorialFlowTests(TestCase):
         self.assertIn('new collaboration #', mail.outbox[0].subject)
         self.assertNotIn('A verified effect', mail.outbox[0].body)
 
+    def test_new_rule_preserves_its_30_source_through_approval(self):
+        from dnd.models import Rule
+        self.client.force_login(self.owner)
+        response = self.client.post(reverse('editorial_create', args=('Rule',)), {
+            'rulebook': self.old_book.pk, 'name': 'Test graft', 'body': 'Printed rule.',
+            'page_from': 207, 'page_to': 210, 'source_reference': 'Old Source pp. 207-210',
+        })
+        self.assertEqual(response.status_code, 302)
+        proposal = EditorialProposal.objects.get(resource='Rule', action='create')
+        self.assertFalse(Rule.objects.filter(name='Test graft').exists())
+        approved = approve(proposal, self.owner)
+        rule = Rule.objects.get(pk=approved.target_pk)
+        self.assertEqual(rule.rulebook.dnd_edition.system, 'DnD 3.0')
+        self.assertContains(self.client.get(rule.get_absolute_url()), 'D&amp;D 3.0')
+
     def test_new_30_record_is_rejected_before_submission(self):
         self.client.force_login(self.editor)
         response = self.client.post(reverse('editorial_create', args=('SupplementalEntry',)), {
@@ -299,6 +314,28 @@ class EditorialFlowTests(TestCase):
                               [message for errors in form.errors.as_data().values()
                                for error in errors for message in error.messages])
 
+    def test_editing_an_ability_can_keep_its_existing_30_monster(self):
+        from dnd.models import SpecialAbilityDetail
+        from dnd.supplemental.forms import typed_form
+        monster_pk = self._typed_data('monstrous-traits')['detail_monsters'][0]
+        monster = Monster.objects.get(pk=monster_pk)
+        monster.rulebook = self.old_book
+        monster.save(update_fields=['rulebook'])
+        entry = SupplementalEntry.objects.create(kind='special-abilities', name='Gaze',
+                                                rulebook=self.book, mechanics='A gaze attack.')
+        detail = SpecialAbilityDetail.objects.create(entry=entry, ability_type='Ex', role='attack')
+        detail.monsters.add(monster)
+        form = typed_form(entry.kind)({
+            'kind': entry.kind, 'name': entry.name, 'rulebook': self.book.pk,
+            'mechanics': entry.mechanics, 'detail_ability_type': 'Su',
+            'detail_role': 'attack', 'detail_monsters': [monster.pk],
+        }, instance=entry)
+        self.assertTrue(form.is_valid(), form.errors)
+        form.save_details(entry)
+        detail.refresh_from_db()
+        self.assertEqual(detail.ability_type, 'Su')
+        self.assertEqual(list(detail.monsters.values_list('pk', flat=True)), [monster.pk])
+
     def test_typed_correction_staleness_and_reviewed_removal(self):
         self.client.force_login(self.editor)
         base = {'kind': 'maneuvers', 'rulebook': self.book.pk, 'name': 'Steel Step',
@@ -414,7 +451,7 @@ class EditorialFlowTests(TestCase):
         index = reverse('supplemental_index', args=('psionics',))
         filtered = f'{index}?discipline=Clairsentience&class_levels={self.test_class.pk}'
         switch = reverse('switch_language')
-        portuguese = self.client.get(switch, {'language': 'pt-br', 'next': filtered}, follow=True)
+        portuguese = self.client.post(switch, {'language': 'pt-br', 'next': filtered}, follow=True)
         self.assertRedirects(portuguese, '/pt-br' + filtered)
         self.assertContains(portuguese, '<h1>Poderes psiônicos</h1>', html=True)
         self.assertContains(portuguese, '<label for="facet-discipline">Disciplina</label>', html=True)
@@ -423,7 +460,7 @@ class EditorialFlowTests(TestCase):
         self.assertContains(self.client.get('/pt-br' + index, {'q': 'PT Mind Eye'}), entry.get_absolute_url())
         self.assertNotContains(self.client.get(index, {'q': 'PT Mind Eye'}), entry.get_absolute_url())
 
-        english = self.client.get(switch, {'language': 'en-us', 'next': '/pt-br' + filtered}, follow=True)
+        english = self.client.post(switch, {'language': 'en-us', 'next': '/pt-br' + filtered}, follow=True)
         self.assertRedirects(english, filtered)
         self.assertContains(english, '<h1>Psionic powers</h1>', html=True)
         self.assertContains(english, '<label for="facet-discipline">Discipline</label>', html=True)
@@ -665,7 +702,7 @@ class EditorialFlowTests(TestCase):
     def test_portuguese_editorial_navigation_forms_and_login(self):
         self.client.force_login(self.owner)
         dashboard_url = reverse('editorial_dashboard')
-        response = self.client.get(reverse('switch_language'), {
+        response = self.client.post(reverse('switch_language'), {
             'language': 'pt-br', 'next': dashboard_url,
         })
         self.assertEqual(response['Location'], dashboard_url)
@@ -677,7 +714,7 @@ class EditorialFlowTests(TestCase):
         self.assertContains(self.client.get(reverse('editorial_create', args=('CreatureTemplate',))),
                             'Alterações mecânicas')
         self.client.logout()
-        self.client.get(reverse('switch_language'), {
+        self.client.post(reverse('switch_language'), {
             'language': 'pt-br', 'next': reverse('admin:login'),
         })
         login_page = self.client.get(reverse('admin:login'))
@@ -899,17 +936,17 @@ class EditorialFlowTests(TestCase):
                             'Nenhuma condição disponível.')
         self.assertContains(self.client.get('/pt-br/contacts/'), 'Entre em contato com o projeto')
         self.assertContains(self.client.get('/pt-br/contacts/staff/'), 'Ronassic mantém este fork')
-        response = self.client.get(reverse('switch_language'), {
+        response = self.client.post(reverse('switch_language'), {
             'language': 'pt-br', 'next': '/reference/mysteries/?q=arcane',
         })
         self.assertEqual(response['Location'], '/pt-br/reference/mysteries/?q=arcane')
         self.assertEqual(response.cookies[settings.LANGUAGE_COOKIE_NAME].value, 'pt-br')
-        forum_language = self.client.get(reverse('switch_language'), {
+        forum_language = self.client.post(reverse('switch_language'), {
             'language': 'pt-br', 'next': '/forum/viewtopic.php?t=3',
         })
         self.assertEqual(forum_language['Location'], '/forum/viewtopic.php?t=3')
         self.assertEqual(forum_language.cookies[settings.LANGUAGE_COOKIE_NAME].value, 'pt-br')
-        self.assertEqual(self.client.get(reverse('switch_language'), {
+        self.assertEqual(self.client.post(reverse('switch_language'), {
             'language': 'en-us', 'next': 'https://evil.example/',
         })['Location'], '/')
 
@@ -1020,7 +1057,7 @@ class EditorialFlowTests(TestCase):
                 ('pt-br', 'Painel do catálogo', 'Gerenciar', 'Talentos', 'Todo o conteúdo e configurações'),
                 ('en-us', 'Catalog workspace', 'Manage', 'Feats', 'All content and settings')):
             with self.subTest(language=language):
-                self.assertRedirects(self.client.get(reverse('switch_language'), {
+                self.assertRedirects(self.client.post(reverse('switch_language'), {
                     'language': language, 'next': url}), url, fetch_redirect_response=False)
                 page = self.client.get(url)
                 self.assertEqual(page.headers['Content-Language'], language)

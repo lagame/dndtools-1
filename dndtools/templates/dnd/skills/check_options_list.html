@@ -1,0 +1,8 @@
+{% load i18n catalog_i18n %}
+{% for variant in skill.check_variants %}
+<div class="skill-check-source">
+  <a href="{{ variant.get_absolute_url }}">{% localized variant.rulebook 'name' %}{% if variant.page %}, p. {{ variant.page }}{% endif %}</a>
+  <span> · {{ variant.rulebook.dnd_edition.system }}</span>
+  {% include 'dnd/skills/check_options.html' with compact=True %}
+</div>
+{% endfor %}

@@ -13,6 +13,7 @@ urlpatterns = patterns(
         name='item_index',
     ),
     # items > by rulebooks
+    url(r'^categories/(?P<category>[-a-z]+)/$', 'item_index', name='item_category'),
     url(
         r'^by-rulebooks/$',
         'item_list_by_rulebook',
