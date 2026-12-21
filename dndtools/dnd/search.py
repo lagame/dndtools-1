@@ -6,9 +6,12 @@ from django.db.models.functions import Cast, Collate
 from django.db.models.fields.json import KeyTextTransform
 from django.http import JsonResponse
 from django.shortcuts import render
+from django.urls import reverse
 from django.utils.http import urlencode
+from django.utils.text import slugify
 from django.utils.translation import gettext as _gettext
 from django.utils.translation import gettext_lazy as _
+from django.utils.translation import override
 
 from dnd.models import (
     CharacterClass, CharacterClassVariant, Deity, DndEdition, Domain, Feat, FeatCategory,
@@ -249,6 +252,37 @@ def _result(source, obj, translated=None):
     }
 
 
+def _alignment_result(query, edition_slugs, show_pt):
+    """The 3.5 SRD reference is served by a static view, without a Rule row."""
+    if edition_slugs and 'core-35' not in edition_slugs:
+        return None
+    title = 'Alignment and description'
+    with override('pt-br'):
+        pt_title = _gettext(title)
+    term = slugify(query)
+    names = (slugify(title), slugify(pt_title))
+    if not term or not any(term in name for name in names):
+        return None
+    rank = 0 if term in names else 1 if any(name.startswith(term) for name in names) else 2
+    return {'title': pt_title if show_pt else title, 'original_title': title if show_pt else '',
+            'url': reverse('alignment_and_description'), 'category': _gettext('Rules'),
+            'book': 'SRD 3.5', 'edition': 'Core (3.5)', 'rank': rank, 'match': 'name'}
+
+
+def _result_window(matches, static_result, selected, page_number):
+    count = matches.count() + int(static_result is not None)
+    page = Paginator(range(count), 30).get_page(page_number) if selected else None
+    start = max(0, page.start_index() - 1) if page else 0
+    end = page.end_index() if page else min(8, count)
+    if static_result is None:
+        return count, page, list(matches[start:end]), None
+    # Keep higher-ranking SQL hits first. Shift the database window by one
+    # once the static result has appeared, including on subsequent pages.
+    position = matches.filter(_rank__lt=static_result['rank']).count()
+    objects = list(matches[start - int(position < start):end - int(position < end)])
+    return count, page, objects, position - start if start <= position < end else None
+
+
 def _query_params(query, selected='', edition_slugs=(), names_only=False, page=None):
     params = []
     if query:
@@ -344,11 +378,11 @@ def search(request):
                 source, queries, names_only=names_only, translated_ids=ids,
                 name_ids=name_ids, edition_slugs=edition_slugs,
             )
-            count = matches.count()
+            static_result = _alignment_result(query, edition_slugs, show_pt) if key == 'rules' else None
+            count, page, objects, static_position = _result_window(
+                matches, static_result, selected, request.GET.get('page'))
             if not count and not selected:
                 continue
-            page = Paginator(matches, 30).get_page(request.GET.get('page')) if selected else None
-            objects = list(page.object_list if page else matches[:8])
             display = {}
             if show_pt and objects:
                 display = _translations_for_objects(
@@ -358,9 +392,12 @@ def search(request):
                         'CharacterClass',
                         [obj.character_class_id for obj in objects],
                     ))
+            results = [_result(source, obj, display) for obj in objects]
+            if static_position is not None:
+                results.insert(static_position, static_result)
             sections.append({
                 'key': key, 'label': label, 'count': count,
-                'results': [_result(source, obj, display) for obj in objects],
+                'results': results,
                 'page': page,
                 'more_url': (
                     '?' + _query_params(query, selected=key, edition_slugs=edition_slugs,
@@ -401,10 +438,13 @@ def search_suggest(request):
         slug for slug in request.GET.getlist('edition') if slug in valid_edition_slugs
     ))
     candidates = []
+    selected = request.GET.get('category', '')
     queries = _search_queries(query)
     translated = _translated_results(query, names_only=True)
     show_pt = request.LANGUAGE_CODE == 'pt-br'
     for source in SOURCES:
+        if selected and selected != source[0]:
+            continue
         if edition_slugs and source[0] not in EDITION_LOOKUPS:
             continue
         key = source[0]
@@ -426,6 +466,10 @@ def search_suggest(request):
                     [obj.character_class_id for obj in objects],
                 ))
         candidates.extend(_result(source, obj, display) for obj in objects)
+        if key == 'rules':
+            static_result = _alignment_result(query, edition_slugs, show_pt)
+            if static_result:
+                candidates.append(static_result)
     candidates.sort(key=lambda result: (result['rank'], result['title'].casefold(), result['category']))
     response = JsonResponse({'results': [
         {key: value for key, value in item.items() if key not in {'rank', 'match'}}

@@ -5,7 +5,8 @@
 {% load versioned_static %}
 <link rel="stylesheet" href="{% versioned_static 'css/class-tables.css' %}">
 <div class="nice-textile">
-    {% if character_class_variant.requirements_html or character_class_variant.required_bab or required_skills or required_feats or required_races %}
+    {% if character_class_variant.requirements_html or character_class_variant.required_bab or required_skills or required_feats or required_races or character_class.prestige and character_class_variant.alignment and character_class_variant.alignment != "Any" %}
+        <section class="class-requirements">
         <h4>{% translate 'Requirements' %}</h4>
 
         <div class="nice-textile close-paragraphs">
@@ -54,32 +55,13 @@
                 </p>
             {% endif %}
             {{ character_class_variant.requirements_html|safe_catalog_html }}
-            <br/>
         </div>
+        </section>
 
     {% endif %}
 </div>
 
-{% if character_class_variant.hit_die != None %}
-<h4>{% translate 'Hit die' %}</h4>
-<p>d{{ character_class_variant.hit_die }}</p>
-{% endif %}
-
-{# Alignment for PrC is displayed as a requirement #}
-{% if character_class_variant.alignment and not character_class.prestige %}
-<h4>{% translate 'Alignment' %}</h4>
-<p>{{ character_class_variant.alignment }}</p>
-{% endif %}
-
-{% if character_class_variant.starting_gold %}
-<h4>{% translate 'Starting gold' %}</h4>
-<p>{{ character_class_variant.starting_gold }}</p>
-{% endif %}
-
-{% if character_class_variant.skill_points %}
-<h4>{% translate 'Skill points' %}</h4>
-<p>{{ character_class_variant.skill_points }} + Int</p>
-{% endif %}
+{% include "dnd/character_classes/class_facts.html" %}
 
 <div class="nice-textile">
 

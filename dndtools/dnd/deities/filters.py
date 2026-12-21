@@ -181,3 +181,4 @@ class PantheonBrowseFilter(DeityBrowseFilter):
 class PortfolioBrowseFilter(DeityBrowseFilter):
     class Meta(DeityBrowseFilter.Meta):
         model = DeityPortfolio
+

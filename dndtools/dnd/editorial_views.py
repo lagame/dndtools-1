@@ -51,7 +51,7 @@ def switch_account(request):
 
 class SourceForm(forms.Form):
     source_reference = forms.CharField(
-        label=_('Official D&D 3.5 source, page and editorial notes'),
+        label=_('Official source, edition, page and editorial notes'),
         widget=forms.Textarea(attrs={'rows': 3}), max_length=2000)
 
 

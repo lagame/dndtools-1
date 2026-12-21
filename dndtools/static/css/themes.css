@@ -9,9 +9,10 @@
   white-space: nowrap;
 }
 .language-picker { order: 2; display: inline-flex; align-items: center; gap: .25rem; margin: 0; white-space: nowrap; }
-.language-picker a { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; min-height: 40px; padding: .3rem .4rem; border: 1px solid var(--line); border-radius: 7px; background: var(--paper); color: var(--ink); text-decoration: none; }
-.language-picker a[aria-current="page"] { border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
-.language-picker a:hover { border-color: var(--gold); }
+.language-picker form { margin: 0; display: inline-flex; }
+.language-picker button { display: inline-flex; align-items: center; justify-content: center; min-width: 40px; min-height: 40px; padding: .3rem .4rem; border: 1px solid var(--line); border-radius: 7px; background: var(--paper); color: var(--ink); text-decoration: none; font: inherit; }
+.language-picker button[aria-current="page"] { border-color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
+.language-picker button:hover { border-color: var(--gold); }
 .language-flag { display: block; border-radius: 2px; box-shadow: 0 0 0 1px #00000022; }
 .theme-picker[hidden] { display: none; }
 .navigation-toggle .navigation-toggle-label { font-size: .82rem; font-weight: 700; }
@@ -23,8 +24,8 @@ html:is([data-theme="dark"], [data-theme="oled"]) .forum-menu-link:hover,
 html:is([data-theme="dark"], [data-theme="oled"]) .forum-menu-link:focus-visible { background: #243744; }
 html[data-theme="simple"] .forum-menu-link:hover,
 html[data-theme="simple"] .forum-menu-link:focus-visible { background: #f3f3f3; }
-html:is([data-theme="dark"], [data-theme="oled"]) .language-picker a { background: #172631; border-color: #718696; }
-html[data-theme="oled"] .language-picker a { background: #0a0a0a; border-color: #333; }
+html:is([data-theme="dark"], [data-theme="oled"]) .language-picker button { background: #172631; border-color: #718696; }
+html[data-theme="oled"] .language-picker button { background: #0a0a0a; border-color: #333; }
 .site-header .navigation-toggle { order: 0; }
 .site-header .brand { order: 1; }
 .theme-picker select {
@@ -401,7 +402,7 @@ html[data-theme="oled"] .privacy-policy td::before { color: #b3b3b3; }
   .navigation-toggle-label,
   .theme-picker-label { display: none; }
   .site-header .navigation-toggle { width: 44px; justify-content: center; padding: .25rem; }
-  .language-picker a { min-width: 40px; min-height: 40px; padding: .25rem; }
+  .language-picker button { min-width: 40px; min-height: 40px; padding: .25rem; }
   .theme-picker select { width: 88px; min-height: 40px; padding: .3rem .25rem; font-size: .8rem; }
   html[data-theme="simple"] .brand strong { font-size: 1.05rem; }
 }

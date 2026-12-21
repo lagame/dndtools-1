@@ -1,15 +1,21 @@
 # -*- coding: utf-8 -*-
 
 import django_filters2
-from django.db.models import Exists, F, OuterRef, Q
+from django import forms
+from django.db.models import Exists, F, OuterRef, Prefetch, Q
 from django.db.models.functions import Collate
 from django.utils.translation import gettext_lazy as _
-from django.utils.translation import get_language
+from django.utils.translation import get_language, pgettext_lazy
+from django.utils.text import format_lazy
 from dnd.models import (
     Spell, DndEdition, SpellSchool, SpellSubSchool, SpellDescriptor, FeatCategory,
-    CharacterClass, CharacterClassVariant, Rulebook, Domain, Feat, Skill, Item, Language, Race, Monster, MonsterType,
+    CharacterClass, CharacterClassVariant, Rulebook, Domain, Feat, Skill, SkillVariant, Item, Language, Race, Monster, MonsterType,
     RaceType, ItemSlot, ItemProperty, PublishedTranslation, Deity, Rule, CreatureTemplate)
 from dnd.filters_fields import CatalogCharFilter, FeatMultiPrerequisiteFieldFilter
+from dnd.character_classes.filtering import (AlignmentAxis, IncludeUnresolvedAlignment,
+                                            NumericClassChoice, filter_alignments)
+from dnd.character_classes.lookups import (ReferenceFilter, feat_text_filter, race_text_filter,
+                                          skill_filter_choices, class_rulebook_choices, class_edition_choices)
 
 
 def rulebook_choices(unknown_entry=True):
@@ -297,16 +303,52 @@ class LanguageFilter(django_filters2.FilterSet):
         fields = ['name', ]
 
 
+def class_name_filter(qs, value):
+    if not value:
+        return qs
+    classes = TranslatedCatalogNameFilter(name='name').filter(CharacterClass.objects.all(), value)
+    return qs.filter(character_class__in=classes)
+
+
+class ClassVariantTextFilter(CatalogCharFilter):
+    """Search source text and current PT-BR text for this same class variant."""
+
+    def filter(self, qs, value):
+        if not value:
+            return qs
+        from django.db.models import CharField
+        from django.db.models.fields.json import KeyTextTransform
+        from django.db.models.functions import Cast
+        from dnd.editorial import source_digest
+        from dnd.search import COLLATION
+
+        candidates = dict(PublishedTranslation.objects.filter(
+            resource='CharacterClassVariant', locale='pt-br').alias(
+                _pt_text=Collate(Cast(KeyTextTransform(self.name, 'payload'), CharField()), COLLATION)
+            ).filter(_pt_text__contains=value).values_list('target_pk', 'source_digest'))
+        # Names may remain visible when a digest is stale; body text falls back to EN.
+        fresh_ids = [pk for pk, obj in qs.filter(pk__in=candidates).in_bulk().items()
+                     if source_digest(obj, translation=True) == candidates[pk]]
+        english = super().filter(qs, value)
+        return qs.filter(Q(pk__in=english.values('pk')) | Q(pk__in=fresh_ids))
+
+
+class ClassMultipleChoiceFilter(django_filters2.MultipleChoiceFilter):
+    def filter(self, qs, value):
+        # The visible "Any" option is an empty string, never a related object ID.
+        return super().filter(qs, [item for item in value or () if item])
+
+
 class CharacterClassFilter(django_filters2.FilterSet):
     character_class__name = CatalogCharFilter(
-        lookup_type='icontains', label=_('Class name')
+        lookup_type='icontains', label=_('Class name'), action=class_name_filter
     )
-    character_class__prestige = django_filters2.BooleanFilter()
+    character_class__prestige = django_filters2.BooleanFilter(label=_('Prestige class'))
     rulebook__slug = django_filters2.ChoiceFilter(
-        label=_('Rulebook'), choices=rulebook_choices
+        label=_('Rulebook'), choices=class_rulebook_choices
     )
     rulebook__dnd_edition__slug = django_filters2.MultipleChoiceFilter(
-        choices=lambda: edition_choices(unknown_entry=False),
+        choices=class_edition_choices,
         label=_('Edition'),
     )
     required_bab = django_filters2.RangeFilter(
@@ -315,32 +357,86 @@ class CharacterClassFilter(django_filters2.FilterSet):
     skill_points = django_filters2.RangeFilter(
         label=_('Skill points/level (range)'),
     )
-    class_features = CatalogCharFilter(
+    class_features = ClassVariantTextFilter(
         label=_('Class feature'),
         lookup_type='icontains',
     )
     hit_die = django_filters2.RangeFilter(
         label=_('Hit die (range)'),
     )
-    required_races__race = django_filters2.ChoiceFilter(
-        label=_('Race'), choices=race_choices
+    required_races__race = ReferenceFilter(
+        Race, label=format_lazy('{}: {}', _('Requirements'), _('Race'))
     )
-    required_skills__skill = django_filters2.MultipleChoiceFilter(
-        label=_('Skills'), choices=skill_choices
+    class_skills = ClassMultipleChoiceFilter(
+        label=_('Class skills'), choices=skill_filter_choices
     )
-    required_feats__feat = django_filters2.MultipleChoiceFilter(
-        label=_('Feats'), choices=feat_choices
+    required_skills__skill = ClassMultipleChoiceFilter(
+        label=format_lazy('{}: {}', _('Requirements'), _('Skills')), choices=skill_filter_choices
     )
-    requirements = CatalogCharFilter(
+    required_feats__feat = ReferenceFilter(
+        Feat, label=_('Required feats')
+    )
+    requirements = ClassVariantTextFilter(
         label=_('Requirement'), lookup_type='icontains',
     )
+    feat_query = CatalogCharFilter(label=_('Required feats'), action=feat_text_filter)
+    race_query = CatalogCharFilter(label=_('Race'), action=race_text_filter)
+    hit_die_values = NumericClassChoice(name='hit_die', label=_('Hit die'),
+        choices=lambda: [(str(v), 'd%s' % v) for v in CharacterClassVariant.objects.filter(
+            hit_die__gt=0).order_by('hit_die').values_list('hit_die', flat=True).distinct()],
+        widget=forms.CheckboxSelectMultiple)
+    skill_point_values = NumericClassChoice(name='skill_points', label=_('Skill points'),
+        choices=lambda: [(str(v), '%s + Int' % v) for v in CharacterClassVariant.objects.filter(
+            skill_points__gt=0).order_by('skill_points').values_list('skill_points', flat=True).distinct()],
+        widget=forms.CheckboxSelectMultiple)
+    alignment_order = AlignmentAxis(label=_('Order and chaos'),
+        choices=[('L', _('Lawful')), ('N', _('Neutral')), ('C', _('Chaotic'))])
+    alignment_moral = AlignmentAxis(label=_('Good and evil'),
+        choices=[('G', pgettext_lazy('Alignment axis', 'Good')), ('N', _('Neutral')),
+                 ('E', pgettext_lazy('Alignment axis', 'Evil'))])
+    include_unresolved_alignment = IncludeUnresolvedAlignment(
+        label=_('Also include conditional or unspecified alignments'))
+
+    @property
+    def qs(self):
+        result = super().qs
+        if not hasattr(self, '_alignment_qs'):
+            if self.is_bound and self.form.is_valid():
+                values = self.form.cleaned_data
+                result = filter_alignments(result, values.get('alignment_order'), values.get('alignment_moral'),
+                                           values.get('include_unresolved_alignment'))
+            self._alignment_qs = result
+        return self._alignment_qs
+
+    @property
+    def form(self):
+        form = super().form
+        if getattr(form, '_class_fields_configured', False):
+            return form
+        for name in ('required_bab', 'skill_points', 'hit_die'):
+            for widget, caption in zip(form.fields[name].widget.widgets, (_('Minimum'), _('Maximum'))):
+                widget.attrs['aria-label'] = format_lazy('{} — {}', form.fields[name].label, caption)
+                widget.attrs['placeholder'] = caption
+                widget.attrs['inputmode'] = 'numeric'
+        for name in ('rulebook__slug', 'class_skills', 'required_skills__skill'):
+            field = form.fields[name]
+            field.choices = [(value, (_('All') if name == 'rulebook__slug' else _('Any')) if value == '' else label)
+                             for value, label in field.choices]
+        edition = form.fields['rulebook__dnd_edition__slug']
+        edition.choices = list(edition.choices)
+        edition.widget.attrs['size'] = max(1, min(4, len(edition.choices)))
+        form._class_fields_configured = True
+        return form
 
     class Meta:
         model = CharacterClassVariant
         fields = ['character_class__name', 'rulebook__slug', 'rulebook__dnd_edition__slug',
                   'character_class__prestige',
                   'required_bab', 'skill_points',
-                  'class_features', 'hit_die', 'required_races__race', 'required_skills__skill', 'required_feats__feat', 'requirements',]
+                  'class_features', 'hit_die', 'class_skills', 'required_races__race',
+                  'required_skills__skill', 'required_feats__feat', 'requirements', 'feat_query', 'race_query',
+                  'hit_die_values', 'skill_point_values', 'alignment_order', 'alignment_moral',
+                  'include_unresolved_alignment']
 
 
 def rulebook_year_choices():
@@ -470,28 +566,57 @@ class SpellDescriptorFilter(django_filters2.FilterSet):
         fields = ['name', ]
 
 
+class SkillCheckChoiceFilter(django_filters2.ChoiceFilter):
+    def filter(self, qs, value):
+        # SkillFilter applies all choices to one source variant below.
+        return qs
+
+
 class SkillFilter(django_filters2.FilterSet):
-    name = CatalogCharFilter(
-        lookup_type='icontains'
+    name = TranslatedCatalogNameFilter(
+        lookup_type='icontains', label=_('Skill name')
     )
-    trained_only = django_filters2.BooleanFilter()
-    armor_check_penalty = django_filters2.BooleanFilter()
+    trained_only = django_filters2.BooleanFilter(label=_('Trained only'))
+    armor_check_penalty = django_filters2.BooleanFilter(label=_('Armor check penalty'))
+    edition = SkillCheckChoiceFilter(label=_('Edition'), required=True, initial='3.5', choices=(('3.5', 'D&D 3.5'), ('3.0', 'D&D 3.0')))
+    check_choices = (('', _('All')), ('possible', _('Allowed or conditional'))) + SkillVariant.CHECK_OPTIONS
+    retry_status = SkillCheckChoiceFilter(label=_('Retry'), choices=check_choices)
+    take_10_status = SkillCheckChoiceFilter(label=_('Take 10'), choices=check_choices)
+    take_20_status = SkillCheckChoiceFilter(label=_('Take 20'), choices=check_choices)
     base_skill = django_filters2.ChoiceFilter(
+        label=_('Key ability'),
         choices=(
-            ('', 'All'),
-            ('STR', 'STR'),
-            ('CON', 'CON'),
-            ('DEX', 'DEX'),
-            ('INT', 'INT'),
-            ('WIS', 'WIS'),
-            ('CHA', 'CHA'),
-            ('None', 'None'),
+            ('', _('All')),
+            ('STR', pgettext_lazy('ability abbreviation', 'STR')),
+            ('CON', pgettext_lazy('ability abbreviation', 'CON')),
+            ('DEX', pgettext_lazy('ability abbreviation', 'DEX')),
+            ('INT', pgettext_lazy('ability abbreviation', 'INT')),
+            ('WIS', pgettext_lazy('ability abbreviation', 'WIS')),
+            ('CHA', pgettext_lazy('ability abbreviation', 'CHA')),
+            ('None', _('None')),
         )
     )
 
     class Meta:
         model = Skill
         fields = ['name', 'trained_only', 'armor_check_penalty', 'base_skill']
+
+    def __init__(self, data=None, *args, **kwargs):
+        data = data.copy() if data is not None else {}
+        if not data.get('edition'):
+            data['edition'] = '3.5'
+        super().__init__(data, *args, **kwargs)
+
+    @property
+    def qs(self):
+        if not hasattr(self, '_skill_qs'):
+            from dnd.skills.check_options import matching_variants
+            qs = super().qs
+            values = self.form.cleaned_data if self.is_bound and self.form.is_valid() else {}
+            variants = matching_variants(values)
+            qs = qs.filter(pk__in=variants.values('skill_id'))
+            self._skill_qs = qs.prefetch_related(Prefetch('skillvariant_set', queryset=variants, to_attr='check_variants'))
+        return self._skill_qs
 
 
 class RuleFilter(django_filters2.FilterSet):

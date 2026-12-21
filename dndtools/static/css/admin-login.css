@@ -12,11 +12,15 @@ body.login .login-intro { margin: 0 0 24px; }
 body.login .form-row { padding: 0 0 18px; }
 body.login .form-row label { display: block; margin-bottom: 6px; color: #1c1b1f; font-weight: 650; }
 body.login .form-row #id_username, body.login .form-row #id_password { box-sizing: border-box; width: 100%; min-height: 46px; padding: 10px 12px; border: 1px solid #bfaee0; border-radius: 10px; background: #fff; color: #1c1b1f; font: inherit; }
-body.login .form-row input:focus-visible, body.login .submit-row input:focus-visible, body.login a:focus-visible, body.admin-lockout a:focus-visible { outline: 3px solid #9a82db; outline-offset: 2px; }
+body.login .form-row input:focus-visible, body.login .submit-row input:focus-visible, body.login a:focus-visible, body.login button:focus-visible, body.admin-lockout a:focus-visible { outline: 3px solid #9a82db; outline-offset: 2px; }
 body.login .submit-row { padding: 0; border: 0; background: transparent; }
 body.login .submit-row input { width: 100%; min-height: 46px; border: 0; border-radius: 999px; background: #6750a4; color: #fff; font: 700 1rem system-ui, sans-serif; cursor: pointer; }
 body.login .submit-row input:hover { background: #53389e; }
 body.login .login-help { margin: 20px 0 0; font-size: .85rem; }
+body.login .login-language { display: flex; align-items: center; gap: .4rem; }
+body.login .login-language form { display: inline; margin: 0; }
+body.login .login-language button { border: 0; padding: 0; background: none; color: #53389e; font: inherit; cursor: pointer; }
+body.login .login-language button:hover { text-decoration: underline; }
 body.login .login-back { margin: 22px 0 0; }
 body.login .login-back a, body.admin-lockout a { color: #53389e; }
 body.login .errornote { border: 1px solid #d19696; border-radius: 8px; background: #fff3f3; color: #821d1d; }

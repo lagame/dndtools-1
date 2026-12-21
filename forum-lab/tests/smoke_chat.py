@@ -79,11 +79,11 @@ def main():
                     "document.documentElement.scrollWidth <= window.innerWidth + 1"
                 ), "Forum has horizontal overflow at 390px"
 
-                page.locator(".dnd-forum-language a", has_text="EN").click()
+                page.locator(".dnd-forum-language button, .dnd-forum-language a").filter(has_text="EN").click()
                 expect(page.locator("#stoker-chat-send")).to_have_text("Send")
                 page.locator(".dnd-forum-links a", has_text="Catalog").click()
                 expect(page.locator("html")).to_have_attribute("lang", "en")
-                page.locator('.language-picker a[aria-label="Português (Brasil)"]').click()
+                page.locator('.language-picker button[aria-label="Português (Brasil)"]').click()
                 expect(page.locator("html")).to_have_attribute("lang", "pt-BR")
                 page.locator("#navigation-toggle").click()
                 page.locator(".forum-menu-link").click()
@@ -97,7 +97,7 @@ def main():
                 expect(page.locator("#stoker-chat-send")).to_have_text("Send")
                 page.locator(".dnd-forum-links a", has_text="Catalog").click()
                 expect(page.locator("html")).to_have_attribute("lang", "en")
-                page.locator('.language-picker a[aria-label="Português (Brasil)"]').click()
+                page.locator('.language-picker button[aria-label="Português (Brasil)"]').click()
                 page.locator("#navigation-toggle").click()
                 page.locator(".forum-menu-link").click()
                 expect(page.locator("#stoker-chat-send")).to_have_text("Enviar")

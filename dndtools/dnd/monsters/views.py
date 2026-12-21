@@ -1,12 +1,19 @@
 # Create your views here.
+import re
+
 from django.shortcuts import get_object_or_404, render, render_to_response
 from django.template.context import RequestContext
+from django.utils.html import escape
+from django.utils.safestring import mark_safe
 from django.utils.translation import gettext_lazy as _
 from dnd.menu import menu_item, submenu_item, MenuItem
 from dnd.dnd_paginator import DndPaginator
 from dnd.catalog_ordering import search_book_names
 from dnd.filters import MonsterFilter
-from dnd.models import Rulebook, Monster, MonsterType, MonsterSubtype
+from dnd.localization import localize_record
+from dnd.models import (
+    Monster, MonsterSubtype, MonsterType, PublishedTranslation, Rulebook, SupplementalEntry,
+)
 from dnd.views import is_3e_edition, permanent_redirect_view, permanent_redirect_object
 
 
@@ -60,6 +67,49 @@ def _localized_monster_abbreviations(language_code):
         'wis': 'Wis',
         'cha': 'Cha',
     }
+
+
+def _linkify_monster_abilities(request, monster, text):
+    """Turn linked trait/ability names in SQ/SA into anchors (plain CharFields)."""
+    if not text or text in ('-', '—'):
+        return text
+    entries = list(SupplementalEntry.objects.filter(
+        kind='monstrous-traits',
+        trait_detail__monsters=monster,
+    ))
+    entries.extend(SupplementalEntry.objects.filter(
+        kind='special-abilities',
+        ability_detail__monsters=monster,
+    ))
+    if not entries:
+        return text
+    labels = {}
+    for entry in entries:
+        url = entry.get_absolute_url()
+        labels[entry.name.casefold()] = url
+        row = PublishedTranslation.objects.filter(
+            resource='SupplementalEntry', target_pk=entry.pk, locale='pt-br',
+        ).first()
+        if row and (row.payload or {}).get('name'):
+            labels[row.payload['name'].casefold()] = url
+    if not labels:
+        return text
+    pattern = re.compile(
+        '|'.join(re.escape(name) for name in sorted(labels, key=len, reverse=True)),
+        re.I,
+    )
+    parts = []
+    last = 0
+    for match in pattern.finditer(text):
+        if match.start() > last:
+            parts.append(escape(text[last:match.start()]))
+        label = match.group(0)
+        url = labels[label.casefold()]
+        parts.append('<a href="%s">%s</a>' % (escape(url), escape(label)))
+        last = match.end()
+    if last < len(text):
+        parts.append(escape(text[last:]))
+    return mark_safe(''.join(parts))
 
 
 @menu_item(MenuItem.BESTIARY)
@@ -172,6 +222,7 @@ def monster_detail(request, rulebook_slug, rulebook_id, monster_slug, monster_id
 
     assert isinstance(monster, Monster)
 
+    localize_record(request, monster)
     monster_speeds = monster.monsterspeed_set.select_related('type', ).all()
     monster_subtypes = monster.subtypes.all()
     monster_skills = monster.skills.select_related('skill').all()
@@ -179,7 +230,8 @@ def monster_detail(request, rulebook_slug, rulebook_id, monster_slug, monster_id
     level_adjustment = _safe_level_adjustment(monster.level_adjustment)
     monster_int = _display_monster_intelligence(monster)
     stat_abbr = _localized_monster_abbreviations(getattr(request, 'LANGUAGE_CODE', 'en-us'))
-
+    special_attacks_html = _linkify_monster_abilities(request, monster, monster.special_attacks)
+    special_qualities_html = _linkify_monster_abilities(request, monster, monster.special_qualities)
 
     return render_to_response('dnd/monsters/monster_detail.html',
                               {
@@ -193,6 +245,8 @@ def monster_detail(request, rulebook_slug, rulebook_id, monster_slug, monster_id
                                   'level_adjustment': level_adjustment,
                                   'monster_int': monster_int,
                                   'stat_abbr': stat_abbr,
+                                  'special_attacks_html': special_attacks_html,
+                                  'special_qualities_html': special_qualities_html,
                                   'i_like_it_url': request.build_absolute_uri(),
                                   'inaccurate_url': request.build_absolute_uri(),
                                   'display_3e_warning': is_3e_edition(monster.rulebook.dnd_edition),

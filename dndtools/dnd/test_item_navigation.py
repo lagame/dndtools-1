@@ -1,0 +1,100 @@
+import json
+import re
+from urllib.parse import urlsplit
+
+from django.contrib.auth.models import User
+from django.test import TestCase
+from django.urls import reverse
+from django.utils.translation import override
+
+from dnd.editorial import source_digest
+from dnd.items.categories import classified_items
+from dnd.models import DndEdition, Item, ItemSlot, PublishedTranslation, Rulebook
+
+
+class ItemNavigationTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        edition = DndEdition.objects.create(name='Core 3.5', system='DnD 3.5', slug='core-35', core=True)
+        cls.book = Rulebook.objects.create(name='Source Book', abbr='SRC', slug='source-book', dnd_edition=edition)
+        body = ItemSlot.objects.create(name='Body', slug='body')
+        shield = ItemSlot.objects.create(name='Armor or shield', slug='armor-or-shield')
+        reviewer = User.objects.create(username='item-navigation-review')
+        for name, slug, typ, slot, price in (
+            ('Padded Armor', 'padded-armor', 'MUN', body, 5),
+            ('Potion Bracer', 'potion-bracer', 'MUN', None, 100),
+            ('Tactical Vest', 'tactical-vest', 'MUN', None, 5),
+            ('Mithral Heavy Shield', 'mithral-heavy-shield', 'MUN', shield, 1020),
+            ('Robe of Stars', 'robe-stars', 'MAG', body, 58000),
+            ('Rod of Cancellation', 'rod-cancellation', 'MAG', None, 11000),
+            ('Gilded Brooch', 'brooch', 'MAG', None, 1000),
+        ):
+            item = Item.objects.create(name=name, slug=slug, type=typ, body_slot=slot,
+                                       rulebook=cls.book, price_gp=price, description='Catalog rules.')
+            PublishedTranslation.objects.create(resource='Item', target_pk=item.pk, locale='pt-br',
+                                                source_digest=source_digest(item, translation=True),
+                                                payload={'name': name + ' PT', 'description': 'Regras do catálogo.'},
+                                                author=reviewer, reviewer=reviewer)
+
+    def test_lists_and_details_share_classification(self):
+        expected = {'padded-armor': 'armor-and-shields', 'potion-bracer': 'by-rulebook',
+                    'tactical-vest': 'by-rulebook', 'mithral-heavy-shield': 'armor-and-shields',
+                    'robe-stars': 'worn-magic-items', 'rod-cancellation': 'rods', 'brooch': 'magical'}
+        self.assertEqual(dict(classified_items(Item.objects.all()).values_list('slug', 'catalog_category')), expected)
+        with override('en-us'):
+            for category, slugs in (
+                ('armor-and-shields', {'padded-armor', 'mithral-heavy-shield'}), ('rods', {'rod-cancellation'}),
+                ('worn-magic-items', {'robe-stars'}),
+                ('mundane', {'padded-armor', 'potion-bracer', 'tactical-vest', 'mithral-heavy-shield'}),
+                ('magical', {'robe-stars', 'rod-cancellation', 'brooch'}),
+            ):
+                with self.subTest(category=category):
+                    url = reverse('item_category', args=(category,))
+                    response = self.client.get(url)
+                    self.assertEqual(response.status_code, 200)
+                    self.assertEqual({item.slug for item in response.context['item_list']}, slugs)
+            self.assertEqual(self.client.get('/items/categories/unknown/').status_code, 404)
+
+    def test_localized_breadcrumbs_menu_and_crafting_cost(self):
+        for slug, leaf in [('padded-armor', 'armor-and-shields'), ('potion-bracer', 'by-rulebook'),
+                           ('tactical-vest', 'by-rulebook'), ('mithral-heavy-shield', 'armor-and-shields'),
+                           ('rod-cancellation', 'rods')]:
+            item = Item.objects.get(slug=slug)
+            for language in ('en-us', 'pt-br'):
+                with self.subTest(slug=slug, language=language), override(language):
+                    prefix = '/pt-br' if language == 'pt-br' else ''
+                    response = self.client.get(item.get_absolute_url(), follow=True)
+                    self.assertEqual(response.status_code, 200)
+                    self.assertEqual(response.context['request'].item_category, leaf)
+                    path = response.context['category_path']
+                    self.assertEqual(response.context['show_book_crumb'], leaf == 'by-rulebook')
+                    self.assertContains(response, 'href="%s" aria-current="location"' % path[-1]['url'])
+                    scripts = re.findall(r'<script type="application/ld\+json">(.*?)</script>',
+                                         response.content.decode(), flags=re.DOTALL)
+                    schema = next(data for data in map(json.loads, scripts) if data['@type'] == 'BreadcrumbList')
+                    crumbs = schema['itemListElement']
+                    expected_urls = [prefix + '/', prefix + '/items/', *(link['url'] for link in path)]
+                    if leaf == 'by-rulebook':
+                        expected_urls.append(f'{prefix}/items/{self.book.slug}--{self.book.pk}/')
+                    expected_urls.append(response.context['request'].path)
+                    self.assertEqual([urlsplit(crumb['item']).path for crumb in crumbs], expected_urls)
+                    self.assertEqual(crumbs[-1]['name'], item.name + (' PT' if prefix else ''))
+                    if leaf == 'by-rulebook':
+                        self.assertEqual(path[-1]['url'], prefix + '/items/by-rulebooks/')
+                    elif leaf == 'armor-and-shields':
+                        self.assertEqual(path[-1]['url'], prefix + '/equipment/armor/')
+                        category_response = self.client.get(path[-1]['url'])
+                        self.assertEqual(category_response.status_code, 200)
+                        self.assertContains(category_response, item.get_absolute_url())
+                    else:
+                        self.assertEqual(path[-1]['url'], prefix + '/items/categories/' + leaf + '/')
+                    if item.type == Item.ItemType.MUNDANE:
+                        self.assertIsNone(response.context['calculated_cost'])
+                        self.assertNotContains(response, 'Cost to Create:')
+                        self.assertNotContains(response, 'Custo de criação:')
+                    else:
+                        self.assertEqual([x['url'] for x in path],
+                                         [prefix + '/items/categories/' + key + '/' for key in ('magical', 'rods')])
+                        for part in (('5.500 po', '440 XP', '11 dias') if language == 'pt-br'
+                                     else ('5,500 gp', '440 XP', '11 days')):
+                            self.assertContains(response, part)

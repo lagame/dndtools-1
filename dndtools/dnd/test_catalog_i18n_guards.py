@@ -7,13 +7,44 @@ from django.urls import reverse
 from dnd.editorial import source_digest
 from dnd.filters import SpellFilter, spell_level_choices
 from dnd.models import (
-    CharacterClass, DndEdition, Feat, PublishedTranslation, Rulebook, Spell,
+    CharacterClass, DndEdition, Feat, PublishedTranslation, Rule, Rulebook, Spell,
     SpellClassLevel, SpellSchool, SupplementalEntry,
 )
 from dnd.spells.filtering import SpellCatalogForm, filter_spells
 
 
 class CatalogI18nGuardTests(TestCase):
+    def test_alignment_reference_respects_language_category_and_edition(self):
+        DndEdition.objects.create(name='Core (3.5)', system='DnD 3.5', slug='core-35', core=True)
+        for prefix, query, title in (('', 'tendencia e descricao', 'Alignment and description'),
+                                     ('/pt-br', 'Alignment and description', 'Tendência e descrição')):
+            path = prefix + '/rules/alignment-and-description/'
+            for edition, category, expected in [('core-35', 'rules', True),
+                                                (self.edition.slug, 'rules', False),
+                                                ('core-35', 'spells', False)]:
+                params = {'q': query, 'category': category, 'names_only': '1', 'edition': edition}
+                with self.subTest(prefix=prefix, edition=edition, category=category):
+                    response = self.client.get(prefix + '/search/', params)
+                    self.assertEqual(response.status_code, 200)
+                    results = [r for section in response.context['sections'] for r in section['results']]
+                    self.assertEqual([r['title'] for r in results if r['url'] == path], [title] if expected else [])
+                    suggested = self.client.get(prefix + '/search/suggest/', params).json()['results']
+                    self.assertEqual([r['title'] for r in suggested if r['url'] == path], [title] if expected else [])
+
+    def test_alignment_reference_paginates_without_repeating_or_skipping_other_rules(self):
+        Rule.objects.bulk_create([Rule(rulebook=self.book, name='Alignment %02d' % i,
+                                       slug='alignment-test-%02d' % i, body='Test', body_html='Test')
+                                  for i in range(31)])
+        urls = []
+        for number, size in [(1, 30), (2, 2)]:
+            page = self.client.get('/search/', {'q': 'Alignment', 'category': 'rules', 'page': number})
+            section = page.context['sections'][0]
+            self.assertEqual(section['count'], 32)
+            self.assertEqual(len(section['results']), size)
+            urls.extend(r['url'] for r in section['results'])
+        self.assertEqual(len(set(urls)), 32)
+        self.assertIn('/rules/alignment-and-description/', urls)
+
     @classmethod
     def setUpTestData(cls):
         cls.user = User.objects.create(username='i18n-guard')

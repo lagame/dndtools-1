@@ -1,0 +1,18 @@
+{% load catalog_i18n i18n %}
+<section id="skill-tricks" aria-labelledby="skill-tricks-heading" style="scroll-margin-top: 8rem">
+    <h3 id="skill-tricks-heading">{% translate 'Skill tricks' %}</h3>
+    <p>{% translate 'These tricks list this skill as a prerequisite. Check each record for other requirements and alternatives.' %}</p>
+    <ul>
+    {% for requirement in skill_tricks %}
+        <li>
+            <a href="{{ requirement.feat.get_absolute_url }}">{% localized requirement.feat 'name' %}</a>
+            — {{ requirement.min_rank }} {% translate 'ranks' %}{% if requirement.extra == 'any' %} ({% translate 'any specialization' %}){% elif requirement.extra == 'dance' %} ({% translate 'dance' %}){% elif requirement.extra == 'or' %} ({% translate 'alternative prerequisite' %}){% elif requirement.extra %} ({{ requirement.extra }}){% endif %}
+            <br><a href="{{ requirement.feat.rulebook.get_absolute_url }}">{% localized requirement.feat.rulebook 'name' %}</a>{% if requirement.feat.page %}, p. {{ requirement.feat.page }}{% endif %}
+            · {{ requirement.feat.rulebook.dnd_edition.system }}
+        </li>
+    {% empty %}
+        <li>{% translate 'No skill tricks are catalogued for this skill in this edition.' %}</li>
+    {% endfor %}
+    </ul>
+    <p><a href="{% url 'feat_category_detail' category_slug='skill-trick' %}">{% translate 'Browse skill tricks' %}</a></p>
+</section>

@@ -4,6 +4,18 @@
 
 {% load custom_filters %}
 
+{% block extra_link %}
+{{ block.super }}
+<style>
+  .spell-description table th,
+  .spell-description table td {
+    white-space: nowrap;
+    overflow-wrap: normal;
+    word-break: normal;
+  }
+</style>
+{% endblock %}
+
 {% block title %}{% localized spell 'name' %} &ndash; {% translate 'Spell' %}{% endblock %}
 {% block meta_description %}{% localized spell 'name' %} · {% translate 'Spell' %} · {% localized rulebook 'name' %} · D&amp;D Tools{% endblock %}
 
@@ -100,7 +112,7 @@
 
 <br/>
 
-<div class="nice-textile">
+<div class="nice-textile spell-description">
 {% if spell.description_html %}
     {{ spell.description_html|safe_catalog_html }}
 {% else %}

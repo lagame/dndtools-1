@@ -189,7 +189,7 @@ class PsionicAccessTests(TestCase):
                     response = self.client.get(base, follow=True)
                     self.assertContains(response, title)
                     ability = 'For' if prefix else 'STR'
-                    self.assertContains(response, f'<td>{ability}</td>', html=True)
+                    self.assertContains(response, f'>{ability}</td>')
                     self.assertContains(response, 'href="%s"' % target.replace('&', '&amp;'))
                     self.assertNotContains(response, base + 'spells-level-1/')
                     saved_link = self.client.get(base + 'spells-level-1/', follow=True)

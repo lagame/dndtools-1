@@ -28,5 +28,5 @@
 </form>
 <p class="login-help">{% translate "Too many attempts? Wait 15 minutes before trying again. Administrators can reset the lockout from the server." %}</p>
 <p class="login-back"><a href="/">← {% translate "Back to the catalog" %}</a></p>
-<p><a href="{% url 'switch_language' %}?language=en-us&amp;next={{ request.get_full_path|urlencode }}">EN</a> · <a href="{% url 'switch_language' %}?language=pt-br&amp;next={{ request.get_full_path|urlencode }}">PT-BR</a></p>
+<p class="login-language"><form method="post" action="{% url 'switch_language' %}">{% csrf_token %}<input type="hidden" name="language" value="en-us"><input type="hidden" name="next" value="{{ request.get_full_path }}"><button type="submit">EN</button></form> · <form method="post" action="{% url 'switch_language' %}">{% csrf_token %}<input type="hidden" name="language" value="pt-br"><input type="hidden" name="next" value="{{ request.get_full_path }}"><button type="submit">PT-BR</button></form></p>
 {% endblock %}

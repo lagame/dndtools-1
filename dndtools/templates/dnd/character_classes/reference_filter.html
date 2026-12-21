@@ -1,0 +1,20 @@
+{% load i18n %}
+<div class="class-filter-field class-reference{% if wide %} class-filter-wide{% endif %}" data-class-reference
+     data-kind="{{ kind }}" data-url="{% url 'class_filter_options' %}"
+     data-loading="{% translate 'Searching…' %}" data-empty="{% translate 'No matches found.' %}"
+     data-error="{% translate 'Search unavailable. Try again.' %}" data-remove="{% translate 'Remove' %}"
+     data-original="{% translate 'Original EN' %}">
+  <label for="id_{{ kind }}_query">{{ field.label }}</label>
+  {{ field.errors }}{{ query.errors }}
+  {{ field }}
+  <div class="class-reference-tags" aria-label="{% translate 'Selected options' %}"></div>
+  <input type="search" id="id_{{ kind }}_query" name="{{ query.html_name }}" value="{{ query.value|default_if_none:'' }}"
+         autocomplete="off" placeholder="{% translate 'Type to search…' %}" aria-describedby="{{ kind }}_lookup_help">
+  <p id="{{ kind }}_lookup_help" class="class-filter-help">{% translate 'Search by name in Portuguese or English. Select multiple options if needed.' %}</p>
+  <div class="class-reference-popup" hidden>
+    <ul id="{{ kind }}_lookup_results" role="listbox" aria-label="{{ field.label }}"></ul>
+    <button type="button" class="class-reference-more" hidden>{% translate 'Load more' %}</button>
+  </div>
+  <p class="class-reference-status class-filter-help" role="status" aria-live="polite"></p>
+  <button type="button" class="class-reference-retry" hidden>{% translate 'Try again' %}</button>
+</div>

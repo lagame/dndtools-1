@@ -2242,7 +2242,7 @@ msgstr "Em desenvolvimento"
 
 #: templates/dnd/character_classes/character_class_variant_inner.html:65
 msgid "This class entry is incomplete."
-msgstr "Esta ficha de classe está incompleta."
+msgstr "Este registro de classe está incompleto."
 
 #: templates/dnd/character_classes/character_class_variant_inner.html:66
 msgid ""
@@ -2525,11 +2525,11 @@ msgstr "Página para mencionar no seu relato:"
 msgid ""
 "Open a GitHub issue and describe what is wrong, the rulebook and page number "
 "if available, and your proposed correction. Do not upload the private "
-"database or copyrighted source scans."
+"database or scans of sourcebooks."
 msgstr ""
 "Abra uma issue no GitHub e descreva o problema, o livro e a página, se "
 "disponíveis, além da correção proposta. Não envie o banco privado nem cópias "
-"digitalizadas de obras protegidas."
+"digitalizadas dos livros."
 
 #: templates/dnd/index.html:3
 msgid "Explore the library"
@@ -3417,7 +3417,7 @@ msgstr "Nome da perícia"
 
 #: templates/dnd/skills/skill_table_inner.html:9
 msgid "Key ability"
-msgstr "Atributo-chave"
+msgstr "Habilidade-chave"
 
 #: templates/dnd/spells/spell_descriptor_detail.html:19
 msgid "Spells with"
@@ -3939,7 +3939,7 @@ msgid "Discuss this record"
 msgstr "Discutir este registro"
 
 msgid "Questions, interpretations and corrections stay connected to this catalog entry."
-msgstr "Dúvidas, interpretações e correções ficam ligadas a esta ficha do catálogo."
+msgstr "Dúvidas, interpretações e correções ficam ligadas a este registro do catálogo."
 
 msgid "Open the forum"
 msgstr "Abrir o fórum"
@@ -3953,6 +3953,18 @@ msgstr "Discussões deste registro"
 #: dnd/editorial.py
 msgid "New catalog entries must use a confirmed D&D 3.5 rulebook."
 msgstr "Novos registros precisam usar um livro confirmado de D&D 3.5."
+
+msgid "New rules must use a confirmed D&D 3.0 or 3.5 rulebook."
+msgstr "Novas regras precisam usar um livro confirmado de D&D 3.0 ou 3.5."
+
+msgid "Section"
+msgstr "Seção"
+
+msgid "Subsection"
+msgstr "Subseção"
+
+msgid "Official source, edition, page and editorial notes"
+msgstr "Fonte oficial, edição, página e notas editoriais"
 
 msgid "A catalog record with this original name already exists."
 msgstr "Já existe um registro com esse nome original no catálogo."
@@ -4114,8 +4126,8 @@ msgstr "Fonte"
 msgid "All submitted fields"
 msgstr "Ver campos enviados"
 
-msgid "This is a preview. No record has been published yet. Check the source, fields and publication rights before publishing."
-msgstr "Esta é apenas uma prévia. Nenhum registro foi publicado. Confira a fonte, os campos e os direitos de publicação antes de publicar."
+msgid "This is a preview. No record has been published yet. Check the source and fields before publishing."
+msgstr "Esta é apenas uma prévia. Nenhum registro foi publicado. Confira a fonte e os campos antes de publicar."
 
 msgid "Publish %(count)s record now"
 msgid_plural "Publish %(count)s records now"
@@ -4383,7 +4395,7 @@ msgid "The group editor needs JavaScript. You can still propose a JSON file."
 msgstr "O editor de grupos requer JavaScript. Você também pode enviar uma proposta por arquivo JSON."
 
 msgid "The published groups need a new source check. The public page shows the original prerequisites in the meantime."
-msgstr "Os grupos publicados precisam de nova conferência na fonte. Enquanto isso, a ficha pública mostra os pré-requisitos originais."
+msgstr "Os grupos publicados precisam de nova conferência na fonte. Enquanto isso, o registro público mostra os pré-requisitos originais."
 
 msgid "Upload prerequisite groups"
 msgstr "Enviar grupos de pré-requisitos"
@@ -4544,6 +4556,193 @@ msgstr "Menção"
 msgid "No matches for “%(query)s”. Try another name, category, or edition."
 msgstr "Nenhum resultado para “%(query)s”. Tente outro nome, categoria ou edição."
 
+msgid "Armor and shields"
+msgstr "Armaduras e escudos"
+
+msgid "Weapons"
+msgstr "Armas"
+
+msgid "Special materials"
+msgstr "Materiais especiais"
+
+msgid "Rods"
+msgstr "Bastões"
+
+msgid "Rings"
+msgstr "Anéis"
+
+msgid "Psionic items"
+msgstr "Itens psiônicos"
+
+msgid "Augment crystals"
+msgstr "Cristais de aprimoramento"
+
+msgid "Worn magic items"
+msgstr "Itens mágicos de vestir"
+
+msgid "Other wondrous items"
+msgstr "Outros itens maravilhosos"
+
+msgid "Armor and shield enhancements"
+msgstr "Aprimoramentos de armaduras e escudos"
+
+msgid "Weapon enhancements"
+msgstr "Aprimoramentos de armas"
+
+#, python-format
+msgid "%(days)s day"
+msgid_plural "%(days)s days"
+msgstr[0] "%(days)s dia"
+msgstr[1] "%(days)s dias"
+
+msgid "How to play"
+msgstr "Como jogar"
+
+msgid "Special abilities"
+msgstr "Habilidades especiais"
+
+msgid "Basic"
+msgstr "Básico"
+
+msgid "Carrying, movement and exploration"
+msgstr "Carga, movimento e exploração"
+
+msgid "Surroundings"
+msgstr "Ambiente"
+
+msgid "Traps"
+msgstr "Armadilhas"
+
+msgid "Retry"
+msgstr "Tentar novamente"
+
+msgid "Take 10"
+msgstr "Escolher 10"
+
+msgid "Take 20"
+msgstr "Escolher 20"
+
+msgid "Not reviewed"
+msgstr "Não revisado"
+
+msgid "Allowed"
+msgstr "Permitido"
+
+msgid "Conditional"
+msgstr "Condicional"
+
+msgid "Not allowed"
+msgstr "Não permitido"
+
+msgid "Not applicable"
+msgstr "Não se aplica"
+
+msgid "Allowed or conditional"
+msgstr "Permitido ou condicional"
+
+msgid "Check conditions"
+msgstr "Condições do teste"
+
+msgid "Check rules source"
+msgstr "Fonte das regras do teste"
+
+msgid "Check options by source"
+msgstr "Opções de teste por fonte"
+
+msgid "Take 10 normally requires no threats or distractions. Take 20 requires time, repeated attempts and no consequences for failure. Conditional entries depend on the task; read the source conditions."
+msgstr "Escolher 10 normalmente exige ausência de ameaça ou distração. Escolher 20 exige tempo, novas tentativas e ausência de consequências por falhar. Registros condicionais dependem da tarefa; consulte as condições na fonte."
+
+msgid "Check conditions (PT-BR)"
+msgstr "Condições do teste (PT-BR)"
+
+msgid "The filters cover source variants catalogued for the selected edition. Records without a source variant have no edition assigned."
+msgstr "Os filtros abrangem as variantes por fonte cadastradas para a edição selecionada. Registros sem variante bibliográfica não têm edição atribuída."
+
+msgctxt "ability abbreviation"
+msgid "STR"
+msgstr "For"
+
+msgctxt "ability abbreviation"
+msgid "CON"
+msgstr "Con"
+
+msgctxt "ability abbreviation"
+msgid "DEX"
+msgstr "Des"
+
+msgctxt "ability abbreviation"
+msgid "INT"
+msgstr "Int"
+
+msgctxt "ability abbreviation"
+msgid "WIS"
+msgstr "Sab"
+
+msgctxt "ability abbreviation"
+msgid "CHA"
+msgstr "Car"
+
+msgid "Skill trick"
+msgstr "Truque de perícia"
+
+msgid "These tricks list this skill as a prerequisite. Check each record for other requirements and alternatives."
+msgstr "Estes truques citam esta perícia como pré-requisito. Consulte cada registro para outros requisitos e alternativas."
+
+msgid "any specialization"
+msgstr "qualquer especialização"
+
+msgid "dance"
+msgstr "dança"
+
+msgid "alternative prerequisite"
+msgstr "pré-requisito alternativo"
+
+msgid "No skill tricks are catalogued for this skill in this edition."
+msgstr "Nenhum truque de perícia está catalogado para esta perícia nesta edição."
+
+msgid "Browse skill tricks"
+msgstr "Consultar truques de perícia"
+
+#: dnd/deities
+msgid "All deities"
+msgstr "Todas as divindades"
+
+#: dnd/deities
+msgid "Pantheons"
+msgstr "Panteões"
+
+#: dnd/deities
+msgid "Pantheon"
+msgstr "Panteão"
+
+#: dnd/deities
+msgid "Portfolios"
+msgstr "Portfólios"
+
+#: dnd/deities
+msgid "Portfolio"
+msgstr "Portfólio"
+
+#: dnd/deities
+msgid "Search deities and pantheons"
+msgstr "Buscar divindades e panteões"
+
+#: dnd/deities
+msgid "Sources"
+msgstr "Fontes"
+
+#: dnd/deities
+msgid "Spells and powers"
+msgstr "Magias e poderes"
+
+#: dnd/deities
+msgid "Initiate feats"
+msgstr "Talentos de iniciado"
+
+#: dnd/deities
+msgid "Psionic mantles"
+msgstr "Mantos psiônicos"
+
 #: news
 msgid "Site author"
 msgstr "Autor do site"
@@ -4643,71 +4842,6 @@ msgstr "Notícias D&D Tools (RSS)"
 
 msgid "D&D Tools news (Atom)"
 msgstr "Notícias D&D Tools (Atom)"
-
-
-msgid "Section"
-msgstr "Seção"
-
-
-msgid "Subsection"
-msgstr "Subseção"
-
-
-msgid "Retry"
-msgstr "Tentar novamente"
-
-
-msgid "Take 10"
-msgstr "Escolher 10"
-
-
-msgid "Take 20"
-msgstr "Escolher 20"
-
-
-msgid "Allowed"
-msgstr "Permitido"
-
-
-msgid "Conditional"
-msgstr "Condicional"
-
-
-msgid "Check conditions"
-msgstr "Condições do teste"
-
-
-msgid "Check rules source"
-msgstr "Fonte das regras do teste"
-
-
-msgid "Check conditions (PT-BR)"
-msgstr "Condições do teste (PT-BR)"
-
-
-#: dnd/deities
-msgid "All deities"
-msgstr "Todas as divindades"
-
-
-#: dnd/deities
-msgid "Pantheons"
-msgstr "Panteões"
-
-
-#: dnd/deities
-msgid "Pantheon"
-msgstr "Panteão"
-
-
-#: dnd/deities
-msgid "Portfolio"
-msgstr "Portfólio"
-
-
-#: dnd/deities
-msgid "Portfolios"
-msgstr "Portfólios"
 
 
 #: editorial form labels
@@ -4813,6 +4947,7 @@ msgstr "Neutro e Mau"
 #: deity catalog filters
 msgid "Chaotic evil"
 msgstr "Caótico e Mau"
+
 
 
 #: news preview
@@ -5012,3 +5147,102 @@ msgstr "Em execução"
 
 msgid "Interrupted"
 msgstr "Interrompida"
+
+#: dnd/character_classes/filtering.py templates/dnd/character_classes/reference_filter.html
+msgid "Accepted alignment"
+msgstr "Tendência aceita"
+
+#: dnd/character_classes/filtering.py templates/dnd/character_classes/reference_filter.html
+msgid "Also include conditional or unspecified alignments"
+msgstr "Incluir também tendências condicionais ou não informadas"
+
+#: templates/dnd/character_classes/class_filter_fields.html
+msgid "Any"
+msgstr "Qualquer"
+
+#: templates/dnd/character_classes/class_filter_fields.html
+msgid "Both"
+msgstr "Ambas"
+
+#: dnd/character_classes/filtering.py templates/dnd/character_classes/reference_filter.html
+msgid "Chaotic"
+msgstr "Caótico"
+
+#: dnd/character_classes/filtering.py templates/dnd/character_classes/reference_filter.html
+msgid "Good and evil"
+msgstr "Bem e mal"
+
+#: dnd/character_classes/filtering.py templates/dnd/character_classes/reference_filter.html
+msgid "Invalid search request."
+msgstr "Solicitação de busca inválida."
+
+#: dnd/character_classes/filtering.py templates/dnd/character_classes/reference_filter.html
+msgid "Lawful"
+msgstr "Leal"
+
+#: dnd/character_classes/filtering.py templates/dnd/character_classes/reference_filter.html
+msgid "Load more"
+msgstr "Carregar mais"
+
+#: dnd/character_classes/filtering.py templates/dnd/character_classes/reference_filter.html
+msgid "Matches at least one selected combination. Leave an axis empty to accept any value."
+msgstr "Aceita pelo menos uma das combinações selecionadas. Deixe um eixo vazio para aceitar qualquer valor."
+
+#: dnd/filters.py
+msgid "Maximum"
+msgstr "Máximo"
+
+#: dnd/filters.py
+msgid "Minimum"
+msgstr "Mínimo"
+
+#: dnd/character_classes/filtering.py templates/dnd/character_classes/reference_filter.html
+msgid "No matches found."
+msgstr "Nenhum resultado encontrado."
+
+#: dnd/character_classes/filtering.py templates/dnd/character_classes/reference_filter.html
+msgid "Order and chaos"
+msgstr "Ordem e caos"
+
+#: templates/dnd/character_classes/class_filter_fields.html
+msgid "Required skills"
+msgstr "Perícias exigidas"
+
+#: dnd/character_classes/filtering.py templates/dnd/character_classes/reference_filter.html
+msgid "Search by name in Portuguese or English. Select multiple options if needed."
+msgstr "Busque pelo nome em português ou inglês. Selecione várias opções, se necessário."
+
+#: dnd/character_classes/filtering.py templates/dnd/character_classes/reference_filter.html
+msgid "Search unavailable. Try again."
+msgstr "Busca indisponível. Tente novamente."
+
+#: templates/dnd/character_classes/class_filter_fields.html
+msgid "Selected combinations"
+msgstr "Combinações selecionadas"
+
+#: dnd/character_classes/filtering.py templates/dnd/character_classes/reference_filter.html
+msgid "Selected options"
+msgstr "Opções selecionadas"
+
+#: dnd/character_classes/filtering.py templates/dnd/character_classes/reference_filter.html
+msgid "Some restrictions depend on a deity or another choice. These are not assumed to accept every alignment."
+msgstr "Algumas restrições dependem de uma divindade ou outra escolha. Esses casos não são considerados automaticamente compatíveis com todas as tendências."
+
+#: dnd/character_classes/filtering.py templates/dnd/character_classes/reference_filter.html
+msgid "Type to search…"
+msgstr "Digite para buscar…"
+
+#: dnd/filters.py
+msgctxt "Alignment axis"
+msgid "Evil"
+msgstr "Mau"
+
+#: dnd/filters.py
+msgctxt "Alignment axis"
+msgid "Good"
+msgstr "Bom"
+
+#: templates/dnd/character_classes/class_filter_fields.html
+msgctxt "Skill filter type"
+msgid "Class skills"
+msgstr "De classe (possui)"

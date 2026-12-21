@@ -5,7 +5,7 @@
   <form action="{{ request.path }}" method="get">
     {% if filter.form.errors %}<p class="query-error" role="alert">{% translate 'These filters could not be applied. Correct the highlighted fields; the list below is unfiltered.' %}</p>{% endif %}
     <div class="form_settings">
-      {{ filter.form.as_p }}
+      {% if fields_template %}{% include fields_template %}{% else %}{{ filter.form.as_p }}{% endif %}
     </div>
     <div class="filter-actions"><button type="submit" name="_filter" value="1">{% translate 'Apply filters' %}</button><a href="{{ request.path }}">{% translate 'Clear all' %}</a></div>
   </form>

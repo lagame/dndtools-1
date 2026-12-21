@@ -7,16 +7,19 @@ use phpbb\request\request_interface;
 class language_listener implements EventSubscriberInterface
 {
     private $request;
+    private $template;
 
-    public function __construct(request_interface $request)
+    public function __construct(request_interface $request, $template)
     {
         $this->request = $request;
+        $this->template = $template;
     }
 
     public static function getSubscribedEvents()
     {
         return [
             'core.user_setup' => 'use_catalog_language',
+            'core.page_header_after' => 'assign_language_csrf',
             'core.ucp_prefs_personal_update_data' => 'save_forum_language',
         ];
     }
@@ -41,6 +44,15 @@ class language_listener implements EventSubscriberInterface
         elseif (!empty($event['user_data']['user_id']) && $event['user_data']['user_id'] > 1)
         {
             $this->set_language_cookie($event['user_lang_name']);
+        }
+    }
+
+    public function assign_language_csrf($event)
+    {
+        $token = $this->request->variable('csrftoken', '', false, request_interface::COOKIE);
+        if (is_string($token) && preg_match('/^[A-Za-z0-9]+$/', $token))
+        {
+            $this->template->assign_var('DND_LANGUAGE_CSRF', $token);
         }
     }
 

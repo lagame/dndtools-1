@@ -2,12 +2,18 @@
 {% load catalog_i18n %}
 {% load catalog_html i18n %}
 
-{% block title %}{% localized feat 'name' %} &ndash; {% translate 'Feat' %}{% endblock %}
-{% block meta_description %}{% localized feat 'name' %} · {% translate 'Feat' %} · {% localized rulebook 'name' %} · D&amp;D Tools{% endblock %}
+{% block title %}{% localized feat 'name' %} &ndash; {% if is_skill_trick %}{% translate 'Skill tricks' %}{% else %}{% translate 'Feat' %}{% endif %}{% endblock %}
+{% block meta_description %}{% localized feat 'name' %} · {% if is_skill_trick %}{% translate 'Skill tricks' %}{% else %}{% translate 'Feat' %}{% endif %} · {% localized rulebook 'name' %} · D&amp;D Tools{% endblock %}
 
 {% block breadcrumbs %}
+    {% if is_skill_trick %}
+    &raquo; <a href="{% url 'skill_list' %}">{% translate 'Skills' %}</a>
+    &raquo; <a href="{% url 'feat_category_detail' category_slug='skill-trick' %}">{% translate 'Skill tricks' %}</a>
+    &raquo; <a href="{{ rulebook.get_absolute_url }}">{% localized rulebook 'name' %}</a>
+    {% else %}
     &raquo; <a href="{% url 'feat_index' %}">{% translate 'Feats' %}</a>
     &raquo; <a href="{% url 'feats_in_rulebook' rulebook_slug=rulebook.slug rulebook_id=rulebook.id  %}">{% localized rulebook 'name' %}</a> (<a href="{{ rulebook.get_absolute_url }}">{% translate 'book' %}</a>)
+    {% endif %}
     &raquo; <a href="{{ feat.get_absolute_url }}">{% localized feat 'name' %}</a>
 {% endblock %}
 
@@ -22,7 +28,7 @@
 <br/>
 
 {% if feat_category_list.count > 0 %}
-    [{% for feat_category in feat_category_list %}{% if not forloop.first %}, {% endif %}<a href="{{ feat_category.get_absolute_url }}">{% localized feat_category 'name' %}</a>{% endfor %}]
+    [{% for feat_category in feat_category_list %}{% if not forloop.first %}, {% endif %}<a href="{{ feat_category.get_absolute_url }}">{% if feat_category.slug == 'skill-trick' %}{% translate 'Skill tricks' %}{% else %}{% localized feat_category 'name' %}{% endif %}</a>{% endfor %}]
 {% endif %}
 <br/>
 <br/>

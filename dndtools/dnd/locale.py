@@ -1,13 +1,14 @@
 """Public URL language selection, independent of the catalog theme."""
 
-from urllib.parse import urlsplit, urlunsplit
+from urllib.parse import unquote, urlsplit, urlunsplit
 
 from django.conf import settings
 from django.http import HttpResponseNotFound, HttpResponseRedirect
+from django.middleware.csrf import get_token
 from django.template.loader import render_to_string
 from django.utils import translation
 from django.views.decorators.cache import never_cache
-from django.views.decorators.http import require_GET
+from django.views.decorators.http import require_http_methods
 
 
 def preferred_language(request):
@@ -22,7 +23,10 @@ def preferred_language(request):
 def localized_page_not_found(request, exception):
     language = 'pt-br' if request.path_info.startswith('/pt-br/') else preferred_language(request)
     with translation.override(language):
-        response = HttpResponseNotFound(render_to_string('404.html', {'requested_path': request.path_info}))
+        response = HttpResponseNotFound(render_to_string('404.html', {
+            'requested_path': request.path_info,
+            'csrf_token': get_token(request),
+        }))
     response['Content-Language'] = language
     return response
 
@@ -53,15 +57,44 @@ class PublicLocaleMiddleware:
             translation.deactivate()
 
 
-@require_GET
-def switch_language(request):
-    language = request.GET.get('language')
+def _decoded_path(path):
+    decoded = unquote(path or '')
+    if '\\' in decoded or '\x00' in decoded:
+        return ''
+    return decoded
+
+
+def _is_language_switch_path(path):
+    if path == '/pt-br':
+        path = '/'
+    elif path.startswith('/pt-br/'):
+        path = path[len('/pt-br'):]
+    return path == '/language' or path.startswith('/language/')
+
+
+def safe_language_next(next_url):
+    """Return a same-origin path that cannot loop through /language/."""
+    parsed = urlsplit(next_url or '/')
+    path = _decoded_path(parsed.path)
+    if (parsed.scheme or parsed.netloc or not path.startswith('/') or path.startswith('//')
+            or _is_language_switch_path(path)):
+        return urlsplit('/')
+    return parsed._replace(path=path, fragment='')
+
+
+def _language_switch_params(request):
+    source = request.POST if request.method == 'POST' else request.GET
+    language = source.get('language')
     if language not in ('en-us', 'pt-br'):
         language = 'en-us'
-    next_url = request.GET.get('next', '/')
-    parsed = urlsplit(next_url)
-    if parsed.scheme or parsed.netloc or not parsed.path.startswith('/') or parsed.path.startswith('//'):
-        parsed = urlsplit('/')
+    return language, source.get('next', '/')
+
+
+@never_cache
+@require_http_methods(['GET', 'HEAD', 'POST'])
+def switch_language(request):
+    language, next_url = _language_switch_params(request)
+    parsed = safe_language_next(next_url)
     path = parsed.path
     if path.startswith('/pt-br/'):
         path = path[len('/pt-br'):]
@@ -69,11 +102,10 @@ def switch_language(request):
         path = '/'
     is_admin = path.startswith('/' + settings.ADMIN_URL)
     is_forum = path == '/forum' or path.startswith('/forum/')
-    if path.startswith('/language/'):
-        path = '/'
     if language == 'pt-br' and not is_admin and not is_forum:
         path = '/pt-br' + path
     response = HttpResponseRedirect(urlunsplit(('', '', path, parsed.query, '')))
     response.set_cookie(settings.LANGUAGE_COOKIE_NAME, language, max_age=31536000,
                         secure=not settings.DEBUG, httponly=True, samesite='Lax')
+    response['X-Robots-Tag'] = 'noindex, nofollow'
     return response

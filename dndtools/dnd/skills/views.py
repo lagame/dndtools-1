@@ -1,13 +1,14 @@
 # -*- coding: utf-8 -*-
 from django.shortcuts import get_object_or_404, render_to_response
 from django.template.context import RequestContext
+from django.db.models import Q
 from dnd.menu import MenuItem, menu_item, submenu_item
 from dnd.views import permanent_redirect_object, permanent_redirect_view, is_3e_edition
 from dnd.dnd_paginator import DndPaginator
 from dnd.catalog_ordering import search_book_names
 from dnd.filters import SkillFilter
 
-from dnd.models import Rulebook, Skill, SkillVariant
+from dnd.models import FeatRequiresSkill, Rulebook, Skill, SkillVariant
 
 @menu_item(MenuItem.CHARACTER_OPTIONS)
 @submenu_item(MenuItem.CharacterOptions.SKILLS)
@@ -92,12 +93,24 @@ def skill_detail(request, skill_slug, rulebook_slug=None,
     else:
         display_3e_warning = False
 
-    feat_list = skill.required_by_feats.select_related('rulebook').all()
+    requirements = Q(skill=skill)
+    if skill.slug.startswith('knowledge-'):
+        requirements |= Q(skill__slug='knowledge', extra__iexact='any')
+    skill_tricks = FeatRequiresSkill.objects.filter(
+        requirements, feat__feat_categories__slug='skill-trick',
+    ).select_related('feat', 'feat__rulebook', 'feat__rulebook__dnd_edition', 'skill')
+    if selected_variant:
+        skill_tricks = skill_tricks.filter(
+            feat__rulebook__dnd_edition__system=selected_variant.rulebook.dnd_edition.system)
+    skill_tricks = skill_tricks.order_by('feat__name', 'pk').distinct()
+    feat_list = skill.required_by_feats.select_related('rulebook').exclude(
+        feat_categories__slug='skill-trick')
     feat_paginator = DndPaginator(feat_list, request)
 
     return render_to_response('dnd/skills/skill_detail.html',
                               {
                                   'skill': skill,
+                                  'skill_tricks': skill_tricks,
                                   'feat_list': feat_paginator.items(),
                                   'feat_paginator': feat_paginator,
                                   'request': request,

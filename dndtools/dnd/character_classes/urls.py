@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 
 from django.conf.urls import patterns, url
+from dnd.character_classes.lookups import reference_options
 
 
 urlpatterns = patterns(
@@ -14,6 +15,8 @@ urlpatterns = patterns(
         name='character_class_list',
     ),
     # classes > detail
+    url(r'^filter-options/$', reference_options, name='class_filter_options'),
+
     url(
         r'^(?P<character_class_slug>[^/]+)/$',
         'character_class_detail',

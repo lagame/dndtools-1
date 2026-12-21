@@ -23,12 +23,13 @@ html[data-theme="oled"] .dnd-forum-brand-symbol { color: #000; }
 .dnd-forum-links a { padding: .45rem .65rem; text-decoration: none; border-radius: 8px; }
 .dnd-forum-links a[aria-current="page"] { background: var(--forum-accent-soft); }
 .dnd-forum-language { display: inline-flex; gap: .25rem; }
-.dnd-forum-language a { padding: .4rem .55rem; border: 1px solid var(--forum-line); border-radius: 7px; text-decoration: none; font-size: .8rem; font-weight: 700; }
-.dnd-forum-language a[aria-current="page"] { border-color: var(--forum-accent); background: var(--forum-accent-soft); }
+.dnd-forum-language form { margin: 0; }
+.dnd-forum-language a, .dnd-forum-language button { padding: .4rem .55rem; border: 1px solid var(--forum-line); border-radius: 7px; background: transparent; color: inherit; text-decoration: none; font: inherit; font-size: .8rem; font-weight: 700; cursor: pointer; }
+.dnd-forum-language a[aria-current="page"], .dnd-forum-language button[aria-current="page"] { border-color: var(--forum-accent); background: var(--forum-accent-soft); }
 .theme-picker { display: inline-flex; align-items: center; gap: .45rem; color: var(--forum-ink); font-size: .82rem; font-weight: 700; }
 .theme-picker[hidden] { display: none; }
 .theme-picker select { min-height: 40px; padding: .35rem .65rem; border: 1px solid var(--forum-line); border-radius: 999px; background: var(--forum-surface); color: var(--forum-ink); font: inherit; }
-.dnd-forum-header a:focus-visible, .dnd-forum-header select:focus-visible { outline: 3px solid var(--forum-accent); outline-offset: 2px; }
+.dnd-forum-header a:focus-visible, .dnd-forum-header button:focus-visible, .dnd-forum-header select:focus-visible { outline: 3px solid var(--forum-accent); outline-offset: 2px; }
 
 #wrap { box-sizing: border-box; max-width: 1320px; margin: 1.2rem auto; padding: 1.2rem; background: var(--forum-surface); border: 1px solid var(--forum-line); border-radius: 16px; box-shadow: none; }
 #page-header .headerbar { min-height: 0; background: var(--forum-surface); color: var(--forum-ink); border: 0; }
