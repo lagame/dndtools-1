@@ -320,3 +320,11 @@ obrigatórios: revisar o conjunto consolidado, CI, integração no master do rem
 No início deste fechamento, a branch local estava 18 commits à frente do
 fork/master, sem commits atrás. Há scripts antigos não rastreados e worktrees/
 stashes de outras frentes preservados; não incluir nem limpar esses arquivos.
+
+Verificação ampliada antes da publicação: 563 testes Django executados; um teste
+histórico esperava nomes de temas sem tradução. Corrigida a expectativa EN e
+adicionada conferência PT-BR, sem alterar a interface. O teste corrigido passou.
+My D&D: fluxo integrado de salvar/reabrir passou, com URL de 41 bytes e conteúdo
+exato; a suíte PHP/browser passou em 46 verificações, incluindo isolamento e CSRF.
+Dados: 33 testes do pacote e 21 testes no motor real passaram. O motor deve ser
+executado no contêiner com Django; o Python global não tem essa dependência.
