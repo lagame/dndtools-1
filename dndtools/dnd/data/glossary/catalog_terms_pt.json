@@ -108,23 +108,27 @@
       "pt": "Amuleto da Saúde +4"
     },
     {
-      "en": "Amulet of Might Fists +1",
+      "en": "Amulet of Health +6",
+      "pt": "Amuleto da Saúde +6"
+    },
+    {
+      "en": "Amulet of Mighty Fists +1",
       "pt": "Amuleto dos Punhos Poderosos +1"
     },
     {
-      "en": "Amulet of Might Fists +2",
+      "en": "Amulet of Mighty Fists +2",
       "pt": "Amuleto dos Punhos Poderosos +2"
     },
     {
-      "en": "Amulet of Might Fists +3",
+      "en": "Amulet of Mighty Fists +3",
       "pt": "Amuleto dos Punhos Poderosos +3"
     },
     {
-      "en": "Amulet of Might Fists +4",
+      "en": "Amulet of Mighty Fists +4",
       "pt": "Amuleto dos Punhos Poderosos +4"
     },
     {
-      "en": "Amulet of Might Fists +5",
+      "en": "Amulet of Mighty Fists +5",
       "pt": "Amuleto dos Punhos Poderosos +5"
     },
     {
@@ -149,7 +153,7 @@
     },
     {
       "en": "Amulet of Proof against Detection and Location",
-      "pt": "Amuleto da Proteção contra Detecção e Localização"
+      "pt": "Amuleto de Proteção contra Detecção e Localização"
     },
     {
       "en": "Amulet of the Planes",
@@ -249,7 +253,7 @@
     },
     {
       "en": "Apparatus of Kwalish",
-      "pt": "Aparato de Kwalish"
+      "pt": "Aparelho de Kwalish"
     },
     {
       "en": "Aquan",
@@ -258,6 +262,10 @@
     {
       "en": "Arachnomancer",
       "pt": "Aracnomante"
+    },
+    {
+      "en": "Arboreal Guardian",
+      "pt": "Guardião Arbóreo"
     },
     {
       "en": "Arcane Archer",
@@ -413,7 +421,7 @@
     },
     {
       "en": "Badge of Office",
-      "pt": "Insígnia de ofício"
+      "pt": "Insígnia do Posto"
     },
     {
       "en": "Badger",
@@ -421,19 +429,19 @@
     },
     {
       "en": "Bag of Holding I",
-      "pt": "Bolsa de Contenção I"
+      "pt": "Mochila de Carga I"
     },
     {
       "en": "Bag of Holding II",
-      "pt": "Bolsa de Contenção II"
+      "pt": "Mochila de Carga II"
     },
     {
       "en": "Bag of Holding III",
-      "pt": "Bolsa de Contenção III"
+      "pt": "Mochila de Carga III"
     },
     {
       "en": "Bag of Holding IV",
-      "pt": "Bolsa de Contenção IV"
+      "pt": "Mochila de Carga IV"
     },
     {
       "en": "Bag of Tricks, Gray",
@@ -445,7 +453,7 @@
     },
     {
       "en": "Bag of Tricks, Tan",
-      "pt": "Bolsa de Truques, Bege"
+      "pt": "Bolsa de Truques, Bronze"
     },
     {
       "en": "Bakemono",
@@ -488,6 +496,10 @@
       "pt": "Dançarino de Batalha"
     },
     {
+      "en": "Battle Fury",
+      "pt": "Furor da Batalha"
+    },
+    {
       "en": "Battle Maiden",
       "pt": "Donzela de Batalha"
     },
@@ -517,7 +529,7 @@
     },
     {
       "en": "Bead of Force",
-      "pt": "Conta de Força"
+      "pt": "Conta de Energia"
     },
     {
       "en": "Bear Form",
@@ -544,6 +556,10 @@
       "pt": "Adepto do Coração da Fera"
     },
     {
+      "en": "Beast Shape",
+      "pt": "Forma da Besta"
+    },
+    {
       "en": "Beastmaster",
       "pt": "Senhor das Feras"
     },
@@ -557,15 +573,15 @@
     },
     {
       "en": "Belt of Dwarvenkind",
-      "pt": "Cinto da Espécie Anã"
+      "pt": "Cinto dos Anões"
     },
     {
       "en": "Belt of Giant Strength +4",
-      "pt": "Cinto da Força do Gigante +4"
+      "pt": "Cinto da Força de Gigante +4"
     },
     {
       "en": "Belt of Giant Strength +6",
-      "pt": "Cinto da Força do Gigante +6"
+      "pt": "Cinto da Força de Gigante +6"
     },
     {
       "en": "Belt, monk's",
@@ -582,6 +598,10 @@
     {
       "en": "Berronar Valkyrie (Paladin)",
       "pt": "Valquíria de Berronar (Paladino)"
+    },
+    {
+      "en": "Berserk",
+      "pt": "Amoque"
     },
     {
       "en": "Best Effort",
@@ -640,6 +660,10 @@
       "pt": "Ferimento sangrento"
     },
     {
+      "en": "Blend into Wilds",
+      "pt": "Mesclar-se ao Terreno"
+    },
+    {
       "en": "Bless",
       "pt": "Bênção"
     },
@@ -672,6 +696,10 @@
       "pt": "Mestre da Garra Sangrenta"
     },
     {
+      "en": "Bloodgift",
+      "pt": "Dom de Sangue"
+    },
+    {
       "en": "Bloodhound",
       "pt": "Sabujo"
     },
@@ -700,6 +728,10 @@
       "pt": "Javali"
     },
     {
+      "en": "Bond's Call",
+      "pt": "Chamado do Vínculo"
+    },
+    {
       "en": "Bonded Summoner",
       "pt": "Invocador Vinculado"
     },
@@ -722,6 +754,10 @@
     {
       "en": "Bonus Feats",
       "pt": "Talentos Adicionais"
+    },
+    {
+      "en": "Book of Exalted Deeds",
+      "pt": "Livro dos Atos Exaltados"
     },
     {
       "en": "Born Flyer",
@@ -844,6 +880,10 @@
       "pt": "Censurar diabo"
     },
     {
+      "en": "Chakra Bind",
+      "pt": "Vínculo de chakra"
+    },
+    {
       "en": "Chameleon",
       "pt": "Camaleão"
     },
@@ -868,8 +908,12 @@
       "pt": "Caótico"
     },
     {
+      "en": "Charm",
+      "pt": "Feitiço"
+    },
+    {
       "en": "Charm and Compulsion",
-      "pt": "Encanto e compulsão"
+      "pt": "Feitiço e compulsão"
     },
     {
       "en": "Checked",
@@ -968,6 +1012,10 @@
       "pt": "Comunhão"
     },
     {
+      "en": "Commune with Nature",
+      "pt": "Comunhão com a Natureza"
+    },
+    {
       "en": "Communication Mantle — Granted Ability",
       "pt": "Manto da Comunicação — Habilidade concedida"
     },
@@ -1016,12 +1064,20 @@
       "pt": "Magia Corrupta"
     },
     {
+      "en": "Corruption",
+      "pt": "Corrupção"
+    },
+    {
       "en": "Corruption and Madness Mantle — Granted Ability",
       "pt": "Manto da Corrupção e Loucura — Habilidade concedida"
     },
     {
       "en": "Corsair's Feint",
       "pt": "Finta do corsário"
+    },
+    {
+      "en": "Cosmopolitan",
+      "pt": "Cosmopolita"
     },
     {
       "en": "Counter Grapple",
@@ -1126,6 +1182,10 @@
     {
       "en": "Damage Reduction",
       "pt": "Redução de dano"
+    },
+    {
+      "en": "Dancing Lights",
+      "pt": "Globos de Luz"
     },
     {
       "en": "Dancing with the Fortunes",
@@ -1312,8 +1372,16 @@
       "pt": "Guardião Deneith"
     },
     {
+      "en": "Depravity",
+      "pt": "Depravação"
+    },
+    {
       "en": "Dervish",
       "pt": "Dervixe"
+    },
+    {
+      "en": "Desert Wind",
+      "pt": "Vento Desértico"
     },
     {
       "en": "Desperate Fury",
@@ -1348,6 +1416,10 @@
       "pt": "Defensor Dedicado"
     },
     {
+      "en": "Devoted Spirit",
+      "pt": "Espírito Devotado"
+    },
+    {
       "en": "Diabolan",
       "pt": "Diabolan"
     },
@@ -1366,6 +1438,10 @@
     {
       "en": "Diamond Dragon",
       "pt": "Dragão Diamante"
+    },
+    {
+      "en": "Diamond Mind",
+      "pt": "Mente Diamantina"
     },
     {
       "en": "Diamond Soul",
@@ -1512,6 +1588,10 @@
       "pt": "Senhor da Perdição"
     },
     {
+      "en": "Doublespeak",
+      "pt": "Lábia"
+    },
+    {
       "en": "Dracolyte",
       "pt": "Dracólito"
     },
@@ -1562,6 +1642,10 @@
     {
       "en": "Dragon Samurai",
       "pt": "Samurai Dragão"
+    },
+    {
+      "en": "Dragonblood",
+      "pt": "Sangue de Dragão"
     },
     {
       "en": "Dragonfire Adept",
@@ -1668,6 +1752,10 @@
       "pt": "Duraak'ash"
     },
     {
+      "en": "Dust of Appearance",
+      "pt": "Pó do Aparecimento"
+    },
+    {
       "en": "Dvati",
       "pt": "Dvati"
     },
@@ -1702,6 +1790,14 @@
     {
       "en": "Ebonmar Infiltrator",
       "pt": "Infiltrador de Ebonmar"
+    },
+    {
+      "en": "Ectomancy",
+      "pt": "Ectomancia"
+    },
+    {
+      "en": "Education",
+      "pt": "Educação"
     },
     {
       "en": "Effigy Master",
@@ -1754,6 +1850,14 @@
     {
       "en": "Elven",
       "pt": "Élfico"
+    },
+    {
+      "en": "Elven courtblade",
+      "pt": "lâmina da corte élfica"
+    },
+    {
+      "en": "Elven thinblade",
+      "pt": "lâmina fina élfica"
     },
     {
       "en": "Emancipated Spawn",
@@ -1933,7 +2037,7 @@
     },
     {
       "en": "Exalted",
-      "pt": "Exaltada"
+      "pt": "Exaltado"
     },
     {
       "en": "Exalted Arcanist",
@@ -1960,6 +2064,10 @@
       "pt": "Cura expandida"
     },
     {
+      "en": "Expert Rider",
+      "pt": "Cavaleiro Especialista"
+    },
+    {
       "en": "Extend Spell",
       "pt": "Estender Magia"
     },
@@ -1982,6 +2090,10 @@
     {
       "en": "Extra Teleportation",
       "pt": "Teleporte extra"
+    },
+    {
+      "en": "Extraplanar",
+      "pt": "Extraplanar"
     },
     {
       "en": "Extreme Action",
@@ -2064,6 +2176,10 @@
       "pt": "Cura acelerada"
     },
     {
+      "en": "Fast March",
+      "pt": "Marcha Acelerada"
+    },
+    {
       "en": "Fast Movement",
       "pt": "Movimento rápido"
     },
@@ -2082,6 +2198,10 @@
     {
       "en": "Fatigued",
       "pt": "Fatigado"
+    },
+    {
+      "en": "Faultless Navigation",
+      "pt": "Senso de Direção Impecável"
     },
     {
       "en": "Favored Enemy",
@@ -2126,6 +2246,10 @@
     {
       "en": "Feral Rage",
       "pt": "Fúria ferina"
+    },
+    {
+      "en": "Fieldcraft",
+      "pt": "Perícia de Campo"
     },
     {
       "en": "Fiend-blooded",
@@ -2244,6 +2368,14 @@
       "pt": "Meirinho da Floresta"
     },
     {
+      "en": "Forester",
+      "pt": "Mateiro"
+    },
+    {
+      "en": "Forestwalk",
+      "pt": "Caminhada na Floresta"
+    },
+    {
       "en": "Forsaker",
       "pt": "Renegado"
     },
@@ -2296,6 +2428,10 @@
       "pt": "Rompeportais"
     },
     {
+      "en": "Gatekeeper",
+      "pt": "Guardião do Portão"
+    },
+    {
       "en": "Gatekeeper Mystagogue",
       "pt": "Mistagogo Guardião do Portão"
     },
@@ -2333,7 +2469,7 @@
     },
     {
       "en": "Ghost Touch",
-      "pt": "Toque Fantasmagórico"
+      "pt": "Toque Espectral"
     },
     {
       "en": "Ghost Walk",
@@ -2346,6 +2482,10 @@
     {
       "en": "Ghostwalker",
       "pt": "Andarilho Fantasma"
+    },
+    {
+      "en": "Giant Lore",
+      "pt": "Conhecimento sobre Gigantes"
     },
     {
       "en": "Giant Praying Mantis",
@@ -2368,6 +2508,10 @@
       "pt": "Glória do mártir"
     },
     {
+      "en": "Gloves of Dexterity +6",
+      "pt": "Luvas da Destreza +6"
+    },
+    {
       "en": "Gnoll",
       "pt": "Gnoll"
     },
@@ -2378,6 +2522,10 @@
     {
       "en": "Goblin",
       "pt": "Goblin"
+    },
+    {
+      "en": "Goblinoid",
+      "pt": "Goblinoide"
     },
     {
       "en": "Golden Cup (Paladin)",
@@ -2452,6 +2600,10 @@
       "pt": "Esquiva de Ki Aprimorada"
     },
     {
+      "en": "Greater Legacy",
+      "pt": "Legado maior"
+    },
+    {
       "en": "Greater Scrying",
       "pt": "Vidência Maior"
     },
@@ -2462,6 +2614,10 @@
     {
       "en": "Greater Weapon Focus",
       "pt": "Foco em Arma Maior"
+    },
+    {
+      "en": "Green Bond",
+      "pt": "Vínculo Verde"
     },
     {
       "en": "Green Star Adept",
@@ -2526,6 +2682,10 @@
     {
       "en": "Hawk",
       "pt": "Falcão"
+    },
+    {
+      "en": "Headband of Intellect +6",
+      "pt": "Tiara do Intelecto +6"
     },
     {
       "en": "Healing Circle",
@@ -2672,6 +2832,10 @@
       "pt": "Palavra Sagrada"
     },
     {
+      "en": "Home Turf",
+      "pt": "Área de Especialização"
+    },
+    {
       "en": "Horizon Shot",
       "pt": "Disparo do horizonte"
     },
@@ -2690,6 +2854,10 @@
     {
       "en": "Hospitaler",
       "pt": "Hospitalário"
+    },
+    {
+      "en": "Host",
+      "pt": "Hospedeiro"
     },
     {
       "en": "House Cannith",
@@ -2724,6 +2892,10 @@
       "pt": "Intuição do caçador"
     },
     {
+      "en": "Hunter's Mercy",
+      "pt": "Misericórdia do Caçador"
+    },
+    {
       "en": "Hyena",
       "pt": "Hiena"
     },
@@ -2733,7 +2905,7 @@
     },
     {
       "en": "Icy Burst",
-      "pt": "Explosão Gélida"
+      "pt": "Explosão Congelante"
     },
     {
       "en": "Identify",
@@ -2818,6 +2990,10 @@
     {
       "en": "Improved Staredown",
       "pt": "Olhar intimidador aprimorado"
+    },
+    {
+      "en": "Improved Track",
+      "pt": "Rastrear Aprimorado"
     },
     {
       "en": "Improved Trip",
@@ -2960,6 +3136,10 @@
       "pt": "Iniciado de Tyr"
     },
     {
+      "en": "Innuendo",
+      "pt": "Mensagens Secretas"
+    },
+    {
       "en": "Inquisition",
       "pt": "Inquisição"
     },
@@ -2992,6 +3172,14 @@
       "pt": "Mudança instantânea"
     },
     {
+      "en": "Intuit Direction",
+      "pt": "Senso de Direção"
+    },
+    {
+      "en": "Investiture",
+      "pt": "Investidura"
+    },
+    {
       "en": "Invisibility",
       "pt": "Invisibilidade"
     },
@@ -3002,6 +3190,10 @@
     {
       "en": "Invisible Blade",
       "pt": "Lâmina Invisível"
+    },
+    {
+      "en": "Iron Heart",
+      "pt": "Coração de Ferro"
     },
     {
       "en": "Iron Mind",
@@ -3081,7 +3273,7 @@
     },
     {
       "en": "Ki Focus",
-      "pt": "Foco de Ki"
+      "pt": "Foco Chi"
     },
     {
       "en": "Ki Power",
@@ -3160,6 +3352,10 @@
       "pt": "Cavaleiro Protetor do Grande Reino"
     },
     {
+      "en": "Knight-errant of Silverymoon",
+      "pt": "Cavaleiro Andante de Lua Argêntea"
+    },
+    {
       "en": "Knocked Down",
       "pt": "Derrubado"
     },
@@ -3200,6 +3396,10 @@
       "pt": "Liderança"
     },
     {
+      "en": "Least Legacy",
+      "pt": "Legado mínimo"
+    },
+    {
       "en": "Legacy Champion",
       "pt": "Campeão do Legado"
     },
@@ -3226,6 +3426,10 @@
     {
       "en": "Leskylor",
       "pt": "Leskylor"
+    },
+    {
+      "en": "Lesser Legacy",
+      "pt": "Legado menor"
     },
     {
       "en": "Level Loss",
@@ -3298,6 +3502,10 @@
     {
       "en": "Low-Light Vision",
       "pt": "Visão na penumbra"
+    },
+    {
+      "en": "Loyal Heart",
+      "pt": "Lealdade Eterna"
     },
     {
       "en": "Luckstealer",
@@ -3384,8 +3592,16 @@
       "pt": "Arraia"
     },
     {
+      "en": "Mantis",
+      "pt": "Louva-a-Deus"
+    },
+    {
       "en": "Maquar Crusader",
       "pt": "Cruzado Maquar"
+    },
+    {
+      "en": "Marches Knowledge",
+      "pt": "Conhecimento das Fronteiras"
     },
     {
       "en": "Mark of Finding",
@@ -3508,6 +3724,14 @@
       "pt": "Profeta Medani"
     },
     {
+      "en": "Meldshaper",
+      "pt": "Moldador de almas"
+    },
+    {
+      "en": "Meldshaping",
+      "pt": "Moldagem de almas"
+    },
+    {
       "en": "Menacing Brute",
       "pt": "Bruto Ameaçador"
     },
@@ -3521,15 +3745,23 @@
     },
     {
       "en": "Merciful",
-      "pt": "Misericordiosa"
+      "pt": "Misericórdia"
     },
     {
       "en": "Metallic Dragon",
       "pt": "Dragão Metálico"
     },
     {
+      "en": "Metalworking",
+      "pt": "Metalurgia"
+    },
+    {
       "en": "Metamagic Trick",
       "pt": "Truque metamágico"
+    },
+    {
+      "en": "Metashadow",
+      "pt": "Metassombra"
     },
     {
       "en": "Mighty Cleaving",
@@ -3540,8 +3772,16 @@
       "pt": "Conhecimento militar"
     },
     {
+      "en": "Mind Blade",
+      "pt": "Lâmina mental"
+    },
+    {
       "en": "Mindbender",
       "pt": "Dobrador de Mentes"
+    },
+    {
+      "en": "Mindset",
+      "pt": "Mentalidade"
     },
     {
       "en": "Mindspy",
@@ -3554,6 +3794,14 @@
     {
       "en": "Mislead",
       "pt": "Despistar"
+    },
+    {
+      "en": "Mithral",
+      "pt": "Mitral"
+    },
+    {
+      "en": "Mithral Heavy Shield",
+      "pt": "Escudo Grande de Mitral"
     },
     {
       "en": "Mobility",
@@ -3608,6 +3856,10 @@
       "pt": "Senhor da Manhã de Lathander"
     },
     {
+      "en": "Morningstar",
+      "pt": "Maça-estrela"
+    },
+    {
       "en": "Mortal Hunter",
       "pt": "Caçador de Mortais"
     },
@@ -3628,12 +3880,24 @@
       "pt": "Terra do Luto"
     },
     {
+      "en": "Move Silently",
+      "pt": "Furtividade"
+    },
+    {
+      "en": "Movement Bonus",
+      "pt": "Movimento Adicional"
+    },
+    {
       "en": "Mule",
       "pt": "Mula"
     },
     {
       "en": "Multiattack",
       "pt": "Multiataque"
+    },
+    {
+      "en": "Mystery",
+      "pt": "Mistério"
     },
     {
       "en": "Mystic",
@@ -3680,12 +3944,20 @@
       "pt": "Manto do Mundo Natural — Habilidade concedida"
     },
     {
+      "en": "Nature's Defender",
+      "pt": "Defensor da Natureza"
+    },
+    {
       "en": "Nature's Stride",
       "pt": "Passada da natureza"
     },
     {
       "en": "Nature's Warrior",
       "pt": "Guerreiro da Natureza"
+    },
+    {
+      "en": "Nature's Water",
+      "pt": "Água da Natureza"
     },
     {
       "en": "Nauseated",
@@ -3705,7 +3977,7 @@
     },
     {
       "en": "Net of Snaring",
-      "pt": "Rede da Captura"
+      "pt": "Rede do Aprisionamento"
     },
     {
       "en": "Nezumi",
@@ -3920,6 +4192,10 @@
       "pt": "Manto do Poder Físico — Habilidade concedida"
     },
     {
+      "en": "Pick Pocket",
+      "pt": "Punga"
+    },
+    {
       "en": "Pinned",
       "pt": "Imobilizado (Agarrar)"
     },
@@ -3994,6 +4270,10 @@
     {
       "en": "Power of the Dead",
       "pt": "Poder dos mortos"
+    },
+    {
+      "en": "Power Sigil",
+      "pt": "Selo de poder"
     },
     {
       "en": "Precise Strike",
@@ -4160,6 +4440,14 @@
       "pt": "Invocação rápida"
     },
     {
+      "en": "Rapier",
+      "pt": "Sabre"
+    },
+    {
+      "en": "Rapiers",
+      "pt": "Sabres"
+    },
+    {
       "en": "Rat",
       "pt": "Rato"
     },
@@ -4182,6 +4470,10 @@
     {
       "en": "Reachrunner",
       "pt": "Corredor das Fronteiras"
+    },
+    {
+      "en": "Read Lips",
+      "pt": "Leitura Labial"
     },
     {
       "en": "Reaping Mauler",
@@ -4236,6 +4528,10 @@
       "pt": "Manto do Repouso — Habilidade concedida"
     },
     {
+      "en": "Resist Poison",
+      "pt": "Resistir a Venenos"
+    },
+    {
       "en": "Resistance to Energy",
       "pt": "Resistência a energia"
     },
@@ -4260,6 +4556,10 @@
       "pt": "Rinoceronte"
     },
     {
+      "en": "Riding the Waves",
+      "pt": "Surfando nas Ondas"
+    },
+    {
       "en": "Riedran",
       "pt": "Riedran"
     },
@@ -4273,23 +4573,23 @@
     },
     {
       "en": "Ring of Animal Friendship",
-      "pt": "Anel da Amizade Animal"
+      "pt": "Anel de Cativar Animais"
     },
     {
       "en": "Ring of Blinking",
-      "pt": "Anel do Piscamento"
+      "pt": "Anel do Movimento Súbito"
     },
     {
       "en": "Ring of Chameleon Power",
-      "pt": "Anel do Poder Camaleônico"
+      "pt": "Anel do Poder do Camaleão"
     },
     {
       "en": "Ring of Climbing",
-      "pt": "Anel da Escalada"
+      "pt": "Anel de Escalada"
     },
     {
       "en": "Ring of Clumsiness",
-      "pt": "Anel da Descoordenação"
+      "pt": "Anel da Inabilidade"
     },
     {
       "en": "Ring of Counterspells",
@@ -4297,23 +4597,23 @@
     },
     {
       "en": "Ring of Djinni Calling",
-      "pt": "Anel do Chamado do Djinni"
+      "pt": "Anel de Convocar Djinn"
     },
     {
       "en": "Ring of Elemental Command (air)",
-      "pt": "Anel do Comando Elemental (ar)"
+      "pt": "Anel de Comandar Elementais (ar)"
     },
     {
       "en": "Ring of Elemental Command (earth)",
-      "pt": "Anel do Comando Elemental (terra)"
+      "pt": "Anel de Comandar Elementais (terra)"
     },
     {
       "en": "Ring of Elemental Command (fire)",
-      "pt": "Anel do Comando Elemental (fogo)"
+      "pt": "Anel de Comandar Elementais (fogo)"
     },
     {
       "en": "Ring of Elemental Command (water)",
-      "pt": "Anel do Comando Elemental (água)"
+      "pt": "Anel de Comandar Elementais (água)"
     },
     {
       "en": "Ring of Evasion",
@@ -4325,7 +4625,7 @@
     },
     {
       "en": "Ring of Force Shield",
-      "pt": "Anel do Escudo de Força"
+      "pt": "Anel do Escudo de Energia"
     },
     {
       "en": "Ring of Freedom of Movement",
@@ -4333,15 +4633,15 @@
     },
     {
       "en": "Ring of Friend Shield",
-      "pt": "Anel do Escudo do Companheiro"
+      "pt": "Anel do Escudo Aliado"
     },
     {
       "en": "Ring of Greater Energy Resistance",
-      "pt": "Anel da Resistência a Energia Superior"
+      "pt": "Anel da Resistência a Elementos (Superior)"
     },
     {
       "en": "Ring of Improved Climbing",
-      "pt": "Anel da Escalada Aprimorada"
+      "pt": "Anel de Escalada Aprimorado"
     },
     {
       "en": "Ring of Improved Jumping",
@@ -4357,27 +4657,31 @@
     },
     {
       "en": "Ring of Major Energy Resistance",
-      "pt": "Anel da Resistência a Energia Maior"
+      "pt": "Anel da Resistência a Elementos (Maior)"
     },
     {
-      "en": "Ring of Major Spell Storage",
-      "pt": "Anel Maior de Armazenar Magias"
+      "en": "Ring of Major Spell Storing",
+      "pt": "Anel de Armazenar Magias (Maior)"
     },
     {
       "en": "Ring of Mind Shielding",
-      "pt": "Anel da Blindagem Mental"
+      "pt": "Anel do Escudo Mental"
     },
     {
       "en": "Ring of Minor Energy Resistance",
-      "pt": "Anel da Resistência a Energia Menor"
+      "pt": "Anel da Resistência a Elementos (Menor)"
     },
     {
       "en": "Ring of Minor Spell Storing",
-      "pt": "Anel Menor de Armazenar Magias"
+      "pt": "Anel de Armazenar Magias (Menor)"
+    },
+    {
+      "en": "Ring of Protection +4",
+      "pt": "Anel de Proteção +4"
     },
     {
       "en": "Ring of Regeneration",
-      "pt": "Anel da Regeneração"
+      "pt": "Anel de Regeneração"
     },
     {
       "en": "Ring of Shooting Stars",
@@ -4389,11 +4693,11 @@
     },
     {
       "en": "Ring of Spell Turning",
-      "pt": "Anel da Reflexão de Magias"
+      "pt": "Anel de Refletir Magias"
     },
     {
       "en": "Ring of the Ram",
-      "pt": "Anel do Carneiro"
+      "pt": "Anel do Aríete"
     },
     {
       "en": "Risen Martyr",
@@ -4402,6 +4706,10 @@
     {
       "en": "Roaring",
       "pt": "Rugidora"
+    },
+    {
+      "en": "Rod of Cancellation",
+      "pt": "Bastão do Cancelamento"
     },
     {
       "en": "Rod of Negation",
@@ -4568,6 +4876,14 @@
       "pt": "Pergaminhos"
     },
     {
+      "en": "Scry check",
+      "pt": "teste de Espionar"
+    },
+    {
+      "en": "Scry checks",
+      "pt": "testes de Espionar"
+    },
+    {
       "en": "Sea Mother Whip",
       "pt": "Açoite da Mãe do Mar"
     },
@@ -4608,6 +4924,10 @@
       "pt": "Matador de Serpentes"
     },
     {
+      "en": "Setting Sun",
+      "pt": "Sol Poente"
+    },
+    {
       "en": "Shaaryan Hunter",
       "pt": "Caçador Shaaryano"
     },
@@ -4618,6 +4938,10 @@
     {
       "en": "Shadow Adept",
       "pt": "Adepto das Sombras"
+    },
+    {
+      "en": "Shadow Hand",
+      "pt": "Mão Sombria"
     },
     {
       "en": "Shadow Hunter",
@@ -4704,6 +5028,10 @@
       "pt": "metamorfose total"
     },
     {
+      "en": "Shapechanger",
+      "pt": "Metamorfo"
+    },
+    {
       "en": "Shaper of Form",
       "pt": "Moldador da Forma"
     },
@@ -4728,8 +5056,16 @@
       "pt": "Escudo do mestre"
     },
     {
+      "en": "Shifter",
+      "pt": "Transmorfo"
+    },
+    {
       "en": "Shifter Endurance",
-      "pt": "Resistência do metamorfo"
+      "pt": "Resistência do transmorfo"
+    },
+    {
+      "en": "Shifter trait",
+      "pt": "Traço de Transmorfo"
     },
     {
       "en": "Shining Beacon",
@@ -4800,6 +5136,10 @@
       "pt": "Foco em Perícia"
     },
     {
+      "en": "Skill Focus (Scry)",
+      "pt": "Foco em Perícia (Espionar)"
+    },
+    {
       "en": "Skill Trick",
       "pt": "Truque de perícia"
     },
@@ -4832,8 +5172,16 @@
       "pt": "Chave do sono"
     },
     {
+      "en": "Sleight of Hand",
+      "pt": "Prestidigitação"
+    },
+    {
       "en": "Slippery Mind",
       "pt": "Mente escorregadia"
+    },
+    {
+      "en": "Smite Big Folk",
+      "pt": "Destruir Gigantes"
     },
     {
       "en": "Smite Evil",
@@ -4864,6 +5212,10 @@
       "pt": "Variante de Feiticeiro/Mago"
     },
     {
+      "en": "Soul Binding",
+      "pt": "Vínculo de alma"
+    },
+    {
       "en": "Soul Blast",
       "pt": "Explosão da alma"
     },
@@ -4886,6 +5238,10 @@
     {
       "en": "Soulguard",
       "pt": "Guarda da Alma"
+    },
+    {
+      "en": "Soulmeld",
+      "pt": "Molde de alma"
     },
     {
       "en": "Sovereign Speaker",
@@ -4913,7 +5269,7 @@
     },
     {
       "en": "Spell Storing",
-      "pt": "Armazenar Magia"
+      "pt": "Armazenar Magias"
     },
     {
       "en": "Spell Turning",
@@ -5056,6 +5412,10 @@
       "pt": "Magia Sem Gestos"
     },
     {
+      "en": "Stone Dragon",
+      "pt": "Dragão de Pedra"
+    },
+    {
       "en": "Stoneblessed",
       "pt": "Abençoado pela Pedra"
     },
@@ -5094,6 +5454,10 @@
     {
       "en": "Stranglehold",
       "pt": "Estrangulamento"
+    },
+    {
+      "en": "Street Smart",
+      "pt": "Ardiloso"
     },
     {
       "en": "Streetfighter",
@@ -5180,6 +5544,10 @@
       "pt": "Surto de piedade"
     },
     {
+      "en": "Survival",
+      "pt": "Sobrevivência"
+    },
+    {
       "en": "Survivor",
       "pt": "Sobrevivente"
     },
@@ -5238,6 +5606,10 @@
     {
       "en": "Tail of the Scorpion",
       "pt": "Cauda do escorpião"
+    },
+    {
+      "en": "Taint",
+      "pt": "Mácula"
     },
     {
       "en": "Tainted Scholar",
@@ -5380,6 +5752,10 @@
       "pt": "Tigre"
     },
     {
+      "en": "Tiger Claw",
+      "pt": "Garra de Tigre"
+    },
+    {
       "en": "Time Mantle — Granted Ability",
       "pt": "Manto do Tempo — Habilidade concedida"
     },
@@ -5398,6 +5774,10 @@
     {
       "en": "Tomb Warden",
       "pt": "Guardião de Tumbas"
+    },
+    {
+      "en": "Tome of Clear Thought +2",
+      "pt": "Tomo dos Grandes Pensamentos +2"
     },
     {
       "en": "Tongue of the Devil",
@@ -5454,6 +5834,10 @@
     {
       "en": "Travel Power",
       "pt": "Poder de viagem"
+    },
+    {
+      "en": "Treetopper",
+      "pt": "Baldaquino"
     },
     {
       "en": "Tremorsense",
@@ -5592,6 +5976,10 @@
       "pt": "Defesa irrestrita"
     },
     {
+      "en": "Unhindered Charge",
+      "pt": "Investida Desimpedida"
+    },
+    {
       "en": "Unholy",
       "pt": "Profana"
     },
@@ -5622,6 +6010,10 @@
     {
       "en": "Urban Tracking",
       "pt": "Rastreamento urbano"
+    },
+    {
+      "en": "Utterance",
+      "pt": "Enunciado"
     },
     {
       "en": "Vadalis Beastkeeper",
@@ -5686,6 +6078,10 @@
     {
       "en": "Visionary Seeker",
       "pt": "Buscador Visionário"
+    },
+    {
+      "en": "Voice of the Storm",
+      "pt": "Voz das Tempestades"
     },
     {
       "en": "Void Disciple",
@@ -5758,6 +6154,10 @@
     {
       "en": "Warlock",
       "pt": "Bruxo"
+    },
+    {
+      "en": "Warmace",
+      "pt": "Maça de Guerra"
     },
     {
       "en": "Warmaster",
@@ -5840,12 +6240,20 @@
       "pt": "Faca Sussurrante"
     },
     {
+      "en": "White Raven",
+      "pt": "Corvo Branco"
+    },
+    {
       "en": "Widen Spell",
       "pt": "Ampliar Magia"
     },
     {
       "en": "Wild Empathy",
       "pt": "Empatia Selvagem"
+    },
+    {
+      "en": "Wild Feat",
+      "pt": "Talento Selvagem"
     },
     {
       "en": "Wild Fighting",
@@ -5872,6 +6280,10 @@
       "pt": "Rapidez das planícies selvagens"
     },
     {
+      "en": "Wild Scout",
+      "pt": "Infiltrador Selvagem"
+    },
+    {
       "en": "Wild Senses",
       "pt": "Sentidos selvagens"
     },
@@ -5888,6 +6300,10 @@
       "pt": "Alma Selvagem"
     },
     {
+      "en": "Wilderness Lore",
+      "pt": "Sobrevivência"
+    },
+    {
       "en": "Wilderness Rogue",
       "pt": "Ladino da Natureza"
     },
@@ -5898,6 +6314,10 @@
     {
       "en": "Will of the Chosen",
       "pt": "Vontade do escolhido"
+    },
+    {
+      "en": "Windblade",
+      "pt": "Windblade"
     },
     {
       "en": "Windrider",
@@ -5948,6 +6368,10 @@
       "pt": "Taumaturgo"
     },
     {
+      "en": "Wood Speech",
+      "pt": "Fala das Árvores"
+    },
+    {
       "en": "Woodland Stride",
       "pt": "Passo da floresta"
     },
@@ -5966,6 +6390,10 @@
     {
       "en": "Yathchol Webrider",
       "pt": "Cavaleiro da Teia Yathchol"
+    },
+    {
+      "en": "Yoritomo's Rolling Wave",
+      "pt": "Manobra Ondulante de Yoritomo"
     },
     {
       "en": "Yuan-ti Cultist",

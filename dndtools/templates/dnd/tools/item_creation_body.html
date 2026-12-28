@@ -8,6 +8,7 @@
   <button type="submit" class="visually-hidden" tabindex="-1" aria-hidden="true">{% translate 'Calculate' %}</button>
 {% if mode == 'item' %}
   <input type="hidden" name="mode" value="item">
+  <input type="hidden" name="item_base" value="{{ item_signature }}">
   <fieldset class="tool-step">
     <legend><span class="tool-step-number" aria-hidden="true">1</span> {% translate 'Magic item' %} <span class="tool-optional">{% translate '(optional)' %}</span></legend>
     {% if item %}
@@ -151,7 +152,7 @@
       <header>
         <span class="tool-result-icon" aria-hidden="true">{% include "dnd/tools/icon.html" with icon=quote.kind %}</span>
         <h2>{{ quote.label }}</h2>
-        <span class="tool-status">{% if quote.eligible %}<span aria-hidden="true">✓</span> {% translate 'Allowed' %}{% else %}<span aria-hidden="true">✕</span> {% translate 'Not allowed' %}{% endif %}</span>
+        <span class="tool-status">{% if quote.problems %}<span aria-hidden="true">✕</span> {% translate 'Not allowed' %}{% elif quote.checks %}{% translate 'Check requirements' %}{% else %}<span aria-hidden="true">✓</span> {% translate 'Allowed' %}{% endif %}</span>
       </header>
       <p class="tool-price"><span class="tool-price-value">{{ quote.market_price|tool_number }}</span> <span class="tool-unit">{% translate 'gp' %}</span></p>
       <p class="tool-price-label">{% translate 'Market price' %}</p>
@@ -163,7 +164,10 @@
       </dl>
       <p class="tool-formula">{{ quote.spell_level|tool_level_factor }} × {{ quote.caster_level }} × {{ quote.multiplier }} {% translate 'gp' %}{% if quote.component_price %} + {{ quote.component_price|tool_number }} {% translate 'gp' %} {% translate 'in components' %}{% endif %}</p>
       {% for code, value in quote.problems %}
-        <p class="tool-problem">{% if code == 'spell_level_too_high' %}{% blocktranslate with level=value %}Only spells up to level {{ level }}.{% endblocktranslate %}{% elif code == 'caster_level_too_low' %}{% blocktranslate with level=value %}Caster level below the minimum for this class ({{ level }}).{% endblocktranslate %}{% elif code == 'personal_range' %}{% translate 'Spells with a range of Personal cannot be potions.' %}{% endif %}</p>
+        <p class="tool-problem">{% if code == 'spell_level_too_high' %}{% blocktranslate with level=value %}Only spells up to level {{ level }}.{% endblocktranslate %}{% elif code == 'caster_level_too_low' %}{% blocktranslate with level=value %}Caster level below the minimum for this class ({{ level }}).{% endblocktranslate %}{% elif code == 'personal_range' %}{% translate 'Spells with a range of Personal cannot be potions.' %}{% elif code == 'potion_target' %}{% translate 'Potions require a spell targeting creatures. Area, effect and object-only spells do not qualify here; oils are outside this calculator.' %}{% elif code == 'potion_caster_target' %}{% translate 'Shield other cannot be made into a potion: the drinker is both caster and target.' %}{% elif code == 'not_a_spell' %}{% translate 'A martial maneuver is not a spell and cannot be stored in these items.' %}{% endif %}</p>
+      {% endfor %}
+      {% for check in quote.checks %}
+        <p class="tool-hint">{% if check == 'potion_target_unknown' %}{% translate 'Confirm that this spell can target the drinker. The available header does not establish potion eligibility.' %}{% elif check == 'missing_spell_levels' %}{% translate 'No spell class levels are available for this entry. Confirm its type and level before using this estimate.' %}{% elif check == 'unknown_progression' %}{% translate 'This class has no verified caster-level progression here. Confirm its minimum caster level.' %}{% endif %}</p>
       {% endfor %}
     </article>
   {% endfor %}

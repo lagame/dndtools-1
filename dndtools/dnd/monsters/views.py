@@ -69,6 +69,39 @@ def _localized_monster_abbreviations(language_code):
     }
 
 
+def _render_monster_ability_links(text, labels):
+    """Render reviewed internal Textile links and legacy names, escaping all text.
+
+    SQ/SA are inline CharFields. Only root-relative catalog destinations are
+    accepted here; no HTML, external URL or other Textile markup is trusted.
+    Explicit links take precedence over automatic names to avoid nested anchors.
+    """
+    explicit = re.compile(r'"([^"\r\n]+)":(/[A-Za-z0-9_][A-Za-z0-9_/%?&=#.+~:-]*/?)(?=$|[\s,;)])')
+    pattern = (re.compile('|'.join(re.escape(name) for name in
+                                  sorted(labels, key=len, reverse=True)), re.I)
+               if labels else None)
+
+    def plain(value):
+        if pattern is None:
+            return str(escape(value))
+        parts, last = [], 0
+        for match in pattern.finditer(value):
+            parts.append(str(escape(value[last:match.start()])))
+            parts.append('<a href="%s">%s</a>' % (
+                escape(labels[match.group(0).casefold()]), escape(match.group(0))))
+            last = match.end()
+        parts.append(str(escape(value[last:])))
+        return ''.join(parts)
+
+    parts, last = [], 0
+    for match in explicit.finditer(text):
+        parts.append(plain(text[last:match.start()]))
+        parts.append('<a href="%s">%s</a>' % (escape(match.group(2)), escape(match.group(1))))
+        last = match.end()
+    parts.append(plain(text[last:]))
+    return mark_safe(''.join(parts))
+
+
 def _linkify_monster_abilities(request, monster, text):
     """Turn linked trait/ability names in SQ/SA into anchors (plain CharFields)."""
     if not text or text in ('-', '—'):
@@ -81,8 +114,6 @@ def _linkify_monster_abilities(request, monster, text):
         kind='special-abilities',
         ability_detail__monsters=monster,
     ))
-    if not entries:
-        return text
     labels = {}
     for entry in entries:
         url = entry.get_absolute_url()
@@ -92,24 +123,7 @@ def _linkify_monster_abilities(request, monster, text):
         ).first()
         if row and (row.payload or {}).get('name'):
             labels[row.payload['name'].casefold()] = url
-    if not labels:
-        return text
-    pattern = re.compile(
-        '|'.join(re.escape(name) for name in sorted(labels, key=len, reverse=True)),
-        re.I,
-    )
-    parts = []
-    last = 0
-    for match in pattern.finditer(text):
-        if match.start() > last:
-            parts.append(escape(text[last:match.start()]))
-        label = match.group(0)
-        url = labels[label.casefold()]
-        parts.append('<a href="%s">%s</a>' % (escape(url), escape(label)))
-        last = match.end()
-    if last < len(text):
-        parts.append(escape(text[last:]))
-    return mark_safe(''.join(parts))
+    return _render_monster_ability_links(text, labels)
 
 
 @menu_item(MenuItem.BESTIARY)

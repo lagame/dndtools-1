@@ -313,22 +313,63 @@ def source_digest(obj, *, translation=False):
                                      ensure_ascii=False).encode('utf-8')).hexdigest()
 
 
-def translation_form(obj):
+class TranslationForm(forms.Form):
+    """Keep previously published optional values when older clients omit them."""
+
+    retained_fields = {}
+
+    def clean(self):
+        cleaned = super().clean()
+        for name, value in self.retained_fields.items():
+            if name not in self.data:
+                cleaned[name] = value
+        return cleaned
+
+
+def translation_form(obj, *, preserve_whitespace=False):
     fields = {}
-    for name, value in translatable_fields(obj).items():
+    originals = translatable_fields(obj)
+    published = (PublishedTranslation.objects.filter(
+        resource=obj._meta.object_name, target_pk=obj.pk, locale='pt-br',
+    ).values_list('payload', flat=True).first() if obj.pk is not None else None) or {}
+    retained = {}
+    # A Portuguese source page is metadata, not part of the English digest.
+    # Text added in the translation may also have an empty English counterpart.
+    for model_field in obj._meta.concrete_fields:
+        name = model_field.name
+        if name not in published or name in originals:
+            continue
+        if name == 'page' and isinstance(model_field, models.IntegerField):
+            fields[name] = model_field.formfield(required=False)
+            fields[name].label = str(FIELD_LABELS['page']) + ' (PT-BR)'
+        elif (isinstance(model_field, (models.CharField, models.TextField))
+              and name not in UNTRANSLATED_FIELDS and not name.endswith('_html')
+              and published[name]):
+            fields[name] = forms.CharField(
+                label=FIELD_LABELS.get(name, model_field.verbose_name), required=False, strip=not preserve_whitespace,
+                max_length=getattr(model_field, 'max_length', None),
+                widget=forms.Textarea(attrs={'rows': 5}) if isinstance(model_field, models.TextField)
+                else forms.TextInput(),
+            )
+        else:
+            continue
+        fields[name].initial = published[name]
+        retained[name] = published[name]
+    for name, value in originals.items():
         if name.startswith('detail_') and isinstance(obj, SupplementalEntry):
             from dnd.supplemental.catalog import detail_for
             model_field = detail_for(obj)._meta.get_field(name[7:])
         else:
             model_field = obj._meta.get_field(name)
         fields[name] = forms.CharField(
-            label=FIELD_LABELS.get(name, model_field.verbose_name), required=True,
+            label=FIELD_LABELS.get(name, model_field.verbose_name), required=True, strip=not preserve_whitespace,
             max_length=getattr(model_field, 'max_length', None),
             widget=forms.Textarea(attrs={'rows': 5}) if isinstance(model_field, models.TextField)
             else forms.TextInput(),
             help_text=str(_('Original')) + ': ' + str(value)[:300],
         )
-    return type('%sTranslationForm' % obj._meta.object_name, (forms.Form,), fields)
+    fields['retained_fields'] = retained
+    return type('%sTranslationForm' % obj._meta.object_name, (TranslationForm,), fields)
 
 
 def serialize_form(form):
@@ -466,7 +507,7 @@ def save_catalog_entry(resource, form, reviewer, *, creating):
 
 
 @transaction.atomic
-def approve(proposal, reviewer):
+def approve(proposal, reviewer, *, work_claim=None):
     if not owner(reviewer):
         raise PermissionError('Only the owner may approve proposals.')
     proposal = EditorialProposal.objects.select_for_update().get(pk=proposal.pk)
@@ -478,6 +519,8 @@ def approve(proposal, reviewer):
         target = model.objects.select_for_update().get(pk=proposal.target_pk)
         if source_digest(target, translation=proposal.action == 'translate') != proposal.source_digest:
             raise forms.ValidationError('The original changed after submission. Request a new proposal.')
+    from spell_workflow.service import guard_approval
+    guard_approval(proposal, target, reviewer, work_claim)
     if proposal.action == 'item_reqs':
         from dnd.item_requirement_editorial import approve_item_requirements
         approve_item_requirements(proposal)
@@ -486,12 +529,22 @@ def approve(proposal, reviewer):
         delete_without_cascading_catalog(target)
         PublishedTranslation.objects.filter(resource=proposal.resource, target_pk=target_pk).delete()
     elif proposal.action == 'translate':
-        form = translation_form(target)(proposal.payload)
+        preserve_reviewed_payload = proposal.resource == 'Spell' and bool(work_claim)
+        form = translation_form(target, preserve_whitespace=preserve_reviewed_payload)(proposal.payload)
         if not form.is_valid():
             raise forms.ValidationError('Translation is incomplete or invalid.')
+        translated_payload = serialize_form(form)
+        if preserve_reviewed_payload:
+            from spell_workflow.service import reviewed_form_payload
+            translated_payload = reviewed_form_payload(target, work_claim, translated_payload)
+            if translated_payload != proposal.payload:
+                raise forms.ValidationError('The canonical form changed the reviewed candidate.')
+        if preserve_reviewed_payload:
+            from spell_workflow.service import retain_amendment_metadata
+            translated_payload = retain_amendment_metadata(target, work_claim, translated_payload)
         PublishedTranslation.objects.update_or_create(
             resource=proposal.resource, target_pk=target.pk, locale='pt-br',
-            defaults={'payload': serialize_form(form), 'source_digest': proposal.source_digest,
+            defaults={'payload': translated_payload, 'source_digest': proposal.source_digest,
                       'author': proposal.author, 'reviewer': reviewer},
         )
     else:
@@ -511,4 +564,6 @@ def approve(proposal, reviewer):
     proposal.reviewer = reviewer
     proposal.reviewed_at = timezone.now()
     proposal.save(update_fields=('status', 'reviewer', 'reviewed_at', 'target_pk'))
+    from spell_workflow.service import record_publication
+    record_publication(proposal, work_claim)
     return proposal

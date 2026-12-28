@@ -146,9 +146,23 @@ def _spell_context(request):
     material = _int_param(request, 'material', 0, 0, 1_000_000)
     xp = _int_param(request, 'xp', 0, 0, 100_000)
     personal = bool(spell and _is_personal(spell))
+    potion_target = pricing.potion_target_status(spell.target, spell.area, spell.effect) if spell else None
+    # DMG p. 286 explicitly excludes this spell: the drinker is caster and target.
+    shield_other = bool(spell and spell.slug == 'shield-other')
+    non_spell = bool(spell and not spell_has_levels and SpellClassLevel.objects.filter(
+        spell=spell, character_class__slug__in=pricing.NON_SPELL_CLASSES).exists())
     quotes = []
     for kind in pricing.SPELL_ITEM_KINDS:
-        quote = pricing.quote_spell_item(kind, level, caster_level, material, xp, min_cl, personal)
+        quote = pricing.quote_spell_item(kind, level, caster_level, material, xp, min_cl, personal,
+                                        potion_target=potion_target)
+        if non_spell:
+            quote.problems.append(('not_a_spell', None))
+        elif spell and not spell_has_levels:
+            quote.checks.append('missing_spell_levels')
+        elif not exact:
+            quote.checks.append('unknown_progression')
+        if kind == 'potion' and shield_other:
+            quote.problems.append(('potion_caster_target', None))
         quote.label = SPELL_KIND_LABELS[kind]
         quotes.append(quote)
     return {
@@ -176,8 +190,12 @@ def _item_context(request):
     query = request.GET.get('q', '').strip()[:80]
     candidates = [] if item else _search(request, Item, query, Item.objects.exclude(type=Item.ItemType.MUNDANE))
     catalog_price = item.price_gp if item and item.price_gp and not item.price_bonus else None
-    price = _int_param(request, 'price', catalog_price or 0, 0, 10_000_000)
-    if 'full_preset' in request.GET:
+    item_signature = str(item.pk) if item else ''
+    changed_item = bool(item and request.GET.get('item_base') != item_signature)
+    price = (catalog_price or 0) if changed_item else _int_param(request, 'price', catalog_price or 0, 0, 10_000_000)
+    if changed_item:
+        full = 0
+    elif 'full_preset' in request.GET:
         full = _int_param(request, 'full_preset', 0, 0, 1_000_000)
     else:
         full = _int_param(request, 'full', 0, 0, 1_000_000)
@@ -185,6 +203,7 @@ def _item_context(request):
     return {
         'item': item, 'query': query, 'candidates': candidates, 'price': price, 'full': full,
         'catalog_price': catalog_price, 'cost': cost, 'market_price': price + full,
+        'item_signature': item_signature,
         'full_cost_presets': FULL_COST_PRESETS,
         'book_cost': (item.cost_to_create.removesuffix('.') if item and item.cost_to_create
                       and item.cost_to_create != '-' else ''),

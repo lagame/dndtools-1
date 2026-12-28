@@ -1,0 +1,40 @@
+{
+  "actor": "Codex",
+  "scope": "spells_only",
+  "implementation_authorized": true,
+  "pilot_approved": true,
+  "pilot_ids": [
+    2007,
+    3523,
+    3535
+  ],
+  "current_translations_excluded": true,
+  "protected_ids": [
+    2930,
+    2931,
+    4363
+  ],
+  "production_deployed": true,
+  "production_enabled": true,
+  "lane_acknowledgements": {
+    "magias": "Spell_only; missing_records_only; implementation_corrected_locally",
+    "catalogo": "scope_and_no_concurrent_deploy_acknowledged_in_revisao-catalogo/REVISAO.md"
+  },
+  "main_glossary_owner": "catalogo",
+  "pilot_independent_review": "received_for_all_three_final_candidates_with_hashes_in_2026-12-25/conclusao/pilot-final-review.json",
+  "shared_changes": "release_or_invalidate_affected_claims_and_recheck_new_snapshots",
+  "expert_notes": "Recurso implantado e ativo nos dois idiomas; 90 notas em PT-BR publicadas, sem duplicação das 3 notas do piloto. Versões inglesas ainda não publicadas.",
+  "expert_notes_language_policy": "Ronassic, 25/12/2026: notas relevantes ao original ou à regra devem ter versões PT-BR e EN; observações exclusivas da tradução brasileira podem ficar apenas em PT-BR. Revisar abrangência também nas notas existentes. Ver docs/expert-notes.md, Critério editorial de idioma.",
+  "current_preview": "_artefatos-agentes/magias/2026-12-25/orquestracao/preparacao/index.html",
+  "live_protocol_activation": "active; both lanes acknowledged; root sole production writer",
+  "later_clean_batches": "authorized after technical pilot verification",
+  "daily_translation_task": "keep_disabled",
+  "authoritative_lock": "spell_workflow.TranslationWorkItem_in_shared_database",
+  "note": "This file records coordination; it is not a distributed reservation mechanism.",
+  "current_consolidation": "Concluído: 341 Magias e 90 notas publicadas e conferidas; 722 traduções anteriores preservadas; 324 comandos ORM de fonte concluídos; 481 questões encerradas; 342 páginas públicas aprovadas.",
+  "final_report": "_artefatos-agentes/magias/2026-12-25/RELATORIO-GERAL.md",
+  "final_public_qa": "_artefatos-agentes/magias/2026-12-25/orquestracao/publicacao/qa/public-final-qa.json",
+  "unrelated_site_deployment": "2026-12-25 release 6d122a44712c: painel público e apresentação de artigos longos; não instalou/ativou spell_workflow ou expert_notes",
+  "pilot_technical_verification": true,
+  "publication_authorization": "user-approved-finalization-plan-2026-12-25: publicar341magias e90notas após testes e piloto, sem nova aprovação por lote"
+}

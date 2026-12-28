@@ -1,6 +1,7 @@
 """Magic item pricing rules from the D&D 3.5 Dungeon Master's Guide (pp. 282-288)."""
 
 import math
+import re
 from dataclasses import dataclass, field
 from fractions import Fraction
 
@@ -61,14 +62,33 @@ class SpellItemQuote:
     charges: int
     multiplier: int
     problems: list = field(default_factory=list)
+    checks: list = field(default_factory=list)
 
     @property
     def eligible(self):
-        return not self.problems
+        return not self.problems and not self.checks
+
+
+def potion_target_status(target='', area='', effect=''):
+    """Conservative interpretation of the catalog header, not a spell-text rules engine.
+
+    Mixed or missing headers require review. Object-only spells may make oils,
+    which are outside this potion calculator.
+    """
+    target = (target or '').strip().casefold()
+    if area or effect:
+        return None if target else False
+    if not target:
+        return None
+    if re.search(r'\b(creatures?|humanoids?|animals?|persons?)\b', target):
+        return True
+    if target == 'you' or re.search(r'\b(objects?|weapons?)\b', target):
+        return False
+    return None
 
 
 def quote_spell_item(kind, spell_level, caster_level, material_gp=0, xp_component=0,
-                     min_caster_level=1, personal_range=False):
+                     min_caster_level=1, personal_range=False, potion_target=None):
     """Price a scroll, potion or wand. Problems are (code, value) pairs; the price is still given."""
     item = SPELL_ITEM_KINDS[kind]
     if not 0 <= spell_level <= 9:
@@ -86,12 +106,18 @@ def quote_spell_item(kind, spell_level, caster_level, material_gp=0, xp_componen
         problems.append(('caster_level_too_low', min_caster_level))
     if kind == 'potion' and personal_range:
         problems.append(('personal_range', None))
+    checks = []
+    if kind == 'potion' and not personal_range:
+        if potion_target is False:
+            problems.append(('potion_target', None))
+        elif potion_target is None:
+            checks.append('potion_target_unknown')
     return SpellItemQuote(
         kind=kind, spell_level=spell_level, caster_level=caster_level, base_price=base,
         component_price=material + xp * 5, market_price=base + material + xp * 5,
         create_gp=base / 2 + material, create_xp=base / 25 + xp,
         days=1 if kind == 'potion' else max(1, math.ceil(base / 1000)),
-        charges=item.charges, multiplier=item.multiplier, problems=problems,
+        charges=item.charges, multiplier=item.multiplier, problems=problems, checks=checks,
     )
 
 

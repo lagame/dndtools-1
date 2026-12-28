@@ -1,6 +1,6 @@
 {% extends "dnd/mobile/spells/spell_layout.html" %}
 {% load i18n %}
-{% load catalog_html %}
+{% load catalog_html catalog_i18n %}
 
 {% block title %}{{ spell.name }} &ndash; Spell{% endblock %}
 
@@ -16,14 +16,14 @@
     (<a href="{{ spell.sub_school.get_absolute_url_mobile }}">{{ spell.sub_school.name }}</a>)
 {% endif %}
 {% if spell.descriptors.count > 0 %}
-    [{% for descriptor in spell.descriptors.all %}{% if not forloop.first %}, {% endif %}<a href="{{ descriptor.get_absolute_url_mobile }}">{{ descriptor.name }}</a>{% endfor %}]
+    [{% for descriptor in spell.descriptors.all %}{% if not forloop.first %}, {% endif %}<a href="{{ descriptor.get_absolute_url_mobile }}">{% localized_value descriptor 'name' %}</a>{% endfor %}]
 {% endif %}
 <br/>
 
 {% if spellclasslevel_set.count > 0 or spelldomainlevel_set.count > 0 or spell.corrupt_component %}
     <strong>{% translate 'Level:' %}</strong>
     {% for class_level in spellclasslevel_set.all %}
-        <a href="{% url 'character_class_spells_mobile' character_class_slug=class_level.character_class.slug level=class_level.level %}">{{ class_level.character_class.name }} {{ class_level.level }}</a>{% if class_level.extra %} ({{ class_level.extra }}){% endif %},
+        <a href="{% url 'character_class_spells_mobile' character_class_slug=class_level.character_class.slug level=class_level.level %}">{% localized_value class_level.character_class 'name' %} {{ class_level.level }}</a>{% if class_level.extra %} ({% localized_value class_level 'extra' %}){% endif %},
     {% endfor %}
     {% for domain_level in spelldomainlevel_set %}
         <a href="{{ domain_level.domain.get_absolute_url_mobile }}">{{ domain_level.domain.name }}</a> {{ domain_level.level }}{% if domain_level.extra %} ({{ domain_level.extra }}){% endif %},

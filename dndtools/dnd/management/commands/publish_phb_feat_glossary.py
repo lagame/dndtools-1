@@ -65,23 +65,26 @@ class Command(BaseCommand):
         with transaction.atomic():
             for row in entries:
                 feat = feats[row['en'].strip()]
-                dig = source_digest(feat, translation=True)
                 pt = PublishedTranslation.objects.filter(
                     resource='Feat', locale='pt-br', target_pk=feat.pk).first()
                 if pt is None:
                     PublishedTranslation.objects.create(
                         resource='Feat', locale='pt-br', target_pk=feat.pk,
-                        payload={'name': row['pt']}, source_digest=dig,
+                        payload={'name': row['pt']}, source_digest=source_digest(feat, translation=True),
                         author=owner, reviewer=owner)
                     continue
                 payload = dict(pt.payload or {})
                 old = payload.get('name')
+                if old == row['pt']:
+                    continue
                 payload['name'] = row['pt']
                 if old and old != row['pt']:
                     for key, value in list(payload.items()):
                         if isinstance(value, str) and old in value:
                             payload[key] = value.replace(old, row['pt'])
                 pt.payload = payload
-                pt.source_digest = dig
-                pt.save(update_fields=['payload', 'source_digest'])
+                # A glossary rename does not review the remaining rules text.
+                # Preserve its source revision, including an intentionally stale
+                # digest that keeps localize_record() falling back to English.
+                pt.save(update_fields=['payload'])
         self.stdout.write(self.style.SUCCESS('Published %s glossary renames.' % len(changes)))

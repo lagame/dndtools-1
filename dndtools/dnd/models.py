@@ -358,7 +358,7 @@ class CharacterClassVariantRequiresFeat(models.Model):
     )
     extra = models.CharField(
         blank=True,
-        max_length=32
+        max_length=255
     )
     text_before = models.CharField(
         blank=True,
@@ -913,7 +913,7 @@ class SpellClassLevel(models.Model):
     )
     level = models.PositiveSmallIntegerField()
     extra = models.CharField(
-        max_length=32,
+        max_length=255,
         blank=True,
     )
 
@@ -1767,9 +1767,8 @@ class MonsterHasSkill(models.Model):
     skill = models.ForeignKey(
         Skill,
     )
-    ranks = models.PositiveSmallIntegerField(
-    )
-
+    # The imported value is the total skill modifier, including penalties.
+    ranks = models.IntegerField()
     extra = models.CharField(
         blank=True,
         max_length=32
@@ -2294,7 +2293,7 @@ class Item(models.Model):
     )
 
     required_extra = models.CharField(
-        max_length=64,
+        max_length=255,
         blank=True,
         help_text='Anything extra in Prerequisites field. No textile!',
     )

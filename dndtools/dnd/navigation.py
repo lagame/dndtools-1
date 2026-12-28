@@ -64,13 +64,16 @@ def _link(label, route=None, *, children=(), kwargs=None, url=None, planned=Fals
 
 
 def catalog_navigation(request):
+    from dnd.templatetags.catalog_i18n import localized_value
+
     editions = list(DndEdition.objects.order_by('name'))
     edition_groups = []
     for system in ('DnD 3.5', 'DnD 3.0'):
         matches = [edition for edition in editions if edition.system == system]
         if matches:
             edition_groups.append(_link(system.replace('DnD ', 'D&D '), children=[
-                _link(edition.name, url=edition.get_absolute_url()) for edition in matches
+                _link(localized_value({'request': request}, edition, 'name'),
+                      url=edition.get_absolute_url()) for edition in matches
             ]))
 
     selected_item_category = getattr(request, 'item_category', getattr(request, 'submenu_item', None))

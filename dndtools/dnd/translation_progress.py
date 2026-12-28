@@ -36,7 +36,7 @@ def translation_state(obj, row, fields=None):
         return 'stale'
     if any(not row.payload.get(key) for key in fields):
         return 'partial'
-    if any(key != 'name' and len(value) >= 100 and row.payload.get(key, '').strip() == value.strip()
+    if any(key not in ('name', 'source_url') and len(value) >= 100 and row.payload.get(key, '').strip() == value.strip()
            and len(re.findall(r'\b(the|and|your|you|with|this|that|from)\b', value, re.I)) >= 3
            for key, value in fields.items()):
         return 'partial'

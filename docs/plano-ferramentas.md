@@ -16,10 +16,16 @@ Decisões tomadas na implementação:
 
 - **Ferramentas** fica no topo do menu, depois de **Itens**; a forja aparece como planejada.
 - Classes fora da tabela do Livro do Mestre usam a progressão do mago para o nível de
-  conjurador mínimo, com aviso. Swordsage, warblade e crusader ficam de fora (manobras).
+  conjurador mínimo como estimativa, marcada para conferência, sem aprovação automática.
+  Swordsage, warblade e crusader ficam de fora (manobras).
 - Componentes materiais caros e custo em XP são informados pelo usuário; a ferramenta avisa
   quando a magia tem componente de XP ou cita preço em po na descrição.
 - A rolagem 4d6 ficou para depois.
+- Trocar o item selecionado carrega seu preço e limpa parcelas da seleção anterior;
+  ajustes manuais posteriores permanecem na URL compartilhável.
+- Poções verificam alcance e cabeçalho de alvo/área/efeito. Cabeçalhos incompletos ou
+  mistos exigem conferência; óleos não fazem parte desta calculadora. A exceção explícita
+  de *shield other* segue o Livro do Mestre, p. 286.
 
 ## O que já existia
 
@@ -144,7 +150,7 @@ página sem JavaScript.
 
 ## Decisões em aberto
 
-- Nome e posição do menu: **Ferramentas** no topo ou dentro de **Como jogar**.
+- O menu já foi definido: **Ferramentas**, depois de **Itens**.
 - Salvar criações em **Meu D&D** e compartilhar por link.
 - Exportação para Roll20 ou para fichas, como na forja do Tormenta.
 - Tratamento de itens de livros 3.0 nas ferramentas, que seguem as regras 3.5.

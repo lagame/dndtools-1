@@ -10,6 +10,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 COPY requirements.txt /app/
 RUN pip install --no-cache-dir -r requirements.txt
 COPY dndtools /app/dndtools
+COPY scripts/catalog_translations/validation.py /app/scripts/catalog_translations/validation.py
 RUN cd /app/dndtools && DND_DEBUG=1 DND_DB_HOST=127.0.0.1 DND_DB_NAME=unused \
     DND_DB_USER=unused DND_DB_PASSWORD=unused DND_SECRET_KEY=build-placeholder \
     python manage.py compilemessages

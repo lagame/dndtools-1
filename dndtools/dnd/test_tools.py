@@ -120,7 +120,8 @@ class ToolPagesTest(TestCase):
                      arcane_focus_component=False, divine_focus_component=False, xp_component=False,
                      meta_breath_component=False, true_name_component=False)
         cls.fireball = Spell.objects.create(rulebook=cls.book, school=school, name='Fireball', slug='fireball',
-                                            range='Long (400 ft. + 40 ft./level)', description='Boom.', **flags)
+                                            range='Long (400 ft. + 40 ft./level)', area='20-ft.-radius spread',
+                                            description='Boom.', **flags)
         cls.shield = Spell.objects.create(rulebook=cls.book, school=school, name='Shield', slug='shield',
                                           range='Personal', description='A disk of force.', **flags)
         cls.wizard = CharacterClass.objects.create(name='Wizard', slug='wizard', prestige=False)
@@ -157,7 +158,7 @@ class ToolPagesTest(TestCase):
         page = self.client.get(reverse('tools_item_creation'), {'spell': self.fireball.pk})
         self.assertEqual(page.context['caster_level'], 5)
         self.assertEqual([quote.market_price for quote in page.context['quotes']], [375, 750, 11250])
-        self.assertEqual([quote.eligible for quote in page.context['quotes']], [True, True, True])
+        self.assertEqual([quote.eligible for quote in page.context['quotes']], [True, False, True])
         self.assertNotIn('swordsage', [option['slug'] for option in page.context['class_options']])
         self.assertContains(page, self.fireball.get_absolute_url())
         sorcerer = self.client.get(reverse('tools_item_creation'), {
@@ -174,6 +175,44 @@ class ToolPagesTest(TestCase):
         potion = page.context['quotes'][1]
         self.assertFalse(potion.eligible)
         self.assertContains(page, 'Spells with a range of Personal cannot be potions.')
+
+    def test_potion_targets_and_missing_headers(self):
+        for target, area, effect, expected in (
+            ('Creature touched', '', '', True),
+            ('One humanoid', '', '', True),
+            ('', '20-ft.-radius spread', '', False),
+            ('', '', 'Ray', False),
+            ('One weapon', '', '', False),
+            ('', '', '', None),
+            ('See text', '', '', None),
+            ('Creature touched', 'See text', '', None),
+        ):
+            with self.subTest(target=target, area=area, effect=effect):
+                Spell.objects.filter(pk=self.fireball.pk).update(target=target, area=area, effect=effect)
+                page = self.client.get(reverse('tools_item_creation'), {'spell': self.fireball.pk})
+                potion = page.context['quotes'][1]
+                self.assertEqual(potion.eligible, expected is True)
+                self.assertEqual(bool(potion.checks), expected is None)
+                self.assertEqual(bool(potion.problems), expected is False)
+                if expected is None:
+                    self.assertContains(page, 'Check requirements')
+
+    def test_shield_other_and_maneuvers_are_not_potions(self):
+        Spell.objects.filter(pk=self.fireball.pk).update(slug='shield-other', area='', target='One creature')
+        page = self.client.get(reverse('tools_item_creation'), {'spell': self.fireball.pk})
+        self.assertIn(('potion_caster_target', None), page.context['quotes'][1].problems)
+        SpellClassLevel.objects.filter(spell=self.fireball).exclude(character_class__slug='swordsage').delete()
+        page = self.client.get(reverse('tools_item_creation'), {'spell': self.fireball.pk})
+        self.assertTrue(all(('not_a_spell', None) in q.problems for q in page.context['quotes']))
+
+    def test_missing_or_unknown_class_progressions_are_not_approved(self):
+        SpellClassLevel.objects.filter(spell=self.fireball).delete()
+        page = self.client.get(reverse('tools_item_creation'), {'spell': self.fireball.pk})
+        self.assertTrue(all('missing_spell_levels' in q.checks for q in page.context['quotes']))
+        custom = CharacterClass.objects.create(name='Custom Caster', slug='custom-caster', prestige=False)
+        SpellClassLevel.objects.create(spell=self.fireball, character_class=custom, level=3)
+        page = self.client.get(reverse('tools_item_creation'), {'spell': self.fireball.pk})
+        self.assertTrue(all('unknown_progression' in q.checks for q in page.context['quotes']))
 
     def test_manual_level_without_spell_and_search_fallback(self):
         page = self.client.get(reverse('tools_item_creation'), {'level': 0, 'cls': 'wizard'})
@@ -209,6 +248,24 @@ class ToolPagesTest(TestCase):
                                                                    'full_preset': 300})
         self.assertEqual(preset.context['full'], 300)
         self.assertEqual(self.client.get(self.sword.get_absolute_url()).context['calculated_cost']['gp'], 1000)
+
+    def test_item_selection_resets_previous_price_but_keeps_later_override(self):
+        url = reverse('tools_item_creation')
+        for old_price in (0, 8000):
+            page = self.client.get(url, {'mode': 'item', 'item': self.sword.pk,
+                                        'item_base': '', 'price': old_price, 'full': 315})
+            self.assertEqual((page.context['price'], page.context['full']), (2000, 0))
+            self.assertEqual(page.context['cost']['gp'], 1000)
+            self.assertContains(page, 'name="item_base" value="%s"' % self.sword.pk)
+        override = self.client.get(url, {'mode': 'item', 'item': self.sword.pk,
+                                        'item_base': str(self.sword.pk), 'price': 8000, 'full': 315})
+        self.assertEqual(override.context['cost']['gp'], 4315)
+        self.assertEqual(override.context['market_price'], 8315)
+        other = Item.objects.create(rulebook=self.book, name='Other Ring', slug='other-ring',
+                                    type=Item.ItemType.MAGIC, price_gp=6000)
+        changed = self.client.get(url, {'mode': 'item', 'item': other.pk, 'item_base': str(self.sword.pk),
+                                       'price': 8000, 'full': 315})
+        self.assertEqual((changed.context['price'], changed.context['full']), (6000, 0))
 
     def test_ability_scores(self):
         page = self.client.get(reverse('tools_ability_scores'))

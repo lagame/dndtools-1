@@ -123,6 +123,9 @@
     };
 
     const choose = (input, option) => {
+      clearTimeout(typingTimer);
+      clearTimeout(suggestTimer);
+      if (suggestController) suggestController.abort();
       const form = input.form;
       const target = form.querySelector('input[type="hidden"][name="' + CSS.escape(input.dataset.target) + '"]');
       if (!target) return;

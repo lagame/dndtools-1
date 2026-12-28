@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 from django import template
+from django.utils.html import format_html
 from decimal import Decimal
 from django.utils.safestring import mark_safe
 from django.utils.translation import get_language, gettext
@@ -24,6 +25,17 @@ def _boolean_as_img(value):
 
 
 _boolean_as_img.is_safe = False
+
+
+@register.simple_tag
+def monster_skill_modifier(link, note):
+    modifier = _plus_minus(link.ranks)
+    if not note:
+        return modifier
+    # Book of Exalted Deeds, pp. 169 and 179. These are alternate totals.
+    if link.extra.strip().lower() in ('2 on other planes', '9 on bindings', '5 on other planes'):
+        return format_html('{} (+{})', modifier, note.lstrip('+'))
+    return format_html('({}) {}', note, modifier)
 
 
 def _plus_minus(value):
