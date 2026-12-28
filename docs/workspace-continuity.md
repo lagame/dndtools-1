@@ -282,3 +282,41 @@ Originais WAV/DAT privados preservados; assets públicos e procedência em
 `dndtools/static/audio/forge/`. Validação auditiva direta indisponível nesta
 sessão; medidas e ciclo funcional testados, escuta subjetiva permanece com o
 usuário. Não declarar aprovação auditiva ou publicação a partir desses testes.
+
+
+## Sônico: referências locais escolhidas pelo usuário
+
+A base gerada foi substituída pelos dois MP3s fornecidos em Downloads:
+`sdanezis-heavy-trailer-tension-riser-2-597120.mp3` e
+`sdanezis-cinematic-high-tech-error-sound-transition-4-602385.mp3`.
+Cópias intactas em `static/audio/forge/sonic-reference-v2.mp3` e
+`sonic-tech-v1.mp3`; originais preservados. Escolha no próprio cartão de Sônico,
+“Estilo do som”: Crescente cinematográfico / Transição tecnológica. O primeiro
+é padrão; seleção vale durante a visita. Sem filtro, mudança de pitch, compressão
+ou pulsação artificial nesses dois arquivos; apenas ajuste de ganho e controles.
+Transição troca somente a voz sônica. Fogo e demais efeitos permanecem iguais.
+
+Teste específico: `scripts/test_forge_sonic_reference.py`, duas referências via
+argumentos, valida forma de onda/estéreo/ciclos, interface e independência da
+outra voz. Regressão de áudio passou. Relatórios em
+`_artefatos-agentes/forge-sonic-reference/`; detalhes em `forge-visual-media.md`.
+Nenhuma publicação em produção nem nova geração de áudio nesta revisão.
+
+Feedback seguinte: crescente muito baixo. Ganho dessa opção elevado de 0,267
+para 1,2 (+13,05 dB); transição tecnológica permanece em 0,478. Dinâmica original
+preservada; mistura máxima revalidada pelo teste específico.
+
+## Fechamento local e autorização de produção — 28/12/2026
+
+MP4 agora inclui áudio opcional AAC, validado em arquivos reais e confirmado pelo
+usuário. Veneno passou a usar gotejamento original. Rodapé reorganizado e fonte
+unificada por herança do tema. Esta revisão substitui as descrições históricas
+acima sobre downloads silenciosos e síntese de veneno. Detalhes, comandos,
+limites de quatro segundos e evidências em `docs/forge-visual-media.md`.
+
+Usuário autorizou explicitamente a publicação após as correções. Próximos passos
+obrigatórios: revisar o conjunto consolidado, CI, integração no master do remoto
+`fork` (lagame/dndtools-1) e `deploy-vps.yml`. Não publicar por cópia direta.
+No início deste fechamento, a branch local estava 18 commits à frente do
+fork/master, sem commits atrás. Há scripts antigos não rastreados e worktrees/
+stashes de outras frentes preservados; não incluir nem limpar esses arquivos.

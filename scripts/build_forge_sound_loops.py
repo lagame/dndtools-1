@@ -50,9 +50,17 @@ def main():
                      'seconds': len(samples) / rate, 'bytes': target.stat().st_size,
                      'rms': float(np.sqrt(np.mean(samples**2))), 'peak': float(np.max(np.abs(samples))),
                      'join_difference': float(abs(samples[0] - samples[-1]))})
-    (OUT / 'provenance.json').write_text(json.dumps({'source': 'Sound, original nonmusical sound effects',
-        'processing': 'Mono 24 kHz PCM16, anti-alias filter, 350 ms cosine loop crossfade, DC removal, soft peak containment and RMS normalization',
-        'assets': rows}, indent=2) + '\n', encoding='utf-8')
+    manifest = OUT / 'provenance.json'
+    previous = json.loads(manifest.read_text(encoding='utf-8')) if manifest.exists() else {'assets': []}
+    rebuilt = {row['asset'] for row in rows}
+    retained = [row for row in previous['assets'] if row['asset'] not in rebuilt]
+    for row in rows:
+        row['source'] = 'Sound, original nonmusical sound effect'
+        row['processing'] = 'Mono 24 kHz PCM16, anti-alias filter, 350 ms cosine loop crossfade, DC removal, soft peak containment and RMS normalization'
+        if any(other['effect'] == row['effect'] for other in retained):
+            row['status'] = 'Retired; retained for earlier cached clients and local comparison'
+    manifest.write_text(json.dumps({'source': previous.get('source', 'Sound, original nonmusical sound effects'),
+        'assets': rows + retained}, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
     print(json.dumps(rows))
 
 

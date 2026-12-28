@@ -208,7 +208,7 @@ Nenhum quadro é enviado para servidor ou terceiro.
 | PNG | 640×640, imagem estática | alfa completo |
 | GIF | 400×400, 80 quadros, 20 fps, 4 s | um bit, níveis 0/255 |
 | WebP animado | 640×640, 80 quadros, 20 fps, 4 s | alfa completo, 256 níveis observados |
-| MP4/H.264 | 640×640, 96 quadros, 24 fps, 4 s, sem áudio | opaco, fundo #18222c declarado |
+| MP4/H.264 | 640×640, 96 quadros, 24 fps, 4 s; AAC opcional quando suportado | opaco, fundo #18222c declarado |
 
 WebM e AVIF permanecem desativados: esta implementação não tem exportação real
 validada desses formatos. Não se afirma que sejam impossíveis em todo navegador.
@@ -301,8 +301,8 @@ Volume inicial 25%; a intensidade individual altera ganho e filtragem de cada
 voz. O envelope acompanha a fase da prévia, sem sincronizar cada gota ou faísca.
 Pausa, aba oculta, ausência de arte, volume zero e efeitos zerados suspendem o
 áudio. Saída da página fecha o contexto. Habilitação/volume não são persistidos
-nem enviados ao My D&D; reabrir a página continua silencioso. Exportações de
-imagem e animação permanecem sem áudio, conforme a ajuda na própria interface.
+nem enviados ao My D&D; reabrir a página continua silencioso. PNG, GIF e WebP
+permanecem sem áudio. O MP4 ganhou som opcional na revisão descrita abaixo.
 
 Correções da interface: ranges não herdam padding/borda dos campos de texto;
 a trilha termina nos centros do marcador, com percurso completo em 0–150% e
@@ -358,3 +358,90 @@ em espada/escudo. `audio/load-recovery.json` comprova erro visível ao faltar WA
 e recuperação após nova ativação. As 14 famílias tiveram RMS crescente nas três
 intensidades; pico da mistura testada de três efeitos a 150% foi 0,470, abaixo
 da saturação digital. Estes são testes técnicos, não aprovação auditiva.
+
+
+## Sônico com os dois arquivos fornecidos pelo usuário
+
+O usuário rejeitou o sônico gerado e indicou duas referências locais. A prévia
+agora oferece “Estilo do som” no controle individual de Sônico:
+
+- Crescente cinematográfico: `sdanezis-heavy-trailer-tension-riser-2-597120.mp3`,
+  6,024 s, estéreo, ativo por padrão.
+- Transição tecnológica: `sdanezis-cinematic-high-tech-error-sound-transition-4-602385.mp3`,
+  3,504 s, estéreo.
+
+São cópias byte a byte dos arquivos fornecidos, não novas gerações ou arquivos
+obtidos externamente. Hashes/origem em `static/audio/forge/provenance.json`.
+O sônico ignora o filtro e a modulação periódica anteriores. Mantém o envelope,
+o estéreo, a introdução, a cauda e o ciclo completo do arquivo escolhido; o áudio
+não é acelerado para caber nos quatro segundos da animação. Ajustes fixos de
+nível de 1,2/0,478 ajustam as bases, além da intensidade e volume geral.
+Trocar a opção faz uma transição curta e reinicia apenas a voz sônica, mantendo
+as demais vozes. Escolha sonora permanece nesta visita, não no contrato My D&D.
+Os arquivos originais em Downloads e o sônico antigo versionado foram preservados.
+O helper de reconstrução de WAVs conserva os registros das referências MP3.
+
+Validação em `_artefatos-agentes/forge-sonic-reference/report.json`: dois ciclos
+completos de cada referência, preservação de forma de onda (apenas ganho), estéreo,
+introdução independente da fase visual, silêncio em zero e volume proporcional.
+Mistura sônico/fogo/eletricidade a 150% verificada sem saturação; picos no relatório.
+Prévia real em 390/1440 px, quatro temas, troca de opção sem reiniciar o fogo;
+texto PT-BR e opções EN conferidos. A regressão geral de áudio também passou.
+`served-assets.json` verifica os assets reais em 8765 e 8873. Esses são testes
+funcionais/de sinal; não representam nova avaliação auditiva do assistente.
+
+Reproduzir com os dois MP3s fornecidos:
+
+```powershell
+python scripts/test_forge_sonic_reference.py --reference "$env:USERPROFILE\Downloads\sdanezis-heavy-trailer-tension-riser-2-597120.mp3" --tech-reference "$env:USERPROFILE\Downloads\sdanezis-cinematic-high-tech-error-sound-transition-4-602385.mp3"
+python scripts/test_forge_audio.py
+```
+
+Implementação local no checkout canônico, sem publicação em produção.
+
+
+Ajuste após feedback: o crescente estava baixo. Seu ganho fixo passou de 0,267
+para 1,2 (+13,05 dB), conservando o envelope original e os controles individuais.
+A alternativa tecnológica mantém 0,478. Não foi aplicado nivelamento automático
+que achatasse o crescendo. Mistura em volume/intensidade máximos revalidada.
+
+## MP4 com som, veneno e interface — entrega de 28/12/2026
+
+O MP4 pode incluir a mistura atual em AAC estéreo de 48 kHz, junto de H.264
+640×640, 24 fps e quatro segundos. A opção explícita “Incluir som no MP4” usa
+volume, intensidades e estilo sônico atuais, mesmo com a prévia pausada. Volume
+zero gera uma faixa silenciosa; desmarcar a opção gera MP4 sem faixa de áudio.
+PNG, GIF e WebP continuam sem som. A duração da animação permanece quatro
+segundos: referências sonoras mais longas são recortadas, com saída suavizada.
+
+`forge-visual-mp4-audio.js` usa WebCodecs e Mediabunny 1.66.8, distribuído
+localmente com licença e procedência. Sem upload, microfone ou CDN. Navegador
+sem codificador AAC/H.264 recebe indicação explícita e apenas a opção silenciosa;
+não há queda silenciosa para um download sem som. Cancelamento libera a operação
+para nova tentativa. O encoder anterior continua atendendo o MP4 silencioso.
+
+Veneno usa agora uma base original de gotas viscosas, com pausas entre os
+impactos, em `poison-drips-v1.mp3`. Procedência, processamento e hash constam no
+manifesto de áudio. A intensidade controla o ganho; não há sincronização exata
+entre cada gota visual e sonora. Não foi possível fazer audição pelo agente.
+
+Rodapé do formulário agrupado em duas linhas: Voltar / posição / Continuar e
+Atualizar item / Recomeçar. Tipografia herda o tema do site. Foram verificados
+24 casos: PT/EN, 360/390/1440 px e quatro temas, com navegação entre etapas,
+modo avançado, envio, alvos de toque e ausência de transbordamento.
+
+Validação final local:
+
+- `python scripts/test_forge_audio.py`: 14 famílias, isolamento, pausa, zero,
+  volume, ativação explícita, dois idiomas, quatro temas e celular/desktop.
+- `python scripts/test_forge_mp4_audio.py`: downloads reais inspecionados por
+  ffprobe/ffmpeg; H.264 com 96 quadros e AAC estéreo. Correlação de 0,99996 entre
+  a faixa decodificada e o som esperado. Mistura de três efeitos, volume zero,
+  download sem áudio, cancelamento/repetição e indisponibilidade do codec.
+- 70 testes Django de interface/catálogo visual passaram; regressão visual rápida
+  aprovada. Evidências em `_artefatos-agentes/forge-mp4-audio/`,
+  `_artefatos-agentes/forge-footer/` e `_artefatos-agentes/forge-sonic-reference/`.
+- O usuário baixou o MP4 e confirmou que o som funcionou.
+
+A confirmação local não certifica publicação. Produção exige revisão do commit,
+CI aprovado, integração no master e execução do workflow oficial.

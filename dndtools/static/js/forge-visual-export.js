@@ -130,7 +130,8 @@ if(workerContext){
  async function getCapabilities(){
   const formats={png:true,gif:true,mp4:typeof WebAssembly!=='undefined',webp:false,webm:false,avif:false};
   try{const c=document.createElement('canvas');c.width=c.height=2;formats.webp=(await canvasBlob(c,'image/webp',.8)).type==='image/webp';}catch(_error){}
-  return {formats,descriptions:FORMATS,worker:typeof Worker!=='undefined'&&typeof OffscreenCanvas!=='undefined'};
+  const mp4Audio=!!scope.ForgeVisualMP4Audio&&await scope.ForgeVisualMP4Audio.isSupported();
+  return {formats,mp4Audio,descriptions:FORMATS,worker:typeof Worker!=='undefined'&&typeof OffscreenCanvas!=='undefined'};
  }
  async function exportAnimation(options){
   if(busy)throw new Error('An export is already running.');
@@ -139,6 +140,10 @@ if(workerContext){
   check(signal);busy=true;
   const job={format,state:controller.getState(),registry:controller.registry,assetUrl:controller.assetUrl};
   try{
+   if(format==='mp4'&&options.audio){
+    if(!scope.ForgeVisualMP4Audio)throw new Error('MP4 audio export is unavailable.');
+    return await scope.ForgeVisualMP4Audio.encode(job,{...options.audio},onProgress,signal);
+   }
    if(options.useWorker!==false&&typeof Worker!=='undefined'&&typeof OffscreenCanvas!=='undefined'){
     return await new Promise((resolve,reject)=>{
      const worker=new Worker(ownURL);let done=false;

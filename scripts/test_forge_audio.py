@@ -88,7 +88,7 @@ def main():
                     expect(toggle).to_have_text('Ativar som' if prefix else 'Enable sound')
                     await_state = lambda value: page.wait_for_function('(s)=>audioContexts[0]?.state===s', arg=value)
                     toggle.click(); expect(toggle).to_have_attribute('aria-pressed', 'true')
-                    assert len(audio_requests) == 2 and all(u.startswith('http://127.0.0.1:8765/') for u in audio_requests)
+                    assert len(audio_requests) == 4 and all(u.startswith('http://127.0.0.1:8765/') for u in audio_requests)
                     await_state('suspended')  # Reduced motion also pauses sound.
                     page.locator('#forge-visual-pause').click(); await_state('running')
                     slider = page.locator('#forge-intensity-fire')
@@ -136,7 +136,7 @@ def main():
                     expect(step).to_have_attribute('aria-label', 'Etapa 1 de 3' if prefix else 'Step 1 of 3')
                     assert step.evaluate('e=>parseFloat(getComputedStyle(e).fontSize)') <= 12
                     controls = page.locator('.forge-guide-controls')
-                    boxes = controls.locator('button,span').evaluate_all('nodes=>nodes.map(e=>({y:e.getBoundingClientRect().y,h:e.getBoundingClientRect().height}))')
+                    boxes = controls.locator(':scope > button, :scope > span').evaluate_all('nodes=>nodes.map(e=>({y:e.getBoundingClientRect().y,h:e.getBoundingClientRect().height}))')
                     assert abs(boxes[0]['y']-boxes[2]['y']) < 2 and boxes[0]['h'] >= 44 and boxes[2]['h'] >= 44, boxes
                     page.locator('#theme-select').select_option('standard')
                     controls.screenshot(path=str(OUT / f'steps-{language}-{width}.png'))

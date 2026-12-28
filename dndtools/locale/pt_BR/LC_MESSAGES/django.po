@@ -8714,3 +8714,36 @@ msgstr "Altera o alcance e a densidade da luminosidade ascendente."
 
 msgid "Changes the reach and concentration of the converging filaments."
 msgstr "Altera o alcance e a concentração dos filamentos que convergem sobre a peça."
+
+msgid "Sound style"
+msgstr "Estilo do som"
+
+msgid "Cinematic rise"
+msgstr "Crescente cinematográfico"
+
+msgid "High-tech transition"
+msgstr "Transição tecnológica"
+
+msgid "Back"
+msgstr "Voltar"
+
+msgid "Sound follows each effect intensity. Volume adjusts the mix. Pausing the animation also pauses sound. MP4 can include sound; images and GIF are silent."
+msgstr "O som acompanha a intensidade de cada efeito. Volume ajusta o conjunto. Pausar a animação também pausa o som. MP4 pode incluir som; imagens e GIF não têm áudio."
+
+msgid "Include sound in MP4"
+msgstr "Incluir som no MP4"
+
+msgid "Uses the current sound style, intensity and volume, even when the preview is paused. PNG, GIF and WebP have no audio."
+msgstr "Usa o estilo do som, a intensidade e o volume atuais, mesmo com a prévia pausada. PNG, GIF e WebP não têm áudio."
+
+msgid "MP4 with sound"
+msgstr "MP4 com som"
+
+msgid "MP4 without sound"
+msgstr "MP4 sem som"
+
+msgid "MP4 ready with an audio track using your current sound settings."
+msgstr "MP4 pronto com faixa de áudio usando os ajustes atuais do som."
+
+msgid "This browser cannot export MP4 with sound. MP4 downloads here will be silent."
+msgstr "Este navegador não consegue exportar MP4 com som. Os MP4 baixados aqui ficarão sem áudio."

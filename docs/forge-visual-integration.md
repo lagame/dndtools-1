@@ -90,3 +90,11 @@ economia de cota, novas gerações foram suspensas aguardando a preferência do
 usuário. A infraestrutura e os testes seguem; cobertura de regras não equivale
 à cobertura de ilustrações. O inventário de peças e os prompts podem ser preparados
 sem invocar geração de imagens.
+
+## Áudio na mídia exportada
+
+MP4 oferece inclusão explícita do som atual, gerado localmente em AAC junto do
+vídeo H.264. Exige suporte do navegador a ambos os codificadores; a interface
+informa a indisponibilidade e identifica a saída silenciosa. A duração permanece
+quatro segundos. PNG/GIF/WebP não carregam som. Ver `forge-visual-media.md` para
+os testes de download real e os limites de compatibilidade.

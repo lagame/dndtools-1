@@ -24,6 +24,7 @@
   const rangeFill = input => input.style.setProperty('--forge-level', ((Number(input.value) - Number(input.min)) / (Number(input.max) - Number(input.min)) * 100) + '%');
   rangeFill(soundVolume);
   let soundEnabled = false;
+  let sonicSound = 'riser';
   function soundControls(enabled) {
     soundEnabled = enabled;
     soundButton.textContent = enabled ? labels.soundMute : labels.soundEnable;
@@ -118,7 +119,18 @@
         button.addEventListener('click', () => { input.value = level; input.dispatchEvent(new Event('input', {bubbles: true})); }); presets.append(button);
       }
       input.addEventListener('input', () => updateVisual({effect_intensities: {...visual.effect_intensities, [id]: Number(input.value)}}));
-      card.append(caption, input, presets, hint); host.append(card);
+      card.append(caption, input, presets);
+      if (id === 'sonic' && sound) {
+        const soundLabel = make('label', labels.soundCharacter), choice = make('select');
+        choice.id = 'forge-sonic-sound'; soundLabel.htmlFor = choice.id;
+        for (const [value, text] of [['riser', labels.soundSonicRiser], ['tech', labels.soundSonicTech]]) {
+          const option = make('option', text); option.value = value; choice.append(option);
+        }
+        choice.value = sonicSound;
+        choice.addEventListener('change', () => { sonicSound = choice.value; sound.setSonicVariant(sonicSound); });
+        card.append(soundLabel, choice);
+      }
+      card.append(hint); host.append(card);
     }
   }
   function updateVisual(patch) {
@@ -204,8 +216,9 @@
     status.textContent = labels.exporting; progress.hidden = false; progress.value = 0; cancel.hidden = false;
     root.querySelectorAll('[data-forge-media-format]').forEach(button => { button.disabled = true; });
     try {
-      const output = await window.ForgeVisualExport.exportAnimation({controller: renderer, format, signal: exportAbort.signal, onProgress: info => { progress.value = info.percent; }});
-      const url = URL.createObjectURL(output.blob), link = make('a'); link.href = url; link.download = output.filename; document.body.append(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url), 30000); status.textContent = labels.exported;
+      const audio = format === 'mp4' && root.querySelector('#forge-export-audio').checked ? sound.getSettings() : null;
+      const output = await window.ForgeVisualExport.exportAnimation({controller: renderer, format, audio, signal: exportAbort.signal, onProgress: info => { progress.value = info.percent; }});
+      const url = URL.createObjectURL(output.blob), link = make('a'); link.href = url; link.download = output.filename; document.body.append(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url), 30000); status.textContent = output.audio ? labels.exportedSound : labels.exported;
     } catch (error) { status.textContent = error.name === 'AbortError' ? labels.exportCancelled : labels.exportFailed; }
     finally { exportAbort = null; progress.hidden = true; cancel.hidden = true; root.querySelectorAll('[data-forge-media-format]').forEach(button => { button.disabled = !hasArtwork; }); }
   }
@@ -222,6 +235,11 @@
       pause(preferredPaused); if (followEquipment) followSelectedEquipment(); updateTiers(); associations(); effectControls(); updateCaption(); root.querySelector('#forge-visual-loading').hidden = true;
       const capabilities = window.ForgeVisualExport ? await window.ForgeVisualExport.getCapabilities() : {formats: {}};
       for (const [id, available] of Object.entries(capabilities.formats)) { if (!['png','gif','mp4','webp'].includes(id) || !available) continue; const button = make('button', id.toUpperCase(), 'forge-button-light'); button.type = 'button'; button.dataset.forgeMediaFormat = id; button.addEventListener('click', () => exportMedia(id)); root.querySelector('#forge-media-formats').append(button); }
+      const includeAudio = root.querySelector('#forge-export-audio');
+      includeAudio.disabled = !capabilities.mp4Audio; includeAudio.checked = !!capabilities.mp4Audio;
+      if (!capabilities.mp4Audio) root.querySelector('#forge-export-audio-help').textContent = labels.audioUnsupported;
+      const mp4Label = () => { const button = root.querySelector('[data-forge-media-format=mp4]'); if (button) button.textContent = includeAudio.checked ? labels.mp4Sound : labels.mp4Silent; };
+      includeAudio.addEventListener('change', mp4Label); mp4Label();
       updateCaption();
     } catch (_) { root.querySelector('#forge-visual-loading').textContent = labels.failed; root.querySelector('#forge-visual-pause').disabled = true; }
   }
