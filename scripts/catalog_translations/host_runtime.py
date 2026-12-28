@@ -33,6 +33,11 @@ def write_private(path, value):
         with gzip.open(temporary, 'wb') as stream:
             stream.write(data)
         os.chmod(temporary, 0o600)
+        with gzip.open(temporary, 'rb') as verification:
+            restored = verification.read()
+            if (hashlib.sha256(restored).digest() != hashlib.sha256(data).digest()
+                    or json.loads(restored) != json.loads(data)):
+                raise RuntimeError('Backup read-back verification failed.')
         os.replace(temporary, path)
     finally:
         temporary.unlink(missing_ok=True)
@@ -54,7 +59,8 @@ def main(data):
             before = json.load(stream)
         with gzip.open(folder / 'receipt.json.gz', 'rt', encoding='utf-8') as stream:
             receipt = json.load(stream)
-        result = django({'operation': 'restore', 'before': before, 'receipt': receipt})
+        result = django({'operation': 'restore', 'before': before, 'receipt': receipt,
+                         'work_claims': data.get('work_claims', {})})
         write_private(folder / 'restored.json.gz', result)
         return result
     if data['operation'] != 'publish':

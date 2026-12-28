@@ -50,10 +50,10 @@
         {% endif %},
     {% endfor %}
     {% for req_skill in required_skills %}
-        <a href="{{ req_skill.skill.get_absolute_url }}">{% localized req_skill.skill 'name' %}</a> {% if req_skill.extra %}({{ req_skill.extra }}){% endif %} {{ req_skill.min_rank }} {% translate 'ranks' %},
+        <a href="{{ req_skill.skill.get_absolute_url }}">{% localized req_skill.skill 'name' %}</a> {% if req_skill.extra %}({% localized_value req_skill 'extra' %}){% endif %} {{ req_skill.min_rank }} {% translate 'ranks' %},
     {% endfor %}
     {% for req_special in special_prerequisities %}
-        {{ req_special.localized_value }},
+        {% localized_prerequisite req_special %},
     {% endfor %}
     {% for req_text in feat.textfeatprerequisite_set.all %}
         {% localized_value req_text 'text' %},

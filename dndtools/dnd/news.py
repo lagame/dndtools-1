@@ -17,7 +17,7 @@ from django.utils.html import strip_tags
 from dnd.localization import localize_record
 from dnd.models import NewsEntry
 from dnd.news_images import prepare_news_image
-from dnd.templatetags.catalog_html import safe_catalog_html
+from dnd.templatetags.news_html import safe_news_html
 
 
 def news_today():
@@ -26,7 +26,7 @@ def news_today():
 
 def news_excerpt(body_html):
     """Use the opening paragraph as plain text; keep the full article at its URL."""
-    clean = str(safe_catalog_html(body_html))
+    clean = str(safe_news_html(body_html))
     paragraphs = re.findall(r'<p\b[^>]*>(.*?)</p>', clean, re.I | re.S)
     source = next((paragraph for paragraph in paragraphs if strip_tags(paragraph).strip()), clean)
     text = strip_tags(re.sub(r'</(?:p|div|li|td|th|tr|h[1-6])\s*>|<br\s*/?>', ' ', source, flags=re.I))
@@ -75,5 +75,8 @@ def news_detail(request, news_id):
     return render(request, 'dnd/news/detail.html', {
         'news_entry': entry, 'news_author': settings.ADMINS[0][0],
         'news_detail': True,
+        'news_longform': len(unescape(strip_tags(re.sub(
+            r'</(?:p|div|li|td|th|tr|h[1-6])\s*>|<br\s*/?>', ' ', entry.body_html,
+            flags=re.I))).split()) >= 800,
         'translation_fallback': fallback,
     })

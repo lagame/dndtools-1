@@ -1,0 +1,59 @@
+# Publicação e recuperação de itens
+
+Esta rotina fecha falhas observadas no alinhamento dos 110 itens do Livro do
+Mestre em 28/12/2026. Os itens são a base das ferramentas descritas em
+`plano-ferramentas.md`; preços, bônus, vínculos e requisitos estruturados devem
+ser preservados em correções de texto/apresentação.
+
+## Código e dados preservados
+
+- Trabalhar em branch própria a partir do `master` remoto conferido. Não limpar
+  nem atualizar o checkout compartilhado com alterações de outras frentes.
+- Antes de integrar, conservar um bundle Git verificado, uma cópia dos arquivos
+  ainda não commitados e um manifesto com hashes e escopo da cópia. O bundle não
+  inclui arquivos não commitados; o arquivo ZIP não substitui o backup do banco.
+- Commits explícitos, sem `git add .`, force-push, reset destrutivo ou descarte
+  de stash. Conflitos exigem comparação das duas versões e novos testes.
+- Deploy apenas pelo workflow oficial, com backup verificado do MySQL. Conferir
+  o SHA implantado e manter os backups enquanto existir trabalho pendente.
+- Recuperação de código por commit corretivo/revert revisado. Não reduzir o
+  campo de 255 para 64 caracteres se houver conteúdo maior. Recuperação de
+  conteúdo deve comparar o estado atual ao recibo; não restaurar o banco inteiro
+  sobre contribuições posteriores.
+
+## Revisão do pacote final
+
+`scripts/item_publication_review.py` confere identidade distinta, decisão,
+evidência, cobertura de IDs e SHA-256 do pacote inteiro, incluindo notas,
+estado esperado e hash do publicador. Isso verifica a integridade da aprovação;
+não demonstra sozinho que alguém leu o livro. Não fabricar pareceres.
+
+Use `scripts/run_item_publication.py pacote.json revisao.json publicador.py
+--host USUARIO@HOST --identity CHAVE --receipt RECIBO.json`.
+Sem `--commit`, o publicador transacional executa dry-run com rollback.
+O template deve aceitar `__DRY_RUN__` e `__CHANGES__`, validar o estado esperado
+sob bloqueio e emitir `JSON_START` seguido do recibo. O hash UTF-8 do template
+fica em `publisher_sha256`; o parecer registra o hash de todo o pacote.
+
+O transporte repete a conferência no processo remoto antes da transação, usa
+stdin em vez de um `/tmp/align.py` compartilhado e não sobrescreve recibos.
+Uma interrupção de conexão é resultado desconhecido, não rollback confirmado:
+ler o banco e as propostas antes de repetir.
+
+## Verificação
+
+- `export_item_publication.py`, executado em `manage.py shell` com `IDS`, exporta
+  somente os itens selecionados, traduções, notas e pré-requisitos estruturados.
+- `verify_item_publication.py snapshot.json --output resultado.json` compara
+  todo o texto das regras, contagens de blocos/tabelas, destinos dos links,
+  campos textuais e conteúdo das notas no idioma correspondente. Não substitui
+  conferência editorial contra os PDFs nem inspeção visual responsiva.
+- `rerender_item_caches --ids ...` mostra as diferenças sem gravar. `--commit`
+  grava somente HTML, sob bloqueio, preservando texto-fonte e traduções. Uma
+  segunda execução deve apontar zero alterações.
+- Conferir novamente preços, bônus, nível de conjurador, pré-requisitos, relações,
+  notas e traduções antes/depois. Mudanças de apresentação não autorizam
+  alterações nas regras consumidas pelas ferramentas.
+
+Os recibos históricos permanecem imutáveis. Uma revisão atual não deve ser
+apresentada como prova de aprovação anterior à publicação original.

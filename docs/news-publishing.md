@@ -37,6 +37,25 @@ O comando não copia bancos, não pede credenciais do Django e não depende de s
 
 Títulos têm no máximo 64 caracteres. EN e PT-BR são obrigatórios. Use rótulos de links sem vírgula, `#` ou `&`, pois o renderer legado não os reconhece. Por exemplo, use `"Dragon Magazine 323":/rulebooks/.../`. A prévia rejeita links Textile que apareceriam como texto.
 
+### Prints e fontes no corpo da notícia
+
+Notícias aceitam links externos HTTPS e imagens de evidência hospedadas em
+`/media/news-evidence/`, além dos links internos. Essa permissão é exclusiva das
+notícias; o sanitizador geral do catálogo permanece inalterado. Imagens externas,
+scripts, eventos HTML e endereços de imagem fora dessa pasta são rejeitados.
+
+Capture a página real ou renderize o trecho do PDF, registre a fonte e a data,
+confira visualmente e envie o arquivo sem sobrescrever evidências diferentes.
+Use texto alternativo no idioma da notícia e torne o print clicável:
+
+```text
+!/media/news-evidence/identificador/prova.png(Descrição da evidência)!:/media/news-evidence/identificador/prova.png
+
+"Consultar a fonte":https://exemplo.org/pagina/
+```
+
+Depois da publicação, verifique as imagens, os links e os feeds nos dois idiomas.
+
 ## Comandos
 
 Na raiz do checkout canônico, depois de reconstruir a imagem do aplicativo com a versão que contém esse comando:

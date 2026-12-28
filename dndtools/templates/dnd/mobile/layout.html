@@ -1,4 +1,4 @@
-{% load i18n %}
+{% load i18n expert_note_tags %}{% catalog_expert_notes as expert_note_cards %}
 {% load custom_tags %}<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,6 +8,7 @@
     <meta name="robots" content="noindex, nofollow">
     <link href="{% static "favicon-mobile.ico" %}" rel="SHORTCUT ICON"/>
     <link rel="stylesheet" media="all" href="{% static "css/mobile/style.css" %}" type="text/css">
+    {% if expert_note_cards %}<link rel="stylesheet" href="{% static 'css/expert-notes.css' %}">{% endif %}
     <script type="text/javascript" src="{% static "js/jquery-1.7.min.js" "no-timestamp" %}"></script>
 </head>
 
@@ -64,6 +65,7 @@
     <div class="content">
         <article>
             {% block content %}{% endblock %}
+            {% include 'expert_notes/block.html' %}
         </article>
     </div>
     <footer>

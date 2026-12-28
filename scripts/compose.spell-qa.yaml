@@ -1,0 +1,37 @@
+services:
+  spell-db:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: fictional-qa-password
+      MYSQL_DATABASE: spell_workflow_qa
+    tmpfs:
+      - /var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysql", "--protocol=TCP", "-h127.0.0.1", "-uroot", "-pfictional-qa-password", "-e", "SELECT 1"]
+      interval: 2s
+      timeout: 2s
+      retries: 60
+  spell-tests:
+    image: ${DND_SPELL_QA_IMAGE:-dndtools-app:latest}
+    entrypoint: ["python", "-B", "/workspace/dndtools/manage.py"]
+    working_dir: /workspace/dndtools
+    environment:
+      DND_SPELL_QA: "1"
+      DND_DEBUG: "1"
+      DND_DB_HOST: spell-db
+      DND_DB_NAME: spell_workflow_qa
+      DND_DB_USER: root
+      DND_DB_PASSWORD: fictional-qa-password
+      DND_SECRET_KEY: fictional-qa-secret
+      DND_ALLOWED_HOSTS: localhost,testserver
+      DJANGO_SETTINGS_MODULE: spell_translation_qa_settings
+      PYTHONPATH: /workspace/scripts:/workspace/dndtools
+      PYTHONDONTWRITEBYTECODE: "1"
+    volumes:
+      - ../:/workspace:ro
+    depends_on:
+      spell-db:
+        condition: service_healthy
+networks:
+  default:
+    internal: true

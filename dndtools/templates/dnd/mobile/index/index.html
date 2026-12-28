@@ -1,5 +1,5 @@
 {% extends "dnd/mobile/index/index_layout.html" %}
-{% load catalog_html i18n %}
+{% load catalog_html news_html i18n %}
 
 {% block content %}
 
@@ -11,7 +11,7 @@
     <h4>{{ news_entry.title }}</h4>
     <p style="font-size: 11px;">{{ news_entry.published }}</p>
     <div class="nice-textile">
-      {{ news_entry.body_html|safe_catalog_html }}
+      {{ news_entry.body_html|safe_news_html }}
     </div>
   </article>
   {% endfor %}
@@ -33,7 +33,7 @@
   <p style="font-size: 11px;">{{ newsEntry.published }}</p>
 
   <div class="nice-textile">
-  {{ newsEntry.body_html|safe_catalog_html }}
+  {{ newsEntry.body_html|safe_news_html }}
   </div>
   {% endfor %}
 </details>

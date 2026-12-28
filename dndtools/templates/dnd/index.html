@@ -1,16 +1,9 @@
 {% extends "dnd/index_layout.html" %}
-{% load catalog_html i18n versioned_static %}
-{% block extra_link %}<link rel="stylesheet" href="{% versioned_static 'css/news.css' %}"><script defer src="{% versioned_static 'js/news-social.js' %}"></script>{% endblock %}
+{% load catalog_html news_html i18n versioned_static %}
+{% block extra_link %}<link rel="stylesheet" href="{% versioned_static 'css/news.css' %}"><link rel="stylesheet" href="{% versioned_static 'css/catalog-overview.css' %}"><script defer src="{% versioned_static 'js/news-social.js' %}"></script><script defer src="{% versioned_static 'js/catalog-overview.js' %}"></script>{% endblock %}
 {% block title %}{% translate 'Explore the library' %}{% endblock %}
 {% block content %}
-<section class="home-hero">
-  <div><span class="eyebrow">{% translate 'The D&D reference library' %}</span>
-    <h1>{% translate 'Every adventure starts with a discovery.' %}</h1>
-    <p>{% translate 'Browse spells, feats, classes and sourcebooks in a searchable catalog built for tabletop explorers.' %}</p>
-    <div class="hero-actions"><a href="{% url 'search' %}">{% translate 'Search the catalog' %}</a><a href="{% url 'rulebook_list' %}">{% translate 'Explore rulebooks' %}</a></div>
-  </div>
-  <div class="hero-mark" aria-hidden="true">D20</div>
-</section>
+{% include 'dnd/includes/catalog_overview.html' %}
 
 <section aria-labelledby="browse-heading"><div class="section-heading"><h2 id="browse-heading">{% translate 'Browse by category' %}</h2></div>
   <div class="category-grid">
@@ -45,7 +38,7 @@
   <p>{% translate 'These announcements are preserved from the original project. Their team and project status information may be outdated.' %}</p>
   {% for news_entry in legacy_news_entries %}
     <article class="news-entry"><h3>{{ news_entry.title }}</h3><p class="eyebrow">{{ news_entry.published }}</p>
-      <div class="nice-textile">{{ news_entry.body_html|safe_catalog_html }}</div></article>
+      <div class="nice-textile">{{ news_entry.body_html|safe_news_html }}</div></article>
   {% endfor %}
 </details>{% endif %}
 

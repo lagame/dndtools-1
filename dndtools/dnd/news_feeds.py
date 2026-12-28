@@ -20,7 +20,7 @@ from django.views.decorators.http import require_safe
 from dnd.localization import localize_record
 from dnd.models import NewsEntry, PublishedTranslation
 from dnd.news import news_today
-from dnd.templatetags.catalog_html import safe_catalog_html
+from dnd.templatetags.news_html import safe_news_html
 
 
 class AbsoluteLinks(HTMLParser):
@@ -101,7 +101,7 @@ class NewsRssFeed(Feed):
     def item_description(self, item):
         origin = 'https://' + settings.PUBLIC_HOST
         parser = AbsoluteLinks(origin)
-        parser.feed(safe_catalog_html(item.body_html))
+        parser.feed(safe_news_html(item.body_html))
         body = ''.join(parser.parts)
         if item.featured_image:
             body = '<p><img src="' + escape(urljoin(origin, item.featured_image.url), quote=True) + '" alt="' + escape(item.featured_image_alt, quote=True) + '" width="320"></p>' + body
