@@ -1,0 +1,15 @@
+{% extends "dnd/tools/tool_layout.html" %}
+{% load i18n %}
+{% block title %}{% translate 'Ability scores' %} – {% translate 'Tools' %}{% endblock %}
+{% block meta_description %}{% translate 'D&D 3.5 point-buy calculator with the DMG cost table, standard arrays and racial ability adjustments for every race in the catalog.' %}{% endblock %}
+{% block breadcrumbs %}&raquo; <a href="{% url 'tools_index' %}">{% translate 'Tools' %}</a> &raquo; {% translate 'Ability scores' %}{% endblock %}
+{% block content %}
+<header class="page-heading tool-heading">
+  <span class="eyebrow">{% translate 'Tools' %}</span>
+  <h1>{% translate 'Ability scores' %}</h1>
+  <p>{% translate 'Buy your scores with points, apply the racial adjustments and see the modifiers.' %}</p>
+</header>
+<div class="tool-app" data-tool-root>
+{% include "dnd/tools/ability_scores_body.html" %}
+</div>
+{% endblock %}

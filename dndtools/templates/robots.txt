@@ -2,4 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /inaccurate_content/
 Disallow: /language/
+Disallow: /tools/search/
+Disallow: /pt-br/tools/search/
 Sitemap: https://dndtools.quest/sitemap.xml

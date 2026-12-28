@@ -1,0 +1,124 @@
+{% load i18n tool_format %}
+<form class="tool-form" method="get" action="{% url 'tools_ability_scores' %}" data-tool-form>
+  <button type="submit" class="visually-hidden" tabindex="-1" aria-hidden="true">{% translate 'Calculate' %}</button>
+
+  <div class="ability-meter{% if remaining < 0 %} is-over{% elif remaining == 0 %} is-done{% endif %}" id="ability-meter" data-tool-live>
+    <div class="ability-meter-numbers">
+      <span class="ability-meter-big">{% if remaining == 0 %}<strong aria-hidden="true">✓</strong> <span>{% translate 'All points spent' %}</span>{% else %}<strong>{{ remaining }}</strong> <span>{% blocktranslate count points=remaining %}point left{% plural %}points left{% endblocktranslate %}</span>{% endif %}</span>
+      <span class="ability-meter-small">{% blocktranslate with spent=spent budget=budget %}{{ spent }} of {{ budget }} spent{% endblocktranslate %}</span>
+    </div>
+    <div class="ability-meter-bar" role="progressbar" aria-label="{% translate 'Points spent' %}" aria-valuemin="0" aria-valuemax="{{ budget }}" aria-valuenow="{{ spent }}"><span style="width: {{ spent_percent }}%"></span></div>
+    {% if remaining < 0 %}<p class="tool-problem">{% blocktranslate with over=remaining|tool_signed %}Over budget ({{ over }}). Lower a score or raise the budget.{% endblocktranslate %}</p>{% endif %}
+  </div>
+
+  <fieldset class="tool-step">
+    <legend><span class="tool-step-number" aria-hidden="true">1</span> {% translate 'Campaign budget' %}</legend>
+    <div class="tool-chips" role="group" aria-label="{% translate 'DMG budgets' %}">
+      {% for value in budgets %}
+        <button type="submit" name="budget_preset" value="{{ value }}" class="tool-chip"{% if value == budget %} aria-pressed="true"{% endif %}>
+          <strong>{{ value }}</strong>
+          <small>{% if value == 15 %}{% translate 'Low-powered' %}{% elif value == 22 %}{% translate 'Challenging' %}{% elif value == 25 %}{% translate 'Standard' %}{% elif value == 28 %}{% translate 'Tougher' %}{% else %}{% translate 'High-powered' %}{% endif %}</small>
+        </button>
+      {% endfor %}
+    </div>
+    <div class="tool-field tool-field-inline">
+      <label for="tool-budget">{% translate 'Other budget' %}</label>
+      <input id="tool-budget" type="number" name="budget" min="0" max="96" step="1" inputmode="numeric" value="{{ budget }}">
+    </div>
+  </fieldset>
+
+  <fieldset class="tool-step">
+    <legend><span class="tool-step-number" aria-hidden="true">2</span> {% translate 'Race' %}</legend>
+    <div class="tool-field">
+      <label for="tool-race" class="visually-hidden">{% translate 'Race' %}</label>
+      <select id="tool-race" name="race">
+        <option value="">{% translate 'No racial adjustment' %}</option>
+        {% regroup races by edition as edition_groups %}
+        {% for group in edition_groups %}
+          <optgroup label="{{ group.grouper|default:_('Other') }}">
+            {% for option in group.list %}<option value="{{ option.pk }}"{% if race and option.pk == race.pk %} selected{% endif %}>{{ option.display_name }}{% if option.english_name %} ({{ option.english_name }}){% endif %}</option>{% endfor %}
+          </optgroup>
+        {% endfor %}
+      </select>
+    </div>
+    {% if race %}
+      <div class="tool-picked">
+        <div class="tool-picked-text">
+          <a class="tool-picked-name" href="{{ race.get_absolute_url }}">{{ race.display_name }}</a>
+          <small>{{ race.rulebook.name }}{% if race.level_adjustment %} · {% translate 'Level adjustment' %} {{ race.level_adjustment|tool_signed }}{% endif %}</small>
+        </div>
+      </div>
+    {% endif %}
+    <noscript><button type="submit" class="tool-search-button">{% translate 'Apply race' %}</button></noscript>
+  </fieldset>
+
+  <fieldset class="tool-step">
+    <legend><span class="tool-step-number" aria-hidden="true">3</span> {% translate 'Scores' %}</legend>
+    <div class="tool-chips" role="group" aria-label="{% translate 'Quick start' %}">
+      <button type="submit" name="preset" value="elite" class="tool-chip"><strong>{% translate 'Elite array' %}</strong><small>15 14 13 12 10 8</small></button>
+      <button type="submit" name="preset" value="nonelite" class="tool-chip"><strong>{% translate 'Nonelite array' %}</strong><small>13 12 11 10 9 8</small></button>
+      <button type="submit" name="preset" value="reset" class="tool-chip"><strong>{% translate 'Reset' %}</strong><small>{% translate 'all at 8' %}</small></button>
+    </div>
+    <ol class="ability-grid">
+      {% for row in rows %}
+      <li class="ability-card" id="ability-{{ row.key }}">
+        <input type="hidden" name="{{ row.key }}" value="{{ row.score }}">
+        <div class="ability-card-head">
+          <span class="ability-abbr">{{ row.abbreviation }}</span>
+          <span class="ability-name">{{ row.name }}</span>
+          {% if not forloop.first %}<button type="submit" name="op" value="{{ row.key }}:swap" class="ability-swap" title="{% translate 'Swap with the score above' %}" aria-label="{% blocktranslate with name=row.name %}Swap {{ name }} with the score above{% endblocktranslate %}">⇅</button>{% endif %}
+        </div>
+        <div class="ability-stepper">
+          <button type="submit" name="op" value="{{ row.key }}:down" aria-label="{% blocktranslate with name=row.name %}Lower {{ name }}{% endblocktranslate %}"{% if not row.can_lower %} disabled{% endif %}>−</button>
+          <output class="ability-score" aria-label="{% blocktranslate with name=row.name %}{{ name }} bought{% endblocktranslate %}">{{ row.score }}</output>
+          <button type="submit" name="op" value="{{ row.key }}:up" aria-label="{% blocktranslate with name=row.name %}Raise {{ name }}{% endblocktranslate %}"{% if not row.can_raise %} disabled{% endif %}>+</button>
+        </div>
+        <p class="ability-cost">
+          <span>{% if row.cost %}{% blocktranslate count points=row.cost %}costs {{ points }} point{% plural %}costs {{ points }} points{% endblocktranslate %}{% else %}{% translate 'free' %}{% endif %}</span>
+          {% if row.up_cost is not None %}<span title="{% translate 'Cost of the next point' %}">{% blocktranslate with points=row.up_cost %}next: {{ points }}{% endblocktranslate %}</span>{% endif %}
+        </p>
+        <div class="ability-final">
+          {% if row.adjustment %}<span class="ability-racial {% if row.adjustment > 0 %}is-up{% else %}is-down{% endif %}">{% translate 'Race' %} {{ row.adjustment|tool_signed }}</span>{% else %}<span class="ability-final-label">{% translate 'Final' %}</span>{% endif %}
+          <span class="ability-final-values">
+            <span class="ability-final-score">{% if row.final is None %}—{% else %}{{ row.final }}{% endif %}</span>
+            <span class="ability-modifier {% if row.modifier is None %}{% elif row.modifier > 0 %}is-up{% elif row.modifier < 0 %}is-down{% endif %}" title="{% translate 'Modifier' %}">{{ row.modifier|tool_signed }}</span>
+          </span>
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+  </fieldset>
+  <details class="tool-advanced">
+    <summary>{% translate 'What do these scores mean for spellcasting?' %}</summary>
+    <div class="tool-fields">
+      <div class="tool-field"><label for="ability-casting-class">{% translate 'Caster class' %}</label><select id="ability-casting-class" name="casting_class">{% for option in casting_classes %}<option value="{{ option.slug }}"{% if option.slug == casting_class %} selected{% endif %}>{{ option.name }}</option>{% endfor %}</select></div>
+      <div class="tool-field"><label for="ability-spell-level">{% translate 'Spell level' %}</label><select id="ability-spell-level" name="spell_level">{% for value in spell_levels %}<option value="{{ value }}"{% if value == spell_level %} selected{% endif %}>{{ value }}</option>{% endfor %}</select></div>
+    </div>
+  </details>
+  <div class="tool-actions"><button type="submit" class="tool-submit">{% translate 'Calculate' %}</button></div>
+</form>
+
+<section class="tool-output" id="ability-summary" data-tool-live aria-label="{% translate 'Summary' %}">
+  <h2>{% translate 'Summary' %}</h2>
+  <p class="ability-summary-line" id="ability-summary-text">{% for row in rows %}{{ row.abbreviation }} {% if row.final is None %}—{% else %}{{ row.final }} ({{ row.modifier|tool_signed }}){% endif %}{% if not forloop.last %} · {% endif %}{% endfor %}{% if race %} · {{ race.display_name }}{% endif %}</p>
+  <button type="button" class="tool-chip tool-copy" data-copy-target="ability-summary-text" data-msg-copied="{% translate 'Copied!' %}" hidden>{% translate 'Copy summary' %}</button>
+  <div class="tool-effect-actions"><a href="?{{ share_query }}" data-share-link>{% translate 'Permanent link to this configuration' %}</a><a href="?{{ share_query }}&amp;export=json">{% translate 'Export ability scores' %}</a></div>
+  {% if remaining >= 0 %}<p><a href="{% url 'tools_forge' %}?{{ forge_query }}">{% translate 'Use these Strength and Dexterity modifiers in the forge' %} →</a></p>{% endif %}
+  <article class="tool-result">
+    <h3>{% translate 'Spellcasting insight' %}</h3>
+    <p>{{ casting_ability_label }}: {{ casting_insight.score|default_if_none:'—' }} · {% translate 'Required score' %}: {{ casting_insight.required }}.</p>
+    {% if not casting_insight.class_has_level %}<p class="tool-problem">{% translate 'This basic class does not have spells of the selected level.' %}</p>
+    {% elif not casting_insight.meets_ability %}<p class="tool-problem">{% translate 'The ability score does not meet the requirement for this spell level.' %}</p>
+    {% else %}<p>{% translate 'Base spell saving throw DC' %}: <strong>{{ casting_insight.dc }}</strong> (10 + {{ spell_level }} + {% translate 'ability modifier' %}).</p>{% endif %}
+    <p class="tool-hint">{% translate 'This checks the ability requirement only. Class level, spell access and other prerequisites still apply; feats and special rules can change the DC. Source: Player’s Handbook, chapter 1.' %}</p>
+    <a href="{% url 'tools_discover' %}?cls={{ casting_class }}">{% translate 'Explore item creation for this class' %} →</a>
+  </article>
+  <details class="tool-advanced">
+    <summary>{% translate 'Point cost table (DMG)' %}</summary>
+    <table class="ability-cost-table">
+      <thead><tr><th scope="row">{% translate 'Score' %}</th>{% for score, cost in point_buy_costs %}<th scope="col">{{ score }}</th>{% endfor %}</tr></thead>
+      <tbody><tr><th scope="row">{% translate 'Points' %}</th>{% for score, cost in point_buy_costs %}<td>{{ cost }}</td>{% endfor %}</tr></tbody>
+    </table>
+    <p class="tool-hint">{% translate 'Every score starts at 8 for free. Racial adjustments apply after buying.' %}</p>
+  </details>
+</section>

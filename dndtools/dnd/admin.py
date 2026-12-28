@@ -174,6 +174,15 @@ class ItemAdmin(CatalogModelAdmin):
     list_display_links = ('name', )
     search_fields = ('name', )
     filter_horizontal = ('required_spells', 'aura_schools', 'required_feats', )
+    fieldsets = (
+        (None, {'fields': ('type', 'name', 'slug', 'rulebook', 'page')}),
+        (_('Image'), {'fields': ('image_original', 'original_image_source',
+                                 'original_image_source_page', 'original_image_credit', 'image')}),
+        (_('Rules and statistics'), {'fields': ('price_gp', 'price_bonus', 'item_level', 'body_slot',
+             'property', 'caster_level', 'aura', 'aura_dc', 'aura_schools', 'activation', 'weight',
+             'visual_description', 'description', 'cost_to_create', 'required_extra',
+             'synergy_prerequisite', 'required_feats', 'required_spells')}),
+    )
 
 
 class ItemSlotAdmin(CatalogModelAdmin):

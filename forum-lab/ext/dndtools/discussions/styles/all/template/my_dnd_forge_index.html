@@ -1,0 +1,17 @@
+{% INCLUDECSS '@dndtools_discussions/forge.css' %}
+{% INCLUDE 'overall_header.html' %}
+<main class="dnd-forge-saved">
+  <p><a href="{{ DND_MY_DND }}">My D&amp;D</a></p>
+  <h1>{% if DND_PT %}Minhas configurações da Forja{% else %}My Forge configurations{% endif %}</h1>
+  <p>{% if DND_PT %}A conta guarda somente a configuração privada para reabrir e gerar novos arquivos. Imagens e animações baixadas devem ser guardadas por você. Preços e regras são recalculados na Forja.{% else %}Your account stores only the private configuration to reopen and generate new files. Keep downloaded images and animations yourself. Prices and rules are recalculated in the Forge.{% endif %}</p>
+  {% if not DND_LOGGED_IN %}
+    <p><a class="button" href="{{ DND_FORGE_LOGIN }}">{% if DND_PT %}Entrar{% else %}Log in{% endif %}</a></p>
+  {% else %}
+    <p>{% if DND_PT %}Até 50 configurações por conta. Abra a Forja para criar uma nova.{% else %}Up to 50 configurations per account. Open the Forge to create a new one.{% endif %}</p>
+    <p><a href="{% if DND_PT %}/pt-br{% endif %}/tools/forge/">{% if DND_PT %}Abrir Forja{% else %}Open Forge{% endif %}</a></p>
+    <ul>{% for forge in forges %}
+      <li><a href="{{ forge.URL }}">{{ forge.NAME|e }}</a> — <a href="{{ forge.OPEN }}">{% if DND_PT %}Reabrir na Forja{% else %}Reopen in Forge{% endif %}</a></li>
+    {% else %}<li>{% if DND_PT %}Nenhuma configuração salva.{% else %}No saved configurations.{% endif %}</li>{% endfor %}</ul>
+  {% endif %}
+</main>
+{% INCLUDE 'overall_footer.html' %}

@@ -31,6 +31,7 @@ class DndEdition(models.Model):
     def __str__(self):
         return self.name
 
+
     @models.permalink
     def get_absolute_url(self):
         return (
@@ -2174,6 +2175,20 @@ class ItemActivationType(models.Model):
         return self.name
 
 
+def item_image_filename(instance, filename):
+    from pathlib import PurePath
+    suffix = PurePath(filename).suffix.lower()
+    suffix = suffix if suffix in ('.jpg', '.jpeg', '.png') else '.jpg'
+    return 'item_art/%d%s' % (instance.pk, suffix)
+
+
+def item_original_image_filename(instance, filename):
+    from pathlib import PurePath
+    suffix = PurePath(filename).suffix.lower()
+    suffix = suffix if suffix in ('.jpg', '.jpeg', '.png') else '.jpg'
+    return 'item_original/%d%s' % (instance.pk, suffix)
+
+
 class Item(models.Model):
     class ItemType:
         MUNDANE = 'MUN'
@@ -2202,6 +2217,20 @@ class Item(models.Model):
         max_length=64,
         unique=True,
     )
+
+    # The book scan is kept intact as the source image. A future commissioned
+    # or improved illustration has its own field and never replaces the scan.
+    image = models.ImageField(
+        upload_to=item_image_filename, blank=True, null=True,
+        help_text='Improved or commissioned item art; does not replace the original book image.',
+    )
+    image_original = models.ImageField(
+        upload_to=item_original_image_filename, blank=True, null=True,
+        help_text='Original image from a printed source; preserve its source, page and credit below.',
+    )
+    original_image_source = models.CharField(max_length=255, blank=True)
+    original_image_source_page = models.CharField(max_length=32, blank=True)
+    original_image_credit = models.CharField(max_length=255, blank=True)
 
     rulebook = models.ForeignKey(
         Rulebook,
@@ -2293,7 +2322,7 @@ class Item(models.Model):
     )
 
     required_extra = models.CharField(
-        max_length=64,
+        max_length=255,
         blank=True,
         help_text='Anything extra in Prerequisites field. No textile!',
     )
@@ -2323,6 +2352,7 @@ class Item(models.Model):
 
     def __str__(self):
         return self.name
+
 
     def save(self, *args, **kwargs):
         # TODO remove params based on "only for"

@@ -18,6 +18,10 @@ jobs:
         run: python -m unittest discover -s scripts -p test_check_public_pages.py
       - name: Catalog translation worker tests
         run: python -m unittest discover -s scripts -p test_catalog_translation_worker.py
+      - name: Item publication integrity tests
+        run: python -m unittest discover -s scripts -p test_item_publication.py
+      - name: Deployed source drift tests
+        run: python -m unittest discover -s scripts -p test_check_deployed_source.py
       - name: Start MySQL
         run: docker compose up -d --wait db
       - name: Prepare test database
@@ -43,6 +47,12 @@ jobs:
         run: |
           docker compose up -d app
           python scripts/browser_smoke.py
+      - name: Tools browser regression checks
+        run: |
+          docker compose exec -T app python manage.py shell -c "from dnd.models import Item, Spell; assert not Item.objects.exists() and not Spell.objects.exists(), 'Tools fixtures require an empty disposable catalog'; from dnd.test_tools import ToolPagesTest; ToolPagesTest.setUpTestData()"
+          python scripts/browser_tools_smoke.py
+          python scripts/browser_forge_smoke.py
+          python scripts/browser_forge_visual.py
       - name: Stop containers
         if: always()
         run: docker compose down

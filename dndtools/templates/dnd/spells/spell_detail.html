@@ -64,6 +64,9 @@
     {% endif %}
     <br/>
 {% endif %}
+{% if spellclasslevel_set.count > 0 %}
+    <a class="tool-shortcut" href="{% url 'tools_item_creation' %}?spell={{ spell.id }}" rel="nofollow"><span aria-hidden="true">✦</span> {% translate 'Calculate scroll, potion or wand' %}</a><br/>
+{% endif %}
 
 <strong>{% translate 'Components:' %}</strong>
 {% if spell.verbal_component %}<abbr title="{% translate 'Verbal' %}">V</abbr>, {% endif %}

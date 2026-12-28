@@ -20,6 +20,33 @@ def screenshot(page, name):
         page.screenshot(path=str(OUTPUT / name), full_page=True)
 
 
+def overview_text_contrast(page):
+    """Lowest text/background contrast in the home catalog overview copy."""
+    return page.evaluate("""() => {
+        const luminance = (color) => {
+            const rgb = color.match(/[\\d.]+/g).slice(0, 3).map(Number).map((v) => {
+                v /= 255;
+                return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+            });
+            return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
+        };
+        const background = (element) => {
+            for (let node = element; node; node = node.parentElement) {
+                const color = getComputedStyle(node).backgroundColor;
+                const alpha = color.match(/[\\d.]+/g)[3];
+                if (alpha === undefined || Number(alpha) > 0) return color;
+            }
+            return 'rgb(255, 255, 255)';
+        };
+        const texts = [...document.querySelectorAll('.catalog-overview-copy h1, .catalog-overview-copy p')];
+        if (!texts.length) throw new Error('catalog overview copy is missing');
+        return Math.min(...texts.map((text) => {
+            const values = [luminance(getComputedStyle(text).color), luminance(background(text))].sort((a, b) => b - a);
+            return (values[0] + 0.05) / (values[1] + 0.05);
+        }));
+    }""")
+
+
 def visit(page, path):
     for attempt in range(10):
         try:
@@ -194,24 +221,19 @@ def main():
                                     header: style('.site-header').backgroundColor,
                                     main: style('.main-content').backgroundColor,
                                     sidebar: style('.catalog-sidebar').backgroundColor,
-                                    hero: style('.home-hero').backgroundColor,
-                                    hero_image: style('.home-hero').backgroundImage,
                                     card: style('.category-grid a').backgroundColor,
                                     input: style('.header-search input').backgroundColor,
                                     notice: style('.privacy-notice').backgroundColor,
-                                    heading: style('.home-hero h1').color,
-                                    secondary: style('.home-hero p').color,
                                 };
                             }""")
                             assert surfaces == {
                                 'html': 'rgb(0, 0, 0)', 'header': 'rgb(10, 10, 10)',
                                 'main': 'rgb(10, 10, 10)', 'sidebar': 'rgb(10, 10, 10)',
-                                'hero': 'rgb(10, 10, 10)', 'hero_image': 'none',
                                 'card': 'rgb(17, 17, 17)', 'input': 'rgb(17, 17, 17)',
-                                'notice': 'rgb(10, 10, 10)', 'heading': 'rgb(255, 255, 255)',
-                                'secondary': 'rgb(179, 179, 179)',
+                                'notice': 'rgb(10, 10, 10)',
                             }, surfaces
-                        action_contrast = page.locator('.hero-actions a').first.evaluate("""(link) => {
+                        assert overview_text_contrast(page) >= 4.5
+                        action_contrast = page.locator('.catalog-primary-action').first.evaluate("""(link) => {
                             const luminance = (color) => {
                                 const rgb = color.match(/[\\d.]+/g).slice(0, 3).map(Number).map((v) => {
                                     v /= 255;
@@ -233,7 +255,7 @@ def main():
                     if theme in ('simple', 'modern', 'oled') and width in (390, 1440):
                         assert visit(page, '/').status == 200
                         if theme == 'simple':
-                            assert page.locator('.home-hero p').evaluate('(text) => getComputedStyle(text).color') == 'rgb(51, 51, 51)'
+                            assert overview_text_contrast(page) >= 4.5
                         screenshot(page, f'theme-{theme}-home-{width}.png')
                         assert visit(page, '/spells/').status == 200
                 cookie_names = {cookie['name'] for cookie in page.context.cookies(BASE)}
@@ -331,7 +353,7 @@ def main():
             assert visit(portuguese, '/').status == 200
             expect(portuguese.get_by_role('heading', name='Sua privacidade')).to_be_visible()
             assert portuguese.url == BASE + '/pt-br/'
-            expect(portuguese.get_by_role('heading', name='Toda aventura começa com uma descoberta.')).to_be_visible()
+            expect(portuguese.get_by_role('heading', name='Regras, livros e descobertas.')).to_be_visible()
             assert portuguese.get_by_role('navigation', name='Idioma').get_by_role('button', name='Português (Brasil)').get_attribute('aria-current') == 'page'
             portuguese.get_by_role('button', name='Entendi').click()
             assert visit(portuguese, '/pt-br/rules/alignment-and-description/').status == 200

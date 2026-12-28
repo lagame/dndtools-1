@@ -474,6 +474,8 @@ textarea { width: min(100%, 40rem); min-height: 8rem; }
   .sidebar-card p, .sidebar-card h2 { display: block; }
   .sidebar-card a { margin-left: 0; }
 }
+.tool-shortcut { display: inline-flex; align-items: center; gap: .35rem; margin: .5rem 0 .3rem; padding: .35rem .8rem; border: 1px solid var(--line); border-radius: 999px; background: color-mix(in srgb, var(--blue) 7%, var(--paper)); font-size: .9rem; font-weight: 650; text-decoration: none; }
+.tool-shortcut:hover { border-color: var(--blue); }
 
 sup > button.bonus-feat-marker {
   background: transparent;

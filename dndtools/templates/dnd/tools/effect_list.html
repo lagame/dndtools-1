@@ -1,0 +1,43 @@
+{% load i18n l10n %}
+<p>{% translate 'List every existing and new effect separately. Use standalone magic prices, without mundane parts or costly components. For a new item, set the current price to zero and mark all effects as new.' %}</p>
+<input type="hidden" name="effect_count" value="{{ effect_count }}">
+{% for row in combination_rows %}
+<fieldset class="tool-step">
+  <legend>{% translate 'Effect' %} {{ forloop.counter }}</legend>
+  {% if row.source %}<p><a href="{{ row.source.get_absolute_url }}">{{ row.source.display_name }}</a></p>{% else %}
+  <div class="tool-field"><label for="{{ row.prefix }}name">{% translate 'Effect name and reference' %}</label><input type="text" id="{{ row.prefix }}name" name="{{ row.prefix }}name" value="{{ row.name }}" maxlength="160"></div>{% endif %}
+  <input type="hidden" name="{{ row.prefix }}type_base" value="{{ row.common|default:'ordinary' }}">
+  <label for="{{ row.prefix }}common">{% translate 'Pricing rule' %}</label>
+  <select id="{{ row.prefix }}common" name="{{ row.prefix }}common">
+    <option value="">{% translate 'Ordinary effect: standalone published price' %}</option>
+    {% for key, entry in effects %}<option value="{{ key }}"{% if key == row.common %} selected{% endif %}>{{ entry.label }} · MIC 6–11</option>{% endfor %}
+  </select>
+  {% if row.common %}
+  <div class="tool-fields">
+    <div class="tool-field"><label for="{{ row.prefix }}old">{% translate 'Current bonus or resistance' %}</label><select id="{{ row.prefix }}old" name="{{ row.prefix }}old">{% for value in row.values %}<option value="{{ value }}"{% if value == row.old %} selected{% endif %}>{{ value }}</option>{% endfor %}</select></div>
+    <div class="tool-field"><label for="{{ row.prefix }}new">{% translate 'Desired bonus or resistance' %}</label><select id="{{ row.prefix }}new" name="{{ row.prefix }}new">{% for value in row.values %}{% if value %}<option value="{{ value }}"{% if value == row.new %} selected{% endif %}>{{ value }}</option>{% endif %}{% endfor %}</select></div>
+  </div>
+  {% if row.common == 'energy' %}<label for="{{ row.prefix }}energy">{% translate 'Energy type (the same before and after)' %}</label><select id="{{ row.prefix }}energy" name="{{ row.prefix }}energy">{% for key, label in energies %}<option value="{{ key }}"{% if key == row.energy %} selected{% endif %}>{{ label }}</option>{% endfor %}</select>{% endif %}
+  {% else %}
+  <div class="tool-fields">
+    <div class="tool-field"><label for="{{ row.prefix }}status">{% translate 'When is this effect present?' %}</label><select id="{{ row.prefix }}status" name="{{ row.prefix }}status"><option value="new"{% if not row.existing %} selected{% endif %}>{% translate 'New effect' %}</option><option value="existing"{% if row.existing %} selected{% endif %}>{% translate 'Already in this item' %}</option></select></div>
+    <div class="tool-field"><label for="{{ row.prefix }}price">{% translate 'Standalone reference price (gp)' %}</label><input id="{{ row.prefix }}price" name="{{ row.prefix }}price" type="number" min="0" max="10000000" step="0.01" value="{{ row.price|unlocalize }}"></div>
+    <div class="tool-field"><label for="{{ row.prefix }}source_affinity">{% translate 'Affinity included in the reference price' %}</label><select id="{{ row.prefix }}source_affinity" name="{{ row.prefix }}source_affinity"><option value="">{% translate 'Not checked yet' %}</option><option value="matching"{% if row.source_affinity == 'matching' %} selected{% endif %}>{% translate 'Appropriate affinity: standard price' %}</option><option value="unusual"{% if row.source_affinity == 'unusual' %} selected{% endif %}>{% translate 'Inappropriate affinity: price already includes 50% extra' %}</option></select></div>
+    <div class="tool-field"><label for="{{ row.prefix }}affinity">{% translate 'Affinity in the resulting item' %}</label><select id="{{ row.prefix }}affinity" name="{{ row.prefix }}affinity"><option value="">{% translate 'Not checked yet' %}</option><option value="matching"{% if row.affinity == 'matching' %} selected{% endif %}>{% translate 'Appropriate affinity: standard price' %}</option><option value="unusual"{% if row.affinity == 'unusual' %} selected{% endif %}>{% translate 'Inappropriate affinity: add 50%' %}</option></select></div>
+  </div>
+  {% endif %}
+</fieldset>
+{% endfor %}
+<div class="tool-effect-actions"><button type="submit" name="effects_action" value="add"{% if effect_count >= 20 %} disabled{% endif %}>{% translate 'Add another effect' %}</button>{% if effect_count > 2 %}<button type="submit" name="effects_action" value="remove">{% translate 'Remove last effect' %}</button>{% endif %}</div>
+<details class="tool-advanced"><summary>{% translate 'How to check body-slot affinity' %}</summary>
+<p>{% translate 'Changing the slot does not automatically mean inappropriate affinity. Compare the effect with the item form below. Confirm unusual combinations with your DM. The reference and destination choices prevent charging the same affinity adjustment twice.' %}</p>
+<ul>
+<li>{% translate 'Headband or helmet: mental improvement and ranged attacks. Hat: interaction. Phylactery: morale and alignment.' %}</li>
+<li>{% translate 'Lenses or goggles: vision. Amulet or necklace: protection and discernment.' %}</li>
+<li>{% translate 'Cloak, cape or mantle: transformation and protection. Robe: multiple effects.' %}</li>
+<li>{% translate 'Shirt: physical improvement. Vest: class ability improvement. Belt: physical improvement.' %}</li>
+<li>{% translate 'Bracers: combat. Bracelets: allies. Gloves: quickness. Gauntlets: destructive power. Boots: movement.' %}</li>
+</ul>
+<p>{% translate 'DMG p. 288 gives these broad affinities for wondrous items. Rings have no affinity surcharge in this table. Common effects use their own allowed slots in MIC Table 6–11.' %}</p>
+</details>
+<label><input type="checkbox" name="confirmed" value="yes"{% if confirmed %} checked{% endif %}> {% translate 'I listed all components, checked their affinity and prerequisites, and excluded weapons, armor, consumables, slotless items and extra component/XP costs. Custom prices remain estimates for the DM to check.' %}</label>

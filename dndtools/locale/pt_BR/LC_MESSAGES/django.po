@@ -5492,6 +5492,460 @@ msgctxt "Skill filter type"
 msgid "Class skills"
 msgstr "De classe (possui)"
 
+msgid "Ability scores"
+msgstr "Atributos"
+
+msgid "Tools"
+msgstr "Ferramentas"
+
+msgid ""
+"D&D 3.5 point-buy calculator with the DMG cost table, standard arrays and "
+"racial ability adjustments for every race in the catalog."
+msgstr ""
+"Calculadora de compra de pontos do D&D 3.5 com a tabela do Livro do Mestre, "
+"conjuntos padrão e ajustes raciais de todas as raças do catálogo."
+
+msgid ""
+"Buy your scores with points, apply the racial adjustments and see the "
+"modifiers."
+msgstr ""
+"Compre seus atributos com pontos, aplique os ajustes raciais e veja os "
+"modificadores."
+
+msgid "Calculate"
+msgstr "Calcular"
+
+msgid "Points spent"
+msgstr "Pontos gastos"
+
+msgid "Campaign budget"
+msgstr "Pontos da campanha"
+
+msgid "DMG budgets"
+msgstr "Pontos sugeridos pelo Livro do Mestre"
+
+msgid "Low-powered"
+msgstr "Baixo poder"
+
+msgid "Challenging"
+msgstr "Desafiadora"
+
+msgid "Standard"
+msgstr "Padrão"
+
+msgid "Tougher"
+msgstr "Mais difícil"
+
+msgid "High-powered"
+msgstr "Alto poder"
+
+msgid "Other budget"
+msgstr "Outro valor"
+
+msgid "No racial adjustment"
+msgstr "Sem ajuste racial"
+
+msgid "Apply race"
+msgstr "Aplicar raça"
+
+msgid "Scores"
+msgstr "Valores"
+
+msgid "Quick start"
+msgstr "Início rápido"
+
+msgid "Elite array"
+msgstr "Valores de elite"
+
+msgid "Nonelite array"
+msgstr "Valores comuns"
+
+msgid "Reset"
+msgstr "Recomeçar"
+
+msgid "all at 8"
+msgstr "todos em 8"
+
+msgid "Swap with the score above"
+msgstr "Trocar com o valor de cima"
+
+msgid "Cost of the next point"
+msgstr "Custo do próximo ponto"
+
+msgid "Modifier"
+msgstr "Modificador"
+
+msgid "Summary"
+msgstr "Resumo"
+
+msgid "Copied!"
+msgstr "Copiado!"
+
+msgid "Copy summary"
+msgstr "Copiar resumo"
+
+msgid "Point cost table (DMG)"
+msgstr "Tabela de custo (Livro do Mestre)"
+
+msgid "Score"
+msgstr "Valor"
+
+msgid "Points"
+msgstr "Pontos"
+
+msgid ""
+"Every score starts at 8 for free. Racial adjustments apply after buying."
+msgstr ""
+"Todo atributo começa em 8 sem custo. Os ajustes raciais entram depois da "
+"compra."
+
+msgid "%(spent)s of %(budget)s spent"
+msgstr "%(spent)s de %(budget)s gastos"
+
+msgid "Over budget (%(over)s). Lower a score or raise the budget."
+msgstr ""
+"Acima do limite (%(over)s). Diminua um valor ou aumente os pontos da "
+"campanha."
+
+msgid "Swap %(name)s with the score above"
+msgstr "Trocar %(name)s com o valor de cima"
+
+msgid "Lower %(name)s"
+msgstr "Diminuir %(name)s"
+
+msgid "%(name)s bought"
+msgstr "%(name)s comprada"
+
+msgid "Raise %(name)s"
+msgstr "Aumentar %(name)s"
+
+msgid ""
+"D&D 3.5 calculators: scroll, potion, wand and magic item creation costs, and"
+" point-buy ability scores with racial adjustments."
+msgstr ""
+"Calculadoras de D&D 3.5: custo de criação de pergaminhos, poções, varinhas e"
+" itens mágicos, e compra de pontos de atributos com ajustes raciais."
+
+msgid "Game tools"
+msgstr "Ferramentas de jogo"
+
+msgid ""
+"Calculators that follow the D&D 3.5 rules and link every choice to the "
+"catalog. They work on phones, tablets and computers."
+msgstr ""
+"Calculadoras que seguem as regras do D&D 3.5 e ligam cada escolha ao "
+"catálogo. Funcionam no celular, no tablet e no computador."
+
+msgid "Magic item creation"
+msgstr "Criação de itens mágicos"
+
+msgid ""
+"Pick a spell and the caster class to see the price, gold, XP and days to "
+"scribe a scroll, brew a potion or craft a wand. Also works for any magic "
+"item by price."
+msgstr ""
+"Escolha a magia e a classe do conjurador para ver o preço, o ouro, o XP e os"
+" dias para escrever um pergaminho, preparar uma poção ou criar uma varinha. "
+"Também calcula qualquer item mágico pelo preço."
+
+msgid "Open calculator"
+msgstr "Abrir calculadora"
+
+msgid ""
+"Point buy with the DMG table, standard arrays and racial adjustments for "
+"every race in the catalog, with the resulting modifiers."
+msgstr ""
+"Compra de pontos com a tabela do Livro do Mestre, conjuntos padrão e ajustes"
+" raciais de todas as raças do catálogo, com os modificadores resultantes."
+
+msgid "Weapon and armor forge"
+msgstr "Forja de armas e armaduras"
+
+msgid "Coming soon"
+msgstr "Em breve"
+
+msgid ""
+"Base item, special material, size, enhancement bonus and special abilities, "
+"with the final price. We are first completing the weapon, armor and material"
+" tables."
+msgstr ""
+"Item base, material especial, tamanho, bônus de melhoria e habilidades "
+"especiais, com o preço final. Antes, estamos completando as tabelas de "
+"armas, armaduras e materiais."
+
+msgid ""
+"D&D 3.5 calculator for scroll, potion, wand and magic item prices and "
+"creation costs in gold, XP and days."
+msgstr ""
+"Calculadora de D&D 3.5 para preço e custo de criação de pergaminhos, poções,"
+" varinhas e itens mágicos em ouro, XP e dias."
+
+msgid ""
+"Price and creation cost of scrolls, potions, wands and other magic items."
+msgstr ""
+"Preço e custo de criação de pergaminhos, poções, varinhas e outros itens "
+"mágicos."
+
+msgid "Calculator type"
+msgstr "Tipo de cálculo"
+
+msgid "Scroll, potion or wand"
+msgstr "Pergaminho, poção ou varinha"
+
+msgid "Magic item by price"
+msgstr "Item mágico pelo preço"
+
+msgid "Magic item"
+msgstr "Item mágico"
+
+msgid "(optional)"
+msgstr "(opcional)"
+
+msgid "Change"
+msgstr "Trocar"
+
+msgid "Search a magic item in Portuguese or English"
+msgstr "Busque um item mágico em português ou inglês"
+
+msgid "e.g. ring of protection, Bag of Holding"
+msgstr "ex.: anel de proteção, Bag of Holding"
+
+msgid "Price"
+msgstr "Preço"
+
+msgid "Market price of the magic part (gp)"
+msgstr "Preço de mercado da parte mágica (po)"
+
+msgid "Part paid in full (gp)"
+msgstr "Parte paga integralmente (po)"
+
+msgid ""
+"Masterwork item, special material or costly components: the creator pays the"
+" full price."
+msgstr ""
+"Item obra-prima, material especial ou componentes caros: o criador paga o "
+"preço inteiro."
+
+msgid "Common values"
+msgstr "Valores comuns"
+
+msgid "Masterwork weapon"
+msgstr "Arma obra-prima"
+
+msgid "Masterwork armor"
+msgstr "Armadura obra-prima"
+
+msgid "None"
+msgstr "Nenhuma"
+
+msgid "Search a spell in Portuguese or English"
+msgstr "Busque uma magia em português ou inglês"
+
+msgid "e.g. fireball, Cure Light Wounds"
+msgstr "ex.: bola de fogo, Cure Light Wounds"
+
+msgid "Creator"
+msgstr "Criador"
+
+msgid "Spell level"
+msgstr "Nível da magia"
+
+msgid "Lower caster level"
+msgstr "Diminuir nível de conjurador"
+
+msgid "Raise caster level"
+msgstr "Aumentar nível de conjurador"
+
+msgid "Use minimum"
+msgstr "Usar o mínimo"
+
+msgid "Costly components"
+msgstr "Componentes caros"
+
+msgid "Material component (gp per casting)"
+msgstr "Componente material (po por conjuração)"
+
+msgid "XP component (per casting)"
+msgstr "Componente de XP (por conjuração)"
+
+msgid ""
+"The description mentions a material component priced in gp. Check the value "
+"and enter it above."
+msgstr ""
+"A descrição menciona um componente material com preço em po. Confira o valor"
+" e informe acima."
+
+msgid ""
+"This spell has an XP component. Check the cost in the description and enter "
+"it above."
+msgstr ""
+"Esta magia tem componente de XP. Confira o custo na descrição e informe "
+"acima."
+
+msgid "Result"
+msgstr "Resultado"
+
+msgid "Market price"
+msgstr "Preço de mercado"
+
+msgid "Gold to create"
+msgstr "Ouro para criar"
+
+msgid "XP to create"
+msgstr "XP para criar"
+
+msgid "Enter a price or pick an item to see the creation cost."
+msgstr "Informe um preço ou escolha um item para ver o custo de criação."
+
+msgid ""
+"Example: +1 flaming longsword (8,000 gp of magic plus a 315 gp masterwork "
+"longsword)"
+msgstr ""
+"Exemplo: espada longa flamejante +1 (8.000 po de magia mais uma espada longa"
+" obra-prima de 315 po)"
+
+msgid "Arcane"
+msgstr "Arcana"
+
+msgid "Divine"
+msgstr "Divina"
+
+msgid "Charges"
+msgstr "Cargas"
+
+msgid "in components"
+msgstr "em componentes"
+
+msgid "Spells with a range of Personal cannot be potions."
+msgstr "Magias com alcance Pessoal não podem virar poção."
+
+msgid ""
+"Potions hold spells of up to 3rd level that target one or more creatures. "
+"Wands hold spells of up to 4th level."
+msgstr ""
+"Poções aceitam magias de até 3º nível que tenham uma ou mais criaturas como "
+"alvo. Varinhas aceitam magias de até 4º nível."
+
+msgid ""
+"The minimum caster level of this class is estimated with the wizard "
+"progression. Check the class table."
+msgstr ""
+"O nível de conjurador mínimo desta classe foi estimado pela progressão do "
+"mago. Confira a tabela da classe."
+
+msgid ""
+"Gold to create: half the base price plus costly components. XP: 1/25 of the "
+"base price plus XP components. Rules from the Dungeon Master’s Guide, "
+"chapter 7."
+msgstr ""
+"Ouro para criar: metade do preço base mais os componentes caros. XP: 1/25 do"
+" preço base mais os componentes de XP. Regras do Livro do Mestre, capítulo "
+"7."
+
+msgid "Catalog price: %(price)s gp."
+msgstr "Preço no catálogo: %(price)s po."
+
+msgid ""
+"This ability is priced as a +%(bonus)s bonus: add it to the enhancement "
+"bonus of the weapon or armor and price the total."
+msgstr ""
+"Esta habilidade custa como um bônus de +%(bonus)s: some ao bônus de melhoria"
+" da arma ou armadura e calcule o total."
+
+msgid "level %(level)s"
+msgstr "nível %(level)s"
+
+msgid "Minimum for level %(level)s: %(minimum)s."
+msgstr "Mínimo para magia de nível %(level)s: %(minimum)s."
+
+msgid ""
+"Gold: half of %(price)s = %(half)s gp, plus %(full)s gp paid in full. XP: "
+"1/25 of the magic part. Time: 1 day per 1,000 gp of the magic part."
+msgstr ""
+"Ouro: metade de %(price)s = %(half)s po, mais %(full)s po pagos "
+"integralmente. XP: 1/25 da parte mágica. Tempo: 1 dia a cada 1.000 po da "
+"parte mágica."
+
+msgid "Cost given by the book: %(book_cost)s."
+msgstr "Custo informado pelo livro: %(book_cost)s."
+
+msgid "Spell level %(level)s"
+msgstr "Magia de nível %(level)s"
+
+msgid "Only spells up to level %(level)s."
+msgstr "Só aceita magias até o nível %(level)s."
+
+msgid "Caster level below the minimum for this class (%(level)s)."
+msgstr "Nível de conjurador abaixo do mínimo desta classe (%(level)s)."
+
+msgid "Nothing found."
+msgstr "Nada encontrado."
+
+msgid "Calculate scroll, potion or wand"
+msgstr "Calcular pergaminho, poção ou varinha"
+
+msgid ""
+"Rules from the D&D 3.5 Dungeon Master’s Guide. Results are a guide: your DM "
+"has the final word."
+msgstr ""
+"Regras do Livro do Mestre do D&D 3.5. Os resultados são uma referência: a "
+"palavra final é do seu Mestre."
+
+msgid "Scroll"
+msgstr "Pergaminho"
+
+msgid "Potion"
+msgstr "Poção"
+
+msgid "Wand"
+msgstr "Varinha"
+
+msgctxt "ability"
+msgid "STR"
+msgstr "FOR"
+
+msgctxt "ability"
+msgid "DEX"
+msgstr "DES"
+
+msgctxt "ability"
+msgid "CON"
+msgstr "CON"
+
+msgctxt "ability"
+msgid "INT"
+msgstr "INT"
+
+msgctxt "ability"
+msgid "WIS"
+msgstr "SAB"
+
+msgctxt "ability"
+msgid "CHA"
+msgstr "CAR"
+
+msgid "point left"
+msgid_plural "points left"
+msgstr[0] "ponto restante"
+msgstr[1] "pontos restantes"
+
+msgid "costs %(points)s point"
+msgid_plural "costs %(points)s points"
+msgstr[0] "custa %(points)s ponto"
+msgstr[1] "custa %(points)s pontos"
+
+msgid "free"
+msgstr "grátis"
+
+msgid "next: %(points)s"
+msgstr "próximo: %(points)s"
+
+msgid "Final"
+msgstr "Final"
+
+msgid "All points spent"
+msgstr "Todos os pontos usados"
+
 msgctxt "typed feat prerequisite"
 msgid "Ability to cast arcane spells without preparation"
 msgstr "Capacidade de conjurar magias arcanas sem preparação"
@@ -5750,6 +6204,2381 @@ msgstr ""
 
 msgid "Date"
 msgstr "Data"
+
+msgid "Check requirements"
+msgstr "Conferir requisitos"
+
+msgid ""
+"Potions require a spell targeting creatures. Area, effect and object-only "
+"spells do not qualify here; oils are outside this calculator."
+msgstr ""
+"Poções exigem uma magia que tenha criaturas como alvo. Magias apenas de "
+"área, efeito ou objetos não se enquadram aqui; óleos não fazem parte desta "
+"calculadora."
+
+msgid ""
+"Shield other cannot be made into a potion: the drinker is both caster and "
+"target."
+msgstr ""
+"Proteger Outro não pode ser transformada em poção: quem a bebe é ao mesmo "
+"tempo o conjurador e o alvo."
+
+msgid "A martial maneuver is not a spell and cannot be stored in these items."
+msgstr ""
+"Uma manobra marcial não é uma magia e não pode ser armazenada nestes itens."
+
+msgid ""
+"Confirm that this spell can target the drinker. The available header does "
+"not establish potion eligibility."
+msgstr ""
+"Confirme se esta magia pode ter como alvo quem bebe a poção. O cabeçalho "
+"disponível não permite confirmar sua elegibilidade."
+
+msgid ""
+"No spell class levels are available for this entry. Confirm its type and "
+"level before using this estimate."
+msgstr ""
+"Este registro não informa níveis de magia por classe. Confirme seu tipo e "
+"nível antes de usar esta estimativa."
+
+msgid ""
+"This class has no verified caster-level progression here. Confirm its "
+"minimum caster level."
+msgstr ""
+"Esta classe não tem progressão de nível de conjurador conferida aqui. "
+"Confirme seu nível de conjurador mínimo."
+
+msgid "Published creation cost"
+msgstr "Custo de criação publicado"
+
+msgid "Price-based estimate"
+msgstr "Estimativa pelo preço"
+
+msgid ""
+"Use the specific cost and prerequisites of this catalog entry. The price-"
+"based estimate below does not replace them."
+msgstr ""
+"Use o custo e os pré-requisitos específicos desta ficha do catálogo. A "
+"estimativa pelo preço abaixo não os substitui."
+
+msgid ""
+"This calculator uses the base creation costs shared by the Dungeon Master’s "
+"Guide and Magic Item Compendium. Improving or combining existing items, "
+"common effects and synergy properties require their own rules and are not "
+"calculated here."
+msgstr ""
+"Esta calculadora usa os custos básicos de criação do Livro do Mestre e do "
+"Magic Item Compendium. Melhorias ou combinações de itens existentes, efeitos"
+" comuns e propriedades de sinergia exigem regras próprias e não são "
+"calculados aqui."
+
+msgid ""
+"A new custom effect has no guaranteed formula price. Published item prices "
+"and specific creation rules take precedence. Synergy properties and "
+"weapon/armor bonus limits belong to the planned forge."
+msgstr ""
+"Um efeito personalizado novo não tem preço garantido por fórmula. Preços "
+"publicados e regras específicas de criação têm prioridade. Propriedades de "
+"sinergia e limites de bônus de armas e armaduras fazem parte da forja "
+"planejada."
+
+msgid "AC: armor bonus (not an armor enhancement)"
+msgstr "CA: bônus de armadura (não é melhoria de uma armadura)"
+
+msgid "AC: deflection bonus"
+msgstr "CA: bônus de deflexão"
+
+msgid "AC: enhancement bonus to natural armor"
+msgstr "CA: bônus de melhoria na armadura natural"
+
+msgid "Acid"
+msgstr "Ácido"
+
+msgid "Cold"
+msgstr "Frio"
+
+msgid "Electricity"
+msgstr "Eletricidade"
+
+msgid "Fire"
+msgstr "Fogo"
+
+msgid "Sonic"
+msgstr "Sônico"
+
+msgid ""
+"Add common bonuses, improve an existing effect or combine two worn-item "
+"effects using Magic Item Compendium rules."
+msgstr ""
+"Adicione bônus comuns, melhore um efeito existente ou combine dois efeitos "
+"de itens usados no corpo com as regras do Magic Item Compendium."
+
+msgid "Add or improve a common bonus (Table 6–11)"
+msgstr "Adicionar ou melhorar um bônus comum (Tabela 6–11)"
+
+msgid "Armor"
+msgstr "Armadura"
+
+msgid "Arms"
+msgstr "Braços"
+
+msgid "Body"
+msgstr "Corpo"
+
+msgid "Face"
+msgstr "Rosto"
+
+msgid "Feet"
+msgstr "Pés"
+
+msgid "Hands"
+msgstr "Mãos"
+
+msgid "Head"
+msgstr "Cabeça"
+
+msgid "Ring"
+msgstr "Anel"
+
+msgid "Shoulders"
+msgstr "Ombros"
+
+msgid "Throat"
+msgstr "Pescoço"
+
+msgid "Torso"
+msgstr "Tronco"
+
+msgid "Waist"
+msgstr "Cintura"
+
+msgid "Calculate improvement"
+msgstr "Calcular melhoria"
+
+msgid "Caster level of the item"
+msgstr "Nível de conjurador do item"
+
+msgid "Charisma: enhancement bonus"
+msgstr "Carisma: bônus de melhoria"
+
+msgid "Constitution: enhancement bonus"
+msgstr "Constituição: bônus de melhoria"
+
+msgid "Dexterity: enhancement bonus"
+msgstr "Destreza: bônus de melhoria"
+
+msgid "Intelligence: enhancement bonus"
+msgstr "Inteligência: bônus de melhoria"
+
+msgid "Strength: enhancement bonus"
+msgstr "Força: bônus de melhoria"
+
+msgid "Wisdom: enhancement bonus"
+msgstr "Sabedoria: bônus de melhoria"
+
+msgid "Choose"
+msgstr "Escolha"
+
+msgid "Choose a body slot"
+msgstr "Escolha o espaço no corpo"
+
+msgid "Choose a spell from the catalog to check its level and restrictions."
+msgstr ""
+"Escolha uma magia do catálogo para conferir seu nível e suas restrições."
+
+msgid ""
+"Choose an ending bonus greater than the current bonus from the listed "
+"values."
+msgstr "Escolha, entre os valores da lista, um bônus final maior que o atual."
+
+msgid "Choose one of the supported body slots listed for this effect."
+msgstr "Escolha um dos espaços no corpo indicados para este efeito."
+
+msgid "Choose the shared body slot."
+msgstr "Escolha o espaço no corpo compartilhado pelos dois efeitos."
+
+msgid "Combine two different effects in the same body slot"
+msgstr "Combinar dois efeitos diferentes no mesmo espaço do corpo"
+
+msgid "Common effect"
+msgstr "Efeito comum"
+
+msgid ""
+"Common effects follow Table 6–11, including its slot restrictions and armor "
+"footnote. The example on page 234 says eight days for +2 to +4 Dexterity, "
+"but the 12,000 gp increase and the stated 1,000 gp/day rule give twelve "
+"days; this calculator follows the table and rule."
+msgstr ""
+"Os efeitos comuns seguem a Tabela 6–11, incluindo os espaços no corpo e a "
+"restrição de armadura. O exemplo da página 234 diz oito dias para melhorar "
+"Destreza de +2 para +4, mas o acréscimo de 12.000 po e a regra de 1.000 po "
+"por dia resultam em doze dias; esta calculadora segue a tabela e a regra."
+
+msgid "Compatible format"
+msgstr "Formato compatível"
+
+msgid "Complete these choices"
+msgstr "Complete estas escolhas"
+
+msgid ""
+"Confirm that the item does not already grant nonmagical armor or shield AC. "
+"This armor bonus cannot be added to such an item."
+msgstr ""
+"Confirme que o item ainda não concede bônus de armadura ou escudo não mágico"
+" na CA. Este bônus não pode ser acrescentado a um item que já conceda essa "
+"proteção."
+
+msgid "Confirm the scope of this operation before calculating."
+msgstr "Confirme as condições desta operação antes de calcular."
+
+msgid "Continue"
+msgstr "Continuar"
+
+msgid "Cost of the improvement"
+msgstr "Custo da melhoria"
+
+msgid ""
+"Crafting uses half the increase in gold and 1/25 in XP. Allow one 8-hour "
+"workday per 1,000 gp, rounded up. Prerequisites still apply."
+msgstr ""
+"A criação custa metade do acréscimo em ouro e 1/25 em XP. Reserve um dia de "
+"trabalho de 8 horas por 1.000 po, arredondando para cima. Os pré-requisitos "
+"continuam obrigatórios."
+
+msgid "Current bonus or resistance"
+msgstr "Bônus ou resistência atual"
+
+msgid "Current published price (gp)"
+msgstr "Preço publicado do item atual (po)"
+
+msgid "Desired bonus or resistance"
+msgstr "Bônus ou resistência desejada"
+
+msgid "Does the item already provide nonmagical armor or shield AC?"
+msgstr "O item já concede bônus de armadura ou escudo não mágico na CA?"
+
+msgid "Dungeon Master’s Guide"
+msgstr "Livro do Mestre"
+
+msgid "Energy type (the same before and after)"
+msgstr "Tipo de energia (o mesmo antes e depois)"
+
+msgid "Enter both published prices."
+msgstr "Informe os dois preços publicados."
+
+msgid "Final item market price"
+msgstr "Preço de mercado do item após a melhoria"
+
+msgid "Gold if you craft it"
+msgstr "Ouro gasto se você fabricar"
+
+msgid "Improve magic items"
+msgstr "Melhorar itens mágicos"
+
+msgid "Improvement"
+msgstr "Melhoria"
+
+msgid "Item type"
+msgstr "Tipo de item"
+
+msgid ""
+"Keep your item and pay only for the improvement. Start by choosing what you "
+"want to change."
+msgstr ""
+"Mantenha seu item e pague apenas pela melhoria. Comece escolhendo o que "
+"deseja mudar."
+
+msgid ""
+"Market price is what a buyer pays. Gold and XP to create are what the "
+"crafter spends. A workday means 8 hours; prerequisites and access to the "
+"spell are still required."
+msgstr ""
+"Preço de mercado é quanto o comprador paga. Ouro e XP de criação são o que o"
+" criador gasta. Cada dia de trabalho tem 8 horas; ainda é preciso cumprir os"
+" pré-requisitos e ter acesso à magia."
+
+msgid ""
+"Meet all creation prerequisites of the resulting item, including its feat "
+"and spell access. A price calculation does not verify your character sheet."
+msgstr ""
+"Cumpra todos os pré-requisitos de criação do item resultante, incluindo o "
+"talento e o acesso às magias. O cálculo do preço não confere sua ficha de "
+"personagem."
+
+msgid "No 50% surcharge for Table 6–11 effects."
+msgstr "Sem acréscimo de 50% para os efeitos da Tabela 6–11."
+
+msgid "No creation price is offered for this combination."
+msgstr "Não há preço de criação para esta combinação."
+
+msgid "Operation"
+msgstr "Operação"
+
+msgid "Price increase / price to hire a crafter"
+msgstr "Acréscimo no preço / valor para contratar um criador"
+
+msgid "Published price of the stronger version (gp)"
+msgstr "Preço publicado da versão mais forte (po)"
+
+msgid "Replace an effect with its stronger published version"
+msgstr "Trocar um efeito por sua versão publicada mais forte"
+
+msgid "Required spell"
+msgstr "Magia necessária"
+
+msgid "Resistance to one energy type"
+msgstr "Resistência a um tipo de energia"
+
+msgid "Saving throws: resistance bonus"
+msgstr "Testes de resistência: bônus de resistência"
+
+msgid "Sources and rule details"
+msgstr "Fontes e detalhes das regras"
+
+msgid "Standalone price of the added effect (gp)"
+msgstr "Preço do efeito adicional separado (po)"
+
+msgid "Supported slots"
+msgstr "Espaços no corpo permitidos"
+
+msgid ""
+"The common-effect table has no 50% surcharge. Improve the existing bonus; "
+"bonuses of the same type do not stack."
+msgstr ""
+"A tabela de efeitos comuns não cobra acréscimo de 50%. Melhore o bônus "
+"existente; bônus do mesmo tipo não se acumulam."
+
+msgid "The item type and body slot must agree."
+msgstr "O tipo de item deve corresponder ao espaço no corpo."
+
+msgid "The new version must cost more than the current version."
+msgstr "A nova versão precisa custar mais que a atual."
+
+msgid ""
+"The prices refer to versions of the same effect with unchanged mundane parts"
+" and no extra material or XP costs."
+msgstr ""
+"Os preços são de versões do mesmo efeito, sem mudança nas partes mundanas e "
+"sem custos extras de materiais ou XP."
+
+msgid "The surcharge is half the cheaper standalone effect."
+msgstr "O acréscimo é metade do preço do efeito separado mais barato."
+
+msgid ""
+"These are two ordinary single-effect worn items with the same body slot, not"
+" weapons, armor enhancements, consumables, slotless items, existing bundles "
+"or common bonuses."
+msgstr ""
+"São dois itens comuns de efeito único, usados no mesmo espaço do corpo. Não "
+"são armas, aprimoramentos de armadura, consumíveis, itens sem espaço no "
+"corpo, combinações anteriores ou bônus comuns."
+
+msgid "This is the cost of creating a new item from a known base price."
+msgstr ""
+"Este é o custo de criar um item novo a partir de um preço base conhecido."
+
+msgid ""
+"To improve or combine an existing item, use the improvement calculator."
+msgstr ""
+"Para melhorar ou combinar um item existente, use a calculadora de melhorias."
+
+msgid "Understand the calculation"
+msgstr "Entenda o cálculo"
+
+msgid ""
+"Use this for two different ordinary effects worn in the same slot. The extra"
+" price is the added effect plus half the cheaper of the two effects. For "
+"bonuses from Table 6–11, choose the first operation instead."
+msgstr ""
+"Use para dois efeitos comuns diferentes, usados no mesmo espaço do corpo. O "
+"acréscimo é o preço do novo efeito mais metade do efeito mais barato. Para "
+"bônus da Tabela 6–11, escolha a primeira operação."
+
+msgid ""
+"Use two published versions of the same effect. Subtract the old price from "
+"the new price; do not pay for the old effect again. Unchanged masterwork "
+"parts cancel out."
+msgstr ""
+"Use duas versões publicadas do mesmo efeito. Subtraia o preço antigo do "
+"novo; o efeito anterior não é pago novamente. Partes obra-prima que não "
+"mudaram se anulam na diferença."
+
+msgid ""
+"Used to show the final item value. You already own this item; its price is "
+"not paid again."
+msgstr ""
+"Usado para mostrar o valor final do item. Você já possui este item; seu "
+"preço não será pago novamente."
+
+msgid "What do you want to do?"
+msgstr "O que você quer fazer?"
+
+msgid "What the crafter needs"
+msgstr "O que o criador precisa"
+
+msgid "Wondrous item"
+msgstr "Item maravilhoso"
+
+msgid "Workdays (8 hours each)"
+msgstr "Dias de trabalho (8 horas cada)"
+
+msgid "XP paid by the crafter"
+msgstr "XP gasto pelo criador"
+
+msgid ""
+"You may cooperate to supply prerequisites. The character supplying the "
+"creation feat pays the XP. Focuses are required when applicable but are not "
+"consumed. Only one item can be crafted at a time."
+msgstr ""
+"Personagens podem cooperar para cumprir os pré-requisitos. Quem fornece o "
+"talento de criação paga o XP. Focos são necessários quando aplicáveis, mas "
+"não são consumidos. Cada criador só pode trabalhar em um item por vez."
+
+msgid "Your existing item"
+msgstr "Seu item atual"
+
+msgid ""
+"The creator needs caster level %(level)s or higher for this feat, even when "
+"making a lower-level item."
+msgstr ""
+"O criador precisa de nível de conjurador %(level)s ou maior para este "
+"talento, mesmo ao criar um item de nível menor."
+
+msgid "Choose a different item or a stronger published version."
+msgstr "Escolha outro item ou uma versão publicada mais forte."
+
+msgid "The two catalog entries do not share the selected body slot."
+msgstr ""
+"As duas fichas do catálogo não usam o mesmo espaço no corpo selecionado."
+
+msgid "Find the added effect or stronger version in the catalog"
+msgstr "Encontre o efeito adicional ou a versão mais forte no catálogo"
+
+msgid "This catalog entry has no confirmed wearable slot for this operation."
+msgstr ""
+"Esta ficha do catálogo não tem um espaço no corpo confirmado para esta "
+"operação."
+
+msgid ""
+"Weapon, armor and slotless-item combinations require their own pricing "
+"rules."
+msgstr ""
+"Combinações de armas, armaduras e itens sem espaço no corpo exigem regras "
+"próprias de preço."
+
+msgid ""
+"The common-effect table has no 50%% surcharge. Improve the existing bonus; "
+"bonuses of the same type do not stack."
+msgstr ""
+"A tabela de efeitos comuns não cobra acréscimo de 50%%. Melhore o bônus "
+"existente; bônus do mesmo tipo não se acumulam."
+
+msgid "No 50%% surcharge for Table 6–11 effects."
+msgstr "Sem acréscimo de 50%% para os efeitos da Tabela 6–11."
+
+msgid "Combine several effects and check body-slot affinity"
+msgstr "Combinar vários efeitos e conferir a afinidade com o espaço no corpo"
+
+msgid ""
+"The listed existing effects do not reproduce the current item price. Check "
+"every component before estimating an upgrade."
+msgstr ""
+"Os efeitos existentes listados não reproduzem o preço atual do item. Confira"
+" cada componente antes de estimar a melhoria."
+
+msgid "Choose a worn slot and at least two effects."
+msgstr "Escolha um espaço no corpo e pelo menos dois efeitos."
+
+msgid "Invalid common effect or slot."
+msgstr "O bônus comum ou o espaço escolhido não é permitido pela tabela."
+
+msgid "List each common bonus only once; use its current and desired values."
+msgstr ""
+"Liste cada bônus comum uma única vez, indicando o valor atual e o desejado."
+
+msgid "Every effect needs a positive reference price."
+msgstr "Cada efeito precisa de um preço de referência maior que zero."
+
+msgid "Confirm source and destination affinity for every ordinary effect."
+msgstr ""
+"Confira a afinidade do preço de referência e do item final para cada efeito "
+"comum fora da Tabela 6–11."
+
+msgid ""
+"An existing effect must keep its current affinity; this operation adds "
+"effects to the same item."
+msgstr ""
+"Um efeito já existente deve manter sua afinidade atual; esta operação "
+"adiciona efeitos ao mesmo item."
+
+msgid ""
+"The wondrous-item affinity table does not assign an unusual-affinity "
+"surcharge to rings."
+msgstr ""
+"A tabela de afinidades de itens maravilhosos não atribui um acréscimo por "
+"afinidade inadequada aos anéis."
+
+msgid "The new price must exceed the old price."
+msgstr "O preço final deve ser maior que o preço atual."
+
+msgid "Estimated cost of the improvement"
+msgstr "Custo estimado da melhoria"
+
+msgid ""
+"After adjusting affinity, the most expensive ordinary effect has its full "
+"price; each other ordinary effect costs 50% extra. Common effects from Table"
+" 6–11 are added at their table prices without that surcharge."
+msgstr ""
+"Após ajustar a afinidade, o efeito fora da Tabela 6–11 mais caro tem preço "
+"integral; cada outro efeito desse grupo custa 50% a mais. Bônus comuns da "
+"Tabela 6–11 são somados pelo preço da tabela, sem esse acréscimo."
+
+msgid ""
+"After adjusting affinity, the most expensive ordinary effect has its full "
+"price; each other ordinary effect costs 50%% extra. Common effects from "
+"Table 6–11 are added at their table prices without that surcharge."
+msgstr ""
+"Após ajustar a afinidade, o efeito fora da Tabela 6–11 mais caro tem preço "
+"integral; cada outro efeito desse grupo custa 50%% a mais. Bônus comuns da "
+"Tabela 6–11 são somados pelo preço da tabela, sem esse acréscimo."
+
+msgid "Reference price"
+msgstr "Preço de referência"
+
+msgid "Combination surcharge"
+msgstr "Acréscimo pela combinação"
+
+msgid "minimum caster level: three times the desired bonus"
+msgstr "nível de conjurador mínimo: três vezes o bônus desejado"
+
+msgid ""
+"List every existing and new effect separately. Use standalone magic prices, "
+"without mundane parts or costly components. For a new item, set the current "
+"price to zero and mark all effects as new."
+msgstr ""
+"Liste separadamente todos os efeitos existentes e novos. Use preços mágicos "
+"individuais, sem partes mundanas ou componentes caros. Para um item novo, "
+"deixe o preço atual em zero e marque todos os efeitos como novos."
+
+msgid "Effect name and reference"
+msgstr "Nome do efeito e referência"
+
+msgid "Pricing rule"
+msgstr "Regra de preço"
+
+msgid "Ordinary effect: standalone published price"
+msgstr "Efeito fora da Tabela 6–11: preço publicado individual"
+
+msgid "When is this effect present?"
+msgstr "Quando este efeito está presente?"
+
+msgid "New effect"
+msgstr "Efeito novo"
+
+msgid "Already in this item"
+msgstr "Já existe neste item"
+
+msgid "Standalone reference price (gp)"
+msgstr "Preço de referência individual (po)"
+
+msgid "Affinity included in the reference price"
+msgstr "Afinidade incluída no preço de referência"
+
+msgid "Not checked yet"
+msgstr "Ainda não conferida"
+
+msgid "Appropriate affinity: standard price"
+msgstr "Afinidade adequada: preço padrão"
+
+msgid "Inappropriate affinity: price already includes 50% extra"
+msgstr "Afinidade inadequada: o preço já inclui 50% a mais"
+
+msgid "Inappropriate affinity: price already includes 50%% extra"
+msgstr "Afinidade inadequada: o preço já inclui 50%% a mais"
+
+msgid "Affinity in the resulting item"
+msgstr "Afinidade no item final"
+
+msgid "Inappropriate affinity: add 50%"
+msgstr "Afinidade inadequada: acrescentar 50%"
+
+msgid "Inappropriate affinity: add 50%%"
+msgstr "Afinidade inadequada: acrescentar 50%%"
+
+msgid "Add another effect"
+msgstr "Adicionar outro efeito"
+
+msgid "Remove last effect"
+msgstr "Remover último efeito"
+
+msgid "How to check body-slot affinity"
+msgstr "Como conferir a afinidade com o espaço no corpo"
+
+msgid ""
+"Changing the slot does not automatically mean inappropriate affinity. "
+"Compare the effect with the item form below. Confirm unusual combinations "
+"with your DM. The reference and destination choices prevent charging the "
+"same affinity adjustment twice."
+msgstr ""
+"Mudar o espaço não significa automaticamente afinidade inadequada. Compare o"
+" efeito com as formas de item abaixo. Confirme combinações incomuns com o "
+"mestre. As escolhas de referência e destino evitam cobrar duas vezes o mesmo"
+" ajuste de afinidade."
+
+msgid ""
+"Headband or helmet: mental improvement and ranged attacks. Hat: interaction."
+" Phylactery: morale and alignment."
+msgstr ""
+"Faixa ou elmo: melhoria mental e ataques à distância. Chapéu: interação. "
+"Filactério: moral e tendência."
+
+msgid ""
+"Lenses or goggles: vision. Amulet or necklace: protection and discernment."
+msgstr "Lentes ou óculos: visão. Amuleto ou colar: proteção e discernimento."
+
+msgid ""
+"Cloak, cape or mantle: transformation and protection. Robe: multiple "
+"effects."
+msgstr "Manto ou capa: transformação e proteção. Robe: múltiplos efeitos."
+
+msgid ""
+"Shirt: physical improvement. Vest: class ability improvement. Belt: physical"
+" improvement."
+msgstr ""
+"Camisa: melhoria física. Colete: melhoria de habilidade de classe. Cinto: "
+"melhoria física."
+
+msgid ""
+"Bracers: combat. Bracelets: allies. Gloves: quickness. Gauntlets: "
+"destructive power. Boots: movement."
+msgstr ""
+"Braçadeiras: combate. Braceletes: aliados. Luvas: rapidez. Manoplas: poder "
+"destrutivo. Botas: movimento."
+
+msgid ""
+"DMG p. 288 gives these broad affinities for wondrous items. Rings have no "
+"affinity surcharge in this table. Common effects use their own allowed slots"
+" in MIC Table 6–11."
+msgstr ""
+"O Livro do Mestre, p. 288 do original, apresenta essas afinidades gerais "
+"para itens maravilhosos. Anéis não têm acréscimo de afinidade nessa tabela. "
+"Bônus comuns usam os espaços próprios da Tabela 6–11 do MIC."
+
+msgid ""
+"I listed all components, checked their affinity and prerequisites, and "
+"excluded weapons, armor, consumables, slotless items and extra component/XP "
+"costs. Custom prices remain estimates for the DM to check."
+msgstr ""
+"Listei todos os componentes, conferi afinidades e pré-requisitos e excluí "
+"armas, armaduras, consumíveis, itens sem espaço no corpo e custos extras de "
+"componentes/XP. Preços personalizados continuam sendo estimativas para o "
+"mestre conferir."
+
+msgid ""
+"Add common bonuses, improve an existing effect or combine several worn-item "
+"effects using Magic Item Compendium rules."
+msgstr ""
+"Adicione bônus comuns, melhore um efeito existente ou combine vários efeitos"
+" de itens usados no corpo com as regras do Magic Item Compendium."
+
+msgid "Find items you can create"
+msgstr "Descobrir itens para criar"
+
+msgid "Explore the possibilities"
+msgstr "Explore as possibilidades"
+
+msgid ""
+"Start with an item format, a budget or your campaign books. Compare spell "
+"versions and open the full calculation."
+msgstr ""
+"Comece pelo tipo de item, orçamento ou livros da campanha. Compare versões "
+"das magias e abra o cálculo completo."
+
+msgid "Item format"
+msgstr "Tipo de item"
+
+msgid "Caster class"
+msgstr "Classe conjuradora"
+
+msgid "All verified progressions"
+msgstr "Todas as progressões conferidas"
+
+msgid "Available gold (optional)"
+msgstr "Ouro disponível (opcional)"
+
+msgid "Use the budget to"
+msgstr "Usar o orçamento para"
+
+msgid "Buy the finished item"
+msgstr "Comprar o item pronto"
+
+msgid "Pay the crafting materials"
+msgstr "Pagar os materiais de criação"
+
+msgid "Creator caster level (optional)"
+msgstr "Nível de conjurador do criador (opcional)"
+
+msgid "Zero means no creator-level filter."
+msgstr "Zero significa não filtrar pelo nível do criador."
+
+msgid "Books allowed by the DM"
+msgstr "Livros permitidos pelo mestre"
+
+msgid ""
+"No selection means all cataloged D&D 3.5 books. Different publications "
+"remain separate."
+msgstr ""
+"Sem seleção, entram todos os livros de D&D 3.5 cadastrados. Publicações "
+"diferentes permanecem separadas."
+
+msgid ""
+"Also show base prices whose material, focus or XP costs still need checking"
+msgstr ""
+"Mostrar também preços-base cujos custos de material, foco ou XP ainda "
+"precisam ser conferidos"
+
+msgid "Find options"
+msgstr "Encontrar opções"
+
+msgid "%(count)s spell/class options"
+msgstr "%(count)s opções de magia/classe"
+
+msgid ""
+"These options match the format and the verified basic-class progression. The"
+" creator still needs the creation feat, access to the spell and any specific"
+" prerequisites. Budget results use the minimum caster level shown."
+msgstr ""
+"Estas opções correspondem ao tipo de item e à progressão conferida das "
+"classes básicas. O criador ainda precisa do talento de criação, acesso à "
+"magia e pré-requisitos específicos. Os valores usam o nível de conjurador "
+"mínimo indicado."
+
+msgid ""
+"%(count)s entries were left out because a header, component or special class"
+" condition needs confirmation."
+msgstr ""
+"%(count)s registros ficaram de fora porque um cabeçalho, componente ou "
+"condição especial de classe precisa de confirmação."
+
+msgid "Purchase price"
+msgstr "Preço de compra"
+
+msgid "Creator minimum caster level"
+msgstr "Nível de conjurador mínimo do criador"
+
+msgid ""
+"Base price only: extra component or focus costs may exceed this budget. "
+"Check the spell before using this option."
+msgstr ""
+"Somente preço-base: custos adicionais de componentes ou focos podem "
+"ultrapassar este orçamento. Confira a magia antes de usar esta opção."
+
+msgid "Compare formats and check the calculation"
+msgstr "Comparar tipos de item e conferir a conta"
+
+msgid ""
+"No compatible option matches these filters. Try another book, class, format "
+"or budget."
+msgstr ""
+"Nenhuma opção compatível atende a estes filtros. Experimente outro livro, "
+"classe, tipo de item ou orçamento."
+
+msgid "Results pages"
+msgstr "Páginas de resultados"
+
+msgid "Sources and coverage"
+msgstr "Fontes e cobertura"
+
+msgid ""
+"DMG pp. 282–288. Catalog spell levels and target/range headers are checked "
+"for the selected publication. Domain-only access and unverified class "
+"progressions are not inferred. Material and focus components require "
+"checking their individual prices; an ordinary inexpensive material is not "
+"necessarily a surcharge."
+msgstr ""
+"Livro do Mestre, pp. 282–288 do original. São conferidos os níveis e "
+"cabeçalhos de alvo/alcance da publicação selecionada no catálogo. Acesso "
+"somente por domínio e progressões de classe ainda não conferidas não são "
+"presumidos. Materiais e focos precisam ter seus preços individuais "
+"conferidos; um material comum sem custo significativo não implica "
+"necessariamente acréscimo."
+
+msgid "Find compatible spells by item format, budget and campaign books"
+msgstr ""
+"Encontrar magias compatíveis por tipo de item, orçamento e livros da "
+"campanha"
+
+msgid "What do these scores mean for spellcasting?"
+msgstr "O que estes atributos significam para a conjuração?"
+
+msgid "Permanent link to this configuration"
+msgstr "Link permanente desta configuração"
+
+msgid "Export ability scores"
+msgstr "Exportar atributos"
+
+msgid "Spellcasting insight"
+msgstr "Atributos e conjuração"
+
+msgid "Required score"
+msgstr "Valor necessário"
+
+msgid "This basic class does not have spells of the selected level."
+msgstr "Esta classe básica não possui magias do nível selecionado."
+
+msgid "The ability score does not meet the requirement for this spell level."
+msgstr "O atributo não atende ao requisito para este nível de magia."
+
+msgid "Base spell saving throw DC"
+msgstr "CD básica do teste de resistência da magia"
+
+msgid "ability modifier"
+msgstr "modificador do atributo"
+
+msgid ""
+"This checks the ability requirement only. Class level, spell access and "
+"other prerequisites still apply; feats and special rules can change the DC. "
+"Source: Player’s Handbook, chapter 1."
+msgstr ""
+"Esta conta confere apenas o requisito de atributo. Nível de classe, acesso à"
+" magia e outros pré-requisitos ainda se aplicam; talentos e regras especiais"
+" podem alterar a CD. Fonte: Livro do Jogador, capítulo 1."
+
+msgid "Explore item creation for this class"
+msgstr "Explorar criação de itens desta classe"
+
+msgid ""
+"Start with your budget, an item format and the books allowed in your "
+"campaign. Compare the possibilities in the catalog."
+msgstr ""
+"Comece pelo orçamento, tipo de item e livros permitidos na campanha. Compare"
+" as possibilidades do catálogo."
+
+msgid "Calculate creation costs"
+msgstr "Calcular custos de criação"
+
+msgid "Improve or combine this item"
+msgstr "Melhorar ou combinar este item"
+
+msgid "Plan ability scores with this race"
+msgstr "Planejar atributos com esta raça"
+
+msgid ""
+"I checked this spell’s costly components and entered the applicable material"
+" and XP costs."
+msgstr ""
+"Conferi os componentes caros desta magia e informei os custos aplicáveis de "
+"materiais e XP."
+
+msgid "Confirm the costly components before calculating a final price."
+msgstr "Confirme os componentes caros antes de calcular o preço final."
+
+msgid "Use these Strength and Dexterity modifiers in the forge"
+msgstr "Usar estes modificadores de Força e Destreza na Forja"
+
+msgid ""
+"Build and compare equipment with special materials, magical properties and "
+"upgrade costs. Keep the sources and calculation with your creation."
+msgstr ""
+"Monte e compare equipamentos com materiais especiais, propriedades mágicas e"
+" custos de melhoria. Leve as fontes e os cálculos junto com sua criação."
+
+msgid "A name worthy of its story"
+msgstr "Um nome à altura de sua história"
+
+msgid "A selected ability is outside the allowed sourcebooks: %(name)s."
+msgstr ""
+"Uma habilidade selecionada não pertence aos livros permitidos: %(name)s."
+
+msgid "Add"
+msgstr "Adicionar"
+
+msgid "Add a separate shield attack configuration"
+msgstr "Configurar o ataque com escudo separadamente"
+
+msgid "Add materials and magic."
+msgstr "Acrescente materiais e magia."
+
+msgid "Add to"
+msgstr "Adicionar a"
+
+msgid ""
+"All prices in gp. Each component shows its actual enhancement and its "
+"equivalent bonus for pricing."
+msgstr ""
+"Todos os preços em po. Cada componente mostra seu aprimoramento real e o "
+"bônus equivalente usado no preço."
+
+msgid "Allowed sourcebooks"
+msgstr "Livros permitidos"
+
+msgid "Ammunition is priced for the selected quantity, not for one weapon."
+msgstr "O preço da munição corresponde à quantidade selecionada."
+
+msgid "Appearance and history"
+msgstr "Aparência e história"
+
+msgid "Arcane spell failure"
+msgstr "Falha de magia arcana"
+
+msgid "Arcane spell failure (%)"
+msgstr "Falha de magia arcana (%)"
+
+msgid "Armor bonus"
+msgstr "Bônus de armadura"
+
+msgid "Attack bonus including base attack bonus"
+msgstr "Bônus de ataque incluindo o bônus base"
+
+msgid "Attribute contribution to attack"
+msgstr "Contribuição do atributo no ataque"
+
+msgid "Base attack bonus"
+msgstr "Bônus base de ataque"
+
+msgid "Budget (gp)"
+msgstr "Orçamento (po)"
+
+msgid ""
+"Build weapons, armor and shields with verified D&D 3.5 prices, materials, "
+"special abilities and crafting requirements."
+msgstr ""
+"Monte armas, armaduras e escudos com preços, materiais, habilidades "
+"especiais e requisitos de criação de D&D 3.5 conferidos nas fontes."
+
+msgid "Character ability modifiers"
+msgstr "Modificadores de atributo do personagem"
+
+msgid ""
+"Check these requirements against the crafter’s actual abilities. A listed "
+"caster level is not automatically a minimum crafting prerequisite. Workdays "
+"cover magical crafting; mundane Craft checks are separate."
+msgstr ""
+"Confira os requisitos com as capacidades reais do criador. O nível de "
+"conjurador indicado no item não é automaticamente um requisito mínimo de "
+"criação. Os dias cobrem a criação mágica; os testes de Ofícios do "
+"equipamento comum são separados."
+
+msgid ""
+"Choose a weapon, suit of armor or shield to see its price and statistics. "
+"Add only the details you need."
+msgstr ""
+"Escolha uma arma, armadura ou escudo para ver seu preço e suas estatísticas."
+" Acrescente os detalhes de que precisar."
+
+msgid "Choose equipment"
+msgstr "Escolha o equipamento"
+
+msgid "Choose the attack configuration"
+msgstr "Escolha o tipo de ataque"
+
+msgid "Choose the foundation"
+msgstr "Escolha a base"
+
+msgid "Clear comparison"
+msgstr "Limpar comparação"
+
+msgid "Clear search"
+msgstr "Limpar busca"
+
+msgid "Compare statistics"
+msgstr "Comparar estatísticas"
+
+msgid "Component"
+msgstr "Componente"
+
+msgid "Composite bow Strength rating"
+msgstr "Limite de Força do arco composto"
+
+msgid "Configure both ends of a double weapon"
+msgstr "Configurar as duas extremidades da arma dupla"
+
+msgid "Copy link"
+msgstr "Copiar link"
+
+msgid "Copy the address from your browser to share this configuration."
+msgstr "Copie o endereço do navegador para compartilhar esta configuração."
+
+msgid "Cost to improve your item"
+msgstr "Custo para melhorar seu item"
+
+msgid "Crafter XP"
+msgstr "XP do criador"
+
+msgid "Crafting requirements"
+msgstr "Requisitos de criação"
+
+msgid "Create a new item"
+msgstr "Criar um item novo"
+
+msgid "Critical"
+msgstr "Crítico"
+
+msgid "Current main enhancement"
+msgstr "Aprimoramento principal atual"
+
+msgid "Current second end enhancement"
+msgstr "Aprimoramento atual da segunda extremidade"
+
+msgid "Current shield weapon enhancement"
+msgstr "Aprimoramento atual do ataque com escudo"
+
+msgid "Damage"
+msgstr "Dano"
+
+msgid "Damage modifier"
+msgstr "Modificador de dano"
+
+msgid "Damage reduction"
+msgstr "Redução de dano"
+
+msgid "Damage type"
+msgstr "Tipo de dano"
+
+msgid "Damage type combination"
+msgstr "Combinação dos tipos de dano"
+
+msgid "Damage types"
+msgstr "Tipos de dano"
+
+msgid "Describe its look, maker or place in your campaign."
+msgstr "Descreva sua aparência, seu criador ou seu papel na campanha."
+
+msgid "Dexterity contribution to attack"
+msgstr "Contribuição de Destreza no ataque"
+
+msgid "Dexterity modifier"
+msgstr "Modificador de Destreza"
+
+msgid "Effective armor category"
+msgstr "Categoria efetiva da armadura"
+
+msgid "Effective bonus"
+msgstr "Bônus efetivo"
+
+msgid "Enhancement bonus"
+msgstr "Bônus de aprimoramento"
+
+msgid "Enhancement to AC"
+msgstr "Aprimoramento na CA"
+
+msgid "Enter a nonnegative budget with at most two decimal places."
+msgstr "Informe um orçamento não negativo com até duas casas decimais."
+
+msgid "Enter a whole number within the allowed range: %(field)s."
+msgstr "Informe um número inteiro dentro do intervalo permitido: %(field)s."
+
+msgid "Equipment"
+msgstr "Equipamento"
+
+msgid "Equipment type"
+msgstr "Tipo de equipamento"
+
+msgid "Equipment workshop"
+msgstr "Oficina de equipamentos"
+
+msgid "Equivalent bonus for pricing"
+msgstr "Bônus equivalente para o preço"
+
+msgid "Existing main item"
+msgstr "Item principal existente"
+
+msgid "Existing main item abilities"
+msgstr "Habilidades do item principal existente"
+
+msgid "Existing second end"
+msgstr "Segunda extremidade existente"
+
+msgid "Existing second end abilities"
+msgstr "Habilidades da segunda extremidade existente"
+
+msgid "Existing shield weapon"
+msgstr "Ataque com escudo existente"
+
+msgid "Existing shield weapon abilities"
+msgstr "Habilidades do ataque com escudo existente"
+
+msgid "Export JSON"
+msgstr "Exportar JSON"
+
+msgid "Final item value"
+msgstr "Valor final do item"
+
+msgid "Find equipment"
+msgstr "Buscar equipamento"
+
+msgid "Flaming, silent, resistance…"
+msgstr "Flamejante, silenciosa, resistência…"
+
+msgid ""
+"From a simple blade to your signature weapon. Choose the equipment, shape "
+"its properties and see the complete item take form."
+msgstr ""
+"De uma lâmina simples à arma que marca suas aventuras. Escolha o "
+"equipamento, defina suas propriedades e veja o item completo ganhar forma."
+
+msgid "Give it its power"
+msgstr "Defina seus poderes"
+
+msgid "Gold to craft"
+msgstr "Ouro para criar"
+
+msgid "Hardness"
+msgstr "Dureza"
+
+msgid "Head %(number)s"
+msgstr "Extremidade %(number)s"
+
+msgid "Hit points"
+msgstr "Pontos de vida"
+
+msgid "How the price is built"
+msgstr "Como o preço é calculado"
+
+msgid "I want to"
+msgstr "Quero"
+
+msgid "Ignores hardness below"
+msgstr "Ignora dureza inferior a"
+
+msgid "Improve an item I already own"
+msgstr "Melhorar um item que já possuo"
+
+msgid "Insufficient Strength penalty"
+msgstr "Penalidade por Força insuficiente"
+
+msgid "Item attack modifier"
+msgstr "Modificador de ataque do item"
+
+msgid "Item bonus to attack"
+msgstr "Bônus do item no ataque"
+
+msgid "Item bonus to damage"
+msgstr "Bônus do item no dano"
+
+msgid "Item damage modifier"
+msgstr "Modificador de dano do item"
+
+msgid "Item statistics"
+msgstr "Estatísticas do item"
+
+msgid "Item updated."
+msgstr "Item atualizado."
+
+msgid ""
+"Keep the same equipment, size and material. Enter its current enchantments; "
+"the result charges only a legal improvement."
+msgstr ""
+"Mantenha o mesmo equipamento, tamanho e material. Informe seus encantamentos"
+" atuais; o resultado cobra apenas a melhoria permitida."
+
+msgid "Link copied."
+msgstr "Link copiado."
+
+msgid "Listed item caster level"
+msgstr "Nível de conjurador indicado no item"
+
+msgid ""
+"Magic equipment requires masterwork quality. Material rules may already "
+"include it; the engine prevents charging it twice."
+msgstr ""
+"Equipamentos mágicos precisam ser obras-primas. Alguns materiais já incluem "
+"essa qualidade; ela não é cobrada duas vezes."
+
+msgid "Main item / first end"
+msgstr "Item principal / primeira extremidade"
+
+msgid "Main item special abilities"
+msgstr "Habilidades especiais do item principal"
+
+msgid "Make it yours"
+msgstr "Dê sua identidade"
+
+msgid "Masterwork"
+msgstr "Obra-prima"
+
+msgid "Masterwork quality"
+msgstr "Qualidade de obra-prima"
+
+msgid "Masterwork second end"
+msgstr "Segunda extremidade obra-prima"
+
+msgid "Masterwork weapon component"
+msgstr "Ataque com qualidade de obra-prima"
+
+msgid "Material damage modifier"
+msgstr "Modificador de dano do material"
+
+msgid "Material hit points per inch"
+msgstr "Pontos de vida do material por polegada"
+
+msgid "Maximum Dexterity bonus"
+msgstr "Bônus máximo de Destreza"
+
+msgid "Medium damage"
+msgstr "Dano Médio"
+
+msgid "Minimum crafter level"
+msgstr "Nível mínimo do criador"
+
+msgid "No price is shown until this configuration is valid."
+msgstr "O preço será exibido quando esta configuração for válida."
+
+msgid "No special abilities match these filters."
+msgstr "Nenhuma habilidade especial corresponde aos filtros."
+
+msgid "None listed"
+msgstr "Nenhum indicado"
+
+msgid "Nonlethal damage"
+msgstr "Dano não letal"
+
+msgid "Not supplied"
+msgstr "Não informado"
+
+msgid "Number of pieces"
+msgstr "Quantidade de unidades"
+
+msgid ""
+"Optional contributions are shown separately from base attack bonus, feats "
+"and other character effects."
+msgstr ""
+"As contribuições opcionais aparecem separadas do bônus base de ataque, dos "
+"talentos e de outros efeitos do personagem."
+
+msgid "Over budget"
+msgstr "Acima do orçamento"
+
+msgid "Physical item"
+msgstr "Item físico"
+
+msgid "Pin for comparison"
+msgstr "Fixar para comparar"
+
+msgid "Pinned comparison"
+msgstr "Comparação fixada"
+
+msgid "Previous configuration"
+msgstr "Configuração anterior"
+
+msgid "Price components supplied by the rules engine"
+msgstr "Componentes do preço calculados pelas regras"
+
+msgid "Primary component"
+msgstr "Componente principal"
+
+msgid "Second head"
+msgstr "Segunda extremidade"
+
+msgid "Print item sheet"
+msgstr "Imprimir ficha do item"
+
+msgid "Proficiency required"
+msgstr "Proficiência necessária"
+
+msgid "Quantity"
+msgstr "Quantidade"
+
+msgid "Range increment"
+msgstr "Incremento de distância"
+
+msgid "Range increment (ft.)"
+msgstr "Incremento de distância (pés)"
+
+msgid "Read the catalog entry"
+msgstr "Ler a entrada no catálogo"
+
+msgid ""
+"Requirements are not fully specified. Check the cited sources before "
+"crafting."
+msgstr ""
+"Os requisitos não estão totalmente especificados. Confira as fontes citadas "
+"antes de criar o item."
+
+msgid "Requirements need review"
+msgstr "Requisitos a conferir"
+
+msgid "Resolve the invalid choices before exporting."
+msgstr "Resolva as escolhas inválidas antes de exportar."
+
+msgid "Resolve these choices"
+msgstr "Ajuste estas escolhas"
+
+msgid "Rules and sources"
+msgstr "Regras e fontes"
+
+msgid "Save a complete, sourced item sheet."
+msgstr "Salve uma ficha completa com as fontes."
+
+msgid ""
+"Search by name, effect or book. Selected abilities stay visible below even "
+"when you change the filter."
+msgstr ""
+"Busque por nome, efeito ou livro. As habilidades selecionadas continuam "
+"visíveis abaixo quando você muda o filtro."
+
+msgid "Search special abilities"
+msgstr "Buscar habilidades especiais"
+
+msgid "Second end"
+msgstr "Segunda extremidade"
+
+msgid "Second end enhancement"
+msgstr "Aprimoramento da segunda extremidade"
+
+msgid "Second end material"
+msgstr "Material da segunda extremidade"
+
+msgid "Second end special abilities"
+msgstr "Habilidades especiais da segunda extremidade"
+
+msgid ""
+"Select the books allowed in your game. With none selected, all available "
+"books are included."
+msgstr ""
+"Selecione os livros permitidos na campanha. Sem seleção, todos os livros "
+"disponíveis são incluídos."
+
+msgid "Selected abilities"
+msgstr "Habilidades selecionadas"
+
+msgid "Selected special abilities"
+msgstr "Habilidades especiais selecionadas"
+
+msgid ""
+"Sharing the link includes the item name, description and chosen options. Do "
+"not include private information."
+msgstr ""
+"O link compartilhado inclui o nome, a descrição e as opções do item. Evite "
+"informações privadas."
+
+msgid "Shield attack or spikes"
+msgstr "Ataque com escudo ou cravos"
+
+msgid "Shield bonus"
+msgstr "Bônus de escudo"
+
+msgid ""
+"Shield defense and shield attacks are separate enchantments. One bonus does "
+"not pay for the other."
+msgstr ""
+"A defesa e os ataques do escudo recebem encantamentos separados. O bônus de "
+"um não cobre o outro."
+
+msgid "Shield weapon"
+msgstr "Escudo como arma"
+
+msgid "Shield weapon special abilities"
+msgstr "Habilidades especiais do escudo como arma"
+
+msgid "Show more"
+msgstr "Mostrar mais"
+
+msgid "Small damage"
+msgstr "Dano Pequeno"
+
+msgid "Special ability effects"
+msgstr "Efeitos das habilidades especiais"
+
+msgid "Speed (base 20 ft.)"
+msgstr "Deslocamento em pés (base 20 pés)"
+
+msgid "Speed (base 30 ft.)"
+msgstr "Deslocamento em pés (base 30 pés)"
+
+msgid "Start over"
+msgstr "Recomeçar"
+
+msgid "Start with the physical equipment."
+msgstr "Comece pelo equipamento físico."
+
+msgid "Strength contribution to attack"
+msgstr "Contribuição de Força no ataque"
+
+msgid "Strength contribution to damage"
+msgstr "Contribuição de Força no dano"
+
+msgid "Strength modifier"
+msgstr "Modificador de Força"
+
+msgid "Suitable for druids"
+msgstr "Adequado para druidas"
+
+msgid "Surcharge"
+msgstr "Custo adicional"
+
+msgid "Sword, bow, armor…"
+msgstr "Espada, arco, armadura…"
+
+msgid "The Forge"
+msgstr "A Forja"
+
+msgid ""
+"The comparison could not be restored. Pin the current configuration again."
+msgstr ""
+"Não foi possível recuperar a comparação. Fixe a configuração atual "
+"novamente."
+
+msgid "The forge catalog is being prepared. Please try again shortly."
+msgstr ""
+"O catálogo da Forja está sendo preparado. Tente novamente em instantes."
+
+msgid ""
+"The item could not be refreshed. Your choices are preserved; use Update item"
+" to try again."
+msgstr ""
+"Não foi possível atualizar o item. Suas escolhas foram preservadas; use "
+"Atualizar item para tentar novamente."
+
+msgid "The pinned configuration no longer produces a valid result."
+msgstr "A configuração fixada não produz mais um resultado válido."
+
+msgid ""
+"This catalog item has no verified forge configuration. Choose its exact "
+"equipment explicitly."
+msgstr ""
+"Este item do catálogo não tem uma configuração comprovada na Forja. Escolha "
+"o equipamento correspondente explicitamente."
+
+msgid "This configuration is too long. Remove some options and try again."
+msgstr ""
+"Esta configuração é longa demais. Remova algumas opções e tente novamente."
+
+msgid "This is the bow’s Strength rating, not your character’s modifier."
+msgstr "Este é o limite de Força do arco, não o modificador do personagem."
+
+msgid "Too many special abilities were selected."
+msgstr "Foram selecionadas habilidades especiais demais."
+
+msgid "Total armor or shield bonus"
+msgstr "Bônus total de armadura ou escudo"
+
+msgid "Total weight (lb)"
+msgstr "Peso total (lb)"
+
+msgid "Unknown export format."
+msgstr "Formato de exportação desconhecido."
+
+msgid "Update item"
+msgstr "Atualizar item"
+
+msgid "Updating your item…"
+msgstr "Atualizando seu item…"
+
+msgid "Use this shield as a weapon too"
+msgstr "Usar este escudo também como arma"
+
+msgid ""
+"Use your browser’s Print command to print this sheet or save it as PDF."
+msgstr ""
+"Use o comando Imprimir do navegador para imprimir esta ficha ou salvá-la "
+"como PDF."
+
+msgid "Waiting for the current calculation."
+msgstr "Aguardando o cálculo atual."
+
+msgid "Weapon enhancement"
+msgstr "Aprimoramento da arma"
+
+msgid "Weapon material"
+msgstr "Material da arma"
+
+msgid "Weight (kg)"
+msgstr "Peso (kg)"
+
+msgid "Weight (lb)"
+msgstr "Peso (lb)"
+
+msgid "What the item already has"
+msgstr "O que o item já possui"
+
+msgid "Wielding"
+msgstr "Empunhadura"
+
+msgid "Within budget"
+msgstr "Dentro do orçamento"
+
+msgid "Workdays"
+msgstr "Dias de trabalho"
+
+msgid "Your item"
+msgstr "Seu item"
+
+msgid "Your next adventure starts here"
+msgstr "Sua próxima aventura começa aqui"
+
+msgid "gp needed"
+msgstr "po necessários"
+
+msgid "gp remaining"
+msgstr "po restantes"
+
+msgid "special abilities found"
+msgstr "habilidades especiais encontradas"
+
+msgid "Weapon"
+msgstr "Arma"
+
+msgid "Shield"
+msgstr "Escudo"
+
+msgid "Light"
+msgstr "Leve"
+
+msgid "Heavy"
+msgstr "Pesada"
+
+msgid "One handed"
+msgstr "Uma mão"
+
+msgid "Two handed"
+msgstr "Duas mãos"
+
+msgid "Ranged"
+msgstr "À distância"
+
+msgid "Cold iron"
+msgstr "Ferro frio"
+
+msgid "Alchemical silver"
+msgstr "Prata alquímica"
+
+msgid "Darkwood"
+msgstr "Madeira negra"
+
+msgid "Dragonhide"
+msgstr "Couro de dragão"
+
+msgid "Mithral"
+msgstr "Mitral"
+
+msgid "Adamantine"
+msgstr "Adamante"
+
+msgid "Slashing"
+msgstr "Cortante"
+
+msgid "Piercing"
+msgstr "Perfurante"
+
+msgid "Bludgeoning"
+msgstr "Esmagamento"
+
+msgid "Craft tradition"
+msgstr "Tradição de fabricação"
+
+msgid "Standard construction"
+msgstr "Fabricação comum"
+
+msgid "No maximum"
+msgstr "Sem limite"
+
+msgid ""
+"This catalog entry needs an edition conversion before it can be priced here."
+msgstr ""
+"Esta entrada do catálogo precisa de conversão de edição antes de receber um "
+"preço aqui."
+
+msgid "This catalog entry is not a supported forge equipment base."
+msgstr ""
+"Esta entrada do catálogo não corresponde a uma base de equipamento "
+"disponível na Forja."
+
+msgid "View item sheet"
+msgstr "Ver ficha"
+
+msgid "All statistics and modifiers"
+msgstr "Todas as estatísticas e modificadores"
+
+msgid "Compared with the pinned configuration"
+msgstr "Em relação à configuração fixada"
+
+msgid "same price"
+msgstr "mesmo preço"
+
+msgid "more"
+msgstr "a mais"
+
+msgid "less"
+msgstr "a menos"
+
+msgid "Minimum manifester level"
+msgstr "Nível mínimo de manifestação"
+
+msgid "Special ability"
+msgstr "Habilidade especial"
+
+msgid "Requirement wording from the English source"
+msgstr "Requisito conforme a fonte em inglês"
+
+msgid ""
+"The catalog option is selected. Choose the equipment it will be applied to."
+msgstr ""
+"A opção do catálogo está selecionada. Escolha o equipamento que a receberá."
+
+msgid ""
+"This entry has several variants. Choose equipment, then select the specific "
+"variant below."
+msgstr ""
+"Esta entrada possui várias versões. Escolha o equipamento e selecione a "
+"versão desejada abaixo."
+
+msgid "Choose equipment to see compatible special abilities."
+msgstr "Escolha o equipamento para ver habilidades especiais compatíveis."
+
+msgid "Martial"
+msgstr "Comum"
+
+msgid "Simple"
+msgstr "Simples"
+
+msgid "Exotic"
+msgstr "Exótica"
+
+msgid "Ammunition"
+msgstr "Munição"
+
+msgid "Accessory"
+msgstr "Acessório"
+
+msgid "and"
+msgstr "e"
+
+msgid "Requires"
+msgstr "Requer"
+
+msgid "Requires one of"
+msgstr "Requer uma destas"
+
+msgid "Add required abilities"
+msgstr "Adicionar habilidades necessárias"
+
+msgid "Dexterity contribution allowed by this armor"
+msgstr "Contribuição de Destreza permitida pela armadura"
+
+msgid "Conditions of use"
+msgstr "Condições de uso"
+
+msgid "Listed item caster or manifester level"
+msgstr "Nível de conjurador ou manifestação indicado no item"
+
+msgid "Attached weapon"
+msgstr "Arma acoplada"
+
+msgid "Existing attached weapon"
+msgstr "Arma acoplada existente"
+
+msgid "Armor spikes"
+msgstr "Cravos de armadura"
+
+msgid "Add armor spikes or a shield attack"
+msgstr "Adicionar cravos de armadura ou ataque com escudo"
+
+msgid "Configure this component as a weapon"
+msgstr "Configurar este componente como arma"
+
+msgid "Weapon component"
+msgstr "Componente de arma"
+
+msgid "Attached weapon special abilities"
+msgstr "Habilidades especiais da arma acoplada"
+
+msgid "Current attached weapon enhancement"
+msgstr "Aprimoramento atual da arma acoplada"
+
+msgid "Existing attached weapon abilities"
+msgstr "Habilidades da arma acoplada existente"
+
+msgid "Choose armor spikes for this armor’s weapon component."
+msgstr "Escolha cravos de armadura como componente de arma desta armadura."
+
+msgid ""
+"Armor or shield defense and weapon attacks are separate enchantments. One "
+"bonus does not pay for the other."
+msgstr ""
+"A defesa da armadura ou escudo e seus ataques recebem encantamentos "
+"separados. O bônus de um não cobre o outro."
+
+msgid "Choose melee or ranged attack mode."
+msgstr "Escolha ataque corpo a corpo ou à distância."
+
+msgid "Attack mode"
+msgstr "Modo de ataque"
+
+msgid "Equipment default"
+msgstr "Padrão do equipamento"
+
+msgid "Melee"
+msgstr "Corpo a corpo"
+
+msgid "Attribute contribution to damage"
+msgstr "Contribuição do atributo no dano"
+
+msgid "Conditional extra damage"
+msgstr "Dano adicional condicional"
+
+msgid "Energy resistance"
+msgstr "Resistência a energia"
+
+msgid "Land speed enhancement (ft.)"
+msgstr "Aprimoramento do deslocamento terrestre (pés)"
+
+msgid "Dice"
+msgstr "Dados"
+
+msgid "Amount"
+msgstr "Quantidade"
+
+msgid "Multiplied on a critical hit"
+msgstr "Multiplicado em acertos críticos"
+
+msgid "Command word"
+msgstr "Palavra de comando"
+
+msgid "A selected option is outside the allowed sourcebooks: %(name)s."
+msgstr "Uma opção selecionada não pertence aos livros permitidos: %(name)s."
+
+msgid ""
+"This catalog entry does not distinguish a light or heavy mace. Choose the "
+"matching equipment explicitly."
+msgstr ""
+"Esta entrada do catálogo não distingue maça leve de pesada. Escolha "
+"explicitamente o equipamento correspondente."
+
+msgid "A suitable dragon hide is required; no energy immunity is implied."
+msgstr ""
+"É necessário couro de um dragão adequado; o material não concede imunidade a"
+" energia."
+
+msgid "Abilities must be a list of identifiers."
+msgstr "As habilidades devem ser uma lista de identificadores."
+
+msgid "Ability is incompatible or needs an explicit ruling."
+msgstr ""
+"A habilidade é incompatível ou depende de uma decisão explícita do Mestre."
+
+msgid "Ability pricing is not verified."
+msgstr "O preço da habilidade ainda não foi conferido."
+
+msgid "An unspiked shield bash uses the shield material."
+msgstr "O golpe de um escudo sem cravos usa o próprio material do escudo."
+
+msgid "An upgrade cannot reduce another component."
+msgstr "Uma melhoria não pode reduzir outro componente."
+
+msgid "An upgrade cannot replace the existing physical base."
+msgstr "Uma melhoria não pode substituir a base física existente."
+
+msgid "Armor spikes require a suit of armor and a weapon configuration."
+msgstr "Os cravos exigem uma armadura e uma configuração própria de arma."
+
+msgid "Configuration must be an object."
+msgstr "A configuração enviada é inválida."
+
+msgid ""
+"Core weapon prices and weights are specified for Small, Medium and Large "
+"only. Damage remains available."
+msgstr ""
+"As regras básicas especificam preço e peso de armas Pequenas, Médias e "
+"Grandes. O dano dos demais tamanhos continua disponível."
+
+msgid "Darkwood requires a wooden or mostly wooden item."
+msgstr ""
+"Madeira negra exige um item de madeira ou predominantemente de madeira."
+
+msgid "Existing item must be an object."
+msgstr "A configuração do item existente é inválida."
+
+msgid ""
+"Existing mundane items cannot retroactively become masterwork or change "
+"material."
+msgstr ""
+"Itens existentes não podem se tornar obra-prima retroativamente nem trocar "
+"de material."
+
+msgid ""
+"Head attack and damage statistics do not include two-weapon fighting "
+"penalties or off-hand Strength adjustments."
+msgstr ""
+"As estatísticas de cada extremidade não incluem penalidades de combate com "
+"duas armas nem o ajuste de Força da mão inábil."
+
+msgid ""
+"Launcher and ammunition enhancement bonuses do not stack; use the higher "
+"bonus. Destruction and recovery follow ammunition rules."
+msgstr ""
+"Os bônus de aprimoramento da arma de disparo e da munição não se acumulam: "
+"use o maior. Destruição e recuperação seguem as regras de munição."
+
+msgid "Masterwork must be boolean."
+msgstr "A seleção de obra-prima é inválida."
+
+msgid "Mithral requires an item primarily made of metal."
+msgstr "Mitral exige um item predominantemente de metal."
+
+msgid "Mutually exclusive abilities."
+msgstr "As habilidades selecionadas são mutuamente exclusivas."
+
+msgid "Nonhumanoid must be boolean."
+msgstr "A seleção de forma não humanoide é inválida."
+
+msgid "One of the required abilities must be selected."
+msgstr "Selecione uma das habilidades exigidas como pré-requisito."
+
+msgid "Only a composite bow has a Strength rating."
+msgstr "Somente um arco composto possui um limite de bônus de Força."
+
+msgid "Quantity is only supported for ammunition."
+msgstr "A quantidade se aplica somente à munição."
+
+msgid "Required ability is missing."
+msgstr "Falta uma habilidade exigida como pré-requisito."
+
+msgid "Secondary head must be an object."
+msgstr "A configuração da segunda extremidade é inválida."
+
+msgid "Select one material."
+msgstr "Selecione um material."
+
+msgid ""
+"Shield armor enhancement does not improve attacks. Bashing normally forfeits"
+" its shield bonus until the next action."
+msgstr ""
+"O aprimoramento defensivo do escudo não melhora seus ataques. Atacar com ele"
+" normalmente faz perder seu bônus de escudo até a próxima ação."
+
+msgid "Special abilities require at least +1 actual enhancement."
+msgstr "Habilidades especiais exigem pelo menos +1 de aprimoramento real."
+
+msgid ""
+"Template affinity requires a separately identified fixed-price ability."
+msgstr ""
+"A afinidade de fabricação exige uma habilidade de preço fixo identificada "
+"separadamente."
+
+msgid "The item has no suitable metal component."
+msgstr "O item não possui um componente metálico adequado."
+
+msgid "The magical base exceeds the non-epic price limit."
+msgstr "A base mágica ultrapassa o limite de preço de um item não épico."
+
+msgid "The material price for this accessory is not defined."
+msgstr "A fonte não define o preço desse material para este acessório."
+
+msgid "The material rules require review."
+msgstr "As regras deste material precisam de revisão."
+
+msgid "The new item is cheaper than the existing item."
+msgstr "O novo item é mais barato que o item existente."
+
+msgid "The non-epic equivalent bonus cannot exceed +10."
+msgstr "O bônus equivalente de um item não épico não pode ultrapassar +10."
+
+msgid "The same ability cannot be selected twice."
+msgstr "A mesma habilidade não pode ser selecionada duas vezes."
+
+msgid "The source does not provide dragonhide construction for this item."
+msgstr "A fonte não prevê a fabricação deste item com couro de dragão."
+
+msgid ""
+"The source does not specify the separate weight of each head for this mixed "
+"material construction."
+msgstr ""
+"A fonte não informa o peso separado das extremidades para calcular esta "
+"combinação de materiais."
+
+msgid "The template does not support this equipment."
+msgstr "Este tipo de fabricação não se aplica ao equipamento."
+
+msgid "The upgrade must preserve existing enchantments."
+msgstr "A melhoria deve preservar os encantamentos existentes."
+
+msgid ""
+"This accessory is not independently eligible for armor or weapon "
+"enchantment."
+msgstr ""
+"Este acessório não pode receber, por si só, os encantamentos de uma arma ou "
+"armadura."
+
+msgid "This is not a manufactured item."
+msgstr "Este não é um item fabricado."
+
+msgid "This material has no automatic pricing rule."
+msgstr "Não há uma regra automática de preço para este material."
+
+msgid "This price rule applies to weapons only."
+msgstr "Esta regra de preço se aplica somente a armas."
+
+msgid "This shield cannot use that weapon component."
+msgstr "Este escudo não pode usar esse componente de arma."
+
+msgid "This specific construction cannot replace its material."
+msgstr "Esta construção específica não permite substituir seu material."
+
+msgid "This weapon component requires its armor or shield."
+msgstr "Este componente de arma exige sua armadura ou seu escudo."
+
+msgid "This weapon has no second head."
+msgstr "Esta arma não possui uma segunda extremidade."
+
+msgid "Unknown ability."
+msgstr "Habilidade desconhecida."
+
+msgid "Unknown construction template."
+msgstr "Tipo de fabricação desconhecido."
+
+msgid "Unknown equipment identity."
+msgstr "Equipamento desconhecido."
+
+msgid "Unknown material."
+msgstr "Material desconhecido."
+
+msgid "Unknown size."
+msgstr "Tamanho desconhecido."
+
+msgid "Weapon component does not match the shield."
+msgstr "O componente de arma não corresponde ao escudo."
+
+msgid "Invalid integer: enhancement"
+msgstr "Bônus de aprimoramento inválido."
+
+msgid "Invalid integer: quantity"
+msgstr "Quantidade inválida."
+
+msgid "Invalid integer: composite_strength"
+msgstr "Limite de Força do arco composto inválido."
+
+msgid "Invalid integer: strength_mod"
+msgstr "Modificador de Força inválido."
+
+msgid "Invalid integer: dex_mod"
+msgstr "Modificador de Destreza inválido."
+
+msgid "Invalid integer: base_attack_bonus"
+msgstr "Bônus base de ataque inválido."
+
+msgid ""
+"equivalent_bonus² × (2000 gp weapon; 1000 gp armor/shield) + fixed abilities"
+msgstr ""
+"Bônus equivalente² × (2.000 po para arma; 1.000 po para armadura ou escudo) "
+"+ habilidades de preço fixo"
+
+msgid "mundane base + magical base / 2 + cold-iron enchantment surcharge"
+msgstr ""
+"Base mundana + metade da base mágica + taxa de encantamento do ferro frio"
+
+msgid "floor(magical base / 25)"
+msgstr "Base mágica ÷ 25, arredondada para baixo"
+
+msgid ""
+"ceil(magical base / 1000), minimum 1 per independently crafted component"
+msgstr ""
+"Base mágica ÷ 1.000, arredondada para cima; mínimo de 1 dia por componente "
+"criado separadamente"
+
+msgid "new magical base - existing magical base; no sale or resale assumption"
+msgstr ""
+"Diferença entre as bases mágicas nova e existente; sem presumir venda ou "
+"revenda"
+
+msgid "Craft Magic Arms and Armor"
+msgstr "Criar Armas e Armaduras Mágicas"
+
+msgid "Craft Psionic Arms and Armor"
+msgstr "Criar Armas e Armaduras Psiônicas"
+
+msgid "Githyanki creator"
+msgstr "Criador githyanki"
+
+msgid "Crafted on the Astral Plane"
+msgstr "Fabricado no Plano Astral"
+
+msgid "10 ranks in the appropriate Craft skill"
+msgstr "10 graduações na perícia Ofícios apropriada"
+
+msgid "Separate Craft DC25 component"
+msgstr "Componente de fabricação separado, Ofícios CD 25"
+
+msgid "This weapon does not support the selected attack mode."
+msgstr "Esta arma não permite o modo de ataque selecionado."
+
+msgid "Flames and rising embers"
+msgstr "Chamas e brasas ascendentes"
+
+msgid "Frost crystals and drifting ice"
+msgstr "Cristais e fragmentos de gelo"
+
+msgid "Branching electric arcs"
+msgstr "Arcos elétricos ramificados"
+
+msgid "Corrosive droplets and surface trails"
+msgstr "Gotas corrosivas e rastros na superfície"
+
+msgid "Pressure waves and air distortion"
+msgstr "Ondas de pressão e distorção do ar"
+
+msgid "Protection"
+msgstr "Proteção"
+
+msgid "Layered protective boundaries"
+msgstr "Camadas de proteção"
+
+msgid "Abjuration and dispelling"
+msgstr "Abjuração e dissipação"
+
+msgid "Seals and interrupting patterns"
+msgstr "Selos e padrões de dissipação"
+
+msgid "Concealment and illusion"
+msgstr "Ocultação e ilusão"
+
+msgid "Offset images and veiling mist"
+msgstr "Imagens deslocadas e névoa de ocultação"
+
+msgid "Translucent fields and outlines"
+msgstr "Campos e contornos translúcidos"
+
+msgid "Localized illumination and highlights"
+msgstr "Iluminação e reflexos localizados"
+
+msgid "Negative energy and draining"
+msgstr "Energia negativa e drenagem"
+
+msgid "Darkened surfaces and inward spectral particles"
+msgstr "Superfícies escurecidas e partículas espectrais absorvidas"
+
+msgid "Positive energy"
+msgstr "Energia positiva"
+
+msgid "Radiating light and ascending motes"
+msgstr "Luz irradiada e partículas ascendentes"
+
+msgid "Healing"
+msgstr "Cura"
+
+msgid "Restorative pulses and ascending particles"
+msgstr "Pulsos de restauração e partículas ascendentes"
+
+msgid "Poison"
+msgstr "Veneno"
+
+msgid "Viscous coating and contact droplets"
+msgstr "Revestimento viscoso e gotas de contato"
+
+msgid "Energy damage; activation and conditions remain in the property"
+msgstr ""
+"Dano de energia; a ativação e as condições continuam sendo as da propriedade"
+
+msgid "Protection, not additional attack damage"
+msgstr "Proteção, sem acrescentar dano aos ataques"
+
+msgid ""
+"Dispelling or spell protection; the animation is an artistic interpretation"
+msgstr ""
+"Dissipação ou proteção contra magia; a animação é uma interpretação "
+"artística"
+
+msgid "Illusion or concealment; consult the exact property"
+msgstr "Ilusão ou ocultação; consulte a propriedade específica"
+
+msgid "Force effect of this publication; not a generic damage bonus"
+msgstr "Efeito de força desta publicação; não é um bônus genérico de dano"
+
+msgid "Light or luminous appearance; not a new damage type"
+msgstr "Luz ou aparência luminosa; não é um novo tipo de dano"
+
+msgid "Negative energy or draining; no separate necrotic damage type is added"
+msgstr ""
+"Energia negativa ou drenagem; nenhum tipo separado de dano necrótico é "
+"acrescentado"
+
+msgid "Positive energy; not every holy property uses this energy"
+msgstr "Energia positiva; nem toda propriedade sagrada usa essa energia"
+
+msgid "Restores hit points under the conditions of this property"
+msgstr "Restaura pontos de vida nas condições desta propriedade"
+
+msgid "Poison with its own activation, saving throw and ability damage"
+msgstr "Veneno com ativação, teste de resistência e dano de atributo próprios"
+
+msgid ""
+"Visual effects never grant properties, change prices or validate a "
+"configuration."
+msgstr ""
+"Efeitos visuais nunca concedem propriedades, alteram preços ou validam uma "
+"configuração."
+
+msgid ""
+"D&D 3.5 rules with sources shown in each result. Check your campaign’s books"
+" and your DM’s decisions."
+msgstr ""
+"Regras de D&D 3.5 com fontes em cada resultado. Confira os livros permitidos"
+" na campanha e as decisões do mestre."
+
+msgid "Use this equipment or property in the Forge"
+msgstr "Usar este equipamento ou propriedade na Forja"
+
+msgid "Visual workshop"
+msgstr "Oficina visual"
+
+msgid "Give your item a presence"
+msgstr "Dê presença ao seu item"
+
+msgid "Pause animation"
+msgstr "Pausar animação"
+
+msgid "Resume animation"
+msgstr "Retomar animação"
+
+msgid ""
+"Illustrative preview of the item; game statistics are shown separately."
+msgstr ""
+"Prévia ilustrativa do item; as estatísticas de jogo são apresentadas "
+"separadamente."
+
+msgid "Loading the illustration…"
+msgstr "Carregando a ilustração…"
+
+msgid ""
+"Illustration, not an exact model of your equipment. Appearance never grants "
+"abilities, damage or bonuses."
+msgstr ""
+"Ilustração representativa, não um modelo exato do equipamento. A aparência "
+"nunca concede habilidades, dano ou bônus."
+
+msgid "Art and visual effects"
+msgstr "Arte e efeitos visuais"
+
+msgid "Illustration"
+msgstr "Ilustração"
+
+msgid "Artwork tier"
+msgstr "Grau da arte"
+
+msgid "Base"
+msgstr "Base"
+
+msgid "Enhanced"
+msgstr "Aprimorada"
+
+msgid "Grand"
+msgstr "Grandiosa"
+
+msgid ""
+"A different illustration, not a rarity or a game bonus. Choose the artwork "
+"independently of effect intensity."
+msgstr ""
+"Uma ilustração diferente, não uma raridade ou um bônus de jogo. Escolha a "
+"arte independentemente da intensidade dos efeitos."
+
+msgid ""
+"Combine up to three visual effects. This limit belongs to the animation, not"
+" to the game rules."
+msgstr ""
+"Combine até três efeitos visuais. Esse limite pertence à animação, não às "
+"regras do jogo."
+
+msgid "Visual families"
+msgstr "Famílias visuais"
+
+msgid "Original artwork"
+msgstr "Arte original"
+
+msgid "Visual intensity"
+msgstr "Intensidade visual"
+
+msgid ""
+"Visual associations describe selected properties. They do not approve an "
+"invalid configuration; check the item calculation."
+msgstr ""
+"As associações visuais descrevem as propriedades selecionadas. Elas não "
+"aprovam uma configuração inválida; confira o cálculo do item."
+
+msgid "Download the illustration"
+msgstr "Baixar a ilustração"
+
+msgid ""
+"Images and animations are created on this device. Keep the downloaded file "
+"in your personal files; My D&D saves the configuration, not the media."
+msgstr ""
+"As imagens e animações são criadas neste dispositivo. Guarde o arquivo "
+"baixado nos seus arquivos pessoais; o Meu D&D salva a configuração, não a "
+"mídia."
+
+msgid ""
+"PNG: transparent still image. GIF: four seconds, 20 fps, limited "
+"transparency. MP4: four seconds, 24 fps, solid neutral background. WebP: "
+"four seconds, 20 fps, full transparency when supported."
+msgstr ""
+"PNG: imagem estática transparente. GIF: quatro segundos, 20 quadros/s, "
+"transparência limitada. MP4: quatro segundos, 24 quadros/s, fundo neutro "
+"sólido. WebP: quatro segundos, 20 quadros/s, transparência completa quando "
+"disponível."
+
+msgid "Export progress"
+msgstr "Progresso da exportação"
+
+msgid "Cancel export"
+msgstr "Cancelar exportação"
+
+msgid "Keep this creation"
+msgstr "Guarde esta criação"
+
+msgid ""
+"Review and save privately in your My D&D account. Signing in and confirming "
+"the save happen in the forum."
+msgstr ""
+"Revise e salve de forma privada na sua conta do Meu D&D. A entrada na conta "
+"e a confirmação acontecem no fórum."
+
+msgid "Review in My D&D"
+msgstr "Revisar no Meu D&D"
+
+msgid "Choose a valid item configuration before saving."
+msgstr "Escolha uma configuração válida para o item antes de salvar."
+
+msgid "Help shape the next visual features"
+msgstr "Ajude a definir os próximos recursos visuais"
+
+msgid ""
+"Edit this draft before copying it. Nothing is sent automatically, and this "
+"is not an order or a promise of availability."
+msgstr ""
+"Edite este rascunho antes de copiá-lo. Nada é enviado automaticamente, e "
+"isto não é um pedido de compra nem uma promessa de disponibilidade."
+
+msgid "Your feedback draft"
+msgstr "Seu rascunho de sugestão"
+
+msgid ""
+"I would like to see more visual options in the Forge. The equipment and "
+"effects I would use are: "
+msgstr ""
+"Gostaria de ver mais opções visuais na Forja. Os equipamentos e efeitos que "
+"eu usaria são: "
+
+msgid "Copy edited draft"
+msgstr "Copiar rascunho editado"
+
+msgid "Open the feedback channel"
+msgstr "Abrir o canal de sugestões"
+
+msgid ""
+"The illustration could not be loaded. Your item and its calculations are "
+"still available."
+msgstr ""
+"Não foi possível carregar a ilustração. Seu item e os cálculos continuam "
+"disponíveis."
+
+msgid "Select up to three visual effects."
+msgstr "Selecione até três efeitos visuais."
+
+msgid "Visual choice only; no matching property is selected."
+msgstr ""
+"Escolha apenas visual; nenhuma propriedade correspondente foi selecionada."
+
+msgid "Related selected properties"
+msgstr "Propriedades selecionadas relacionadas"
+
+msgid "Use this visual family"
+msgstr "Usar esta família visual"
+
+msgid "Wait for a valid, current item calculation before saving."
+msgstr "Aguarde um cálculo válido e atualizado do item antes de salvar."
+
+msgid "Ready to review privately in My D&D."
+msgstr "Pronto para revisão privada no Meu D&D."
+
+msgid "Creating your file on this device…"
+msgstr "Criando seu arquivo neste dispositivo…"
+
+msgid "File ready. Keep it in your personal files."
+msgstr "Arquivo pronto. Guarde-o nos seus arquivos pessoais."
+
+msgid ""
+"This export could not be completed on this device. Try a still image or "
+"another supported format."
+msgstr ""
+"Não foi possível concluir a exportação neste dispositivo. Tente uma imagem "
+"estática ou outro formato disponível."
+
+msgid "Export cancelled."
+msgstr "Exportação cancelada."
+
+msgid "Draft copied. Review it again before sending."
+msgstr "Rascunho copiado. Revise-o novamente antes de enviar."
+
+msgid "Select and copy the draft manually."
+msgstr "Selecione e copie o rascunho manualmente."
+
+msgid "Step"
+msgstr "Etapa"
+
+msgid "of"
+msgstr "de"
+
+msgid "Forge workflow"
+msgstr "Etapas da Forja"
+
+msgid "Guided workshop"
+msgstr "Oficina guiada"
+
+msgid "Advanced controls"
+msgstr "Controles avançados"
+
+msgid "Powers and appearance"
+msgstr "Poderes e aparência"
+
+msgid "Review and keep"
+msgstr "Revisar e guardar"
+
+msgid "Previous step"
+msgstr "Etapa anterior"
+
+msgid "Next step"
+msgstr "Próxima etapa"
+
+msgid ""
+"The illustration was not recognized. Choose one of the available artworks."
+msgstr "A ilustração não foi reconhecida. Escolha uma das artes disponíveis."
+
+msgid ""
+"Conflicting visual effects were removed. Select up to three effects again."
+msgstr ""
+"Os efeitos visuais conflitantes foram removidos. Selecione novamente até "
+"três efeitos."
+
+msgid ""
+"The visual combination was not recognized. Select up to three effects again."
+msgstr ""
+"A combinação visual não foi reconhecida. Selecione novamente até três "
+"efeitos."
+
+msgid "Visual intensity must be between 0 and 150."
+msgstr "A intensidade visual deve estar entre 0 e 150."
+
+msgid "Animations use the supported four-second duration."
+msgstr "As animações usam a duração disponível de quatro segundos."
+
+msgid "The artwork tier was not recognized. The base illustration is shown."
+msgstr ""
+"O grau da arte não foi reconhecido. A ilustração base está sendo exibida."
+
+msgid ""
+"This artwork tier is not available for the selected illustration. The base "
+"artwork is shown."
+msgstr ""
+"Este grau de arte não está disponível para a ilustração selecionada. A arte "
+"base está sendo exibida."
+
+msgid "Original image source"
+msgstr "Fonte da imagem original"
+
+msgid "Original image page"
+msgstr "Página da imagem original"
+
+msgid "Original image credit"
+msgstr "Crédito da imagem original"
 
 #~ msgid "Rulebooks in"
 #~ msgstr "Livros em"
