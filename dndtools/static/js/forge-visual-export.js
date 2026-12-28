@@ -81,7 +81,7 @@ async function encode(job,onProgress,signal){
   function frame(index){
    ctx.clearRect(0,0,format.width,format.height);
    if(job.format==='mp4'){ctx.fillStyle=format.background;ctx.fillRect(0,0,format.width,format.height);}
-   ctx.drawImage(engine.renderStack(state.model,state.effects,job.format==='png'?.22:index/count,state.intensity,state.art_tier),0,0,format.width,format.height);
+   ctx.drawImage(engine.renderStack(state.model,state.effects,job.format==='png'?.22:index/count,state.intensity,state.art_tier,state.effect_intensities),0,0,format.width,format.height);
    return ctx.getImageData(0,0,format.width,format.height).data;
   }
   let blob;

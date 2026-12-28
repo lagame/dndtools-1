@@ -46,10 +46,11 @@ def main():
                     page.locator('#forge-visual-effects input[value="acid"]').click()
                     expect(page.locator('#forge-visual-effects input[value="acid"]')).not_to_be_checked()
                     assert page.locator('#forge-visual-effects input:checked').count() == 3
-                    page.locator('#forge-visual-intensity').fill('0')
+                    for effect in ('fire', 'ice', 'lightning'):
+                        page.locator('#forge-intensity-' + effect).fill('0')
                     assert page.evaluate('JSON.stringify(window.DNDForge.getState().configuration)') == before
                     assert page.locator('.forge-value strong').inner_text() == price
-                    assert parse_qs(page.url.split('?', 1)[1])['visual_intensity'] == ['0']
+                    assert json.loads(parse_qs(page.url.split('?', 1)[1])['visual_effect_intensities'][0]) == {'fire': 0, 'ice': 0, 'lightning': 0}
                     page.locator('#forge-visual-art-tier').select_option('enhanced')
                     page.locator('#forge-visual-model').select_option('shield')
                     expect(page.locator('#forge-visual-art-tier')).to_have_value('base')
@@ -75,7 +76,7 @@ def main():
                     assert len(posts) == 1
                     definition = json.loads(posts[0]['configuration'][0])
                     assert definition['visual']['effects'] == ['fire', 'ice', 'lightning']
-                    assert definition['visual']['intensity'] == 0
+                    assert definition['visual']['effect_intensities'] == {'fire': 0, 'ice': 0, 'lightning': 0}
                     assert definition['name'] == 'Aurora visual'
                     assert 'prices' not in definition and 'result' not in definition
                     assert 'compare=' not in definition['forge_query']

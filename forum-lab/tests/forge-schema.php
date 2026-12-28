@@ -20,6 +20,14 @@ check(substr_count(C::open_url($canonical, 7, false), 'visual_effects=') === 3);
 $canonical['visual']['effects'] = [];
 check(strpos(C::open_url($canonical, 7, false), 'visual_effect=none') !== false);
 $cases = [];
+$individual = $canonical;
+$individual['visual']['effects'] = ['negative', 'acid', 'poison'];
+$individual['visual']['effect_intensities'] = ['negative' => 123.5, 'acid' => 0, 'poison' => 150];
+check(C::decode(C::encode($individual)) === $individual);
+check(json_decode(C::open_handoff($individual, 7, true)['visual_effect_intensities'], true) === $individual['visual']['effect_intensities']);
+foreach ([null, [], (object) [], ['fire' => 80], ['acid' => -1], ['acid' => 151], ['acid' => true], ['acid' => '80']] as $levels) {
+    $x = $individual; $x['visual']['effect_intensities'] = $levels; $cases[] = $x;
+}
 foreach ([true, false] as $follow) {
     $x = $canonical; $x['visual']['follow_equipment'] = $follow;
     check(C::decode(C::encode($x)) === $x);

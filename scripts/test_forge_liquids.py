@@ -1,4 +1,5 @@
-"""Render and inspect actual acid/poison frames and exported four-second loops."""
+"""Render selected effects and inspect their actual exported four-second loops."""
+import argparse
 import base64
 import functools
 import hashlib
@@ -24,7 +25,7 @@ class Handler(SimpleHTTPRequestHandler):
             main{display:grid;grid-template-columns:repeat(3,340px);gap:12px}
             figure{margin:0;background:#e8e8e9;border-radius:12px;padding:12px}
             canvas{width:316px;height:316px}figcaption{font-weight:600;padding:8px}
-            </style><h1>Ácido e veneno — quadros do renderizador real</h1><main></main>
+            </style><h1>Forja — quadros do renderizador real</h1><main></main>
             <script src="/dndtools/static/js/forge-visual-render.js"></script>
             <script src="/dndtools/static/js/forge-visual-export.js"></script>'''
             body = html.encode()
@@ -37,6 +38,14 @@ class Handler(SimpleHTTPRequestHandler):
 
 
 def main():
+    global OUT
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--effects', nargs='+', choices=('acid', 'poison', 'negative'), default=['acid', 'poison'])
+    parser.add_argument('--output', type=Path)
+    args = parser.parse_args()
+    if args.output:
+        OUT = args.output.resolve()
+        OUT.relative_to(ROOT)
     OUT.mkdir(parents=True, exist_ok=True)
     server = ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Handler, directory=str(ROOT)))
     threading.Thread(target=server.serve_forever, daemon=True).start()
@@ -48,23 +57,24 @@ def main():
             errors = []
             page.on('pageerror', lambda e: errors.append(str(e)))
             page.goto(f'http://127.0.0.1:{server.server_port}/preview')
-            page.evaluate('''async()=>{
+            page.evaluate('''async effects=>{
               window.ctrl=await ForgeVisual.create({initialState:{effects:[],paused:true}});
               window.proof=[];
-              for(const effect of ['acid','poison'])for(const phase of [.12,.38,.72]){
+              for(const effect of effects)for(const dark of (effect==='negative'?[false,true]:[false]))for(const phase of [.12,.38,.72]){
                 const figure=document.createElement('figure'),canvas=document.createElement('canvas'),caption=document.createElement('figcaption');
-                canvas.width=canvas.height=640;caption.textContent=(effect==='acid'?'Ácido':'Veneno')+' · '+Math.round(phase*4*100)/100+' s';
+                if(dark){figure.style.background='#15121b';figure.style.color='#ece4fa';}
+                canvas.width=canvas.height=640;caption.textContent=({acid:'Ácido',poison:'Veneno',negative:'Energia negativa'}[effect])+' · '+Math.round(phase*4*100)/100+' s';
                 figure.append(canvas,caption);document.querySelector('main').append(figure);
                 ctrl.update({effects:[effect],intensity:100});ctrl.render(phase);
                 canvas.getContext('2d').drawImage(ctrl.canvas,0,0);proof.push({effect,phase,data:canvas.toDataURL()});
               }
-            }''')
+            }''', args.effects)
             for frame in page.evaluate('proof'):
                 (OUT / f"{frame['effect']}-{frame['phase']}.png").write_bytes(base64.b64decode(frame['data'].split(',', 1)[1]))
             page.screenshot(path=str(OUT / 'comparison.png'), full_page=True)
-            checks = page.evaluate('''()=>{
+            checks = page.evaluate('''effects=>{
               const results={};
-              for(const effect of ['acid','poison']){
+              for(const effect of effects){
                 ctrl.update({effects:[],intensity:0});ctrl.render(.2);const base=ctrl.canvas.toDataURL();
                 ctrl.update({effects:[effect],intensity:0});ctrl.render(.2);const zero=base===ctrl.canvas.toDataURL();
                 ctrl.update({intensity:100});ctrl.render(0);const start=ctrl.canvas.toDataURL();ctrl.render(1);
@@ -74,7 +84,7 @@ def main():
                 const clock=performance.now();for(let n=0;n<120;n++)ctrl.render(n/120);
                 results[effect]={zero,seamless,deterministic,mean_ms:(performance.now()-clock)/120};
               }return results;
-            }''')
+            }''', args.effects)
             for effect, check in checks.items():
                 assert check['zero'] and check['seamless'] and check['deterministic'], check
                 page.evaluate('(effect)=>ctrl.update({model:"longsword",effects:[effect],intensity:100})', effect)

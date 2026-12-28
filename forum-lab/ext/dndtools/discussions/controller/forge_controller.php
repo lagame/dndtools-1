@@ -56,6 +56,12 @@ class forge_controller
             'protection' => 'Proteção', 'abjuration' => 'Abjuração', 'concealment' => 'Ocultação', 'force' => 'Força',
             'light' => 'Luz', 'negative' => 'Energia negativa', 'positive' => 'Energia positiva', 'healing' => 'Cura', 'poison' => 'Veneno'];
         $effect_labels = array_map(function ($id) use ($pt, $labels) { return $pt ? $labels[$id] : ucfirst($id); }, $data['visual']['effects']);
+        $levels = [];
+        foreach ($data['visual']['effects'] as $effect)
+        {
+            $level = $data['visual']['effect_intensities'][$effect] ?? $data['visual']['intensity'] / sqrt(count($data['visual']['effects']));
+            $levels[] = ($pt ? $labels[$effect] : ucfirst($effect)) . ': ' . round($level, 1) . '%';
+        }
         $tiers = $pt ? ['base' => 'Base', 'enhanced' => 'Aprimorada', 'greater' => 'Superior'] : ['base' => 'Base', 'enhanced' => 'Enhanced', 'greater' => 'Greater'];
         $this->template->assign_vars([
             'DND_FORGE_JSON' => forge_configuration::encode($data), 'DND_FORGE_NAME' => $data['name'],
@@ -65,7 +71,7 @@ class forge_controller
                 : $models[$data['visual']['model']]['labels'][$pt ? 'pt-br' : 'en'],
             'DND_FORGE_EFFECT' => $effect_labels ? implode(', ', $effect_labels) : ($pt ? 'Nenhum' : 'None'),
             'DND_FORGE_TIER' => $tiers[$data['visual']['art_tier']],
-            'DND_FORGE_INTENSITY' => $data['visual']['intensity'],
+            'DND_FORGE_INTENSITY' => implode('; ', $levels),
             'DND_FORGE_ACTION' => $id ? $this->route('detail', ['forge_id' => (int) $id]) : $this->route('index'),
             'DND_FORGE_OPEN' => $id ? $this->route('open', ['forge_id' => (int) $id]) : '',
         ]);
@@ -197,6 +203,7 @@ class forge_controller
             'DND_FORGE_MODEL' => $handoff['visual_model'], 'DND_FORGE_INTENSITY' => $handoff['visual_intensity'],
             'DND_FORGE_TIER' => $handoff['visual_art_tier'], 'DND_FORGE_DURATION' => $handoff['visual_duration'],
             'DND_FORGE_EFFECTS' => $handoff['visual_effects'],
+            'DND_FORGE_EFFECT_INTENSITIES' => $handoff['visual_effect_intensities'],
             'DND_FORGE_FOLLOW_EQUIPMENT' => $handoff['visual_follow_equipment'],
         ]);
         return $this->render('my_dnd_forge_open.html');

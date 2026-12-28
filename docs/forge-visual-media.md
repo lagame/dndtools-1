@@ -6,6 +6,53 @@ da aparência; este documento não constitui recibo de publicação em produçã
 
 ## Revisão dos líquidos: ácido e veneno
 
+### Revisão seguinte: fumaça e controles individuais
+
+A energia negativa usa um campo contínuo de fumaça escura, deformado por ruído
+periódico ao redor da silhueta, com filamentos violetas e pulsos no interior.
+É uma direção artística solicitada pelo usuário, não uma aparência oficial
+atribuída a um livro. A intensidade altera extensão, turbulência, densidade e
+presença dos filamentos. Nos líquidos muda também a quantidade de escorrimentos,
+o tamanho das gotas, o alongamento e a distância de queda; nas demais famílias,
+geometria, alcance ou quantidade. Não é apenas uma multiplicação de opacidade.
+
+Cada família selecionada tem controle independente de 0 a 150 e atalhos Suave
+(35), Normal (100) e Intenso (150). Zero oculta só aquela camada. Valores seguem
+para My D&D, transporte POST, JSON e renderização/exportação no navegador.
+O contrato e a compatibilidade com definições antigas estão em
+`forge-my-dnd-persistence.md`.
+
+Evidências atuais em `_artefatos-agentes/forge-negative/`:
+
+- `controls/intensity-comparison.png`: níveis 35/100/150 de fumaça, ácido e veneno.
+- `controls/report.json`: 14 famílias em duas peças; residual após ajustar a
+  melhor multiplicação de alfa comprova mudança espacial; camada zero não altera
+  as demais; PNG com e sem worker coincide com os pixels da prévia.
+- `report.json`: GIF/WebP reais dos três efeitos, 80 quadros distintos por WebP,
+  transparência, determinismo e ciclo de quatro segundos. Tempo médio local da
+  fumaça: aproximadamente 6,7 ms por quadro; não é medição de celular físico.
+- `responsive/report.json`: PT-BR/EN em 360, 390 e 1440 px, quatro temas,
+  interação por teclado, arraste por toque emulado, reabertura e ausência de
+  rolagem horizontal. Controles em coluna, alvos de pelo menos 44 px.
+- `mydnd-browser/result.json`: gravação com CSRF, reabertura e exportação JSON
+  com valores distintos, inclusive zero, preservando regras e texto privado.
+- `regression/report-fast.json`: renderização, transparência, cancelamento,
+  alternativa sem worker e limites do contrato de mídia.
+
+Comandos complementares:
+
+```powershell
+python scripts/test_forge_effect_controls.py
+python scripts/test_forge_liquids.py --effects negative acid poison --output '_artefatos-agentes/forge-negative'
+python scripts/browser_forge_effect_controls.py
+python scripts/browser_forge_mydnd.py
+```
+
+As provas de navegador usam Chromium local; toque e telas pequenas são emulados,
+sem alegação de teste em aparelho físico. Produção não foi alterada.
+
+### Implementação anterior dos líquidos
+
 A revisão solicitada pelo usuário substitui círculos e filamentos soltos por
 líquido aderido à superfície da peça. A máscara alfa e o recorte da lâmina
 definem a superfície molhada e os pontos de gotejamento na borda inferior.
@@ -104,7 +151,8 @@ python scripts/test_forge_visual_media.py --ffprobe C:\caminho\ffprobe.exe
 
 `--fast` executa a parte de renderização/guardas com exportações PNG, omitindo a
 rodada completa de codecs. O script reutilizável foi extraído do harness que
-executou a prova final; a variante `--fast` ainda não foi executada separadamente.
+executou a prova final; a variante `--fast` foi executada nas revisões locais
+de líquidos e controles individuais, com relatórios próprios citados acima.
 O servidor é temporário, somente localhost, sem Django, banco ou credenciais.
 
 ## CSP e licenças

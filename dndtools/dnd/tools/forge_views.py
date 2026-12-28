@@ -379,7 +379,7 @@ def forge_view(request):
         if content_length > MAX_HANDOFF_BODY:
             return JsonResponse({'error': _('This configuration is too long. Remove some options and try again.')}, status=413)
         allowed = {'forge_query', 'saved_id', 'saved_revision', 'visual_model', 'visual_intensity',
-                   'visual_duration', 'visual_art_tier', 'visual_effects', 'visual_effect', 'visual_follow_equipment'}
+                   'visual_duration', 'visual_art_tier', 'visual_effects', 'visual_effect', 'visual_follow_equipment', 'visual_effect_intensities'}
         if 'forge_query' in request.POST:
             if (set(request.POST) - allowed or not request.POST['forge_query'] or
                     any(len(request.POST.getlist(key)) != 1 for key in request.POST

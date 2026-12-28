@@ -7,12 +7,13 @@
   <p class="forge-illustration-notice">{% translate 'Illustration, not an exact model of your equipment. Appearance never grants abilities, damage or bonuses.' %}</p>
   {% for warning in visual.warnings %}<p class="forge-warning">{{ warning }}</p>{% endfor %}
   <details id="forge-visual-controls" open><summary>{% translate 'Art and visual effects' %}</summary>
+    <p class="forge-hint">{% translate 'Adjust each selected effect separately. Zero hides only that effect. The other effects keep their settings.' %}</p>
+    <div id="forge-effect-controls"></div>
     <label for="forge-visual-model">{% translate 'Illustration' %}</label><select id="forge-visual-model">{% for key,label in visual.models %}<option value="{{ key }}"{% if visual.state.model == key %} selected{% endif %}>{{ label }}</option>{% endfor %}</select>
     <label for="forge-visual-art-tier">{% translate 'Artwork tier' %}</label><select id="forge-visual-art-tier"><option value="base">{% translate 'Base' %}</option><option value="enhanced">{% translate 'Enhanced' %}</option><option value="greater">{% translate 'Grand' %}</option></select><p class="forge-hint">{% translate 'A different illustration, not a rarity or a game bonus. Choose the artwork independently of effect intensity.' %} {% translate 'Only tiers with available artwork can be selected.' %}</p>
     <p class="forge-hint">{% translate 'Combine up to three visual effects. This limit belongs to the animation, not to the game rules.' %}</p>
     <fieldset class="forge-effect-fieldset"><legend>{% translate 'Visual families' %}</legend><div id="forge-visual-effects" class="forge-effect-options"></div></fieldset>
     <div class="forge-visual-actions"><button id="forge-visual-clear" type="button" class="forge-button-light">{% translate 'Original artwork' %}</button><span id="forge-visual-limit" role="status"></span></div>
-    <label for="forge-visual-intensity">{% translate 'Visual intensity' %} <output id="forge-visual-intensity-value">{{ visual.state.intensity }}</output></label><input id="forge-visual-intensity" type="range" min="0" max="150" step="1" value="{{ visual.state.intensity }}">
     <p class="forge-hint">{% translate 'Visual associations describe selected properties. They do not approve an invalid configuration; check the item calculation.' %}</p><div id="forge-visual-associations" aria-live="polite"></div>
   </details>
   <details class="forge-media-options"><summary>{% translate 'Download the illustration' %}</summary><p>{% translate 'Images and animations are created on this device. Keep the downloaded file in your personal files; My D&D saves the configuration, not the media.' %}</p><div id="forge-media-formats" class="forge-visual-actions"></div><p id="forge-media-description" class="forge-hint">{% translate 'PNG: transparent still image. GIF: four seconds, 20 fps, limited transparency. MP4: four seconds, 24 fps, solid neutral background. WebP: four seconds, 20 fps, full transparency when supported.' %}</p><progress id="forge-media-progress" max="100" value="0" hidden aria-label="{% translate 'Export progress' %}"></progress><button id="forge-media-cancel" type="button" class="forge-button-light" hidden>{% translate 'Cancel export' %}</button><p id="forge-media-status" role="status" aria-live="polite"></p></details>
@@ -23,6 +24,15 @@
   <details id="forge-interest"><summary>{% translate 'Help shape the next visual features' %}</summary><p>{% translate 'Edit this draft before copying it. Nothing is sent automatically, and this is not an order or a promise of availability.' %}</p><label for="forge-interest-draft">{% translate 'Your feedback draft' %}</label><textarea id="forge-interest-draft" rows="5" maxlength="2000">{% translate 'I would like to see more visual options in the Forge. The equipment and effects I would use are: ' %}</textarea><div class="forge-visual-actions"><button type="button" id="forge-interest-copy" class="forge-button-light">{% translate 'Copy edited draft' %}</button><a href="{% if LANGUAGE_CODE == 'pt-br' %}/pt-br{% endif %}/contacts/" target="_blank" rel="noopener">{% translate 'Open the feedback channel' %}</a></div><span id="forge-interest-status" role="status"></span></details>
 </section>
 <div hidden id="forge-visual-labels"
+ data-intensity="{% translate 'Intensity' %}" data-subtle="{% translate 'Subtle' %}" data-normal="{% translate 'Normal' %}" data-strong="{% translate 'Intense' %}"
+ data-select-effect="{% translate 'Select a visual effect above to show its controls.' %}"
+ data-hint-negative="{% translate 'Changes smoke volume, turbulence and violet filaments.' %}"
+ data-hint-acid="{% translate 'Changes the number of streams, drop size and dripping distance.' %}"
+ data-hint-poison="{% translate 'Changes the number of viscous streams, drop size and stretching.' %}"
+ data-hint-fire="{% translate 'Changes flame shape and the number, size and reach of embers.' %}"
+ data-hint-ice="{% translate 'Changes frost patterns and the number, size and reach of crystals.' %}"
+ data-hint-lightning="{% translate 'Changes the number and reach of electrical arcs.' %}"
+ data-hint-generic="{% translate 'Changes the number and size of visual elements around the item.' %}"
  data-automatic="{% translate 'Follow the selected equipment' %}"
  data-pause="{% translate 'Pause animation' %}" data-resume="{% translate 'Resume animation' %}"
  data-failed="{% translate 'The illustration could not be loaded. Your item and its calculations are still available.' %}"

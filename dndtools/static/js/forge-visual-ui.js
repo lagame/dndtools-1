@@ -13,6 +13,7 @@
   const effectBox = root.querySelector('#forge-visual-effects');
   const make = (tag, text, cls) => { const n = document.createElement(tag); if (text !== undefined) n.textContent = text; if (cls) n.className = cls; return n; };
   let visual = {...initial.state, effects: [...initial.state.effects]};
+  visual.effect_intensities = Object.fromEntries(visual.effects.map(id => [id, initial.state.effect_intensities?.[id] ?? visual.intensity / Math.sqrt(Math.max(1, visual.effects.length))]));
   let renderer, registry, exportAbort, mode = initial.mode, step = initial.step, currentValid = !!bootstrap.current.valid;
   let followEquipment = initial.follow_equipment;
   let hasArtwork = initial.has_artwork;
@@ -20,10 +21,11 @@
   let preferredPaused = mediaPreference.matches;
   const mobileLayout = matchMedia('(max-width: 1000px)');
   const labelOf = row => row.labels && row.labels[bootstrap.locale] || (bootstrap.locale === 'pt-br' && row.label_pt ? row.label_pt : row.label);
-  const canonicalVisual = () => ({model: visual.model, art_tier: visual.art_tier || 'base', effects: [...visual.effects], intensity: Number(visual.intensity), duration: 4, follow_equipment: followEquipment});
+  const canonicalVisual = () => ({model: visual.model, art_tier: visual.art_tier || 'base', effects: [...visual.effects], intensity: Number(visual.intensity), ...(visual.effects.length ? {effect_intensities: {...visual.effect_intensities}} : {}), duration: 4, follow_equipment: followEquipment});
   function syncUrl() {
     const holder = root.querySelector('#forge-visual-state-inputs'); holder.replaceChildren();
     const fields = {visual_model: visual.model, visual_art_tier: visual.art_tier || 'base', visual_intensity: visual.intensity, visual_duration: 4, visual_follow_equipment: followEquipment ? 'yes' : 'no'};
+    if (visual.effects.length) fields.visual_effect_intensities = JSON.stringify(visual.effect_intensities);
     for (const [name, value] of Object.entries(fields)) { const input = make('input'); input.type = 'hidden'; input.name = name; input.value = value; holder.append(input); }
     for (const value of visual.effects) { const input = make('input'); input.type = 'hidden'; input.name = 'visual_effects'; input.value = value; holder.append(input); }
     form.elements.mode.value = mode; form.elements.step.value = step;
@@ -65,10 +67,39 @@
     catch (_) { target.textContent = labels.copyFailed; root.querySelector('#forge-interest-draft').select(); }
   });
   function selectedEffects() { return Array.from(effectBox.querySelectorAll('input:checked'), input => input.value); }
+  function effectControls() {
+    const host = root.querySelector('#forge-effect-controls'); host.replaceChildren();
+    if (!visual.effects.length) { host.append(make('p', labels.selectEffect, 'forge-hint')); return; }
+    for (const id of visual.effects) {
+      const row = (visualCatalog.families || []).find(f => f.id === id) || registry.effects[id];
+      const card = make('fieldset', undefined, 'forge-effect-control'); card.dataset.effect = id;
+      card.append(make('legend', labelOf(row)));
+      const caption = make('label', labels.intensity + ' '), output = make('output');
+      const input = make('input'); input.type = 'range'; input.id = 'forge-intensity-' + id;
+      input.min = 0; input.max = 150; input.step = 1; input.value = visual.effect_intensities[id];
+      caption.htmlFor = input.id; output.htmlFor = input.id; output.id = input.id + '-value';
+      output.textContent = Math.round(visual.effect_intensities[id]) + '%'; caption.append(output);
+      const hint = make('p', labels['hint' + id[0].toUpperCase() + id.slice(1)] || labels.hintGeneric, 'forge-hint');
+      hint.id = input.id + '-hint'; input.setAttribute('aria-describedby', hint.id);
+      const presets = make('div', undefined, 'forge-effect-presets');
+      for (const [level, text] of [[35, labels.subtle], [100, labels.normal], [150, labels.strong]]) {
+        const button = make('button', text, 'forge-button-light'); button.type = 'button';
+        button.setAttribute('aria-label', `${text}: ${labelOf(row)}`);
+        button.addEventListener('click', () => { input.value = level; input.dispatchEvent(new Event('input', {bubbles: true})); }); presets.append(button);
+      }
+      input.addEventListener('input', () => updateVisual({effect_intensities: {...visual.effect_intensities, [id]: Number(input.value)}}));
+      card.append(caption, input, hint, presets); host.append(card);
+    }
+  }
   function updateVisual(patch) {
     visual = {...visual, ...patch};
-    if (renderer) renderer.update(patch);
-    root.querySelector('#forge-visual-intensity-value').textContent = visual.intensity;
+    if (patch.effects) visual.effect_intensities = Object.fromEntries(visual.effects.map(id => [id, visual.effect_intensities[id] ?? 100]));
+    if (renderer) renderer.update({...patch, effect_intensities: visual.effect_intensities});
+    if (patch.effects) effectControls();
+    for (const id of visual.effects) {
+      const value = visual.effect_intensities[id], input = root.querySelector('#forge-intensity-' + id);
+      if (input) { input.value = value; root.querySelector('#forge-intensity-' + id + '-value').textContent = Math.round(value) + '%'; }
+    }
     syncUrl(); associations(); updateCaption();
   }
   effectBox.addEventListener('change', event => {
@@ -83,7 +114,6 @@
     else { updateVisual({model: event.target.value, art_tier: 'base'}); updateTiers(); }
   });
   root.querySelector('#forge-visual-art-tier').addEventListener('change', event => updateVisual({art_tier: event.target.value}));
-  root.querySelector('#forge-visual-intensity').addEventListener('input', event => updateVisual({intensity: Number(event.target.value)}));
   function pause(value) { preferredPaused = value; if (!renderer) return; renderer.pause(value || !hasArtwork); const button = root.querySelector('#forge-visual-pause'); button.textContent = value ? labels.resume : labels.pause; button.setAttribute('aria-pressed', String(value)); }
   root.querySelector('#forge-visual-pause').addEventListener('click', () => { if (renderer) pause(!renderer.getState().paused); });
   mediaPreference.addEventListener('change', event => { if (event.matches) pause(true); });
@@ -158,7 +188,7 @@
       for (const [id, row] of Object.entries(registry.models)) { if (row.available === false) continue; const option = make('option', labelOf(row)); option.value = id; modelSelect.append(option); } modelSelect.value = followEquipment ? 'auto' : visual.model;
       for (const [id, row] of Object.entries(registry.effects)) { if (id === 'none') continue; const label = make('label'), input = make('input'); input.type = 'checkbox'; input.value = id; input.checked = visual.effects.includes(id); label.append(input, make('span', labelOf((visualCatalog.families || []).find(f => f.id === id) || row))); effectBox.append(label); }
       renderer = await window.ForgeVisual.create({canvas: root.querySelector('#forge-visual-canvas'), assetUrl: panel.dataset.asset, registry, initialState: {...visual, paused: mediaPreference.matches}});
-      pause(preferredPaused); if (followEquipment) followSelectedEquipment(); updateTiers(); associations(); updateCaption(); root.querySelector('#forge-visual-loading').hidden = true;
+      pause(preferredPaused); if (followEquipment) followSelectedEquipment(); updateTiers(); associations(); effectControls(); updateCaption(); root.querySelector('#forge-visual-loading').hidden = true;
       const capabilities = window.ForgeVisualExport ? await window.ForgeVisualExport.getCapabilities() : {formats: {}};
       for (const [id, available] of Object.entries(capabilities.formats)) { if (!['png','gif','mp4','webp'].includes(id) || !available) continue; const button = make('button', id.toUpperCase(), 'forge-button-light'); button.type = 'button'; button.dataset.forgeMediaFormat = id; button.addEventListener('click', () => exportMedia(id)); root.querySelector('#forge-media-formats').append(button); }
       updateCaption();

@@ -18,6 +18,7 @@ A extensão `dndtools/discussions` mantém definições privadas da Forja na con
     "model": "longsword",
     "effects": ["fire", "protection"],
     "intensity": 100,
+    "effect_intensities": {"fire": 150, "protection": 35},
     "duration": 4,
     "art_tier": "enhanced"
   }
@@ -33,6 +34,20 @@ O servidor não aceita `saved_id`, `saved_revision` ou `visual_*` dentro de `for
 Modelos vêm de `ext/dndtools/discussions/config/forge_models.json`, uma cópia versionada de IDs, rótulos e hashes de artes do registro estático. Não há caminho de imagem fornecido pelo usuário. `python forum-lab/tests/sync_forge_models.py --write` regenera esse manifesto após uma alteração revisada do catálogo; sem `--write`, verifica paridade. Só novos modelos com arte existente e `available=true` entram. IDs anteriormente conhecidos são preservados quando uma arte fica indisponível; nenhuma configuração é apagada. A renderização decide se uma arte/graduação está disponível.
 
 ## Login, CRUD e concorrência
+
+O campo opcional `visual.effect_intensities` guarda intensidades independentes:
+objeto não vazio de até três chaves, somente IDs presentes em `effects`, com
+valores numéricos finitos de 0 a 150. Zero oculta apenas aquela camada. Booleanos,
+strings, listas, valores fora da faixa e efeitos não selecionados são recusados.
+O transporte usa `visual_effect_intensities`, JSON em um único campo de formulário.
+Não há migração de banco: a definição JSON existente comporta o campo opcional.
+
+Definições antigas continuam aceitas. Na ausência de um valor individual, o motor
+usa o cálculo anterior `intensity / sqrt(quantidade de efeitos)`. A interface
+materializa esses valores nos controles ao abrir, sem arredondá-los no estado;
+o valor mostrado é arredondado para facilitar a leitura. A partir daí, adicionar,
+zerar ou remover outra camada não altera os ajustes que já estavam selecionados.
+Um efeito novo começa em 100. Nenhum ajuste modifica regras ou preços.
 
 O primeiro POST de revisão não grava no banco ou na sessão. Um visitante recebe um link explícito de login em outra aba e um formulário que conserva a definição em campos ocultos. Depois do login, `Continuar` repete o POST e recebe a confirmação com token CSRF da conta atual. Não há localStorage, rascunho anônimo persistido ou definição nos parâmetros do login.
 

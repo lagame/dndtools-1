@@ -64,9 +64,20 @@ def visual_context(params, chosen=None):
     if len(saved_revision) > 10 or not saved_revision.isascii() or not saved_revision.isdigit() or not 0 < int(saved_revision) <= 2147483647:
         saved_revision = ''
     state = {'model': model, 'effects': effects, 'intensity': intensity, 'duration': 4, 'art_tier': art_tier}
+    if params.get('visual_effect_intensities'):
+        try:
+            levels = json.loads(params['visual_effect_intensities'])
+            if (not isinstance(levels, dict) or not levels or len(levels) > 3 or
+                any(key not in effects or isinstance(value, bool) or
+                    not isinstance(value, (int, float)) or not math.isfinite(value) or
+                    not 0 <= value <= 150 for key, value in levels.items())):
+                raise ValueError
+            state['effect_intensities'] = levels
+        except (ValueError, TypeError, OverflowError):
+            warnings.append(_('Visual intensity must be between 0 and 150.'))
     if 'visual_follow_equipment' in params:
         state['follow_equipment'] = follow_equipment
-    return {'state': state, 'follow_equipment': follow_equipment,
+    return {'state': state, 'effect_intensities_json': json.dumps(state['effect_intensities']) if 'effect_intensities' in state else '', 'follow_equipment': follow_equipment,
             'has_artwork': not follow_equipment or model in matched,
             'mode': mode, 'step': int(step), 'saved_id': saved_id, 'saved_revision': saved_revision, 'warnings': warnings,
             'model_explicit': 'visual_model' in params,

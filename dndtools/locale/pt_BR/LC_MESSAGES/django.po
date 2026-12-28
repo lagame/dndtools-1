@@ -8639,3 +8639,39 @@ msgstr "Dias de criação"
 
 #~ msgid "Rulebooks in"
 #~ msgstr "Livros em"
+
+msgid "Intensity"
+msgstr "Intensidade"
+
+msgid "Subtle"
+msgstr "Suave"
+
+msgid "Intense"
+msgstr "Intenso"
+
+msgid "Adjust each selected effect separately. Zero hides only that effect. The other effects keep their settings."
+msgstr "Ajuste cada efeito selecionado separadamente. Zero oculta apenas aquele efeito. Os demais mantêm seus ajustes."
+
+msgid "Select a visual effect above to show its controls."
+msgstr "Selecione um efeito visual acima para mostrar os controles dele."
+
+msgid "Changes smoke volume, turbulence and violet filaments."
+msgstr "Altera o volume da fumaça, a turbulência e os filamentos roxos."
+
+msgid "Changes the number of streams, drop size and dripping distance."
+msgstr "Altera a quantidade de escorrimentos, o tamanho das gotas e a distância do gotejamento."
+
+msgid "Changes the number of viscous streams, drop size and stretching."
+msgstr "Altera a quantidade de escorrimentos viscosos, o tamanho e o alongamento das gotas."
+
+msgid "Changes flame shape and the number, size and reach of embers."
+msgstr "Altera a forma das chamas e a quantidade, o tamanho e o alcance das brasas."
+
+msgid "Changes frost patterns and the number, size and reach of crystals."
+msgstr "Altera os padrões de gelo e a quantidade, o tamanho e o alcance dos cristais."
+
+msgid "Changes the number and reach of electrical arcs."
+msgstr "Altera a quantidade e o alcance dos arcos elétricos."
+
+msgid "Changes the number and size of visual elements around the item."
+msgstr "Altera a quantidade e o tamanho dos elementos visuais ao redor do item."

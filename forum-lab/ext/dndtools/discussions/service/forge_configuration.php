@@ -57,7 +57,7 @@ class forge_configuration
         if ($data['name'] === '') { self::invalid(); }
         $data['forge_query'] = self::query($data['forge_query']);
         $v = $data['visual'];
-        if (!is_array($v) || count($v) !== 4 + (int) array_key_exists('art_tier', $v) + (int) array_key_exists('follow_equipment', $v) || !isset($v['model'], $v['intensity'], $v['duration']) ||
+        if (!is_array($v) || count($v) !== 4 + (int) array_key_exists('art_tier', $v) + (int) array_key_exists('follow_equipment', $v) + (int) array_key_exists('effect_intensities', $v) || !isset($v['model'], $v['intensity'], $v['duration']) ||
             !is_string($v['model']) || !isset(self::models()[$v['model']]) ||
             !(is_int($v['intensity']) || is_float($v['intensity'])) || !is_finite((float) $v['intensity']) ||
             $v['intensity'] < 0 || $v['intensity'] > 150 || $v['duration'] !== 4) { self::invalid(); }
@@ -81,6 +81,15 @@ class forge_configuration
         if (array_key_exists('art_tier', $v) && !in_array($v['art_tier'], ['base', 'enhanced', 'greater'], true)) { self::invalid(); }
         $v['art_tier'] = $v['art_tier'] ?? 'base';
         if (array_key_exists('follow_equipment', $v) && !is_bool($v['follow_equipment'])) { self::invalid(); }
+        if (array_key_exists('effect_intensities', $v))
+        {
+            if (!is_object($shape->visual->effect_intensities) || !$v['effect_intensities'] || count($v['effect_intensities']) > 3) { self::invalid(); }
+            foreach ($v['effect_intensities'] as $effect => $level)
+            {
+                if (!isset($seen[$effect]) || !(is_int($level) || is_float($level)) ||
+                    !is_finite((float) $level) || $level < 0 || $level > 150) { self::invalid(); }
+            }
+        }
         $data['visual'] = $v;
         if (strlen(self::encode($data)) > self::MAX_BYTES) { self::invalid(); }
         return $data;
@@ -157,6 +166,7 @@ class forge_configuration
         // Explicit none prevents a reopener from applying a default visual effect.
         if (!$visual['effects']) { $effects = '&visual_effect=none'; }
         if (array_key_exists('follow_equipment', $visual)) { $effects .= '&visual_follow_equipment=' . ($visual['follow_equipment'] ? 'yes' : 'no'); }
+        if (isset($visual['effect_intensities'])) { $effects .= '&visual_effect_intensities=' . rawurlencode(self::encode($visual['effect_intensities'])); }
         return ($portuguese ? '/pt-br' : '') . '/tools/forge/?' . $data['forge_query'] . '&' .
             http_build_query(['saved_id' => (int) $id, 'saved_revision' => (int) $revision, 'visual_model' => $visual['model'],
                 'visual_intensity' => $visual['intensity'], 'visual_art_tier' => $visual['art_tier'],
@@ -177,6 +187,7 @@ class forge_configuration
             'visual_art_tier' => $visual['art_tier'],
             'visual_duration' => $visual['duration'],
             'visual_effects' => $visual['effects'],
+            'visual_effect_intensities' => isset($visual['effect_intensities']) ? self::encode($visual['effect_intensities']) : '',
             'visual_follow_equipment' => !empty($visual['follow_equipment']) ? 'yes' : 'no',
         ];
     }

@@ -65,6 +65,26 @@ class VisualStateTests(SimpleTestCase):
         self.assertEqual(self.state('saved_id=123&saved_revision=4')['saved_revision'], '4')
         self.assertEqual(self.state('saved_id=123&saved_revision=-1')['saved_revision'], '')
 
+    def test_individual_intensities_preserved_and_invalid_values_warn(self):
+        from urllib.parse import urlencode
+        levels = {'negative': 123.5, 'acid': 0, 'poison': 150}
+        query = 'visual_effects=negative&visual_effects=acid&visual_effects=poison&'
+        value = self.state(query + urlencode({'visual_effect_intensities': json.dumps(levels)}))
+        self.assertEqual(value['state']['effect_intensities'], levels)
+        self.assertEqual(json.loads(value['effect_intensities_json']), levels)
+        self.assertFalse(value['warnings'])
+        for bad in ([], {}, None, {'fire': 80}, {'acid': True}, {'acid': '80'},
+                    {'acid': -1}, {'acid': 151}, {'acid': float('nan')}, {'acid': {'value': 100}}):
+            with self.subTest(bad=bad):
+                value = self.state(query + urlencode({'visual_effect_intensities': json.dumps(bad)}))
+                self.assertNotIn('effect_intensities', value['state'])
+                self.assertTrue(value['warnings'])
+
+    def test_legacy_handoff_without_individual_levels_has_no_warning(self):
+        params = QueryDict('visual_effects=fire', mutable=True)
+        params.setlist('visual_effect_intensities', [])
+        self.assertEqual(visual_context(params)['warnings'], [])
+
     def test_mode_step_and_pause_are_not_persisted_visual_values(self):
         value = self.state('mode=advanced&step=3&visual_paused=true')
         self.assertEqual((value['mode'], value['step']), ('advanced', 3))
@@ -80,7 +100,8 @@ class VisualRulesIsolationTests(ForgeInterfaceTests):
     def test_visual_changes_do_not_change_any_mechanical_result(self):
         base = self.data(equipment='longsword', enhancement=1)
         visual = self.data(equipment='longsword', enhancement=1, visual_model='shield',
-                           visual_effects=['fire', 'ice', 'lightning'], visual_intensity=150)
+                           visual_effects=['fire', 'ice', 'lightning'], visual_intensity=150,
+                           visual_effect_intensities=json.dumps({'fire': 0, 'ice': 35, 'lightning': 150}))
         self.assertEqual(base['configuration'], visual['configuration'])
         self.assertEqual(base['result'], visual['result'])
 

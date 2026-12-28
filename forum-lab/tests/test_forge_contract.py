@@ -39,6 +39,10 @@ class ContractTests(unittest.TestCase):
                 for intensity in (0, 123.5, 150):
                     requests.append({'version': 1, 'name': 'Contract fixture', 'forge_query': 'equipment=longsword&operation=new&mode=advanced&step=2',
                                      'visual': {'model': key, 'effects': effect, 'intensity': intensity, 'duration': 4, 'art_tier': 'base'}})
+        for levels in ({'negative': 150, 'acid': 0, 'poison': 35.5}, {'negative': 80}):
+            requests.append({'version': 1, 'name': 'Individual effects', 'forge_query': 'equipment=longsword&mode=advanced&step=2',
+                             'visual': {'model': 'longsword', 'effects': ['negative', 'acid', 'poison'], 'intensity': 100,
+                                        'duration': 4, 'art_tier': 'base', 'effect_intensities': levels}})
         r = subprocess.run(['docker', 'exec', '-i', 'dnd-forge-visual-forum', 'php', '/qa/forge-contract-bridge.php'],
                            input=json.dumps(requests), text=True, capture_output=True)
         self.assertEqual(r.returncode, 0, r.stderr + r.stdout)

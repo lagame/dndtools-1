@@ -29,7 +29,9 @@ function normalizeState(value,registry,previous) {
   let effects=value.effects!==undefined?value.effects:value.effect!==undefined?(value.effect==='none'?[]:[value.effect]):state.effects;
   if (!Array.isArray(effects)||effects.length>3||new Set(effects).size!==effects.length||effects.some(id=>typeof id!=='string'||id==='none'||!registry.effects[id]))throw new Error('Invalid visual composition.');
   if (!registry.models[state.model] || registry.models[state.model].available===false || !registry.models[state.model].tiers?.[state.art_tier]?.available || !Number.isFinite(state.intensity) || state.intensity<0 || state.intensity>150 || state.duration!==4 || typeof state.paused!=='boolean') throw new Error('Invalid visual configuration.');
-  return {model:state.model,effect:effects[0]||'none',effects:[...effects],art_tier:state.art_tier,intensity:state.intensity,duration:4,paused:state.paused};
+  const levels=value.effect_intensities===undefined?Object.fromEntries(Object.entries(state.effect_intensities||{}).filter(([id])=>effects.includes(id))):value.effect_intensities;
+  if(!levels||typeof levels!=='object'||Array.isArray(levels)||Object.entries(levels).some(([id,n])=>!effects.includes(id)||!Number.isFinite(n)||n<0||n>150))throw new Error('Invalid effect intensity.');
+  return {model:state.model,effect:effects[0]||'none',effects:[...effects],art_tier:state.art_tier,intensity:state.intensity,effect_intensities:{...levels},duration:4,paused:state.paused};
 }
 async function loadBitmap(url) {
   const response=await fetch(safeLocalURL(url),{credentials:'same-origin',cache:'force-cache'});
@@ -111,17 +113,21 @@ function ForgeEngine(sheet,create,registry){
       drips.push({x,y,top,offset:random(),radius:1.65+random()*1.3,
                   length:14+random()*15,fall:58+random()*60,lean:(random()-.5)*2});
     }
+    const smokePoints=[];
+    for(let i=0;i<count;i++)if(dist[i]<44||mask[i]>.001)smokePoints.push(i);
     const shine=Float32Array.from(dist,d=>Math.exp(-d/12)), core=Float32Array.from(dist,d=>Math.exp(-d/2.6));
-    return props[cacheKey]={art,inside,dist,mask,embers,rim,shine,core,liquidMask,drips,coatings:{},points:Uint32Array.from(points)};
+    return props[cacheKey]={art,inside,dist,mask,embers,rim,shine,core,liquidMask,drips,coatings:{},
+      smokePoints:Uint32Array.from(smokePoints),points:Uint32Array.from(points)};
   }
   function lightning(g,info,t,power){
     // Os arcos nascem em segmentos aleatórios do contorno, com pequenas ramificações.
     let step=Math.floor(t*32),random=(step+1)*613;
     const next=()=>{random=random*16807%2147483647;return random/2147483647};
     g.save();g.globalCompositeOperation='lighter';
-    for(let bolt=0;bolt<9;bolt++){
+    const reach=.4+.6*power;
+    for(let bolt=0;bolt<Math.ceil(9*power);bolt++){
       const pair=info.rim[Math.floor(next()*info.rim.length)];
-      let x=pair[0]*2,y=pair[1]*2;const destX=x+(next()-.5)*150,destY=y-50-next()*52;
+      let x=pair[0]*2,y=pair[1]*2;const destX=x+(next()-.5)*150*reach,destY=y-(50+next()*52)*reach;
       let a=x,b=y;g.beginPath();g.moveTo(x,y);
       for(let i=1;i<=12;i++){a=x+(destX-x)*i/12+(next()-.5)*17;b=y+(destY-y)*i/12+(next()-.5)*12;g.lineTo(a,b);
         if(i===5){g.lineTo(a+12,b-9);g.lineTo(a+21,b-8);g.lineTo(a+28,b-23);g.moveTo(a,b)}}
@@ -132,7 +138,8 @@ function ForgeEngine(sheet,create,registry){
 
   const liquidFilm=make(size),film=get(liquidFilm);
   function drawLiquid(g,obj,family,t,power){
-    const viscous=family==='poison', strength=Math.min(1.25,power);
+    const viscous=family==='poison', strength=power, flow=.35+.65*power;
+    const activeDrips=obj.drips.filter(drop=>drop.offset<Math.min(1,power));
     const palette=viscous
       ? {dark:'#142f22',body:'#386b39',light:'#b5cb86',shine:'#e9ecc6'}
       : {dark:'#35491b',body:'#82ac35',light:'#c2df71',shine:'#edf3c2'};
@@ -148,7 +155,7 @@ function ForgeEngine(sheet,create,registry){
     g.globalAlpha=(viscous?.38:.28)*strength;g.drawImage(obj.coatings[family],0,0);g.globalAlpha=1;
     film.clearRect(0,0,size,size);film.globalCompositeOperation='source-over';
     // Fine moving rivulets are clipped to the blade instead of floating beside it.
-    for(const drop of obj.drips){
+    for(const drop of activeDrips){
       const pulse=.5+.5*Math.sin(t*tau*(viscous?1:2)+drop.offset*tau);
       film.lineCap='round';film.lineWidth=(viscous?2.6:1.4)*strength;
       film.strokeStyle=palette.body;film.globalAlpha=.32+.20*pulse;
@@ -159,13 +166,13 @@ function ForgeEngine(sheet,create,registry){
     }
     film.globalAlpha=1;film.globalCompositeOperation='destination-in';film.drawImage(obj.liquidMask,0,0);
     film.globalCompositeOperation='source-over';g.drawImage(liquidFilm,0,0);
-    for(const drop of obj.drips){
-      const age=(t*(viscous?1:(drop.offset>.55?3:2))+drop.offset)%1, release=viscous?.70:.43;
+    for(const drop of activeDrips){
+      const age=(t*(viscous?1:(drop.offset>.55?3:2))+drop.offset)%1, release=(viscous?.70:.43)/Math.sqrt(flow);
       const attached=age<release, growth=Math.min(1,age/release);
       const fall=attached?0:(age-release)/(1-release);
       const radius=drop.radius*(viscous?1.85:1.45)*(.7+.3*strength)*(.22+.78*Math.sqrt(growth));
-      const neck=drop.length*(viscous?1.35:.75)*Math.pow(growth,2.7);
-      const distance=neck+(attached?0:drop.fall*(viscous?.70:1.2)*fall*fall+fall*8);
+      const neck=drop.length*(viscous?1.35:.75)*flow*Math.pow(growth,2.7);
+      const distance=neck+(attached?0:drop.fall*(viscous?.70:1.2)*flow*fall*fall+fall*8);
       const x=drop.x+drop.lean*fall*3,y=drop.y+distance;
       const alpha=strength*clamp(age/.055)*(1-clamp((fall-.73)/.27));
       if(alpha<=0)continue;
@@ -201,10 +208,51 @@ function ForgeEngine(sheet,create,registry){
     g.restore();
   }
 
+  function drawNegative(g,obj,t,power){
+    const data=heat.data;data.fill(0);
+    const cycle=t*tau, cx=Math.cos(cycle),sy=Math.sin(cycle);
+    const flow=.25+.75*power, radius=4+12*power, extent=14+20*power;
+    const orbit=.4+1.4*power, veinWidth=25/(.5+.5*power);
+    // A continuous density field curls around the actual silhouette. It is not
+    // a collection of circles or outlined particles; violet lives inside it.
+    for(const i of obj.smokePoints){
+      const x=i%m,y=(i/m)|0,d=obj.dist[i];
+      const wx=(noise(x*.029+cx*flow*1.2,y*.029+sy*flow*1.2)-.5)*16*flow;
+      const wy=(noise(x*.029+37-sy*flow,y*.029+13+cx*flow)-.5)*13*flow;
+      const xx=Math.max(0,Math.min(m-1,Math.round(x+wx)));
+      const yy=Math.max(0,Math.min(m-1,Math.round(y+wy)));
+      const warped=yy*m+xx;
+      const attached=Math.exp(-obj.dist[warped]/radius)*clamp((extent-d)/12);
+      const plume=Math.pow(Math.max(0,obj.mask[warped]),2.7/(.8+power))*clamp(obj.mask[i]*4);
+      const envelope=Math.max(attached,plume*.85);
+      if(envelope<.003)continue;
+      const broad=noise((x+wx)*.064+cx*orbit,(y+wy)*.064+sy*orbit);
+      const fine=noise(x*.15+wx*.10-sy*2*flow,y*.15+wy*.10+cx*2*flow);
+      const detail=noise(x*.32+cx*3*flow,y*.32+sy*3*flow);
+      const billow=.60*broad+.28*fine+.12*detail;
+      const density=clamp((billow-(.36-.13*power))*2.3)*envelope;
+      const veins=Math.pow(clamp(1-Math.abs(fine-.51)*veinWidth),2)*clamp((broad-(.53-.18*power))*3);
+      const pulse=.15+.85*Math.pow(.5+.5*Math.sin(cycle*2+Math.sin(cycle*3)*power*.7+broad*9+x*.018),3);
+      const energy=veins*pulse*Math.pow(envelope,.6);
+      const border=clamp(x/12)*clamp(y/12)*clamp((m-1-x)/12)*clamp((m-1-y)/12);
+      const alpha=clamp(power*(density*(obj.inside[i]?.42:.92)+energy*.24))*border;
+      if(alpha<.003)continue;
+      const light=clamp(energy*3),offset=i*4;
+      data[offset]=11+light*149;
+      data[offset+1]=8+light*42;
+      data[offset+2]=20+light*225;
+      data[offset+3]=alpha*255;
+    }
+    paint.putImageData(heat,0,0);
+    g.save();g.globalCompositeOperation='source-over';g.imageSmoothingEnabled=true;
+    g.drawImage(fx,0,0,size,size);g.restore();
+  }
+
   // Distinct families share geometry, never gameplay bonuses or renamed colors.
   function drawExtra(g,obj,definition,t,power){
     const family=definition.family,c=definition.particle_rgb;
     if(family==='acid'||family==='poison'){drawLiquid(g,obj,family,t,power);return;}
+    if(family==='negative'){drawNegative(g,obj,t,power);return;}
     if(!['acid','sonic','protection','abjuration','concealment','force','light','negative','positive','healing','poison'].includes(family))throw new Error('Visual family has no renderer.');
     const color=(alpha=1)=>`rgba(${c[0]},${c[1]},${c[2]},${Math.min(1,alpha)})`;
     const path=(points,alpha,width=1)=>{g.strokeStyle=color(alpha*power);g.lineWidth=width;g.beginPath();points.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.stroke();};
@@ -212,54 +260,48 @@ function ForgeEngine(sheet,create,registry){
     const cycle=t*tau;
     for(let i=0;i<64;i++){
       const e=obj.embers[i],age=(t*e.cycles+e.offset)%1,x=e.x,y=e.y;
+      if(e.offset>Math.min(1,power))continue;
+      const spacing={sonic:5,protection:2,abjuration:3,concealment:3,force:3,light:3,healing:2}[family]||1;
+      if(i%spacing)continue;
+      // Scale each motif around its emitter, never scale the equipment artwork.
+      const spread=.4+.6*power;
+      g.save();g.translate(x,y);g.scale(spread,spread);g.translate(-x,-y);
       const fade=Math.sin(age*Math.PI),a=Math.min(.8,power*.64*fade);
       if(family==='sonic'){
-        if(i%5)continue;
         g.strokeStyle=color(a*.7);g.lineWidth=1.4;g.beginPath();g.ellipse(x,y,4+age*45,3+age*22,e.offset*3,0,tau);g.stroke();
         path([[x-10-age*20,y],[x-4-age*20,y-4],[x+4+age*20,y+4],[x+10+age*20,y]],a*.4,.8);
       }else if(family==='protection'){
-        if(i%2)continue;
         const radius=7+3*Math.sin(cycle+e.offset*tau),points=[];
         for(let k=0;k<=6;k++)points.push([x+radius*Math.cos(k*tau/6),y+radius*Math.sin(k*tau/6)]);
         path(points,.35+.2*Math.sin(cycle+e.offset*tau),1.2);
         g.fillStyle=color(.055*power);g.fill();
       }else if(family==='abjuration'){
-        if(i%3)continue;
         const span=8+4*fade;g.save();g.translate(x,y);g.rotate(e.offset*tau+cycle*.12);
         path([[-span,-span],[span,-span],[span,span],[-span,span],[-span,-span]],a,1);
         path([[-span,0],[0,-span*.6],[span,0],[0,span*.6],[-span,0]],a*.7,1);
         path([[0,-span-3],[0,span+3]],a*.6,.8);g.restore();
       }else if(family==='concealment'){
-        if(i%3)continue;
         const xx=x+Math.sin(cycle+e.offset*tau)*22,yy=y-12+Math.cos(cycle+e.offset*9)*9;
         const fog=g.createRadialGradient(xx,yy,0,xx,yy,27);fog.addColorStop(0,color(.12*power));fog.addColorStop(1,color(0));g.fillStyle=fog;g.fillRect(xx-27,yy-27,54,54);
         path([[xx-22,yy+2],[xx-8,yy-5],[xx+7,yy-2],[xx+24,yy-9]],a*.13,4);
       }else if(family==='force'){
-        if(i%3)continue;
         const span=7+age*13;g.fillStyle=color(.07*power*fade);g.strokeStyle=color(a*.6);g.lineWidth=1;
         g.beginPath();g.moveTo(x-span,y);g.lineTo(x,y-span*.6);g.lineTo(x+span,y);g.lineTo(x,y+span*.6);g.closePath();g.fill();g.stroke();
         path([[x-span,y],[x+span,y]],a*.65,1);
       }else if(family==='light'){
-        if(i%3)continue;
         const length=5+fade*14;path([[x-length,y],[x+length,y]],a,1);path([[x,y-length],[x,y+length]],a,1);
         path([[x-length*.6,y-length*.6],[x+length*.6,y+length*.6]],a*.6,.7);
         g.fillStyle=`rgba(255,251,220,${a})`;g.fillRect(x-1,y-1,2,2);
-      }else if(family==='negative'){
-        if(i%2)continue;
-        const dx=(320-x)*.08,dy=(320-y)*.08;
-        g.strokeStyle=color(a*.75);g.lineWidth=1.3;g.beginPath();g.moveTo(x+e.dir*(1-age),y-e.reach*.35*(1-age));
-        g.bezierCurveTo(x+25*Math.sin(cycle+i),y-20,x+dx,y+dy,x,y);g.stroke();
-        g.fillStyle=`rgba(30,10,44,${a*.5})`;g.beginPath();g.arc(x,y,2+fade*3,0,tau);g.fill();
       }else if(family==='positive'){
         const xx=x+Math.cos(age*tau+e.offset*tau)*age*17,yy=y-age*45;
         g.fillStyle=color(a);g.beginPath();g.arc(xx,yy,1+fade*2,0,tau);g.fill();
         if(i%6===0){g.strokeStyle=color(a*.5);g.beginPath();g.arc(x,y,3+age*12,0,tau);g.stroke();}
       }else if(family==='healing'){
-        if(i%2)continue;
         const gap=(1-age)*8;path([[x-9,y-4],[x-gap,y+3],[x+gap,y-3],[x+9,y+4]],a,1.6);
         path([[x-5,y-7],[x-3,y+6]],a*.6,.8);path([[x+3,y-6],[x+5,y+7]],a*.6,.8);
         g.fillStyle=color(a*.55);g.beginPath();g.arc(x,y,1.5+fade,0,tau);g.fill();
       }
+      g.restore();
     }
     g.restore();
   }
@@ -277,19 +319,19 @@ function ForgeEngine(sheet,create,registry){
     if(style===3||power===0)return frame;
     if(style<0){drawExtra(out,obj,definition,t,power);return frame;}
     const data=heat.data;data.fill(0);
-    const shift=128*t;
+    const shift=128*t,spread=.4+.6*power;
     for(let j=0;j<points.length;j++){
       const i=points[j],x=i%m,y=(i/m)|0;
       const d=dist[i],solid=inside[i],s=shine[i],edge=core[i];
-      const h=noise(x*.067+2*sy,y*.046+3*cx);
-      const turbulence=noise(x*.104+1.3*sy,y*.065+shift);
+      const h=noise(x*.067+2*sy*spread,y*.046+3*cx*spread);
+      const turbulence=noise(x*.104+1.3*sy*spread,y*.065+shift);
       const k=noise(x*.21+4*h,y*.12+shift*2);
       const l=noise(x*.46+2*k,y*.31+shift*3);
       const n=.58*turbulence+.29*k+.13*l;
       let red=0,green=0,blue=0;
       if(style===0){
         let xx=x+Math.round((h-.5)*12+(n-.5)*18-(1-s)*4),yy=y+Math.round((k-.5)*9);
-        let plume=mask[xx+m*yy]||0;
+        let plume=Math.pow(mask[xx+m*yy]||0,1/spread);
         let energy=clamp((plume*.95+n*.89+h*.38-.970)*1.71);
         let fire=clamp(energy*(solid?.18:1)*clamp((y-2)/18)+edge*(.70+.43*n));
         let halo=s*(.53+.43*n)*(solid?.85:1);
@@ -316,10 +358,11 @@ function ForgeEngine(sheet,create,registry){
     const [r,g,b]=definition.particle_rgb;
     for(let index=0;index<obj.embers.length;index++){
       const e=obj.embers[index];const age=(t*e.cycles+e.offset)%1;
-      const dx=(style===0?10:18)*Math.sin(age*6.28+e.x)*age;
-      const x=e.x+e.dir*age+dx,y=e.y-e.reach*age*(style===0?1:style===1?-.54:.62);
+      if(e.offset>Math.min(1,power))continue;
+      const dx=(style===0?10:18)*Math.sin(age*6.28+e.x)*age*spread;
+      const x=e.x+e.dir*age*spread+dx,y=e.y-e.reach*age*(style===0?1:style===1?-.54:.62)*spread;
       const strength=clamp(Math.sin(age*Math.PI)*(.50+.5*Math.cos(e.offset*31+age*6.28)**2)*power);
-      const sz=e.size*(1-.62*age);
+      const sz=e.size*(1-.62*age)*spread;
       if(x<=1||y<=2||y>637||x>638)continue;
       out.globalAlpha=strength*clamp(y/30)*clamp((638-y)/26);
       out.fillStyle='rgb('+r+','+g+','+b+')';
@@ -333,11 +376,11 @@ function ForgeEngine(sheet,create,registry){
     out.restore();return frame;
   }
   const composite=make(size),compose=get(composite);
-  function renderStack(model,effects,t,intensity,tier='base'){
+  function renderStack(model,effects,t,intensity,tier='base',levels={}){
     compose.clearRect(0,0,size,size);compose.globalCompositeOperation='source-over';compose.globalAlpha=1;
     compose.drawImage(render(model,'none',t,0,false,tier),0,0);
     const amount=intensity/Math.sqrt(Math.max(1,effects.length));
-    for(const effect of effects){compose.drawImage(render(model,effect,t,amount,true,tier),0,0);}
+    for(const effect of effects){compose.drawImage(render(model,effect,t,levels[effect]??amount,true,tier),0,0);}
     return composite;
   }
   return {render,renderStack,frame};
@@ -365,7 +408,7 @@ async function create(options={}) {
   function render(time=phase) {
     if (destroyed) throw new Error('Visual renderer has been disposed.');
     phase=((time%1)+1)%1;
-    context.clearRect(0,0,640,640);context.drawImage(engine.renderStack(state.model,state.effects,phase,state.intensity,state.art_tier),0,0);
+    context.clearRect(0,0,640,640);context.drawImage(engine.renderStack(state.model,state.effects,phase,state.intensity,state.art_tier,state.effect_intensities),0,0);
     return canvas;
   }
   function tick(now) {
@@ -374,11 +417,12 @@ async function create(options={}) {
     else if (!last || now-last>=1000/30) {phase=(phase+(last?(now-last)/4000:0))%1;last=now;render();}
     handle=requestAnimationFrame(tick);
   }
-  function update(value) {state=normalizeState(value,registry,state);last=0;render();return {...state,effects:[...state.effects]};}
+  const snapshot=()=>({...state,effects:[...state.effects],effect_intensities:{...state.effect_intensities}});
+  function update(value) {state=normalizeState(value,registry,state);last=0;render();return snapshot();}
   function preferenceChanged(event){if(event.matches)update({paused:true});}
   if(preference && preference.addEventListener)preference.addEventListener('change',preferenceChanged);
   render();if(typeof requestAnimationFrame==='function')handle=requestAnimationFrame(tick);
-  return {canvas,assetUrl,registry,render,update,pause:value=>update({paused:!!value}),getState:()=>({...state,effects:[...state.effects]}),
+  return {canvas,assetUrl,registry,render,update,pause:value=>update({paused:!!value}),getState:snapshot,
     destroy(){if(destroyed)return;destroyed=true;if(handle!==null)cancelAnimationFrame(handle);if(preference&&preference.removeEventListener)preference.removeEventListener('change',preferenceChanged);for(const bitmap of Object.values(images))if(bitmap.close)bitmap.close();canvas.width=canvas.height=1;}};
 }
 scope.ForgeVisual={create,createEngine:ForgeEngine,makeCanvas,loadBitmap,loadRegistryAssets,normalizeState,validateRegistry,defaultAsset,defaultRegistry};

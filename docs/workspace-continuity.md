@@ -178,3 +178,24 @@ inferior, alongamento e desprendimento. Ácido escorre mais rápido; veneno é m
 viscoso. Ver `forge-visual-media.md` e `_artefatos-agentes/forge-liquids/` para
 provas animadas, testes e limites. As ilustrações originais e regras foram
 preservadas; os dois ambientes locais servem o renderizador atualizado.
+
+## Revisão seguinte: energia negativa e intensidade por efeito
+
+Fumaça escura com filamentos roxos substitui o efeito anterior de drenagem.
+Intensidade muda comportamento/forma nas 14 famílias. Cada efeito selecionado
+tem controle próprio e atalhos Suave/Normal/Intenso, preservados em My D&D e nas
+exportações. Contrato opcional `effect_intensities`, compatível com definições
+antigas; não exige migração do banco. Ver `forge-my-dnd-persistence.md`.
+
+Evidências em `_artefatos-agentes/forge-negative/`: comparações 35/100/150,
+GIF/WebP, equivalência da prévia/PNG, My D&D real no laboratório e controles em
+360/390/1440 px, dois idiomas e quatro temas. As telas pequenas e o toque foram
+emulados no Chromium. Detalhes em `forge-visual-media.md`. Alterações locais,
+sem publicação em produção.
+
+Validação desta revisão: 63 testes Django da seleção visual/regras; 72 verificações
+do contrato PHP; 146 round-trips PHP → Django; fluxo guiado/avançado e download PNG
+em PT/EN, 390/1440 px; 24 combinações de idioma/largura/tema nos controles novos.
+As portas 8765 e 18776 servem os quatro assets alterados exatamente como no
+workspace, com animação e pausa verificadas. Esses resultados são locais,
+sem equivaler a CI remoto, revisão independente ou publicação.

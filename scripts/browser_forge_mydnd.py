@@ -7,7 +7,7 @@ from urllib.parse import unquote
 from playwright.sync_api import sync_playwright, expect
 
 BASE = 'http://127.0.0.1:18776'
-OUT = Path('_artefatos-agentes/forja-visual/mydnd-browser')
+OUT = Path('_artefatos-agentes/forge-negative/mydnd-browser')
 
 
 def helper(script, action, username, password=None):
@@ -39,6 +39,11 @@ def main():
             dismiss = page.get_by_role('button', name='Entendi', exact=True)
             if dismiss.count() and dismiss.is_visible():
                 dismiss.click()
+            expect(page.locator('#forge-visual-loading')).to_be_hidden(timeout=30000)
+            levels = {'negative': 150, 'acid': 0, 'poison': 35}
+            for effect, level in levels.items():
+                page.locator(f'#forge-visual-effects input[value={effect}]').check()
+                page.locator(f'#forge-intensity-{effect}').fill(str(level))
             page.locator('#forge-name').fill('Aurora privada de teste')
             # UTF-8 percent encoding produces a genuinely long URL, within form limits.
             description = 'Descrição ' + 'á' * 1800
@@ -68,6 +73,7 @@ def main():
             definition = json.loads(stored['rows'][0]['configuration'])
             assert 'prices' not in definition and 'media' not in definition
             assert definition['visual']['follow_equipment'] is True
+            assert definition['visual']['effect_intensities'] == levels
             handoffs = []
             open_responses = []
             review.on('request', lambda request: handoffs.append({
@@ -93,12 +99,15 @@ def main():
             expect(review.locator('#forge-form input[name=saved_id]')).to_have_value(str(stored['rows'][0]['forge_id']))
             expect(review.locator('#forge-form input[name=saved_revision]')).to_have_value('1')
             expect(review.locator('#forge-form input[name=visual_follow_equipment]')).to_have_value('yes')
+            expect(review.locator('#forge-visual-loading')).to_be_hidden(timeout=30000)
+            for effect, level in levels.items():
+                expect(review.locator(f'#forge-intensity-{effect}')).to_have_value(str(level))
             expect(review.locator('.forge-value strong')).to_be_visible()
             # Recalculation, visual controls, comparison and exports stay private too.
             review.locator('#forge-enhancement').select_option('2')
             review.wait_for_function("!document.querySelector('[data-forge-root]').matches('[aria-busy],.is-stale')")
             expect(review.locator('.forge-value strong')).to_contain_text('8.315')
-            review.locator('#forge-visual-intensity').fill('123')
+            review.locator('#forge-intensity-negative').fill('123')
             review.locator('#forge-pin').click()
             expect(review.locator('.forge-comparison')).to_be_visible()
             review.wait_for_function("!document.querySelector('[data-forge-root]').matches('[aria-busy],.is-stale')")
@@ -115,14 +124,14 @@ def main():
             exported = json.loads(Path(download_info.value.path()).read_text(encoding='utf-8'))
             assert exported['custom']['description'] == description
             assert exported['configuration']['enhancement'] == 2
-            assert exported['visual']['intensity'] == 123
+            assert exported['visual']['effect_intensities'] == {**levels, 'negative': 123}
             review.locator('#forge-copy').click()
             expect(review.locator('#forge-status')).to_contain_text('Salve-a no My D&D')
             assert '?' not in review.url
             assert not leaks, leaks
             result.update({'guest_draft_preserved': True, 'login_in_separate_tab': True,
                            'review_did_not_save': True, 'explicit_csrf_save': True,
-                           'reopened_private_definition': True,
+                           'reopened_private_definition': True, 'individual_effects_save_reopen_export': True,
                            'reopened_url_bytes': len(review.url.encode('utf-8')),
                            'reopen_transport': handoffs[0],
                            'revision_roundtrip': True, 'rules_recalculated': True,
