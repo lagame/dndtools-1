@@ -161,3 +161,12 @@ Evidências locais em `reconciliacao-workspace-20261228/forge-private-*.log`:
 
 Esses resultados são locais; não representam revisão independente, CI remoto ou
 publicação. A produção e a automação diária permanecem sem alterações.
+
+## Revisão seguinte: equipamento e português
+
+Veja `forge-visual-equipment-review.md`. A troca automática de ilustração e os
+textos foram corrigidos; a preferência acompanha a definição privada no My D&D.
+Adaga e espada bastarda ainda não têm arte validada: a indicação de ausência
+substitui a espada incorreta. Os rascunhos genéricos da conversa não foram usados.
+A referência visual posterior foi a prancha da página 120 do PHB 3.5 local;
+não apresentar as artes existentes como reproduções ou medidas oficiais do livro.

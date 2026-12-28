@@ -14,14 +14,16 @@
   const make = (tag, text, cls) => { const n = document.createElement(tag); if (text !== undefined) n.textContent = text; if (cls) n.className = cls; return n; };
   let visual = {...initial.state, effects: [...initial.state.effects]};
   let renderer, registry, exportAbort, mode = initial.mode, step = initial.step, currentValid = !!bootstrap.current.valid;
-  let modelExplicit = initial.model_explicit;
+  let followEquipment = initial.follow_equipment;
+  let hasArtwork = initial.has_artwork;
   const mediaPreference = matchMedia('(prefers-reduced-motion: reduce)');
+  let preferredPaused = mediaPreference.matches;
   const mobileLayout = matchMedia('(max-width: 1000px)');
   const labelOf = row => row.labels && row.labels[bootstrap.locale] || (bootstrap.locale === 'pt-br' && row.label_pt ? row.label_pt : row.label);
-  const canonicalVisual = () => ({model: visual.model, art_tier: visual.art_tier || 'base', effects: [...visual.effects], intensity: Number(visual.intensity), duration: 4});
+  const canonicalVisual = () => ({model: visual.model, art_tier: visual.art_tier || 'base', effects: [...visual.effects], intensity: Number(visual.intensity), duration: 4, follow_equipment: followEquipment});
   function syncUrl() {
     const holder = root.querySelector('#forge-visual-state-inputs'); holder.replaceChildren();
-    const fields = {visual_model: visual.model, visual_art_tier: visual.art_tier || 'base', visual_intensity: visual.intensity, visual_duration: 4};
+    const fields = {visual_model: visual.model, visual_art_tier: visual.art_tier || 'base', visual_intensity: visual.intensity, visual_duration: 4, visual_follow_equipment: followEquipment ? 'yes' : 'no'};
     for (const [name, value] of Object.entries(fields)) { const input = make('input'); input.type = 'hidden'; input.name = name; input.value = value; holder.append(input); }
     for (const value of visual.effects) { const input = make('input'); input.type = 'hidden'; input.name = 'visual_effects'; input.value = value; holder.append(input); }
     form.elements.mode.value = mode; form.elements.step.value = step;
@@ -75,23 +77,36 @@
     root.querySelector('#forge-visual-limit').textContent = ''; updateVisual({effects});
   });
   root.querySelector('#forge-visual-clear').addEventListener('click', () => { effectBox.querySelectorAll('input').forEach(input => { input.checked = false; }); updateVisual({effects: []}); });
-  root.querySelector('#forge-visual-model').addEventListener('change', event => { modelExplicit = true; updateVisual({model: event.target.value, art_tier: 'base'}); updateTiers(); });
+  root.querySelector('#forge-visual-model').addEventListener('change', event => {
+    followEquipment = event.target.value === 'auto';
+    if (followEquipment) followSelectedEquipment();
+    else { updateVisual({model: event.target.value, art_tier: 'base'}); updateTiers(); }
+  });
   root.querySelector('#forge-visual-art-tier').addEventListener('change', event => updateVisual({art_tier: event.target.value}));
   root.querySelector('#forge-visual-intensity').addEventListener('input', event => updateVisual({intensity: Number(event.target.value)}));
-  function pause(value) { if (!renderer) return; renderer.pause(value); const button = root.querySelector('#forge-visual-pause'); button.textContent = value ? labels.resume : labels.pause; button.setAttribute('aria-pressed', String(value)); }
+  function pause(value) { preferredPaused = value; if (!renderer) return; renderer.pause(value || !hasArtwork); const button = root.querySelector('#forge-visual-pause'); button.textContent = value ? labels.resume : labels.pause; button.setAttribute('aria-pressed', String(value)); }
   root.querySelector('#forge-visual-pause').addEventListener('click', () => { if (renderer) pause(!renderer.getState().paused); });
   mediaPreference.addEventListener('change', event => { if (event.matches) pause(true); });
-  form.elements.equipment.addEventListener('change', () => {
-    if (!registry || modelExplicit) return;
+  function followSelectedEquipment() {
+    if (!registry) return;
     const matches = Object.entries(registry.models).filter(([, row]) => (row.equipment_ids || []).includes(form.elements.equipment.value));
-    if (matches.length === 1) { root.querySelector('#forge-visual-model').value = matches[0][0]; updateVisual({model: matches[0][0], art_tier: 'base'}); updateTiers(); }
-    updateCaption();
-  });
+    root.querySelector('#forge-visual-model').value = 'auto';
+    if (matches.length === 1 && visual.model !== matches[0][0]) updateVisual({model: matches[0][0], art_tier: 'base'});
+    updateCaption(); updateTiers(); syncUrl();
+  }
+  form.elements.equipment.addEventListener('change', () => { followEquipment = true; followSelectedEquipment(); });
   function updateCaption() {
     const chosen = form.elements.equipment.selectedOptions[0];
     root.querySelector('#forge-visual-caption').textContent = form.elements.name.value || (form.elements.equipment.value && chosen ? chosen.textContent : '');
     const matched = registry && (registry.models[visual.model].equipment_ids || []).includes(form.elements.equipment.value);
-    root.querySelector('#forge-visual-unmatched').hidden = !form.elements.equipment.value || !!matched;
+    hasArtwork = !followEquipment || !!matched;
+    root.querySelector('#forge-visual-unmatched').hidden = !form.elements.equipment.value || !!matched || followEquipment;
+    root.querySelector('#forge-visual-canvas').hidden = !hasArtwork;
+    root.querySelector('#forge-visual-missing').hidden = hasArtwork || !registry;
+    root.querySelector('#forge-visual-pause').disabled = !hasArtwork;
+    root.querySelector('#forge-visual-art-tier').disabled = !hasArtwork;
+    root.querySelectorAll('[data-forge-media-format]').forEach(button => { button.disabled = !hasArtwork || !!exportAbort; });
+    if (renderer) renderer.pause(preferredPaused || !hasArtwork);
   }
   form.elements.name.addEventListener('input', updateCaption);
   form.elements.equipment.addEventListener('change', updateCaption);
@@ -123,7 +138,7 @@
     select.value = visual.art_tier; if (renderer) renderer.update({art_tier: visual.art_tier}); syncUrl();
   }
   async function exportMedia(format) {
-    if (!renderer || exportAbort) return;
+    if (!renderer || exportAbort || !hasArtwork) return;
     exportAbort = new AbortController();
     const status = root.querySelector('#forge-media-status'), progress = root.querySelector('#forge-media-progress'), cancel = root.querySelector('#forge-media-cancel');
     status.textContent = labels.exporting; progress.hidden = false; progress.value = 0; cancel.hidden = false;
@@ -132,19 +147,21 @@
       const output = await window.ForgeVisualExport.exportAnimation({controller: renderer, format, signal: exportAbort.signal, onProgress: info => { progress.value = info.percent; }});
       const url = URL.createObjectURL(output.blob), link = make('a'); link.href = url; link.download = output.filename; document.body.append(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(url), 30000); status.textContent = labels.exported;
     } catch (error) { status.textContent = error.name === 'AbortError' ? labels.exportCancelled : labels.exportFailed; }
-    finally { exportAbort = null; progress.hidden = true; cancel.hidden = true; root.querySelectorAll('[data-forge-media-format]').forEach(button => { button.disabled = false; }); }
+    finally { exportAbort = null; progress.hidden = true; cancel.hidden = true; root.querySelectorAll('[data-forge-media-format]').forEach(button => { button.disabled = !hasArtwork; }); }
   }
   root.querySelector('#forge-media-cancel').addEventListener('click', () => { if (exportAbort) exportAbort.abort(); });
   async function initializeVisual() {
     try {
       const response = await fetch(panel.dataset.registry); if (!response.ok) throw new Error('registry'); registry = await response.json();
       const modelSelect = root.querySelector('#forge-visual-model'); modelSelect.replaceChildren();
-      for (const [id, row] of Object.entries(registry.models)) { if (row.available === false) continue; const option = make('option', labelOf(row)); option.value = id; modelSelect.append(option); } modelSelect.value = visual.model;
+      const automatic = make('option', labels.automatic); automatic.value = 'auto'; modelSelect.append(automatic);
+      for (const [id, row] of Object.entries(registry.models)) { if (row.available === false) continue; const option = make('option', labelOf(row)); option.value = id; modelSelect.append(option); } modelSelect.value = followEquipment ? 'auto' : visual.model;
       for (const [id, row] of Object.entries(registry.effects)) { if (id === 'none') continue; const label = make('label'), input = make('input'); input.type = 'checkbox'; input.value = id; input.checked = visual.effects.includes(id); label.append(input, make('span', labelOf((visualCatalog.families || []).find(f => f.id === id) || row))); effectBox.append(label); }
       renderer = await window.ForgeVisual.create({canvas: root.querySelector('#forge-visual-canvas'), assetUrl: panel.dataset.asset, registry, initialState: {...visual, paused: mediaPreference.matches}});
-      pause(renderer.getState().paused); updateTiers(); associations(); updateCaption(); root.querySelector('#forge-visual-loading').hidden = true;
+      pause(preferredPaused); if (followEquipment) followSelectedEquipment(); updateTiers(); associations(); updateCaption(); root.querySelector('#forge-visual-loading').hidden = true;
       const capabilities = window.ForgeVisualExport ? await window.ForgeVisualExport.getCapabilities() : {formats: {}};
       for (const [id, available] of Object.entries(capabilities.formats)) { if (!['png','gif','mp4','webp'].includes(id) || !available) continue; const button = make('button', id.toUpperCase(), 'forge-button-light'); button.type = 'button'; button.dataset.forgeMediaFormat = id; button.addEventListener('click', () => exportMedia(id)); root.querySelector('#forge-media-formats').append(button); }
+      updateCaption();
     } catch (_) { root.querySelector('#forge-visual-loading').textContent = labels.failed; root.querySelector('#forge-visual-pause').disabled = true; }
   }
   function placePreview() {

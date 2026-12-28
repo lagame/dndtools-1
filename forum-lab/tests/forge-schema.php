@@ -20,6 +20,12 @@ check(substr_count(C::open_url($canonical, 7, false), 'visual_effects=') === 3);
 $canonical['visual']['effects'] = [];
 check(strpos(C::open_url($canonical, 7, false), 'visual_effect=none') !== false);
 $cases = [];
+foreach ([true, false] as $follow) {
+    $x = $canonical; $x['visual']['follow_equipment'] = $follow;
+    check(C::decode(C::encode($x)) === $x);
+    check(C::open_handoff($x, 7, true)['visual_follow_equipment'] === ($follow ? 'yes' : 'no'));
+}
+foreach (['yes', 1, null, []] as $follow) { $x = $canonical; $x['visual']['follow_equipment'] = $follow; $cases[] = $x; }
 $x = $base; $x['name'] = str_repeat('ç', 120); check(C::decode(C::encode($x))['name'] === $x['name']);
 $x['name'] .= 'ç'; $cases[] = $x;
 foreach (['image' => 'bytes', 'url' => 'https://example.test/', 'price' => 0] as $key => $value) { $x = $base; $x[$key] = $value; $cases[] = $x; }

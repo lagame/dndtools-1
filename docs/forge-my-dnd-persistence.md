@@ -52,6 +52,12 @@ Respostas próprias são `private, no-store`, `noindex, nofollow`, com política
 
 ## Migração e operação
 
+O campo opcional `visual.follow_equipment` aceita somente booleano. Quando `true`,
+a prévia acompanha o equipamento e fica sem imagem se faltar arte correspondente.
+O modelo armazenado não deve ser mostrado como substituto nesse caso. Quando
+ausente, mantém-se a escolha manual das definições antigas. O transporte usa
+`visual_follow_equipment=yes|no`; não altera regras, preço ou dados de conta.
+
 `add_forge_configurations` cria exclusivamente `dnd_forge_configs`, com proprietário, nome, JSON, revisão e datas. Depende de `add_collections`, sem modificar tabelas de coleções. O listener `core.delete_user_after` remove as definições quando a conta é excluída. Não há cron novo nem expiração implícita de definições.
 
 `forum-lab/enable-extensions.php` detecta a nova migração e reabilita a extensão de forma idempotente, seguindo o mecanismo existente. **Não executar purge da extensão**, pois isso remove também tabelas históricas. A migração deve seguir o fluxo de implantação e backup existente; esta entrega não executa produção.

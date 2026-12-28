@@ -64,6 +64,8 @@
 .forge-breakdown small { display: block; font-weight: 400; color: var(--muted, #586773); }
 .forge-export-actions { margin-top: 1.2rem; }
 .forge-export-actions form { display: flex; flex-wrap: wrap; gap: .6rem; }
+#forge-visual-canvas[hidden], #forge-visual-missing[hidden] { display: none; }
+#forge-visual-missing { padding: 2rem; margin: auto; max-width: 38ch; text-align: center; }
 .forge-welcome { padding: 2.2rem 1.5rem; border: 1px dashed var(--line, #bcc8ce); border-radius: 16px; background: linear-gradient(145deg, var(--forge-soft), transparent); }
 .forge-welcome h2 { font: 700 1.7rem/1.25 Georgia, serif; }
 .forge-welcome p, .forge-welcome li { color: var(--muted, #586773); line-height: 1.65; }

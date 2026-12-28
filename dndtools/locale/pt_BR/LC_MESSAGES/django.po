@@ -8160,25 +8160,26 @@ msgstr "Bônus base de ataque inválido."
 msgid ""
 "equivalent_bonus² × (2000 gp weapon; 1000 gp armor/shield) + fixed abilities"
 msgstr ""
-"Bônus equivalente² × (2.000 po para arma; 1.000 po para armadura ou escudo) "
+"bônus equivalente² × (2.000 po para arma; 1.000 po para armadura ou escudo) "
 "+ habilidades de preço fixo"
 
 msgid "mundane base + magical base / 2 + cold-iron enchantment surcharge"
 msgstr ""
-"Base mundana + metade da base mágica + taxa de encantamento do ferro frio"
+"custo do equipamento comum + preço-base mágico ÷ 2 + acréscimo para encantar"
+" ferro frio"
 
 msgid "floor(magical base / 25)"
-msgstr "Base mágica ÷ 25, arredondada para baixo"
+msgstr "preço-base mágico ÷ 25, arredondado para baixo"
 
 msgid ""
 "ceil(magical base / 1000), minimum 1 per independently crafted component"
 msgstr ""
-"Base mágica ÷ 1.000, arredondada para cima; mínimo de 1 dia por componente "
-"criado separadamente"
+"preço-base mágico ÷ 1.000, arredondado para cima; mínimo de 1 dia por "
+"componente criado separadamente"
 
 msgid "new magical base - existing magical base; no sale or resale assumption"
 msgstr ""
-"Diferença entre as bases mágicas nova e existente; sem presumir venda ou "
+"novo preço-base mágico − preço-base mágico existente; sem presumir venda ou "
 "revenda"
 
 msgid "Craft Magic Arms and Armor"
@@ -8580,8 +8581,61 @@ msgstr "Página da imagem original"
 msgid "Original image credit"
 msgstr "Crédito da imagem original"
 
+msgid ""
+"This configuration is too long to share as a link. Save it in My D&D or "
+"export JSON."
+msgstr ""
+"Esta configuração é longa demais para compartilhar por link. Salve-a no My "
+"D&D ou exporte o JSON."
+
+msgid "Invalid Forge handoff."
+msgstr "Dados de reabertura da Forja inválidos."
+
+msgid "Only tiers with available artwork can be selected."
+msgstr "Somente graus com ilustrações disponíveis podem ser selecionados."
+
+msgid ""
+"The selected equipment has no matching artwork here. This is a "
+"representative illustration you can choose independently."
+msgstr ""
+"A ilustração escolhida é independente do equipamento selecionado e não "
+"representa seu modelo exato."
+
+msgid ""
+"No matching artwork is available for this equipment yet. Your choices and "
+"calculations still work. You can explicitly choose an independent "
+"illustration below."
+msgstr ""
+"Este equipamento ainda não tem uma ilustração correspondente. Suas escolhas "
+"e os cálculos continuam funcionando. Se quiser, escolha abaixo uma "
+"ilustração independente."
+
+msgid "Follow the selected equipment"
+msgstr "Acompanhar o equipamento selecionado"
+
+msgid "Modern"
+msgstr "Moderno"
+
+msgid "Petroleum blue"
+msgstr "Azul-petróleo"
+
+msgid "OLED dark"
+msgstr "Escuro OLED"
+
+msgid "Longsword"
+msgstr "Espada longa"
+
+msgid "Light and illumination"
+msgstr "Luz e iluminação"
+
+msgid "Craft gp"
+msgstr "Ouro para criar"
+
+msgid "Craft xp"
+msgstr "XP do criador"
+
+msgid "Craft days"
+msgstr "Dias de criação"
+
 #~ msgid "Rulebooks in"
 #~ msgstr "Livros em"
-
-msgid "This configuration is too long to share as a link. Save it in My D&D or export JSON."
-msgstr "Esta configuração é longa demais para compartilhar por link. Salve-a no My D&D ou exporte o JSON."

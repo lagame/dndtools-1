@@ -60,7 +60,10 @@ class forge_controller
         $this->template->assign_vars([
             'DND_FORGE_JSON' => forge_configuration::encode($data), 'DND_FORGE_NAME' => $data['name'],
             'DND_FORGE_ID' => (int) $id, 'DND_FORGE_REVISION' => (int) $revision,
-            'DND_FORGE_MODEL' => $models[$data['visual']['model']]['labels'][$pt ? 'pt-br' : 'en'], 'DND_FORGE_EFFECT' => $effect_labels ? implode(', ', $effect_labels) : ($pt ? 'Nenhum' : 'None'),
+            'DND_FORGE_MODEL' => !empty($data['visual']['follow_equipment'])
+                ? ($pt ? 'Automática, conforme o equipamento e as artes disponíveis' : 'Automatic, following the equipment and available artwork')
+                : $models[$data['visual']['model']]['labels'][$pt ? 'pt-br' : 'en'],
+            'DND_FORGE_EFFECT' => $effect_labels ? implode(', ', $effect_labels) : ($pt ? 'Nenhum' : 'None'),
             'DND_FORGE_TIER' => $tiers[$data['visual']['art_tier']],
             'DND_FORGE_INTENSITY' => $data['visual']['intensity'],
             'DND_FORGE_ACTION' => $id ? $this->route('detail', ['forge_id' => (int) $id]) : $this->route('index'),
@@ -194,6 +197,7 @@ class forge_controller
             'DND_FORGE_MODEL' => $handoff['visual_model'], 'DND_FORGE_INTENSITY' => $handoff['visual_intensity'],
             'DND_FORGE_TIER' => $handoff['visual_art_tier'], 'DND_FORGE_DURATION' => $handoff['visual_duration'],
             'DND_FORGE_EFFECTS' => $handoff['visual_effects'],
+            'DND_FORGE_FOLLOW_EQUIPMENT' => $handoff['visual_follow_equipment'],
         ]);
         return $this->render('my_dnd_forge_open.html');
     }

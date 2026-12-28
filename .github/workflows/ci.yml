@@ -53,6 +53,7 @@ jobs:
           python scripts/browser_tools_smoke.py
           python scripts/browser_forge_smoke.py
           python scripts/browser_forge_visual.py
+          python scripts/browser_forge_equipment.py
       - name: Stop containers
         if: always()
         run: docker compose down

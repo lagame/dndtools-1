@@ -10,6 +10,7 @@ from unittest.mock import patch
 from django.http import QueryDict
 from django.test import RequestFactory, SimpleTestCase, override_settings
 from django.urls import path
+from django.utils.translation import override as language_override
 
 from dnd.tools import forge_views as views
 from dnd.tools.forge_equipment import EQUIPMENT, MATERIALS
@@ -98,6 +99,13 @@ class ForgeInterfaceTests(SimpleTestCase):
         self.assertIn('Primary component', data['html'])
         self.assertIn('315', data['html'])
         self.assertIn('2,000', data['html'])
+
+    def test_portuguese_crafting_requirement_and_formula_are_localized(self):
+        with language_override('pt-br'):
+            data = self.data(equipment='longsword', enhancement=1, _language='pt-br')
+        self.assertIn('Criar Armas e Armaduras Mágicas', data['html'])
+        self.assertNotIn('Craft Magic Arms and Armor', data['html'])
+        self.assertNotIn('equivalent_bonus', data['html'])
 
     def test_invalid_numeric_input_never_exports_price(self):
         data = self.data(equipment='longsword', enhancement='1.5')

@@ -13,9 +13,13 @@ def visual_context(params, chosen=None):
     registry = json.loads((Path(__file__).resolve().parents[2] / 'static/images/forge-visual/registry.json').read_text(encoding='utf-8'))
     models = {key: row for key, row in registry['models'].items() if row.get('available', True)}
     warnings = []
-    matched = [key for key, row in models.items() if (chosen or {}).get('key') in row.get('equipment_ids', [])]
+    equipment = (chosen or {}).get('key') or params.get('equipment')
+    matched = [key for key, row in models.items() if equipment in row.get('equipment_ids', [])]
+    follow_equipment = params.get('visual_follow_equipment', 'no' if 'visual_model' in params else 'yes') == 'yes'
     default_model = matched[0] if len(matched) == 1 else next(iter(models))
     model = params.get('visual_model', default_model)
+    if follow_equipment and len(matched) == 1:
+        model = matched[0]
     if model not in models:
         warnings.append(_('The illustration was not recognized. Choose one of the available artworks.'))
         model = default_model
@@ -59,7 +63,11 @@ def visual_context(params, chosen=None):
     saved_revision = params.get('saved_revision', '')
     if len(saved_revision) > 10 or not saved_revision.isascii() or not saved_revision.isdigit() or not 0 < int(saved_revision) <= 2147483647:
         saved_revision = ''
-    return {'state': {'model': model, 'effects': effects, 'intensity': intensity, 'duration': 4, 'art_tier': art_tier},
+    state = {'model': model, 'effects': effects, 'intensity': intensity, 'duration': 4, 'art_tier': art_tier}
+    if 'visual_follow_equipment' in params:
+        state['follow_equipment'] = follow_equipment
+    return {'state': state, 'follow_equipment': follow_equipment,
+            'has_artwork': not follow_equipment or model in matched,
             'mode': mode, 'step': int(step), 'saved_id': saved_id, 'saved_revision': saved_revision, 'warnings': warnings,
             'model_explicit': 'visual_model' in params,
             'models': [(key, _(row.get('label', key))) for key, row in models.items()],

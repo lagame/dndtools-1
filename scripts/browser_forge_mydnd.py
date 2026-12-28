@@ -67,6 +67,7 @@ def main():
             assert stored['count'] == 1
             definition = json.loads(stored['rows'][0]['configuration'])
             assert 'prices' not in definition and 'media' not in definition
+            assert definition['visual']['follow_equipment'] is True
             handoffs = []
             open_responses = []
             review.on('request', lambda request: handoffs.append({
@@ -91,6 +92,7 @@ def main():
             expect(review.locator('#forge-description')).to_have_value(description)
             expect(review.locator('#forge-form input[name=saved_id]')).to_have_value(str(stored['rows'][0]['forge_id']))
             expect(review.locator('#forge-form input[name=saved_revision]')).to_have_value('1')
+            expect(review.locator('#forge-form input[name=visual_follow_equipment]')).to_have_value('yes')
             expect(review.locator('.forge-value strong')).to_be_visible()
             # Recalculation, visual controls, comparison and exports stay private too.
             review.locator('#forge-enhancement').select_option('2')

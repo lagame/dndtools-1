@@ -89,7 +89,9 @@
         "en": "Shield",
         "pt-br": "Escudo"
       },
-      "equipment_ids": [],
+      "equipment_ids": [
+        "shield_heavy_steel"
+      ],
       "representation": "illustrative_model",
       "tiers": {
         "base": {
@@ -134,7 +136,9 @@
         "en": "Armor",
         "pt-br": "Armadura"
       },
-      "equipment_ids": [],
+      "equipment_ids": [
+        "breastplate"
+      ],
       "representation": "illustrative_model",
       "tiers": {
         "base": {

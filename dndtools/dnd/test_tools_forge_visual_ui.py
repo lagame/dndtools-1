@@ -15,6 +15,23 @@ class VisualStateTests(SimpleTestCase):
         value = self.state('visual_effect=fire')
         self.assertEqual(value['state']['effects'], ['fire'])
 
+    def test_automatic_art_follows_equipment_and_has_no_sword_fallback(self):
+        for equipment, model in [('longsword', 'longsword'), ('shield_heavy_steel', 'shield'), ('breastplate', 'armor')]:
+            state = self.state('equipment=' + equipment + '&visual_model=longsword&visual_follow_equipment=yes')
+            self.assertEqual(state['state']['model'], model)
+            self.assertTrue(state['has_artwork'])
+        for equipment in ('dagger', 'sword_bastard', 'shortbow'):
+            self.assertFalse(self.state('equipment=' + equipment)['has_artwork'])
+
+    def test_explicit_legacy_art_is_preserved_and_automatic_mode_round_trips(self):
+        legacy = self.state('equipment=longsword&visual_model=shield')
+        self.assertEqual(legacy['state']['model'], 'shield')
+        self.assertFalse(legacy['follow_equipment'])
+        self.assertTrue(legacy['has_artwork'])
+        automatic = self.state('equipment=dagger&visual_model=longsword&visual_follow_equipment=yes')
+        self.assertTrue(automatic['state']['follow_equipment'])
+        self.assertFalse(automatic['has_artwork'])
+
     def test_three_effects_and_zero_intensity(self):
         state = self.state('visual_effects=fire&visual_effects=ice&visual_effects=lightning&visual_intensity=0')['state']
         self.assertEqual(state['effects'], ['fire', 'ice', 'lightning'])

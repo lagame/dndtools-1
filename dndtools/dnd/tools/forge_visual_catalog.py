@@ -22,7 +22,7 @@ FAMILIES = (
     ('abjuration', 'Abjuration and dispelling', 'Seals and interrupting patterns', 'dispel', ('311', '609', '610', '360')),
     ('concealment', 'Concealment and illusion', 'Offset images and veiling mist', 'concealment', ('21', '22', '29', '327', '591')),
     ('force', 'Force', 'Translucent fields and outlines', 'force', ('623', '660', '661')),
-    ('light', 'Light', 'Localized illumination and highlights', 'light', ('26', '141', '259', '336', '620', '631')),
+    ('light', 'Light and illumination', 'Localized illumination and highlights', 'light', ('26', '141', '259', '336', '620', '631')),
     ('negative', 'Negative energy and draining', 'Darkened surfaces and inward spectral particles', 'drain', ('599', '618', '649', '656', '657', '676', '677', '681')),
     ('positive', 'Positive energy', 'Radiating light and ascending motes', 'positive', ('665', '666')),
     ('healing', 'Healing', 'Restorative pulses and ascending particles', 'healing', ('248', '272', '686')),

@@ -2,7 +2,7 @@
 <section class="forge-visual-panel forge-js-only" id="forge-visual-panel" aria-labelledby="forge-visual-title"
  data-asset="{% versioned_static 'images/forge-visual/items.webp' %}" data-registry="{% versioned_static 'images/forge-visual/registry.json' %}">
   <header><div><span class="eyebrow">{% translate 'Visual workshop' %}</span><h2 id="forge-visual-title">{% translate 'Give your item a presence' %}</h2></div><button type="button" class="forge-button-light" id="forge-visual-pause" aria-pressed="false">{% translate 'Pause animation' %}</button></header>
-  <div class="forge-canvas-frame"><canvas id="forge-visual-canvas" width="640" height="640" role="img" aria-label="{% translate 'Illustrative preview of the item; game statistics are shown separately.' %}"></canvas><p id="forge-visual-loading" role="status">{% translate 'Loading the illustration…' %}</p></div>
+  <div class="forge-canvas-frame"><canvas id="forge-visual-canvas" width="640" height="640" role="img" aria-label="{% translate 'Illustrative preview of the item; game statistics are shown separately.' %}"></canvas><p id="forge-visual-loading" role="status">{% translate 'Loading the illustration…' %}</p><p id="forge-visual-missing" hidden role="status">{% translate 'No matching artwork is available for this equipment yet. Your choices and calculations still work. You can explicitly choose an independent illustration below.' %}</p></div>
   <p id="forge-visual-caption" class="forge-visual-caption"></p><p id="forge-visual-unmatched" class="forge-warning" hidden>{% translate 'The selected equipment has no matching artwork here. This is a representative illustration you can choose independently.' %}</p>
   <p class="forge-illustration-notice">{% translate 'Illustration, not an exact model of your equipment. Appearance never grants abilities, damage or bonuses.' %}</p>
   {% for warning in visual.warnings %}<p class="forge-warning">{{ warning }}</p>{% endfor %}
@@ -23,6 +23,7 @@
   <details id="forge-interest"><summary>{% translate 'Help shape the next visual features' %}</summary><p>{% translate 'Edit this draft before copying it. Nothing is sent automatically, and this is not an order or a promise of availability.' %}</p><label for="forge-interest-draft">{% translate 'Your feedback draft' %}</label><textarea id="forge-interest-draft" rows="5" maxlength="2000">{% translate 'I would like to see more visual options in the Forge. The equipment and effects I would use are: ' %}</textarea><div class="forge-visual-actions"><button type="button" id="forge-interest-copy" class="forge-button-light">{% translate 'Copy edited draft' %}</button><a href="{% if LANGUAGE_CODE == 'pt-br' %}/pt-br{% endif %}/contacts/" target="_blank" rel="noopener">{% translate 'Open the feedback channel' %}</a></div><span id="forge-interest-status" role="status"></span></details>
 </section>
 <div hidden id="forge-visual-labels"
+ data-automatic="{% translate 'Follow the selected equipment' %}"
  data-pause="{% translate 'Pause animation' %}" data-resume="{% translate 'Resume animation' %}"
  data-failed="{% translate 'The illustration could not be loaded. Your item and its calculations are still available.' %}"
  data-limit="{% translate 'Select up to three visual effects.' %}" data-cosmetic="{% translate 'Visual choice only; no matching property is selected.' %}"
