@@ -6,6 +6,42 @@ da aparência; este documento não constitui recibo de publicação em produçã
 
 ## Revisão dos líquidos: ácido e veneno
 
+### Revisão seguinte: campo de proteção
+
+Proteção deixa de usar hexágonos pulsantes. O motor constrói um campo contínuo
+ao redor da silhueta completa da peça, incluindo guarda/cabo ou bordas do escudo.
+Uma distância suavizada arredonda as pequenas reentrâncias, evitando um traçado
+rígido. A película azul-prateada recebe reflexos móveis e ondulações localizadas;
+a textura da ilustração continua visível. É uma direção artística, sem alteração
+de propriedades ou regras de proteção.
+
+A intensidade individual controla extensão, largura dos reflexos e atividade das
+ondulações, além da luminosidade. Zero continua removendo só essa camada.
+O campo usa tempo periódico, sem partículas aleatórias acumuladas entre quadros.
+
+Provas em `_artefatos-agentes/forge-protection/`:
+
+- `comparison.png` e `protection.webp`: fases reais em fundo claro/escuro e loop
+  animado; `protection.gif` também foi decodificado e verificado.
+- `report.json`: GIF/WebP de quatro segundos e 80 quadros; WebP com 80 quadros
+  distintos, transparência, determinismo e aproximadamente 8,1 ms por quadro
+  medidos no navegador local. Não equivale a desempenho em aparelho físico.
+- `controls/intensity-comparison.png`: espada/escudo em 35, 100 e 150.
+  O relatório verifica diferença espacial além da opacidade e igualdade entre
+  prévia e PNG em composição com intensidades individuais, com/sem worker.
+- `regression/report-fast.json`: renderização e guardas de exportação;
+  `unchanged-effects.json`: 26 comparações de pixels idênticas, cobrindo as
+  outras 13 famílias em espada e escudo contra a revisão anterior.
+- `live-check.json`: espada, escudo e armadura em PT/EN, 390/1440 px, quatro
+  temas; animação, pausa, intensidade, zero e preço; arquivos servidos iguais
+  aos do workspace nas portas 8765/18776.
+
+```powershell
+python scripts/test_forge_liquids.py --effects protection --output '_artefatos-agentes/forge-protection'
+python scripts/test_forge_effect_controls.py --effects protection --output '_artefatos-agentes/forge-protection/controls'
+python scripts/test_forge_visual_media.py --fast --output '_artefatos-agentes/forge-protection/regression'
+```
+
 ### Revisão seguinte: fumaça e controles individuais
 
 A energia negativa usa um campo contínuo de fumaça escura, deformado por ruído

@@ -115,9 +115,35 @@ function ForgeEngine(sheet,create,registry){
     }
     const smokePoints=[];
     for(let i=0;i<count;i++)if(dist[i]<44||mask[i]>.001)smokePoints.push(i);
+    // Protection envelops the complete piece, including hilt/guard, rather than
+    // reusing the blade-only damage emitters. Cache a signed silhouette distance.
+    let wardDistance=new Float32Array(count).fill(999);
+    const wardPoints=[];
+    for(let y=1;y<m-1;y++)for(let x=1;x<m-1;x++){
+      const i=y*m+x;
+      if(inside[i]&&(!inside[i-1]||!inside[i+1]||!inside[i-m]||!inside[i+m]))wardDistance[i]=0;
+    }
+    for(let i=m+1;i<count-m-1;i++)wardDistance[i]=Math.min(wardDistance[i],wardDistance[i-1]+1,wardDistance[i-m]+1,wardDistance[i-m-1]+1.414,wardDistance[i-m+1]+1.414);
+    for(let i=count-m-2;i>m;i--)wardDistance[i]=Math.min(wardDistance[i],wardDistance[i+1]+1,wardDistance[i+m]+1,wardDistance[i+m+1]+1.414,wardDistance[i+m-1]+1.414);
+    for(let i=0;i<count;i++)if(inside[i])wardDistance[i]=-wardDistance[i];
+    // Smooth small silhouette notches into one rounded field, rather than a
+    // traced outline. Two separable box passes approximate a soft convolution.
+    for(let pass=0;pass<2;pass++)for(const vertical of [false,true]){
+      const softened=new Float32Array(count);
+      for(let line=0;line<m;line++){
+        const at=position=>vertical?Math.max(0,Math.min(m-1,position))*m+line:line*m+Math.max(0,Math.min(m-1,position));
+        let sum=0;for(let k=-4;k<=4;k++)sum+=wardDistance[at(k)];
+        for(let p=0;p<m;p++){
+          softened[at(p)]=sum/9;
+          sum+=wardDistance[at(p+5)]-wardDistance[at(p-4)];
+        }
+      }
+      wardDistance=softened;
+    }
+    for(let i=0;i<count;i++)if(wardDistance[i]<40)wardPoints.push(i);
     const shine=Float32Array.from(dist,d=>Math.exp(-d/12)), core=Float32Array.from(dist,d=>Math.exp(-d/2.6));
     return props[cacheKey]={art,inside,dist,mask,embers,rim,shine,core,liquidMask,drips,coatings:{},
-      smokePoints:Uint32Array.from(smokePoints),points:Uint32Array.from(points)};
+      wardDistance,wardPoints:Uint32Array.from(wardPoints),smokePoints:Uint32Array.from(smokePoints),points:Uint32Array.from(points)};
   }
   function lightning(g,info,t,power){
     // Os arcos nascem em segmentos aleatórios do contorno, com pequenas ramificações.
@@ -248,11 +274,44 @@ function ForgeEngine(sheet,create,registry){
     g.drawImage(fx,0,0,size,size);g.restore();
   }
 
+  function drawProtection(g,obj,t,power){
+    const data=heat.data;data.fill(0);
+    const cycle=t*tau,cx=Math.cos(cycle),sy=Math.sin(cycle);
+    const reach=5+10*power,activity=.35+.65*power;
+    // A translucent, continuous membrane with travelling grazing reflections.
+    // The field stays attached to the silhouette; no expanding polygon sprites.
+    for(const i of obj.wardPoints){
+      const x=i%m,y=(i/m)|0,d=obj.wardDistance[i];
+      const flow=noise(x*.025+cx*.5*activity,y*.025+sy*.5*activity);
+      const bend=Math.sin(x*.028+y*.019-cycle)*1.1*activity+(flow-.5)*2;
+      const edge=d-reach-bend;
+      const grazing=Math.pow(.5+.5*Math.sin(x*.018+y*.025-cycle+flow*2),8);
+      const sweep=Math.pow(.5+.5*Math.sin(x*.025-y*.016+cycle*2+flow*3),14);
+      const rim=Math.exp(-Math.pow(edge/(1.6+.55*power),2));
+      const bloom=Math.exp(-Math.pow(edge/(4+3*power),2));
+      const film=clamp((reach+3-d)/6)*clamp((d+6)/8);
+      const ripple=Math.pow(.5+.5*Math.sin(d*.32-cycle*2+flow*4),10)*film*grazing;
+      const reflection=rim*.40*grazing+ripple*.20*activity;
+      const halo=Math.exp(-Math.pow(Math.max(0,d)/(reach+4),2));
+      const surface=obj.inside[i]?sweep*.09*activity:film*(.012+.02*flow)+sweep*film*.08*activity+halo*.035;
+      const border=clamp(x/10)*clamp(y/10)*clamp((m-1-x)/10)*clamp((m-1-y)/10);
+      const alpha=clamp((surface+reflection+bloom*(.01+.14*grazing))*Math.sqrt(power))*border;
+      if(alpha<.003)continue;
+      const pearl=clamp(reflection*2+sweep*.35),offset=i*4;
+      data[offset]=71+pearl*163;data[offset+1]=151+pearl*93;data[offset+2]=204+pearl*49;
+      data[offset+3]=alpha*255;
+    }
+    paint.putImageData(heat,0,0);
+    g.save();g.globalCompositeOperation='source-over';g.imageSmoothingEnabled=true;
+    g.drawImage(fx,0,0,size,size);g.restore();
+  }
+
   // Distinct families share geometry, never gameplay bonuses or renamed colors.
   function drawExtra(g,obj,definition,t,power){
     const family=definition.family,c=definition.particle_rgb;
     if(family==='acid'||family==='poison'){drawLiquid(g,obj,family,t,power);return;}
     if(family==='negative'){drawNegative(g,obj,t,power);return;}
+    if(family==='protection'){drawProtection(g,obj,t,power);return;}
     if(!['acid','sonic','protection','abjuration','concealment','force','light','negative','positive','healing','poison'].includes(family))throw new Error('Visual family has no renderer.');
     const color=(alpha=1)=>`rgba(${c[0]},${c[1]},${c[2]},${Math.min(1,alpha)})`;
     const path=(points,alpha,width=1)=>{g.strokeStyle=color(alpha*power);g.lineWidth=width;g.beginPath();points.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.stroke();};
@@ -261,7 +320,7 @@ function ForgeEngine(sheet,create,registry){
     for(let i=0;i<64;i++){
       const e=obj.embers[i],age=(t*e.cycles+e.offset)%1,x=e.x,y=e.y;
       if(e.offset>Math.min(1,power))continue;
-      const spacing={sonic:5,protection:2,abjuration:3,concealment:3,force:3,light:3,healing:2}[family]||1;
+      const spacing={sonic:5,abjuration:3,concealment:3,force:3,light:3,healing:2}[family]||1;
       if(i%spacing)continue;
       // Scale each motif around its emitter, never scale the equipment artwork.
       const spread=.4+.6*power;
@@ -270,11 +329,6 @@ function ForgeEngine(sheet,create,registry){
       if(family==='sonic'){
         g.strokeStyle=color(a*.7);g.lineWidth=1.4;g.beginPath();g.ellipse(x,y,4+age*45,3+age*22,e.offset*3,0,tau);g.stroke();
         path([[x-10-age*20,y],[x-4-age*20,y-4],[x+4+age*20,y+4],[x+10+age*20,y]],a*.4,.8);
-      }else if(family==='protection'){
-        const radius=7+3*Math.sin(cycle+e.offset*tau),points=[];
-        for(let k=0;k<=6;k++)points.push([x+radius*Math.cos(k*tau/6),y+radius*Math.sin(k*tau/6)]);
-        path(points,.35+.2*Math.sin(cycle+e.offset*tau),1.2);
-        g.fillStyle=color(.055*power);g.fill();
       }else if(family==='abjuration'){
         const span=8+4*fade;g.save();g.translate(x,y);g.rotate(e.offset*tau+cycle*.12);
         path([[-span,-span],[span,-span],[span,span],[-span,span],[-span,-span]],a,1);

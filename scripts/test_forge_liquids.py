@@ -40,7 +40,7 @@ class Handler(SimpleHTTPRequestHandler):
 def main():
     global OUT
     parser = argparse.ArgumentParser()
-    parser.add_argument('--effects', nargs='+', choices=('acid', 'poison', 'negative'), default=['acid', 'poison'])
+    parser.add_argument('--effects', nargs='+', choices=('acid', 'poison', 'negative', 'protection'), default=['acid', 'poison'])
     parser.add_argument('--output', type=Path)
     args = parser.parse_args()
     if args.output:
@@ -60,10 +60,10 @@ def main():
             page.evaluate('''async effects=>{
               window.ctrl=await ForgeVisual.create({initialState:{effects:[],paused:true}});
               window.proof=[];
-              for(const effect of effects)for(const dark of (effect==='negative'?[false,true]:[false]))for(const phase of [.12,.38,.72]){
+              for(const effect of effects)for(const dark of (['negative','protection'].includes(effect)?[false,true]:[false]))for(const phase of [.12,.38,.72]){
                 const figure=document.createElement('figure'),canvas=document.createElement('canvas'),caption=document.createElement('figcaption');
                 if(dark){figure.style.background='#15121b';figure.style.color='#ece4fa';}
-                canvas.width=canvas.height=640;caption.textContent=({acid:'Ácido',poison:'Veneno',negative:'Energia negativa'}[effect])+' · '+Math.round(phase*4*100)/100+' s';
+                canvas.width=canvas.height=640;caption.textContent=({acid:'Ácido',poison:'Veneno',negative:'Energia negativa',protection:'Proteção'}[effect])+' · '+Math.round(phase*4*100)/100+' s';
                 figure.append(canvas,caption);document.querySelector('main').append(figure);
                 ctrl.update({effects:[effect],intensity:100});ctrl.render(phase);
                 canvas.getContext('2d').drawImage(ctrl.canvas,0,0);proof.push({effect,phase,data:canvas.toDataURL()});

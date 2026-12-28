@@ -8675,3 +8675,6 @@ msgstr "Altera a quantidade e o alcance dos arcos elétricos."
 
 msgid "Changes the number and size of visual elements around the item."
 msgstr "Altera a quantidade e o tamanho dos elementos visuais ao redor do item."
+
+msgid "Changes the reach of the protective field and the movement of its reflections and ripples."
+msgstr "Altera a extensão do campo de proteção e o movimento dos reflexos e das ondulações."

@@ -209,3 +209,14 @@ e os botões Suave/Normal/Intenso. Nenhuma explicação foi removida ou ocultada
 Evidências locais em `_artefatos-agentes/forge-controls-grouping/`: antes/depois
 e conferência PT/EN em 360/390/1440 px nos quatro temas. Somente apresentação;
 contrato salvo, regras, renderização e publicação permanecem como na revisão anterior.
+
+## Revisão seguinte: aura de proteção
+
+Substituídos os hexágonos por um campo contínuo azul-prateado, com borda suave,
+reflexos móveis e ondulações. O campo envolve a peça completa. Intensidade altera
+extensão e atividade; a organização dos controles continua junto das famílias.
+Registro visual e manifesto do fórum sincronizados, sem alterar artes ou modelos.
+Provas e comandos em `forge-visual-media.md`, pasta `_artefatos-agentes/forge-protection/`.
+Exportações GIF/WebP e PNG verificadas; as outras 13 famílias mantiveram pixels
+idênticos nas duas peças da regressão. Apenas implementação/validação local,
+sem publicação em produção.

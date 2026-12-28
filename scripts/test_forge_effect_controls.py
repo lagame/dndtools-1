@@ -1,5 +1,6 @@
 """Real renderer: structural intensity, independent layers and export parity."""
 import functools
+import argparse
 import hashlib
 import json
 import threading
@@ -12,6 +13,14 @@ OUT = ROOT / '_artefatos-agentes/forge-negative/controls'
 
 
 def main():
+    global OUT
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--output', type=Path)
+    parser.add_argument('--effects', nargs='+', choices=('negative', 'acid', 'poison', 'protection'), default=['negative', 'acid', 'poison'])
+    args = parser.parse_args()
+    if args.output:
+        OUT = args.output.resolve()
+        OUT.relative_to(ROOT)
     OUT.mkdir(parents=True, exist_ok=True)
     server = ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Handler, directory=str(ROOT)))
     threading.Thread(target=server.serve_forever, daemon=True).start()
@@ -22,7 +31,7 @@ def main():
             errors = []
             page.on('pageerror', lambda error: errors.append(str(error)))
             page.goto(f'http://127.0.0.1:{server.server_port}/preview')
-            report = page.evaluate('''async()=>{
+            report = page.evaluate('''async effects=>{
               const F=ForgeVisual,ctrl=await F.create({initialState:{effects:[],paused:true}});
               const images=await F.loadRegistryAssets(ctrl.assetUrl,ctrl.registry);
               const engine=F.createEngine(images,F.makeCanvas,ctrl.registry),rows=[];
@@ -39,11 +48,12 @@ def main():
                 if(!(residual>.01))throw Error(model+'/'+effect+' opacity-only: '+residual);
                 rows.push({model,effect,non_opacity_residual:residual});
               }
-              const levels={negative:150,acid:0,poison:35};
-              ctrl.update({model:'longsword',effects:['negative','acid','poison'],effect_intensities:levels});ctrl.render(.22);
-              const before=pixels(ctrl.canvas),snapshot=ctrl.getState();snapshot.effect_intensities.negative=0;
-              if(ctrl.getState().effect_intensities.negative!==150)throw Error('Mutable public state');
-              ctrl.update({effects:['negative','poison']});ctrl.render(.22);
+              const primary=effects.includes('protection')?'protection':'negative';
+              const levels={[primary]:150,acid:0,poison:35};
+              ctrl.update({model:'longsword',effects:[primary,'acid','poison'],effect_intensities:levels});ctrl.render(.22);
+              const before=pixels(ctrl.canvas),snapshot=ctrl.getState();snapshot.effect_intensities[primary]=0;
+              if(ctrl.getState().effect_intensities[primary]!==150)throw Error('Mutable public state');
+              ctrl.update({effects:[primary,'poison']});ctrl.render(.22);
               if(!same(before,pixels(ctrl.canvas)))throw Error('Zero layer altered the other effects');
               for(const useWorker of [true,false]){
                 const exported=await ForgeVisualExport.exportAnimation({controller:ctrl,format:'png',useWorker});
@@ -51,11 +61,11 @@ def main():
                 canvas.getContext('2d').drawImage(image,0,0);image.close();
                 if(!same(before,pixels(canvas)))throw Error('Export lost individual levels: worker='+useWorker);
               }
-              for(const effect of ['negative','acid','poison'])for(const level of [35,100,150]){
+              for(const effect of effects)for(const model of (effect==='protection'?['longsword','shield']:['longsword']))for(const level of [35,100,150]){
                 const figure=document.createElement('figure'),canvas=F.makeCanvas(640,640),caption=document.createElement('figcaption');
-                ctrl.update({effects:[effect],effect_intensities:{[effect]:level}});ctrl.render(.38);
+                ctrl.update({model,effects:[effect],effect_intensities:{[effect]:level}});ctrl.render(.38);
                 canvas.getContext('2d').drawImage(ctrl.canvas,0,0);
-                caption.textContent=({negative:'Energia negativa',acid:'Ácido',poison:'Veneno'}[effect])+' · '+level+'%';
+                caption.textContent=({negative:'Energia negativa',acid:'Ácido',poison:'Veneno',protection:'Proteção'}[effect])+' · '+(model==='shield'?'escudo · ':'')+level+'%';
                 figure.append(canvas,caption);document.querySelector('main').append(figure);
               }
               for(const bad of [{negative:151},{negative:-1},{negative:true},{negative:'80'},{fire:80},[],null]){
@@ -64,7 +74,7 @@ def main():
               }
               ctrl.destroy();for(const image of Object.values(images))image.close();
               return {structural_intensity:rows,zero_layer_independence:true,snapshot_isolated:true,png_worker_and_fallback_match:true};
-            }''')
+            }''', args.effects)
             page.screenshot(path=str(OUT / 'intensity-comparison.png'), full_page=True)
             assert not errors, errors
             browser.close()
