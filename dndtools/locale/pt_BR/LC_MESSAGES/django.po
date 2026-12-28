@@ -8681,3 +8681,6 @@ msgstr "Altera a extensão do campo de proteção e o movimento dos reflexos e d
 
 msgid "Changes the reach of the glow and the width and movement of reflections on the metal."
 msgstr "Altera a extensão do brilho e a largura e o movimento dos reflexos sobre o metal."
+
+msgid "Changes the reach and spacing of pressure waves and the strength of the visual vibration."
+msgstr "Altera o alcance e o espaçamento das ondas de pressão e a força da vibração visual."

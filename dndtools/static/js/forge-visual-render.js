@@ -336,6 +336,69 @@ function ForgeEngine(sheet,create,registry){
     g.drawImage(fx,0,0,size,size);g.restore();
   }
 
+  function sonicField(obj){
+    if(obj.sonicDistance)return;
+    // Exact Euclidean distance keeps pressure fronts curved at tips/corners;
+    // the cheaper chamfer field used by other effects makes visible octagons.
+    let squared=new Float64Array(count).fill(1e9);
+    for(const [x,y] of obj.rim)squared[y*m+x]=0;
+    const sites=new Int32Array(m),cuts=new Float64Array(m+1),line=new Float64Array(m);
+    for(const vertical of [false,true]){
+      const next=new Float64Array(count);
+      for(let row=0;row<m;row++){
+        const at=q=>vertical?q*m+row:row*m+q;
+        for(let q=0;q<m;q++)line[q]=squared[at(q)];
+        let k=0;sites[0]=0;cuts[0]=-Infinity;cuts[1]=Infinity;
+        for(let q=1;q<m;q++){
+          let split;
+          do{
+            const v=sites[k];split=((line[q]+q*q)-(line[v]+v*v))/(2*(q-v));
+            if(split>cuts[k])break;k--;
+          }while(k>=0);
+          k++;sites[k]=q;cuts[k]=split;cuts[k+1]=Infinity;
+        }
+        k=0;
+        for(let q=0;q<m;q++){
+          while(cuts[k+1]<q)k++;
+          next[at(q)]=(q-sites[k])**2+line[sites[k]];
+        }
+      }
+      squared=next;
+    }
+    obj.sonicDistance=Float32Array.from(squared,value=>Math.sqrt(value));
+    const points=[];for(let i=0;i<count;i++)if(obj.sonicDistance[i]<64)points.push(i);
+    obj.sonicPoints=Uint32Array.from(points);
+  }
+
+  function drawSonic(g,obj,t,power){
+    sonicField(obj);
+    const data=heat.data;data.fill(0);
+    const cycle=t*tau,cx=Math.cos(cycle),sy=Math.sin(cycle);
+    const reach=8+25*power,wavelength=20/(.65+.35*power),gain=Math.sqrt(power);
+    // Coherent pressure fronts propagate from the actual surface. Paired light
+    // and dark ridges suggest compression/refraction instead of floating rings.
+    for(const i of obj.sonicPoints){
+      const x=i%m,y=(i/m)|0,d=obj.sonicDistance[i],solid=obj.inside[i];
+      const flow=noise(x*.018+cx*.35,y*.018+sy*.35);
+      const phase=d/wavelength*tau-cycle*3+(flow-.5)*3;
+      const compression=Math.pow(.5+.5*Math.cos(phase),12);
+      const refraction=Math.pow(.5+.5*Math.cos(phase-.70),10);
+      const direction=Math.pow(clamp((Math.sin((x-y)*.027+flow*4+sy*.3)-.05)/.95),2);
+      const envelope=Math.exp(-Math.pow(d/reach,2))*clamp((reach+12-d)/12)*clamp(d/3);
+      const resonance=Math.pow(.5+.5*Math.sin((x+y)*.09-cycle*8),8)*Math.exp(-d/2.4);
+      const bright=compression*direction*envelope,shade=refraction*direction*envelope;
+      const border=clamp(x/10)*clamp(y/10)*clamp((m-1-x)/10)*clamp((m-1-y)/10)*clamp((64-d)/12);
+      const alpha=clamp((solid?resonance*.20:bright*.58+shade*.25+resonance*.10)*gain)*border;
+      if(alpha<.003)continue;
+      const silver=solid?1:bright/(bright+shade*.65+.001),offset=i*4;
+      data[offset]=64+silver*162;data[offset+1]=93+silver*149;data[offset+2]=108+silver*141;
+      data[offset+3]=alpha*255;
+    }
+    paint.putImageData(heat,0,0);
+    g.save();g.globalCompositeOperation='source-over';g.imageSmoothingEnabled=true;
+    g.drawImage(fx,0,0,size,size);g.restore();
+  }
+
   // Distinct families share geometry, never gameplay bonuses or renamed colors.
   function drawExtra(g,obj,definition,t,power){
     const family=definition.family,c=definition.particle_rgb;
@@ -343,6 +406,7 @@ function ForgeEngine(sheet,create,registry){
     if(family==='negative'){drawNegative(g,obj,t,power);return;}
     if(family==='protection'){drawProtection(g,obj,t,power);return;}
     if(family==='light'){drawLight(g,obj,t,power);return;}
+    if(family==='sonic'){drawSonic(g,obj,t,power);return;}
     if(!['acid','sonic','protection','abjuration','concealment','force','light','negative','positive','healing','poison'].includes(family))throw new Error('Visual family has no renderer.');
     const color=(alpha=1)=>`rgba(${c[0]},${c[1]},${c[2]},${Math.min(1,alpha)})`;
     const path=(points,alpha,width=1)=>{g.strokeStyle=color(alpha*power);g.lineWidth=width;g.beginPath();points.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.stroke();};
@@ -351,16 +415,13 @@ function ForgeEngine(sheet,create,registry){
     for(let i=0;i<64;i++){
       const e=obj.embers[i],age=(t*e.cycles+e.offset)%1,x=e.x,y=e.y;
       if(e.offset>Math.min(1,power))continue;
-      const spacing={sonic:5,abjuration:3,concealment:3,force:3,healing:2}[family]||1;
+      const spacing={abjuration:3,concealment:3,force:3,healing:2}[family]||1;
       if(i%spacing)continue;
       // Scale each motif around its emitter, never scale the equipment artwork.
       const spread=.4+.6*power;
       g.save();g.translate(x,y);g.scale(spread,spread);g.translate(-x,-y);
       const fade=Math.sin(age*Math.PI),a=Math.min(.8,power*.64*fade);
-      if(family==='sonic'){
-        g.strokeStyle=color(a*.7);g.lineWidth=1.4;g.beginPath();g.ellipse(x,y,4+age*45,3+age*22,e.offset*3,0,tau);g.stroke();
-        path([[x-10-age*20,y],[x-4-age*20,y-4],[x+4+age*20,y+4],[x+10+age*20,y]],a*.4,.8);
-      }else if(family==='abjuration'){
+      if(family==='abjuration'){
         const span=8+4*fade;g.save();g.translate(x,y);g.rotate(e.offset*tau+cycle*.12);
         path([[-span,-span],[span,-span],[span,span],[-span,span],[-span,-span]],a,1);
         path([[-span,0],[0,-span*.6],[span,0],[0,span*.6],[-span,0]],a*.7,1);

@@ -6,6 +6,30 @@ da aparência; este documento não constitui recibo de publicação em produçã
 
 ## Revisão dos líquidos: ácido e veneno
 
+### Revisão seguinte: sônico
+
+Retirados os círculos/elipses soltos e zigue-zagues. O sônico usa frentes de
+pressão que se propagam a partir da superfície, com faixas claras/escuras e
+ressonância visual localizada. A distância euclidiana é calculada uma vez por
+peça, quando necessário, para evitar quinas artificiais nos arcos. Uma máscara
+direcional interrompe as frentes, evitando contornos completos empilhados.
+O contraste sugere compressão/refração; não distorce o fundo da página e não
+é uma simulação física de som. Nenhum áudio foi acrescentado.
+
+Intensidade altera alcance, espaçamento e força das ondas. As provas em
+`_artefatos-agentes/forge-sonic/` incluem fundos claro/escuro, comparação
+35/100/150 em espada/escudo e GIF/WebP de quatro segundos e 80 quadros.
+O WebP tem 80 quadros distintos; zero, determinismo e PNG com/sem worker foram
+verificados. Tempo médio local: aproximadamente 12,8 ms/quadro, sem representar
+medição em celular físico. `live-check.json` registra PT/EN em 390/1440 px,
+quatro temas, animação/pausa, preço e 26 quadros idênticos das outras famílias.
+
+```powershell
+python scripts/test_forge_liquids.py --effects sonic --output '_artefatos-agentes/forge-sonic'
+python scripts/test_forge_effect_controls.py --effects sonic --output '_artefatos-agentes/forge-sonic/controls'
+python scripts/test_forge_visual_media.py --fast --output '_artefatos-agentes/forge-sonic/regression'
+```
+
 ### Revisão seguinte: luz e iluminação
 
 Removidos os símbolos de cruz/estrela. Luz passa a nascer da superfície da peça:

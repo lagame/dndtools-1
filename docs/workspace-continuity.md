@@ -247,3 +247,13 @@ imediatamente acima de “Arte e efeitos visuais”, fora da seção recolhível
 Permanece acessível quando essa seção está fechada. Sem efeitos selecionados,
 o bloco não aparece. Esta disposição substitui a posição anterior abaixo das
 famílias; os valores, a renderização e a persistência não foram alterados.
+
+## Revisão seguinte: sônico
+
+Substituídos os círculos por frentes de pressão curvas/descontínuas, pares de
+contraste claro/escuro e ressonância visual sobre a peça. O ajuste individual
+modifica alcance, espaçamento e força; permanece junto da prévia. Nenhum áudio.
+Registro/manifesto sincronizados e ajuda específica traduzida. Evidências em
+`_artefatos-agentes/forge-sonic/`, comandos e limites em `forge-visual-media.md`.
+GIF/WebP, prévia/PNG, intensidade, zero, determinismo e regressão verificados
+localmente. Sem publicação em produção.
