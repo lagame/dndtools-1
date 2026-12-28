@@ -113,8 +113,11 @@ function ForgeEngine(sheet,create,registry){
       drips.push({x,y,top,offset:random(),radius:1.65+random()*1.3,
                   length:14+random()*15,fall:58+random()*60,lean:(random()-.5)*2});
     }
-    const smokePoints=[];
-    for(let i=0;i<count;i++)if(dist[i]<44||mask[i]>.001)smokePoints.push(i);
+    const smokePoints=[],lightPoints=[];
+    for(let i=0;i<count;i++){
+      if(dist[i]<44||mask[i]>.001)smokePoints.push(i);
+      if(dist[i]<64)lightPoints.push(i);
+    }
     // Protection envelops the complete piece, including hilt/guard, rather than
     // reusing the blade-only damage emitters. Cache a signed silhouette distance.
     let wardDistance=new Float32Array(count).fill(999);
@@ -143,7 +146,7 @@ function ForgeEngine(sheet,create,registry){
     for(let i=0;i<count;i++)if(wardDistance[i]<40)wardPoints.push(i);
     const shine=Float32Array.from(dist,d=>Math.exp(-d/12)), core=Float32Array.from(dist,d=>Math.exp(-d/2.6));
     return props[cacheKey]={art,inside,dist,mask,embers,rim,shine,core,liquidMask,drips,coatings:{},
-      wardDistance,wardPoints:Uint32Array.from(wardPoints),smokePoints:Uint32Array.from(smokePoints),points:Uint32Array.from(points)};
+      wardDistance,wardPoints:Uint32Array.from(wardPoints),smokePoints:Uint32Array.from(smokePoints),lightPoints:Uint32Array.from(lightPoints),points:Uint32Array.from(points)};
   }
   function lightning(g,info,t,power){
     // Os arcos nascem em segmentos aleatórios do contorno, com pequenas ramificações.
@@ -309,22 +312,23 @@ function ForgeEngine(sheet,create,registry){
   function drawLight(g,obj,t,power){
     const data=heat.data;data.fill(0);
     const cycle=t*tau,cx=Math.cos(cycle),sy=Math.sin(cycle);
-    const reach=3+10*power,activity=.35+.65*power;
+    const reach=5+18*Math.pow(power,1.4),activity=.35+.65*power,gain=Math.sqrt(power);
     // Light is emitted by the metal itself: a warm diffuse bloom and a white
     // travelling sheen. No detached stars, crosses or polygon particles.
-    for(const i of obj.points){
+    for(const i of obj.lightPoints){
       const x=i%m,y=(i/m)|0,d=obj.dist[i],solid=obj.inside[i];
       const flow=noise(x*.023+cx*.7*activity,y*.023+sy*.7*activity);
       const sweep=Math.pow(.5+.5*Math.sin((x-y)*.020-cycle+(flow-.5)*1.5),10/(.5+.5*power));
       const glint=Math.pow(.5+.5*Math.sin((x+y)*.035+cycle*2+flow),12);
-      const halo=Math.exp(-Math.pow(d/reach,2))*(.40+.60*sweep);
-      const core=Math.exp(-Math.pow(d/(.6+power),2))*(.22+.55*sweep+.12*glint*activity);
-      const surface=Math.exp(-d/8)*(.025+sweep*.27*activity+glint*.06*activity);
-      const border=clamp(x/10)*clamp(y/10)*clamp((m-1-x)/10)*clamp((m-1-y)/10)*clamp((32-d)/8);
-      const alpha=clamp(((solid?surface:halo*.23)+core*.48)*power)*border;
+      const halo=Math.exp(-Math.pow(d/reach,2))*(.65+.35*sweep);
+      const core=Math.exp(-Math.pow(d/(1+2*power),2))*(.40+.50*sweep+.10*glint*activity);
+      const surface=Math.exp(-d/8)*(.10+.13*power+sweep*.28*activity+glint*.08*activity);
+      const border=clamp(x/10)*clamp(y/10)*clamp((m-1-x)/10)*clamp((m-1-y)/10)*clamp((64-d)/16);
+      const emission=((solid?surface:halo*(.32+.25*power))+core*.65)*gain;
+      const alpha=Math.min(solid?.72:1,emission)*border;
       if(alpha<.003)continue;
       const white=clamp(core*1.6+(solid?sweep*.55:0)),offset=i*4;
-      data[offset]=255;data[offset+1]=211+white*43;data[offset+2]=126+white*120;
+      data[offset]=255;data[offset+1]=202+white*52;data[offset+2]=95+white*151;
       data[offset+3]=alpha*255;
     }
     paint.putImageData(heat,0,0);

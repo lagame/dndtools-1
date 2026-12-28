@@ -230,3 +230,12 @@ Registro visual e manifesto do fórum sincronizados; provas em
 `_artefatos-agentes/forge-light/` e comandos em `forge-visual-media.md`.
 GIF/WebP, prévia/PNG, intensidade, pausa, zero e regressão das demais famílias
 conferidos localmente. Sem publicação em produção.
+
+### Ajuste de presença da luz
+
+Após o usuário considerar todos os níveis discretos demais, o brilho foi
+reforçado desde 35, com maior separação de alcance entre 35/100/150. A área de
+emissão passa a comportar um halo mais amplo; núcleo e reflexos ficam mais
+luminosos, preservando parte da textura mesmo no máximo. Evidências em
+`_artefatos-agentes/forge-light-strength/`, incluindo comparação dos três níveis
+em espada/escudo, PNG com/sem worker e GIF/WebP. Mudança local apenas na luz.

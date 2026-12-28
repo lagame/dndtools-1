@@ -15,6 +15,15 @@ A máscara própria mantém o efeito na lâmina; no escudo ele acompanha suas bo
 A intensidade altera alcance do halo, largura e atividade dos reflexos, sem
 substituir a textura da arte. Não concede iluminação ou poderes nas regras.
 
+Ajuste posterior ao retorno de que todos os níveis estavam discretos: curva de
+emissão reforçada, halo ampliado e separação maior entre 35/100/150. A cobertura
+de luz passa de 32 para 64 unidades da máscara; a contribuição sobre o metal é
+limitada para conservar textura. Provas dessa revisão em
+`_artefatos-agentes/forge-light-strength/`: comparativo em espada/escudo,
+exportações GIF/WebP de 80 quadros, igualdade prévia/PNG, regressão e site local.
+Tempo médio local nessa revisão: aproximadamente 8,7 ms por quadro. As provas
+em `forge-light/`, abaixo, preservam a versão inicial mais discreta.
+
 Evidências em `_artefatos-agentes/forge-light/`: `comparison.png` mostra fases em
 fundos claro/escuro; `controls/intensity-comparison.png` compara 35/100/150 em
 espada e escudo. `report.json` registra GIF/WebP de quatro segundos/80 quadros,
