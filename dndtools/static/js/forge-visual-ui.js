@@ -88,7 +88,7 @@
         button.addEventListener('click', () => { input.value = level; input.dispatchEvent(new Event('input', {bubbles: true})); }); presets.append(button);
       }
       input.addEventListener('input', () => updateVisual({effect_intensities: {...visual.effect_intensities, [id]: Number(input.value)}}));
-      card.append(caption, input, hint, presets); host.append(card);
+      card.append(caption, input, presets, hint); host.append(card);
     }
   }
   function updateVisual(patch) {

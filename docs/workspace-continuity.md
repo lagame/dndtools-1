@@ -199,3 +199,13 @@ em PT/EN, 390/1440 px; 24 combinações de idioma/largura/tema nos controles nov
 As portas 8765 e 18776 servem os quatro assets alterados exatamente como no
 workspace, com animação e pausa verificadas. Esses resultados são locais,
 sem equivaler a CI remoto, revisão independente ou publicação.
+
+## Ajuste de apresentação: famílias e intensidade juntas
+
+A seleção de famílias visuais agora vem imediatamente antes dos controles de
+intensidade. Ilustração e grau da arte ficam antes desse grupo, e as explicações
+gerais depois dele. Dentro de cada efeito, o texto explicativo vem após a barra
+e os botões Suave/Normal/Intenso. Nenhuma explicação foi removida ou ocultada.
+Evidências locais em `_artefatos-agentes/forge-controls-grouping/`: antes/depois
+e conferência PT/EN em 360/390/1440 px nos quatro temas. Somente apresentação;
+contrato salvo, regras, renderização e publicação permanecem como na revisão anterior.
