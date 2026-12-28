@@ -25,6 +25,14 @@ test "$(git rev-parse origin/master)" = "$target_sha" || { echo 'Selected SHA is
 previous_sha="$(git rev-parse HEAD)"
 git merge-base --is-ancestor "$previous_sha" "$target_sha" || { echo 'Deployment must move forward from the installed SHA.' >&2; exit 1; }
 
+# A clean checkout alone cannot detect code copied directly into the container,
+# or code stashed from the host but still running. Inspect the installed source
+# before switching commits, then inspect the newly deployed source again.
+source_checker="$(mktemp)"
+trap 'rm -f -- "$source_checker"' EXIT
+git show "$target_sha:scripts/check_deployed_source.py" > "$source_checker"
+python3 "$source_checker" --revision "$previous_sha"
+
 install -d -m 700 /var/backups/dndtools
 umask 077
 backup_file="$(python3 scripts/backup_mysql.py --output-dir /var/backups/dndtools | awk '/^Backup: / { print substr($0, 9) }')"
@@ -65,4 +73,5 @@ test "$(curl --silent --show-error --output /dev/null --write-out '%{redirect_ur
 curl --fail --silent --show-error --header 'Host: dndtools.quest' http://127.0.0.1:8766/sitemap.xml |
   python3 -c 'import sys, xml.etree.ElementTree as ET; root=ET.parse(sys.stdin).getroot(); urls=[el.text for el in root.iter() if el.tag.endswith("}loc")]; assert urls and all(url.startswith("https://dndtools.quest/") for url in urls), "Sitemap contains a foreign or insecure URL"'
 test "$(git rev-parse HEAD)" = "$target_sha"
+python3 "$source_checker" --revision "$target_sha"
 printf 'Deployed %s; verified MySQL backup: %s\n' "$target_sha" "$backup_file"
