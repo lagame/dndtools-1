@@ -12,6 +12,13 @@ from dnd.utilities import update_html_cache_attributes
 from expert_notes.models import ExpertNote
 
 
+def note_text(content):
+    fields = {key: content.get(key, '') for key in ('title', 'summary', 'body', 'byline')}
+    fields.update({'change_' + key: value for key, value in (content.get('change') or {}).items()})
+    fields.update({'source_' + str(i): source['label'] for i, source in enumerate(content.get('sources', []))})
+    return fields
+
+
 def export(ids):
     rows = []
     for item in Item.objects.filter(pk__in=ids).order_by('pk'):
@@ -28,7 +35,7 @@ def export(ids):
                 'name': payload.get('name', item.name),
                 'description_html': str(safe_catalog_html(rendered.description_html)),
                 'text_fields': {} if requirements else {'required_extra': payload.get('required_extra', item.required_extra)},
-                'notes': [{key: n['content'].get(key, '') for key in ('title', 'summary', 'body', 'byline')}
+                'notes': [note_text(n['content'])
                           for n in notes if n['locale'] == locale and n['status'] == 'published'],
             }
             if requirements:
@@ -47,8 +54,10 @@ def export(ids):
                 'digest_fresh': pt.source_digest == source_digest(item, translation=True),
             },
             'notes': notes,
-            'structured_requirements': ({f.attname: getattr(requirements, f.attname)
-                                         for f in requirements._meta.concrete_fields} if requirements else None),
+            'structured_requirements': ({f.attname: getattr(item.creation_requirements, f.attname)
+                                         for f in item.creation_requirements._meta.concrete_fields}
+                                        if getattr(item, 'creation_requirements', None) else None),
+            'structured_requirements_active': bool(requirements),
         })
     if {row['id'] for row in rows} != set(ids):
         raise ValueError('Incomplete item export.')
