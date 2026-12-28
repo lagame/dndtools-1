@@ -39,7 +39,8 @@ def export(ids):
                           for n in notes if n['locale'] == locale and n['status'] == 'published'],
             }
             if requirements:
-                with override(locale):
+                # The site's unprefixed English locale is en-us, not en.
+                with override('pt-br' if locale == 'pt-br' else 'en-us'):
                     locales[locale]['prerequisites_html'] = render_to_string(
                         'dnd/items/item_requirement_groups.html',
                         {'structured_requirements': presentation(requirements, include_portuguese=locale == 'pt-br')})
