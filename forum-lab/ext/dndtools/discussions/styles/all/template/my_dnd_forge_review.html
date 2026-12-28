@@ -1,0 +1,41 @@
+{% INCLUDECSS '@dndtools_discussions/forge.css' %}
+{% INCLUDE 'overall_header.html' %}
+<main class="dnd-forge-saved">
+  <p><a href="{{ DND_FORGE_INDEX }}">{% if DND_PT %}Minhas configurações da Forja{% else %}My Forge configurations{% endif %}</a></p>
+  <h1>{% if DND_PT %}Revisar configuração privada{% else %}Review private configuration{% endif %}</h1>
+  <p>{{ DND_FORGE_NAME|e }}</p>
+  <p>{% if DND_PT %}Apenas a definição será salva. Nenhuma imagem, animação ou arquivo de mídia será enviado. A representação visual não concede efeitos de jogo. Ao reabrir, a Forja recalcula as regras e os preços.{% else %}Only the definition will be saved. No image, animation or media file is uploaded. The visual representation grants no game effects. When reopened, the Forge recalculates rules and prices.{% endif %}</p>
+  <dl><dt>{% if DND_PT %}Modelo visual{% else %}Visual model{% endif %}</dt><dd>{{ DND_FORGE_MODEL|e }}</dd>
+    <dt>{% if DND_PT %}Graduação da arte{% else %}Art tier{% endif %}</dt><dd>{{ DND_FORGE_TIER|e }}</dd>
+    <dt>{% if DND_PT %}Efeito visual{% else %}Visual effect{% endif %}</dt><dd>{{ DND_FORGE_EFFECT|e }}</dd>
+    <dt>{% if DND_PT %}Intensidade{% else %}Intensity{% endif %}</dt><dd>{{ DND_FORGE_INTENSITY }}</dd></dl>
+  {% if DND_FORGE_LIMIT %}<p role="alert">{% if DND_PT %}O limite de 50 configurações foi atingido. Exclua uma configuração antes de salvar outra.{% else %}The limit of 50 configurations has been reached. Delete one before saving another.{% endif %}</p>{% endif %}
+  {% if DND_FORGE_CONFLICT %}<p role="alert">{% if DND_PT %}Esta configuração mudou desde que você a abriu. Suas escolhas continuam neste formulário, mas não substituirão a versão mais recente. Reabra a versão salva para conferir ou salve suas escolhas como uma cópia.{% else %}This configuration changed since you opened it. Your choices remain in this form but will not overwrite the latest version. Reopen the saved version to review it, or save your choices as a copy.{% endif %}</p>{% endif %}
+  {% if not DND_LOGGED_IN %}
+    <p>{% if DND_PT %}Entre no fórum em outra aba e mantenha esta página aberta. Depois volte aqui e continue: a configuração permanece neste formulário.{% else %}Log in to the forum in another tab and keep this page open. Then return here and continue: the configuration stays in this form.{% endif %}</p>
+    <p><a class="button" href="{{ DND_FORGE_LOGIN }}" target="_blank" rel="noopener">{% if DND_PT %}Entrar em outra aba{% else %}Log in in another tab{% endif %}</a></p>
+    <form method="post" action="{{ DND_FORGE_REVIEW }}">
+      <input type="hidden" name="configuration" value="{{ DND_FORGE_JSON|e('html_attr') }}">
+      <input type="hidden" name="saved_id" value="{{ DND_FORGE_ID }}">
+      <input type="hidden" name="saved_revision" value="{{ DND_FORGE_REVISION }}">
+      <button type="submit" class="button">{% if DND_PT %}Continuar após entrar{% else %}Continue after logging in{% endif %}</button>
+    </form>
+  {% else %}
+    {% if DND_FORGE_OPEN %}<p><a href="{{ DND_FORGE_OPEN }}">{% if DND_PT %}Reabrir na Forja{% else %}Reopen in Forge{% endif %}</a></p>{% endif %}
+    <form method="post" action="{{ DND_FORGE_ACTION }}">
+      <label for="forge-save-name">{% if DND_PT %}Nome da configuração{% else %}Configuration name{% endif %}</label>
+      <input class="inputbox" id="forge-save-name" name="name" maxlength="120" required value="{{ DND_FORGE_NAME|e('html_attr') }}">
+      <input type="hidden" name="configuration" value="{{ DND_FORGE_JSON|e('html_attr') }}">
+      <input type="hidden" name="revision" value="{{ DND_FORGE_REVISION }}">
+      <input type="hidden" name="action" value="{% if DND_FORGE_ID and not DND_FORGE_CONFLICT %}update{% else %}create{% endif %}">
+      {{ S_FORM_TOKEN }}
+      <button class="button" type="submit">{% if DND_FORGE_CONFLICT %}{% if DND_PT %}Salvar como cópia{% else %}Save as a copy{% endif %}{% elseif DND_FORGE_ID %}{% if DND_PT %}Atualizar configuração{% else %}Update configuration{% endif %}{% else %}{% if DND_PT %}Salvar configuração{% else %}Save configuration{% endif %}{% endif %}</button>
+    </form>
+    {% if DND_FORGE_ID and not DND_FORGE_CONFLICT %}<form method="post" action="{{ DND_FORGE_ACTION }}" style="margin-top:1rem">
+      <input type="hidden" name="action" value="delete"><input type="hidden" name="revision" value="{{ DND_FORGE_REVISION }}">
+      <label><input type="checkbox" required> {% if DND_PT %}Confirmo a exclusão desta configuração.{% else %}I confirm deletion of this configuration.{% endif %}</label>
+      {{ S_FORM_TOKEN }}<button type="submit" class="button">{% if DND_PT %}Excluir configuração{% else %}Delete configuration{% endif %}</button>
+    </form>{% endif %}
+  {% endif %}
+</main>
+{% INCLUDE 'overall_footer.html' %}

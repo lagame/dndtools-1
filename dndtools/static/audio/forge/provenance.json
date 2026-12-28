@@ -1,0 +1,67 @@
+{
+  "source": "Generated fire and poison drips, and two user-provided sonic references; individual sources below",
+  "assets": [
+    {
+      "effect": "fire",
+      "source_sha256": "8ccd9b1981cc774e944c39c812393149cdc573efe0abc95c9196e08a07c5a29f",
+      "asset": "fire-v1.wav",
+      "sha256": "3b211ebcff35bb91b4cfd1df388ccf5e665f5ada51ee572db5557c1bca4e73a7",
+      "seconds": 7.65,
+      "bytes": 367244,
+      "rms": 0.13000000004622334,
+      "peak": 0.7799999010830005,
+      "join_difference": 0.03449010800750689,
+      "source": "Sound, original nonmusical fire sound effect",
+      "processing": "Mono 24 kHz PCM16, anti-alias filter, 350 ms cosine loop crossfade, DC removal, soft peak containment and RMS normalization"
+    },
+    {
+      "effect": "sonic",
+      "source_sha256": "0c61237edbb75d0ee3f94c733ef628f3c1a0a05419fd4421736bd5c1dc30b78b",
+      "asset": "sonic-v1.wav",
+      "sha256": "f36360ef1908fb21c6a77f63eb97284c79c215b2f61a50a2fce322d3fd8cd8c5",
+      "seconds": 7.65,
+      "bytes": 367244,
+      "rms": 0.13000000022065852,
+      "peak": 0.7665644651176496,
+      "join_difference": 0.05406222025238461,
+      "status": "Retired; retained for earlier cached clients and local comparison",
+      "processing": "Mono 24 kHz PCM16, anti-alias filter, 350 ms cosine loop crossfade, DC removal, soft peak containment and RMS normalization"
+    },
+    {
+      "effect": "sonic",
+      "status": "Active",
+      "source": "User-provided local MP3",
+      "source_filename": "sdanezis-heavy-trailer-tension-riser-2-597120.mp3",
+      "asset": "sonic-reference-v2.mp3",
+      "source_sha256": "ad1efb4447be5cec98687188730b4c3f8a0de30c4c9e452bdadf09ed112c995e",
+      "sha256": "ad1efb4447be5cec98687188730b4c3f8a0de30c4c9e452bdadf09ed112c995e",
+      "seconds": 6.024,
+      "bytes": 192768,
+      "processing": "Byte-identical copy; browser applies fixed 1.2 gain adjustment (+13.05 dB versus the first preview) and the individual intensity/master volume. No filtering, resampling, pitch change, compression or synthetic pulse. Original stereo crescendo and tail retained."
+    },
+    {
+      "effect": "sonic",
+      "variant": "tech",
+      "status": "Active alternative",
+      "source": "User-provided local MP3",
+      "source_filename": "sdanezis-cinematic-high-tech-error-sound-transition-4-602385.mp3",
+      "asset": "sonic-tech-v1.mp3",
+      "source_sha256": "9b1d96ea6b3f143e99cf5a7549e8031db27accaae492ce5f1796e1a4c13bf8c2",
+      "sha256": "9b1d96ea6b3f143e99cf5a7549e8031db27accaae492ce5f1796e1a4c13bf8c2",
+      "seconds": 3.504,
+      "bytes": 112128,
+      "processing": "Byte-identical copy; browser applies fixed 0.478 gain trim and the individual intensity/master volume. No filtering, resampling, pitch change, compression or synthetic pulse. Original stereo envelope and tail retained."
+    },
+    {
+      "effect": "poison",
+      "status": "Active",
+      "source": "Sound: original viscous liquid dripping effect requested by user",
+      "source_sha256": "32fbdf5c515581cecf24e8496de1990f700fe4b5c0546860a12a799058763555",
+      "asset": "poison-drips-v1.mp3",
+      "sha256": "139c676669de343fe90cce271fb33e80baa817e10081dfae3185f124acd04c3a",
+      "seconds": 8,
+      "bytes": 129452,
+      "processing": "Mono 24 kHz MP3 128 kbps; soft peak containment with gain 28.979690, target RMS 0.045, 10 ms edge fades; original WAV/DAT preserved privately."
+    }
+  ]
+}

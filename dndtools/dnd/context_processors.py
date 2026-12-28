@@ -27,6 +27,7 @@ def public_seo(request):
         'index', 'news_detail', 'rulebook_list', 'spell_index', 'feat_index',
         'character_class_list', 'skill_list', 'race_index', 'monster_index',
         'item_index', 'rule_list', 'privacy', 'help',
+        'tools_index', 'tools_item_creation', 'tools_ability_scores', 'tools_item_upgrades', 'tools_discover', 'tools_forge',
     }
     return {
         'seo_origin': origin,

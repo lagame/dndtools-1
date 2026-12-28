@@ -6,7 +6,69 @@ pergaminhos e itens mágicos, e uma forja de armas no estilo da
 ferramentas seguem as regras do D&D 3.5 e aproveitam o catálogo: cada opção escolhida
 leva à página do registro, em português e inglês, com o livro de origem.
 
-## O que já existe
+## Situação
+
+As etapas 0, 1 e 2 estão implementadas em `/tools/` (`/pt-br/tools/`): índice,
+criação de itens (pergaminho, poção, varinha e item mágico pelo preço) e calculadora de
+atributos. A ampliação inclui `/tools/item-upgrades/`: efeitos comuns, substituição
+por versão mais forte e combinação de vários efeitos, conforme o Magic Item Compendium.
+A etapa 3 agora está implementada localmente em `/tools/forge/`: motor, dados
+auditados, configuração, comparação e exportação de ficha. A integração visual
+e o salvamento autenticado estão em execução antes da publicação; veja
+`forge-rules.md`, `forge-data-audit.md` e `forge-visual-integration.md`.
+
+Decisões tomadas na implementação:
+
+- **Ferramentas** fica no topo do menu, depois de **Itens**; a Forja tem rota própria.
+- Classes fora da tabela do Livro do Mestre usam a progressão do mago para o nível de
+  conjurador mínimo como estimativa, marcada para conferência, sem aprovação automática.
+  Swordsage, warblade e crusader ficam de fora (manobras).
+- Componentes materiais caros e custo em XP são informados pelo usuário; a ferramenta avisa
+  quando a magia tem componente de XP ou cita preço em po na descrição.
+- A rolagem 4d6 ficou para depois.
+- Trocar o item selecionado carrega seu preço e limpa parcelas da seleção anterior;
+  ajustes manuais posteriores permanecem na URL compartilhável.
+- Poções verificam alcance e cabeçalho de alvo/área/efeito. Cabeçalhos incompletos ou
+  mistos exigem conferência; óleos não fazem parte desta calculadora. A exceção explícita
+  de *shield other* segue o Livro do Mestre, p. 286.
+- Combinações inválidas ou não confirmadas não exibem preço, XP ou dias de criação.
+  Compatibilidade do formato não equivale a validar a ficha do criador.
+- Custos específicos publicados do item têm destaque próprio, usando a tradução
+  atual quando disponível. Valores manuais em po aceitam centésimos.
+
+## Melhorias do Magic Item Compendium
+
+- Tabela 6–11 completa (45 incrementos): bônus de deflexão, armadura, melhoria na
+  armadura natural, seis atributos, resistência a energia e testes de resistência.
+- Restrições de espaço no corpo e a nota que proíbe acrescentar bônus de armadura a
+  itens que já dão armadura/escudo não mágicos. Salvaguardas para itens sem espaço
+  vestível confirmado e incompatibilidades entre as duas fichas selecionadas.
+- Melhoria cobra a diferença; efeitos comuns não recebem acréscimo de 50%.
+- Combinação de vários efeitos no mesmo item: lista explícita de componentes,
+  classificação existente/novo e preço individual. O efeito ordinário mais caro
+  não recebe acréscimo; os demais recebem 50%. Bônus MIC 6–11 ficam fora desse
+  acréscimo. Comparar totais antes/depois e conferir o preço atual informado.
+- Afinidade do espaço do corpo conferida segundo DMG 288. A mudança de espaço não
+  implica automaticamente afinidade inadequada. Normalizar o multiplicador já
+  incluído no preço de referência antes de aplicar o destino; não duplicar 50%.
+  Afinidade não conferida impede o resultado. Anéis não usam essa tabela de
+  afinidade de itens maravilhosos. A combinação personalizada é uma estimativa.
+- Controles para adicionar/remover efeitos, até 20 por formulário (limite técnico,
+  não de regra). Componentes extras podem ser informados com nome e referência.
+  Duas buscas de catálogo preenchem as primeiras referências. Não reutilizar a
+  fórmula para armas, armaduras, consumíveis, itens sem espaço ou custos extras.
+- A [revisão da planilha Troll Wizard](tools-spreadsheet-review-2026-12-28.md)
+  registra erros encontrados e ideias para cajados, usos por dia, materiais e
+  talentos de Eberron. Esses módulos não estão habilitados nesta entrega.
+- O usuário escolhe os registros do catálogo; suas fontes e URLs permanecem
+  distintas. Campos não disponíveis podem ser informados a partir do livro.
+- Explicação separada de preço para contratação, ouro do criador, XP e dias de
+  oito horas. Talentos e magias têm links somente quando encontrados no catálogo 3.5.
+- Divergência documentada no exemplo de Destreza da p. 234: 12.000 po / 1.000 po por
+  dia dá 12 dias; o exemplo imprime oito. Seguir a regra e a tabela, com explicação
+  expansível. Não foi localizada correção desse ponto na errata local consultada.
+
+## O que já existia
 
 Levantamento feito em produção em 27/12/2026.
 
@@ -25,7 +87,7 @@ parte obra-prima e o material, que o criador paga integralmente.
 ## Princípios
 
 - **Uma única fonte das regras.** As fórmulas ficam em um módulo Python puro, por exemplo
-  `dnd/rules/pricing.py`, coberto por testes. As páginas e um endpoint JSON usam esse
+  `dnd/tools/pricing.py` e `dnd/tools/abilities.py`, coberto por testes. As páginas e um endpoint JSON usam esse
   módulo; o JavaScript apenas envia as escolhas e exibe a resposta. Nenhuma fórmula é
   duplicada no navegador.
 - **Funciona sem JavaScript.** Cada ferramenta é um formulário GET renderizado pelo
@@ -81,7 +143,7 @@ Tamanho: pequeno.
 
 ## Etapa 3: forja de armas e armaduras
 
-Antes da interface, completar os dados:
+Curadoria realizada para o motor atual, com cobertura e limites nos relatórios:
 
 1. **Tabela de armas** do Livro do Jogador: preço, dano por tamanho, crítico, incremento
    de distância, peso, tipo de dano e categoria (simples, comum, exótica; leve, uma mão,
@@ -129,7 +191,7 @@ página sem JavaScript.
 
 ## Decisões em aberto
 
-- Nome e posição do menu: **Ferramentas** no topo ou dentro de **Como jogar**.
+- O menu já foi definido: **Ferramentas**, depois de **Itens**.
 - Salvar criações em **Meu D&D** e compartilhar por link.
 - Exportação para Roll20 ou para fichas, como na forja do Tormenta.
 - Tratamento de itens de livros 3.0 nas ferramentas, que seguem as regras 3.5.

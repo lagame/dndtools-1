@@ -10,6 +10,11 @@
 env
 .venv
 
+# Local evidence, backups and generated deliverables; never stage private reports.
+/_artefatos-agentes/
+/output/
+/tmp/
+
 # SQLite database
 *.sqlite
 *.sqlite*.bak

@@ -1,0 +1,201 @@
+{% load i18n l10n tool_format catalog_i18n %}
+<p><a href="{% url 'tools_discover' %}">{% translate 'Find compatible spells by item format, budget and campaign books' %} →</a></p>
+<nav class="tool-tabs" aria-label="{% translate 'Calculator type' %}">
+  <a href="{% url 'tools_item_creation' %}"{% if mode == 'spell' %} aria-current="page"{% endif %}>{% include "dnd/tools/icon.html" with icon="scroll" %}<span>{% translate 'Scroll, potion or wand' %}</span></a>
+  <a href="{% url 'tools_item_creation' %}?mode=item" rel="nofollow"{% if mode == 'item' %} aria-current="page"{% endif %}>{% include "dnd/tools/icon.html" with icon="ring" %}<span>{% translate 'Magic item by price' %}</span></a>
+</nav>
+
+<form class="tool-form" method="get" action="{% url 'tools_item_creation' %}" data-tool-form>
+  <button type="submit" class="visually-hidden" tabindex="-1" aria-hidden="true">{% translate 'Calculate' %}</button>
+{% if mode == 'item' %}
+  <input type="hidden" name="mode" value="item">
+  <input type="hidden" name="item_base" value="{{ item_signature }}">
+  <fieldset class="tool-step">
+    <legend><span class="tool-step-number" aria-hidden="true">1</span> {% translate 'Magic item' %} <span class="tool-optional">{% translate '(optional)' %}</span></legend>
+    {% if item %}
+      <input type="hidden" name="item" value="{{ item.pk }}">
+      <div class="tool-picked">
+        <span class="tool-picked-icon" aria-hidden="true">{% include "dnd/tools/icon.html" with icon="ring" %}</span>
+        <div class="tool-picked-text">
+          <a class="tool-picked-name" href="{{ item.get_absolute_url }}">{{ item.display_name }}</a>
+          {% if item.english_name %}<span class="tool-original">{{ item.english_name }}</span>{% endif %}
+          <small>{% localized_value item.rulebook 'name' %}{% if item.page %}, p. {{ item.page }}{% endif %}{% if item.caster_level %} · {% translate 'Caster level' %} {{ item.caster_level }}{% endif %}</small>
+        </div>
+        <a class="tool-change" href="{% url 'tools_item_creation' %}?mode=item" rel="nofollow">{% translate 'Change' %}</a>
+      </div>
+    {% else %}
+      {% include "dnd/tools/search_field.html" with search_type="item" target="item" label=_("Search a magic item in Portuguese or English") placeholder=_("e.g. ring of protection, Bag of Holding") %}
+    {% endif %}
+  </fieldset>
+
+  <fieldset class="tool-step">
+    <legend><span class="tool-step-number" aria-hidden="true">2</span> {% translate 'Price' %}</legend>
+    <div class="tool-fields">
+      <div class="tool-field">
+        <label for="tool-price">{% translate 'Market price of the magic part (gp)' %}</label>
+        <input id="tool-price" type="number" name="price" min="0" max="10000000" step="0.01" inputmode="decimal" value="{{ price|unlocalize }}">
+        {% if catalog_price %}<p class="tool-hint">{% blocktranslate with price=catalog_price|tool_number %}Catalog price: {{ price }} gp.{% endblocktranslate %}</p>{% endif %}
+        {% if item and item.price_bonus %}<p class="tool-hint">{% blocktranslate with bonus=item.price_bonus %}This ability is priced as a +{{ bonus }} bonus: add it to the enhancement bonus of the weapon or armor and price the total.{% endblocktranslate %}</p>{% endif %}
+      </div>
+      <div class="tool-field">
+        <label for="tool-full">{% translate 'Part paid in full (gp)' %}</label>
+        <input id="tool-full" type="number" name="full" min="0" max="1000000" step="0.01" inputmode="decimal" value="{{ full|unlocalize }}">
+        <p class="tool-hint">{% translate 'Masterwork item, special material or costly components: the creator pays the full price.' %}</p>
+        <div class="tool-chips" role="group" aria-label="{% translate 'Common values' %}">
+          <button type="submit" name="full_preset" value="300" class="tool-chip"{% if full == 300 %} aria-pressed="true"{% endif %}>{% translate 'Masterwork weapon' %} · 300</button>
+          <button type="submit" name="full_preset" value="150" class="tool-chip"{% if full == 150 %} aria-pressed="true"{% endif %}>{% translate 'Masterwork armor' %} · 150</button>
+          <button type="submit" name="full_preset" value="0" class="tool-chip"{% if full == 0 %} aria-pressed="true"{% endif %}>{% translate 'None' %}</button>
+        </div>
+      </div>
+    </div>
+  </fieldset>
+{% else %}
+  <input type="hidden" name="base" value="{{ signature }}">
+  <fieldset class="tool-step">
+    <legend><span class="tool-step-number" aria-hidden="true">1</span> {% translate 'Spell' %}</legend>
+    {% if spell %}
+      <input type="hidden" name="spell" value="{{ spell.pk }}">
+      <div class="tool-picked">
+        <span class="tool-picked-icon" aria-hidden="true">{% include "dnd/tools/icon.html" with icon="wand" %}</span>
+        <div class="tool-picked-text">
+          <a class="tool-picked-name" href="{{ spell.get_absolute_url }}">{{ spell.display_name }}</a>
+          {% if spell.english_name %}<span class="tool-original">{{ spell.english_name }}</span>{% endif %}
+          <small>{% localized_value spell.rulebook 'name' %}{% if spell.page %}, p. {{ spell.page }}{% endif %} · {% localized_value spell.school 'name' %}</small>
+        </div>
+        <a class="tool-change" href="{% url 'tools_item_creation' %}" rel="nofollow">{% translate 'Change' %}</a>
+      </div>
+    {% else %}
+      {% include "dnd/tools/search_field.html" with search_type="spell" target="spell" label=_("Search a spell in Portuguese or English") placeholder=_("e.g. fireball, Cure Light Wounds") %}
+    {% endif %}
+  </fieldset>
+
+  <fieldset class="tool-step">
+    <legend><span class="tool-step-number" aria-hidden="true">2</span> {% translate 'Creator' %}</legend>
+    <div class="tool-fields">
+      <div class="tool-field">
+        <label for="tool-class">{% translate 'Class' %}</label>
+        <select id="tool-class" name="cls">
+          {% for option in class_options %}<option value="{{ option.slug }}"{% if option.slug == selected_class.slug %} selected{% endif %}>{{ option.name }}{% if option.level is not None %} · {% blocktranslate with level=option.level %}level {{ level }}{% endblocktranslate %}{% endif %}</option>{% endfor %}
+        </select>
+      </div>
+      {% if not spell_has_levels %}
+      <div class="tool-field">
+        <label for="tool-level">{% translate 'Spell level' %}</label>
+        <select id="tool-level" name="level">
+          {% for level in spell_levels %}<option value="{{ level }}"{% if level == spell_level %} selected{% endif %}>{{ level }}</option>{% endfor %}
+        </select>
+      </div>
+      {% endif %}
+      <div class="tool-field">
+        <label for="tool-cl">{% translate 'Caster level of the item' %}</label>
+        <div class="tool-stepper">
+          <button type="submit" name="cl_step" value="-1" aria-label="{% translate 'Lower caster level' %}"{% if not can_lower_cl %} disabled{% endif %}>−</button>
+          <input id="tool-cl" type="number" name="cl" min="1" max="20" step="1" inputmode="numeric" value="{{ caster_level }}">
+          <button type="submit" name="cl_step" value="1" aria-label="{% translate 'Raise caster level' %}"{% if not can_raise_cl %} disabled{% endif %}>+</button>
+        </div>
+        <p class="tool-hint">
+          {% blocktranslate with level=spell_level minimum=min_caster_level %}Minimum for level {{ level }}: {{ minimum }}.{% endblocktranslate %}
+          {% if caster_level != min_caster_level %}<button type="submit" name="cl_step" value="min" class="tool-link-button">{% translate 'Use minimum' %}</button>{% endif %}
+        </p>
+      </div>
+    </div>
+    <details class="tool-advanced"{% if material or xp or costly_material_hint or xp_component_hint %} open{% endif %}>
+      <input type="hidden" name="component_spell" value="{{ spell.pk|default:'' }}">
+      <summary>{% translate 'Costly components' %}</summary>
+      <div class="tool-fields">
+        <div class="tool-field">
+          <label for="tool-material">{% translate 'Material component (gp per casting)' %}</label>
+          <input id="tool-material" type="number" name="material" min="0" max="1000000" step="0.01" inputmode="decimal" value="{{ material|unlocalize }}">
+        </div>
+        <div class="tool-field">
+          <label for="tool-xp">{% translate 'XP component (per casting)' %}</label>
+          <input id="tool-xp" type="number" name="xp" min="0" max="100000" step="1" inputmode="numeric" value="{{ xp }}">
+        </div>
+      </div>
+      {% if costly_material_hint %}<p class="tool-hint tool-hint-warn">{% translate 'The description mentions a material component priced in gp. Check the value and enter it above.' %}</p>{% endif %}
+      {% if xp_component_hint %}<p class="tool-hint tool-hint-warn">{% translate 'This spell has an XP component. Check the cost in the description and enter it above.' %}</p>{% endif %}
+      {% if component_check_needed %}<label><input type="checkbox" name="component_reviewed" value="yes"{% if component_reviewed %} checked{% endif %}> {% translate 'I checked this spell’s costly components and entered the applicable material and XP costs.' %}</label>{% endif %}
+    </details>
+  </fieldset>
+{% endif %}
+  <div class="tool-actions"><button type="submit" class="tool-submit">{% translate 'Calculate' %}</button></div>
+</form>
+
+<section class="tool-output" id="tool-output" data-tool-live aria-live="polite" aria-label="{% translate 'Result' %}">
+{% if mode == 'item' %}
+  {% if book_cost %}
+  <aside class="tool-result tool-result-wide">
+    <h2>{% translate 'Published creation cost' %}</h2>
+    <p>{% if book_cost == 'Varies' %}{% translate 'Varies' %}{% else %}{{ book_cost }}{% endif %}</p>
+    <p class="tool-hint">{% translate 'Use the specific cost and prerequisites of this catalog entry. The price-based estimate below does not replace them.' %}
+      <a href="{{ item.get_absolute_url }}">{{ item.display_name }}</a> · {% localized_value item.rulebook 'name' %}{% if item.page %}, p. {{ item.page }}{% endif %}.</p>
+  </aside>
+  {% endif %}
+  {% if cost %}
+  <article class="tool-result tool-result-wide is-ok">
+    <header><span class="tool-result-icon" aria-hidden="true">{% include "dnd/tools/icon.html" with icon="ring" %}</span><h2>{% if item %}{{ item.display_name }}{% else %}{% translate 'Magic item' %}{% endif %}</h2></header>
+    <p class="tool-price"><span class="tool-price-value">{{ market_price|tool_number }}</span> <span class="tool-unit">{% translate 'gp' %}</span></p>
+    <p class="tool-price-label">{% translate 'Price-based estimate' %}</p>
+    <dl class="tool-facts">
+      <div><dt>{% translate 'Gold to create' %}</dt><dd>{{ cost.gp|tool_number }} {% translate 'gp' %}</dd></div>
+      <div><dt>{% translate 'XP to create' %}</dt><dd>{{ cost.xp|tool_number }} XP</dd></div>
+      <div><dt>{% translate 'Time' %}</dt><dd>{% blocktranslate count days=cost.days %}{{ days }} day{% plural %}{{ days }} days{% endblocktranslate %}</dd></div>
+    </dl>
+    <p class="tool-formula">{% blocktranslate with half=cost.magic_gp|tool_number full=full|tool_number price=price|tool_number %}Gold: half of {{ price }} = {{ half }} gp, plus {{ full }} gp paid in full. XP: 1/25 of the magic part. Time: 1 day per 1,000 gp of the magic part.{% endblocktranslate %}</p>
+  </article>
+  {% else %}
+  <div class="tool-empty">
+    <p>{% translate 'Enter a price or pick an item to see the creation cost.' %}</p>
+    <a href="{% url 'tools_item_creation' %}?mode=item&amp;price=8000&amp;full=315" rel="nofollow">{% translate 'Example: +1 flaming longsword (8,000 gp of magic plus a 315 gp masterwork longsword)' %}</a>
+  </div>
+  {% endif %}
+  <p class="tool-hint">{% translate 'This is the cost of creating a new item from a known base price.' %} <a href="{% url 'tools_item_upgrades' %}">{% translate 'To improve or combine an existing item, use the improvement calculator.' %}</a></p>
+{% else %}
+  <p class="tool-summary">
+    {% if spell %}<strong>{{ spell.display_name }}</strong> · {% endif %}
+    {% blocktranslate with level=spell_level %}Spell level {{ level }}{% endblocktranslate %} ·
+    {% translate 'Caster level' %} {{ caster_level }}{% if selected_class %} · {{ selected_class.name }}{% endif %}
+    {% if magic_tradition == 'arcane' %}<span class="tool-tag">{% translate 'Arcane' %}</span>{% elif magic_tradition == 'divine' %}<span class="tool-tag">{% translate 'Divine' %}</span>{% endif %}
+  </p>
+  <div class="tool-results">
+  {% for quote in quotes %}
+    <article class="tool-result {% if quote.eligible %}is-ok{% else %}is-blocked{% endif %}" data-kind="{{ quote.kind }}">
+      <header>
+        <span class="tool-result-icon" aria-hidden="true">{% include "dnd/tools/icon.html" with icon=quote.kind %}</span>
+        <h2>{{ quote.label }}</h2>
+        <span class="tool-status">{% if quote.problems %}<span aria-hidden="true">✕</span> {% translate 'Not allowed' %}{% elif quote.checks %}{% translate 'Check requirements' %}{% else %}<span aria-hidden="true">✓</span> {% translate 'Compatible format' %}{% endif %}</span>
+      </header>
+      {% if quote.eligible %}
+      <p class="tool-price"><span class="tool-price-value">{{ quote.market_price|tool_number }}</span> <span class="tool-unit">{% translate 'gp' %}</span></p>
+      <p class="tool-price-label">{% translate 'Market price' %}</p>
+      <dl class="tool-facts">
+        <div><dt>{% translate 'Gold to create' %}</dt><dd>{{ quote.create_gp|tool_number }} {% translate 'gp' %}</dd></div>
+        <div><dt>{% translate 'XP to create' %}</dt><dd>{{ quote.create_xp|tool_number }} XP</dd></div>
+        <div><dt>{% translate 'Time' %}</dt><dd>{% blocktranslate count days=quote.days %}{{ days }} day{% plural %}{{ days }} days{% endblocktranslate %}</dd></div>
+        {% if quote.charges > 1 %}<div><dt>{% translate 'Charges' %}</dt><dd>{{ quote.charges }}</dd></div>{% endif %}
+      </dl>
+      <p class="tool-formula">{{ quote.spell_level|tool_level_factor }} × {{ quote.caster_level }} × {{ quote.multiplier }} {% translate 'gp' %}{% if quote.component_price %} + {{ quote.component_price|tool_number }} {% translate 'gp' %} {% translate 'in components' %}{% endif %}</p>
+      <p class="tool-hint">{% translate 'Required feat' %}:
+        {% if quote.feat %}<a href="{{ quote.feat.get_absolute_url }}">{{ quote.feat.display_name }}</a>{% else %}{{ quote.feat_name }}{% endif %}.
+        {% blocktranslate with level=quote.creator_minimum %}The creator needs caster level {{ level }} or higher for this feat, even when making a lower-level item.{% endblocktranslate %}</p>
+      {% else %}
+      <p>{% translate 'No creation price is offered for this combination.' %}</p>
+      {% endif %}
+      {% if component_check_needed and not component_reviewed %}<p class="tool-hint">{% translate 'Confirm the costly components before calculating a final price.' %}</p>{% endif %}
+      {% for code, value in quote.problems %}
+        <p class="tool-problem">{% if code == 'spell_level_too_high' %}{% blocktranslate with level=value %}Only spells up to level {{ level }}.{% endblocktranslate %}{% elif code == 'caster_level_too_low' %}{% blocktranslate with level=value %}Caster level below the minimum for this class ({{ level }}).{% endblocktranslate %}{% elif code == 'personal_range' %}{% translate 'Spells with a range of Personal cannot be potions.' %}{% elif code == 'potion_target' %}{% translate 'Potions require a spell targeting creatures. Area, effect and object-only spells do not qualify here; oils are outside this calculator.' %}{% elif code == 'potion_caster_target' %}{% translate 'Shield other cannot be made into a potion: the drinker is both caster and target.' %}{% elif code == 'not_a_spell' %}{% translate 'A martial maneuver is not a spell and cannot be stored in these items.' %}{% endif %}</p>
+      {% endfor %}
+      {% for check in quote.checks %}
+        <p class="tool-hint">{% if check == 'potion_target_unknown' %}{% translate 'Confirm that this spell can target the drinker. The available header does not establish potion eligibility.' %}{% elif check == 'missing_spell_levels' %}{% translate 'No spell class levels are available for this entry. Confirm its type and level before using this estimate.' %}{% elif check == 'unknown_progression' %}{% translate 'This class has no verified caster-level progression here. Confirm its minimum caster level.' %}{% elif check == 'choose_spell' %}{% translate 'Choose a spell from the catalog to check its level and restrictions.' %}{% endif %}</p>
+      {% endfor %}
+    </article>
+  {% endfor %}
+  </div>
+  <ul class="tool-notes">
+    <li>{% translate 'Potions hold spells of up to 3rd level that target one or more creatures. Wands hold spells of up to 4th level.' %}</li>
+    {% if not min_caster_level_exact %}<li>{% translate 'The minimum caster level of this class is estimated with the wizard progression. Check the class table.' %}</li>{% endif %}
+    <li>{% translate 'Gold to create: half the base price plus costly components. XP: 1/25 of the base price plus XP components. Rules from the Dungeon Master’s Guide, chapter 7.' %}</li>
+    <li>{% translate 'Market price is what a buyer pays. Gold and XP to create are what the crafter spends. A workday means 8 hours; prerequisites and access to the spell are still required.' %}</li>
+  </ul>
+{% endif %}
+</section>

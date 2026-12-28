@@ -1,0 +1,20 @@
+{% INCLUDECSS '@dndtools_discussions/forge.css' %}
+{% INCLUDE 'overall_header.html' %}
+<main class="dnd-forge-saved">
+  <h1>{% if DND_PT %}Reabrir na Forja{% else %}Reopen in Forge{% endif %}</h1>
+  <p>{% if DND_PT %}A configuração será enviada em uma solicitação privada para a Forja. As regras e os preços serão calculados novamente.{% else %}The configuration will be sent privately to the Forge. Rules and prices will be recalculated.{% endif %}</p>
+  <form method="post" action="{{ DND_FORGE_TARGET|e('html_attr') }}" autocomplete="off">
+    <input type="hidden" name="forge_query" value="{{ DND_FORGE_QUERY|e('html_attr') }}">
+    <input type="hidden" name="saved_id" value="{{ DND_FORGE_ID }}">
+    <input type="hidden" name="saved_revision" value="{{ DND_FORGE_REVISION }}">
+    <input type="hidden" name="visual_model" value="{{ DND_FORGE_MODEL|e('html_attr') }}">
+    <input type="hidden" name="visual_follow_equipment" value="{{ DND_FORGE_FOLLOW_EQUIPMENT }}">
+    <input type="hidden" name="visual_intensity" value="{{ DND_FORGE_INTENSITY }}">
+    {% if DND_FORGE_EFFECT_INTENSITIES %}<input type="hidden" name="visual_effect_intensities" value="{{ DND_FORGE_EFFECT_INTENSITIES|e('html_attr') }}">{% endif %}
+    <input type="hidden" name="visual_art_tier" value="{{ DND_FORGE_TIER|e('html_attr') }}">
+    <input type="hidden" name="visual_duration" value="{{ DND_FORGE_DURATION }}">
+    {% for effect in DND_FORGE_EFFECTS %}<input type="hidden" name="visual_effects" value="{{ effect|e('html_attr') }}">{% else %}<input type="hidden" name="visual_effect" value="none">{% endfor %}
+    <button class="button" type="submit">{% if DND_PT %}Abrir configuração{% else %}Open configuration{% endif %}</button>
+  </form>
+</main>
+{% INCLUDE 'overall_footer.html' %}

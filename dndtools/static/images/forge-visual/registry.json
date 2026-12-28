@@ -1,0 +1,320 @@
+{
+  "schema": "dndtools.forge-visual.registry.v1",
+  "version": 1,
+  "size": 640,
+  "mask_size": 320,
+  "duration": 4,
+  "asset": "items.webp",
+  "models": {
+    "longsword": {
+      "id": "longsword",
+      "label": "Longsword",
+      "source": [
+        1,
+        0,
+        722,
+        724
+      ],
+      "destination": [
+        70,
+        86,
+        500,
+        500
+      ],
+      "region": "blade",
+      "mask": {
+        "diagonal_min": -81,
+        "diagonal_fade_start": -108,
+        "diagonal_fade_width": 25
+      },
+      "available": true,
+      "labels": {
+        "en": "Longsword",
+        "pt-br": "Espada longa"
+      },
+      "equipment_ids": [
+        "longsword"
+      ],
+      "representation": "illustrative_model",
+      "tiers": {
+        "base": {
+          "available": true
+        },
+        "enhanced": {
+          "available": true,
+          "asset": "longsword-enhanced-v1.png",
+          "source": [
+            0,
+            0,
+            1254,
+            1254
+          ],
+          "destination": [
+            70,
+            86,
+            500,
+            500
+          ],
+          "mask": {
+            "diagonal_min": -81,
+            "diagonal_fade_start": -108,
+            "diagonal_fade_width": 25
+          }
+        },
+        "greater": {
+          "available": false,
+          "reason": "art_missing"
+        }
+      }
+    },
+    "shield": {
+      "id": "shield",
+      "label": "Shield",
+      "source": [
+        725,
+        0,
+        722,
+        724
+      ],
+      "destination": [
+        113,
+        129,
+        414,
+        414
+      ],
+      "region": "rim",
+      "mask": {},
+      "available": true,
+      "labels": {
+        "en": "Shield",
+        "pt-br": "Escudo"
+      },
+      "equipment_ids": [
+        "shield_heavy_steel"
+      ],
+      "representation": "illustrative_model",
+      "tiers": {
+        "base": {
+          "available": true
+        },
+        "enhanced": {
+          "available": false,
+          "reason": "art_missing"
+        },
+        "greater": {
+          "available": false,
+          "reason": "art_missing"
+        }
+      }
+    },
+    "armor": {
+      "id": "armor",
+      "label": "Armor",
+      "source": [
+        1449,
+        0,
+        722,
+        724
+      ],
+      "destination": [
+        107,
+        133,
+        426,
+        426
+      ],
+      "region": "shoulders_and_plate_edges",
+      "mask": {
+        "exclude_rect": [
+          104,
+          212,
+          216,
+          320
+        ]
+      },
+      "available": true,
+      "labels": {
+        "en": "Armor",
+        "pt-br": "Armadura"
+      },
+      "equipment_ids": [
+        "breastplate"
+      ],
+      "representation": "illustrative_model",
+      "tiers": {
+        "base": {
+          "available": true
+        },
+        "enhanced": {
+          "available": false,
+          "reason": "art_missing"
+        },
+        "greater": {
+          "available": false,
+          "reason": "art_missing"
+        }
+      }
+    }
+  },
+  "effects": {
+    "none": {
+      "id": "none",
+      "family": "none",
+      "label": "No effect"
+    },
+    "fire": {
+      "id": "fire",
+      "family": "fire",
+      "label": "Fire",
+      "particle_rgb": [
+        255,
+        98,
+        18
+      ],
+      "visual_language": "turbulent_flames_and_embers"
+    },
+    "ice": {
+      "id": "ice",
+      "family": "ice",
+      "label": "Ice",
+      "particle_rgb": [
+        93,
+        210,
+        255
+      ],
+      "visual_language": "frost_and_crystals"
+    },
+    "lightning": {
+      "id": "lightning",
+      "family": "lightning",
+      "label": "Lightning",
+      "particle_rgb": [
+        167,
+        112,
+        255
+      ],
+      "visual_language": "branched_electrical_arcs"
+    },
+    "acid": {
+      "id": "acid",
+      "family": "acid",
+      "label": "Acid",
+      "particle_rgb": [
+        133,
+        240,
+        45
+      ],
+      "visual_language": "viscous_droplets_and_bubbles"
+    },
+    "sonic": {
+      "id": "sonic",
+      "family": "sonic",
+      "label": "Sonic",
+      "particle_rgb": [
+        126,
+        223,
+        242
+      ],
+      "visual_language": "surface_pressure_fronts_and_resonance"
+    },
+    "protection": {
+      "id": "protection",
+      "family": "protection",
+      "label": "Protection",
+      "particle_rgb": [
+        93,
+        177,
+        250
+      ],
+      "visual_language": "continuous_refractive_membrane"
+    },
+    "abjuration": {
+      "id": "abjuration",
+      "family": "abjuration",
+      "label": "Abjuration",
+      "particle_rgb": [
+        241,
+        209,
+        136
+      ],
+      "visual_language": "angular_seals_and_lattice"
+    },
+    "concealment": {
+      "id": "concealment",
+      "family": "concealment",
+      "label": "Concealment",
+      "particle_rgb": [
+        168,
+        187,
+        213
+      ],
+      "visual_language": "drifting_veils"
+    },
+    "force": {
+      "id": "force",
+      "family": "force",
+      "label": "Force",
+      "particle_rgb": [
+        201,
+        118,
+        246
+      ],
+      "visual_language": "rigid_translucent_planes"
+    },
+    "light": {
+      "id": "light",
+      "family": "light",
+      "label": "Light",
+      "particle_rgb": [
+        255,
+        236,
+        161
+      ],
+      "visual_language": "surface_emission_and_travelling_sheen"
+    },
+    "negative": {
+      "id": "negative",
+      "family": "negative",
+      "label": "Negative energy",
+      "particle_rgb": [
+        142,
+        89,
+        185
+      ],
+      "visual_language": "inward_tendrils"
+    },
+    "positive": {
+      "id": "positive",
+      "family": "positive",
+      "label": "Positive energy",
+      "particle_rgb": [
+        255,
+        219,
+        113
+      ],
+      "visual_language": "rising_luminous_spirals"
+    },
+    "healing": {
+      "id": "healing",
+      "family": "healing",
+      "label": "Healing",
+      "particle_rgb": [
+        133,
+        245,
+        191
+      ],
+      "visual_language": "closing_stitches_and_pulses"
+    },
+    "poison": {
+      "id": "poison",
+      "family": "poison",
+      "label": "Poison",
+      "particle_rgb": [
+        123,
+        191,
+        70
+      ],
+      "visual_language": "clinging_beads_and_coils"
+    }
+  },
+  "max_effects": 3
+}

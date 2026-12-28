@@ -1,0 +1,1685 @@
+{
+  "catalog_count": 263,
+  "reviewed_catalog_count": 263,
+  "catalog_deltas": [
+    {
+      "id": "39",
+      "field": "caster_level",
+      "catalog": 5,
+      "verified": 8
+    },
+    {
+      "id": "45",
+      "field": "caster_level",
+      "catalog": null,
+      "verified": 5
+    },
+    {
+      "id": "351",
+      "field": "source_page",
+      "catalog": 166,
+      "verified": 165
+    },
+    {
+      "id": "564",
+      "field": "source_page",
+      "catalog": 13,
+      "verified": 12
+    },
+    {
+      "id": "579",
+      "field": "source_page",
+      "catalog": 29,
+      "verified": 28
+    },
+    {
+      "id": "579",
+      "field": "synergy",
+      "catalog": null,
+      "verified": [
+        "600"
+      ]
+    },
+    {
+      "id": "580",
+      "field": "source_page",
+      "catalog": 29,
+      "verified": 28
+    },
+    {
+      "id": "581",
+      "field": "source_page",
+      "catalog": 29,
+      "verified": 28
+    },
+    {
+      "id": "582",
+      "field": "source_page",
+      "catalog": 29,
+      "verified": 28
+    },
+    {
+      "id": "583",
+      "field": "source_page",
+      "catalog": 29,
+      "verified": 28
+    },
+    {
+      "id": "584",
+      "field": "source_page",
+      "catalog": 29,
+      "verified": 28
+    },
+    {
+      "id": "585",
+      "field": "source_page",
+      "catalog": 30,
+      "verified": 29
+    },
+    {
+      "id": "586",
+      "field": "source_page",
+      "catalog": 30,
+      "verified": 29
+    },
+    {
+      "id": "587",
+      "field": "source_page",
+      "catalog": 30,
+      "verified": 29
+    },
+    {
+      "id": "588",
+      "field": "source_page",
+      "catalog": 30,
+      "verified": 29
+    },
+    {
+      "id": "589",
+      "field": "source_page",
+      "catalog": 30,
+      "verified": 29
+    },
+    {
+      "id": "590",
+      "field": "source_page",
+      "catalog": 30,
+      "verified": 29
+    },
+    {
+      "id": "591",
+      "field": "source_page",
+      "catalog": 30,
+      "verified": 29
+    },
+    {
+      "id": "592",
+      "field": "source_page",
+      "catalog": 31,
+      "verified": 30
+    },
+    {
+      "id": "593",
+      "field": "source_page",
+      "catalog": 31,
+      "verified": 30
+    },
+    {
+      "id": "594",
+      "field": "source_page",
+      "catalog": 31,
+      "verified": 30
+    },
+    {
+      "id": "595",
+      "field": "source_page",
+      "catalog": 32,
+      "verified": 31
+    },
+    {
+      "id": "596",
+      "field": "source_page",
+      "catalog": 32,
+      "verified": 31
+    },
+    {
+      "id": "597",
+      "field": "source_page",
+      "catalog": 32,
+      "verified": 31
+    },
+    {
+      "id": "598",
+      "field": "source_page",
+      "catalog": 32,
+      "verified": 31
+    },
+    {
+      "id": "599",
+      "field": "source_page",
+      "catalog": 32,
+      "verified": 31
+    },
+    {
+      "id": "600",
+      "field": "source_page",
+      "catalog": 32,
+      "verified": 31
+    },
+    {
+      "id": "601",
+      "field": "source_page",
+      "catalog": 32,
+      "verified": 31
+    },
+    {
+      "id": "602",
+      "field": "source_page",
+      "catalog": 33,
+      "verified": 32
+    },
+    {
+      "id": "603",
+      "field": "source_page",
+      "catalog": 33,
+      "verified": 32
+    },
+    {
+      "id": "604",
+      "field": "source_page",
+      "catalog": 33,
+      "verified": 32
+    },
+    {
+      "id": "605",
+      "field": "source_page",
+      "catalog": 33,
+      "verified": 32
+    },
+    {
+      "id": "605",
+      "field": "synergy",
+      "catalog": null,
+      "verified": [
+        "604"
+      ]
+    },
+    {
+      "id": "606",
+      "field": "source_page",
+      "catalog": 33,
+      "verified": 32
+    },
+    {
+      "id": "607",
+      "field": "source_page",
+      "catalog": 33,
+      "verified": 32
+    },
+    {
+      "id": "608",
+      "field": "source_page",
+      "catalog": 34,
+      "verified": 33
+    },
+    {
+      "id": "608",
+      "field": "synergy",
+      "catalog": null,
+      "verified": [
+        "607"
+      ]
+    },
+    {
+      "id": "609",
+      "field": "source_page",
+      "catalog": 34,
+      "verified": 33
+    },
+    {
+      "id": "610",
+      "field": "source_page",
+      "catalog": 34,
+      "verified": 33
+    },
+    {
+      "id": "610",
+      "field": "synergy",
+      "catalog": null,
+      "verified": [
+        "609"
+      ]
+    },
+    {
+      "id": "611",
+      "field": "source_page",
+      "catalog": 34,
+      "verified": 33
+    },
+    {
+      "id": "612",
+      "field": "source_page",
+      "catalog": 34,
+      "verified": 33
+    },
+    {
+      "id": "613",
+      "field": "source_page",
+      "catalog": 34,
+      "verified": 33
+    },
+    {
+      "id": "614",
+      "field": "source_page",
+      "catalog": 34,
+      "verified": 33
+    },
+    {
+      "id": "615",
+      "field": "source_page",
+      "catalog": 34,
+      "verified": 33
+    },
+    {
+      "id": "616",
+      "field": "source_page",
+      "catalog": 35,
+      "verified": 34
+    },
+    {
+      "id": "617",
+      "field": "source_page",
+      "catalog": 35,
+      "verified": 34
+    },
+    {
+      "id": "618",
+      "field": "source_page",
+      "catalog": 35,
+      "verified": 34
+    },
+    {
+      "id": "619",
+      "field": "source_page",
+      "catalog": 35,
+      "verified": 34
+    },
+    {
+      "id": "620",
+      "field": "source_page",
+      "catalog": 35,
+      "verified": 34
+    },
+    {
+      "id": "621",
+      "field": "source_page",
+      "catalog": 36,
+      "verified": 35
+    },
+    {
+      "id": "621",
+      "field": "synergy",
+      "catalog": null,
+      "verified": [
+        "134"
+      ]
+    },
+    {
+      "id": "622",
+      "field": "source_page",
+      "catalog": 36,
+      "verified": 35
+    },
+    {
+      "id": "623",
+      "field": "source_page",
+      "catalog": 36,
+      "verified": 35
+    },
+    {
+      "id": "624",
+      "field": "source_page",
+      "catalog": 36,
+      "verified": 35
+    },
+    {
+      "id": "624",
+      "field": "synergy",
+      "catalog": null,
+      "verified": [
+        "148"
+      ]
+    },
+    {
+      "id": "625",
+      "field": "source_page",
+      "catalog": 36,
+      "verified": 35
+    },
+    {
+      "id": "626",
+      "field": "source_page",
+      "catalog": 37,
+      "verified": 36
+    },
+    {
+      "id": "627",
+      "field": "source_page",
+      "catalog": 37,
+      "verified": 36
+    },
+    {
+      "id": "628",
+      "field": "source_page",
+      "catalog": 37,
+      "verified": 36
+    },
+    {
+      "id": "628",
+      "field": "synergy",
+      "catalog": null,
+      "verified": [
+        "149"
+      ]
+    },
+    {
+      "id": "629",
+      "field": "source_page",
+      "catalog": 37,
+      "verified": 36
+    },
+    {
+      "id": "630",
+      "field": "source_page",
+      "catalog": 37,
+      "verified": 36
+    },
+    {
+      "id": "631",
+      "field": "source_page",
+      "catalog": 37,
+      "verified": 36
+    },
+    {
+      "id": "632",
+      "field": "source_page",
+      "catalog": 37,
+      "verified": 36
+    },
+    {
+      "id": "633",
+      "field": "source_page",
+      "catalog": 38,
+      "verified": 37
+    },
+    {
+      "id": "633",
+      "field": "synergy",
+      "catalog": null,
+      "verified": [
+        "632"
+      ]
+    },
+    {
+      "id": "634",
+      "field": "source_page",
+      "catalog": 38,
+      "verified": 37
+    },
+    {
+      "id": "635",
+      "field": "source_page",
+      "catalog": 38,
+      "verified": 37
+    },
+    {
+      "id": "636",
+      "field": "source_page",
+      "catalog": 38,
+      "verified": 37
+    },
+    {
+      "id": "637",
+      "field": "source_page",
+      "catalog": 38,
+      "verified": 37
+    },
+    {
+      "id": "638",
+      "field": "source_page",
+      "catalog": 39,
+      "verified": 38
+    },
+    {
+      "id": "638",
+      "field": "synergy",
+      "catalog": null,
+      "verified": [
+        "148"
+      ]
+    },
+    {
+      "id": "639",
+      "field": "source_page",
+      "catalog": 39,
+      "verified": 38
+    },
+    {
+      "id": "640",
+      "field": "source_page",
+      "catalog": 39,
+      "verified": 38
+    },
+    {
+      "id": "641",
+      "field": "source_page",
+      "catalog": 39,
+      "verified": 38
+    },
+    {
+      "id": "642",
+      "field": "source_page",
+      "catalog": 39,
+      "verified": 38
+    },
+    {
+      "id": "643",
+      "field": "source_page",
+      "catalog": 39,
+      "verified": 38
+    },
+    {
+      "id": "644",
+      "field": "source_page",
+      "catalog": 39,
+      "verified": 38
+    },
+    {
+      "id": "645",
+      "field": "source_page",
+      "catalog": 40,
+      "verified": 39
+    },
+    {
+      "id": "646",
+      "field": "source_page",
+      "catalog": 40,
+      "verified": 39
+    },
+    {
+      "id": "647",
+      "field": "source_page",
+      "catalog": 40,
+      "verified": 39
+    },
+    {
+      "id": "648",
+      "field": "source_page",
+      "catalog": 40,
+      "verified": 39
+    },
+    {
+      "id": "649",
+      "field": "source_page",
+      "catalog": 40,
+      "verified": 39
+    },
+    {
+      "id": "650",
+      "field": "source_page",
+      "catalog": 40,
+      "verified": 39
+    },
+    {
+      "id": "651",
+      "field": "source_page",
+      "catalog": 40,
+      "verified": 39
+    },
+    {
+      "id": "652",
+      "field": "source_page",
+      "catalog": 41,
+      "verified": 40
+    },
+    {
+      "id": "653",
+      "field": "source_page",
+      "catalog": 41,
+      "verified": 40
+    },
+    {
+      "id": "654",
+      "field": "source_page",
+      "catalog": 41,
+      "verified": 40
+    },
+    {
+      "id": "655",
+      "field": "source_page",
+      "catalog": 41,
+      "verified": 40
+    },
+    {
+      "id": "656",
+      "field": "source_page",
+      "catalog": 41,
+      "verified": 40
+    },
+    {
+      "id": "657",
+      "field": "source_page",
+      "catalog": 41,
+      "verified": 40
+    },
+    {
+      "id": "657",
+      "field": "synergy",
+      "catalog": null,
+      "verified": [
+        "656"
+      ]
+    },
+    {
+      "id": "658",
+      "field": "source_page",
+      "catalog": 42,
+      "verified": 41
+    },
+    {
+      "id": "659",
+      "field": "source_page",
+      "catalog": 42,
+      "verified": 41
+    },
+    {
+      "id": "660",
+      "field": "source_page",
+      "catalog": 42,
+      "verified": 41
+    },
+    {
+      "id": "661",
+      "field": "source_page",
+      "catalog": 42,
+      "verified": 41
+    },
+    {
+      "id": "661",
+      "field": "synergy",
+      "catalog": null,
+      "verified": [
+        "660"
+      ]
+    },
+    {
+      "id": "662",
+      "field": "source_page",
+      "catalog": 42,
+      "verified": 41
+    },
+    {
+      "id": "663",
+      "field": "source_page",
+      "catalog": 43,
+      "verified": 42
+    },
+    {
+      "id": "664",
+      "field": "source_page",
+      "catalog": 43,
+      "verified": 42
+    },
+    {
+      "id": "665",
+      "field": "source_page",
+      "catalog": 43,
+      "verified": 42
+    },
+    {
+      "id": "666",
+      "field": "source_page",
+      "catalog": 43,
+      "verified": 42
+    },
+    {
+      "id": "666",
+      "field": "synergy",
+      "catalog": null,
+      "verified": [
+        "665"
+      ]
+    },
+    {
+      "id": "667",
+      "field": "source_page",
+      "catalog": 43,
+      "verified": 42
+    },
+    {
+      "id": "668",
+      "field": "source_page",
+      "catalog": 43,
+      "verified": 42
+    },
+    {
+      "id": "668",
+      "field": "synergy",
+      "catalog": null,
+      "verified": [
+        "667"
+      ]
+    },
+    {
+      "id": "669",
+      "field": "source_page",
+      "catalog": 44,
+      "verified": 43
+    },
+    {
+      "id": "670",
+      "field": "source_page",
+      "catalog": 44,
+      "verified": 43
+    },
+    {
+      "id": "671",
+      "field": "source_page",
+      "catalog": 44,
+      "verified": 43
+    },
+    {
+      "id": "672",
+      "field": "source_page",
+      "catalog": 44,
+      "verified": 43
+    },
+    {
+      "id": "673",
+      "field": "source_page",
+      "catalog": 44,
+      "verified": 43
+    },
+    {
+      "id": "674",
+      "field": "source_page",
+      "catalog": 44,
+      "verified": 43
+    },
+    {
+      "id": "675",
+      "field": "source_page",
+      "catalog": 44,
+      "verified": 43
+    },
+    {
+      "id": "675",
+      "field": "synergy",
+      "catalog": null,
+      "verified": [
+        "674"
+      ]
+    },
+    {
+      "id": "676",
+      "field": "source_page",
+      "catalog": 45,
+      "verified": 44
+    },
+    {
+      "id": "676",
+      "field": "synergy",
+      "catalog": null,
+      "verified": [
+        "618"
+      ]
+    },
+    {
+      "id": "677",
+      "field": "source_page",
+      "catalog": 45,
+      "verified": 44
+    },
+    {
+      "id": "677",
+      "field": "synergy",
+      "catalog": null,
+      "verified": [
+        "618"
+      ]
+    },
+    {
+      "id": "678",
+      "field": "source_page",
+      "catalog": 45,
+      "verified": 44
+    },
+    {
+      "id": "679",
+      "field": "source_page",
+      "catalog": 45,
+      "verified": 44
+    },
+    {
+      "id": "679",
+      "field": "synergy",
+      "catalog": null,
+      "verified": [
+        "667"
+      ]
+    },
+    {
+      "id": "680",
+      "field": "source_page",
+      "catalog": 45,
+      "verified": 44
+    },
+    {
+      "id": "681",
+      "field": "source_page",
+      "catalog": 45,
+      "verified": 44
+    },
+    {
+      "id": "682",
+      "field": "source_page",
+      "catalog": 45,
+      "verified": 44
+    },
+    {
+      "id": "683",
+      "field": "source_page",
+      "catalog": 45,
+      "verified": 44
+    },
+    {
+      "id": "684",
+      "field": "source_page",
+      "catalog": 46,
+      "verified": 45
+    },
+    {
+      "id": "685",
+      "field": "source_page",
+      "catalog": 46,
+      "verified": 45
+    },
+    {
+      "id": "686",
+      "field": "source_page",
+      "catalog": 46,
+      "verified": 45
+    },
+    {
+      "id": "687",
+      "field": "source_page",
+      "catalog": 46,
+      "verified": 45
+    },
+    {
+      "id": "688",
+      "field": "source_page",
+      "catalog": 46,
+      "verified": 45
+    },
+    {
+      "id": "689",
+      "field": "source_page",
+      "catalog": 47,
+      "verified": 46
+    },
+    {
+      "id": "690",
+      "field": "source_page",
+      "catalog": 47,
+      "verified": 46
+    },
+    {
+      "id": "7",
+      "field": "creation_feat_links",
+      "catalog": [],
+      "verified": [
+        "Craft Magic Arms and Armor"
+      ]
+    },
+    {
+      "id": "8",
+      "field": "creation_feat_links",
+      "catalog": [],
+      "verified": [
+        "Craft Magic Arms and Armor"
+      ]
+    },
+    {
+      "id": "9",
+      "field": "creation_feat_links",
+      "catalog": [
+        "Craft Epic Magic Arms and Armor"
+      ],
+      "verified": [
+        "Craft Magic Arms and Armor"
+      ]
+    },
+    {
+      "id": "11",
+      "field": "creation_feat_links",
+      "catalog": [
+        "Craft Epic Magic Arms and Armor"
+      ],
+      "verified": [
+        "Craft Magic Arms and Armor"
+      ]
+    },
+    {
+      "id": "12",
+      "field": "creation_feat_links",
+      "catalog": [
+        "Craft Epic Magic Arms and Armor"
+      ],
+      "verified": [
+        "Craft Magic Arms and Armor"
+      ]
+    },
+    {
+      "id": "14",
+      "field": "creation_feat_links",
+      "catalog": [
+        "Craft Epic Magic Arms and Armor"
+      ],
+      "verified": [
+        "Craft Magic Arms and Armor"
+      ]
+    },
+    {
+      "id": "58",
+      "field": "creation_feat_links",
+      "catalog": [],
+      "verified": [
+        "Craft Magic Arms and Armor"
+      ]
+    },
+    {
+      "id": "166",
+      "field": "creation_feat_links",
+      "catalog": [],
+      "verified": [
+        "Craft Magic Arms and Armor"
+      ]
+    },
+    {
+      "id": "246",
+      "field": "creation_feat_links",
+      "catalog": [],
+      "verified": [
+        "Craft Magic Arms and Armor"
+      ]
+    },
+    {
+      "id": "247",
+      "field": "creation_feat_links",
+      "catalog": [],
+      "verified": [
+        "Craft Magic Arms and Armor"
+      ]
+    },
+    {
+      "id": "248",
+      "field": "creation_feat_links",
+      "catalog": [],
+      "verified": [
+        "Craft Magic Arms and Armor"
+      ]
+    },
+    {
+      "id": "249",
+      "field": "creation_feat_links",
+      "catalog": [],
+      "verified": [
+        "Craft Magic Arms and Armor"
+      ]
+    },
+    {
+      "id": "250",
+      "field": "creation_feat_links",
+      "catalog": [],
+      "verified": [
+        "Craft Magic Arms and Armor"
+      ]
+    },
+    {
+      "id": "252",
+      "field": "creation_feat_links",
+      "catalog": [],
+      "verified": [
+        "Craft Magic Arms and Armor"
+      ]
+    },
+    {
+      "id": "253",
+      "field": "creation_feat_links",
+      "catalog": [],
+      "verified": [
+        "Craft Magic Arms and Armor"
+      ]
+    },
+    {
+      "id": "254",
+      "field": "creation_feat_links",
+      "catalog": [],
+      "verified": [
+        "Craft Magic Arms and Armor"
+      ]
+    },
+    {
+      "id": "256",
+      "field": "creation_feat_links",
+      "catalog": [],
+      "verified": [
+        "Craft Magic Arms and Armor"
+      ]
+    },
+    {
+      "id": "257",
+      "field": "creation_feat_links",
+      "catalog": [],
+      "verified": [
+        "Craft Magic Arms and Armor"
+      ]
+    },
+    {
+      "id": "258",
+      "field": "creation_feat_links",
+      "catalog": [],
+      "verified": [
+        "Craft Magic Arms and Armor"
+      ]
+    },
+    {
+      "id": "259",
+      "field": "creation_feat_links",
+      "catalog": [],
+      "verified": [
+        "Craft Magic Arms and Armor"
+      ]
+    },
+    {
+      "id": "260",
+      "field": "creation_feat_links",
+      "catalog": [],
+      "verified": [
+        "Craft Magic Arms and Armor"
+      ]
+    },
+    {
+      "id": "261",
+      "field": "creation_feat_links",
+      "catalog": [],
+      "verified": [
+        "Craft Magic Arms and Armor"
+      ]
+    },
+    {
+      "id": "262",
+      "field": "creation_feat_links",
+      "catalog": [],
+      "verified": [
+        "Craft Magic Arms and Armor"
+      ]
+    },
+    {
+      "id": "263",
+      "field": "creation_feat_links",
+      "catalog": [],
+      "verified": [
+        "Craft Magic Arms and Armor"
+      ]
+    },
+    {
+      "id": "264",
+      "field": "creation_feat_links",
+      "catalog": [],
+      "verified": [
+        "Craft Magic Arms and Armor"
+      ]
+    },
+    {
+      "id": "265",
+      "field": "creation_feat_links",
+      "catalog": [],
+      "verified": [
+        "Craft Magic Arms and Armor"
+      ]
+    },
+    {
+      "id": "268",
+      "field": "creation_feat_links",
+      "catalog": [],
+      "verified": [
+        "Craft Magic Arms and Armor"
+      ]
+    },
+    {
+      "id": "270",
+      "field": "creation_feat_links",
+      "catalog": [],
+      "verified": [
+        "Craft Magic Arms and Armor"
+      ]
+    },
+    {
+      "id": "271",
+      "field": "creation_feat_links",
+      "catalog": [],
+      "verified": [
+        "Craft Magic Arms and Armor"
+      ]
+    },
+    {
+      "id": "272",
+      "field": "creation_feat_links",
+      "catalog": [],
+      "verified": [
+        "Craft Magic Arms and Armor"
+      ]
+    },
+    {
+      "id": "273",
+      "field": "creation_feat_links",
+      "catalog": [],
+      "verified": [
+        "Craft Magic Arms and Armor"
+      ]
+    },
+    {
+      "id": "274",
+      "field": "creation_feat_links",
+      "catalog": [],
+      "verified": [
+        "Craft Magic Arms and Armor"
+      ]
+    },
+    {
+      "id": "275",
+      "field": "creation_feat_links",
+      "catalog": [],
+      "verified": [
+        "Craft Magic Arms and Armor"
+      ]
+    },
+    {
+      "id": "299",
+      "field": "creation_feat_links",
+      "catalog": [],
+      "verified": [
+        "Craft Magic Arms and Armor"
+      ]
+    },
+    {
+      "id": "300",
+      "field": "creation_feat_links",
+      "catalog": [],
+      "verified": [
+        "Craft Magic Arms and Armor"
+      ]
+    },
+    {
+      "id": "311",
+      "field": "creation_feat_links",
+      "catalog": [],
+      "verified": [
+        "Craft Magic Arms and Armor"
+      ]
+    },
+    {
+      "id": "359",
+      "field": "creation_feat_links",
+      "catalog": [
+        "Craft Psionic Arms and Armor"
+      ],
+      "verified": [
+        "Craft Psionic Arms and Armor",
+        "Great Sunder"
+      ]
+    },
+    {
+      "id": "590",
+      "field": "creation_feat_links",
+      "catalog": [
+        "Craft Magic Arms and Armor"
+      ],
+      "verified": [
+        "Craft Magic Arms and Armor",
+        "Empower Spell"
+      ]
+    },
+    {
+      "id": "597",
+      "field": "creation_feat_links",
+      "catalog": [
+        "Craft Magic Arms and Armor"
+      ],
+      "verified": [
+        "Craft Magic Arms and Armor",
+        "Spirited Charge"
+      ]
+    },
+    {
+      "id": "632",
+      "field": "creation_feat_links",
+      "catalog": [],
+      "verified": [
+        "Craft Magic Arms and Armor"
+      ]
+    },
+    {
+      "id": "633",
+      "field": "creation_feat_links",
+      "catalog": [],
+      "verified": [
+        "Craft Magic Arms and Armor"
+      ]
+    },
+    {
+      "id": "654",
+      "field": "creation_feat_links",
+      "catalog": [
+        "Craft Magic Arms and Armor"
+      ],
+      "verified": [
+        "Craft Magic Arms and Armor",
+        "Precise Shot"
+      ]
+    },
+    {
+      "id": "682",
+      "field": "creation_feat_links",
+      "catalog": [
+        "Craft Magic Arms and Armor"
+      ],
+      "verified": [
+        "Craft Magic Arms and Armor",
+        "Improved Sunder"
+      ]
+    }
+  ],
+  "automatic_mutations": false,
+  "sources": {
+    "mic": {
+      "book_id": 73,
+      "filename": "DnD 3.5e - Magic Item Compendium (Premium Edition).pdf",
+      "sha256": "76e546b44ed188f0d4118799c65d44a2fb781d77182cb46d927f89e7a0942bac",
+      "printed_to_pdf_offset": 1,
+      "pages_extracted": [
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        225,
+        233,
+        234,
+        235
+      ],
+      "visual_reviewed_pages": [
+        5,
+        6,
+        7,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        45,
+        46,
+        225,
+        233,
+        234,
+        235
+      ],
+      "publisher": "Wizards of the Coast",
+      "edition": "D&D 3.5",
+      "extraction_is_review": false,
+      "reviewer": "Codex /root/conclusao",
+      "visual_review_scope": "Source paragraphs, price and crafting blocks; no automatic approval of extraction."
+    },
+    "dmg": {
+      "book_id": 4,
+      "filename": "DnD 3.5e - Dungeon Master_s Guide (Premium Edition).pdf",
+      "sha256": "a2fdd73c01062cd83fae33ff83283e88d6c42413c1d9a3f9de7a2399418bd941",
+      "printed_to_pdf_offset": 1,
+      "pages_extracted": [
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226
+      ],
+      "visual_reviewed_pages": [
+        217,
+        218,
+        219,
+        220,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226
+      ],
+      "publisher": "Wizards of the Coast",
+      "edition": "D&D 3.5",
+      "extraction_is_review": false,
+      "reviewer": "Codex /root/conclusao",
+      "visual_review_scope": "Source paragraphs, price and crafting blocks; no automatic approval of extraction."
+    },
+    "xph": {
+      "book_id": 65,
+      "filename": "DnD 3.5e - Expanded Psionics Handbook.pdf",
+      "sha256": "edb839b96c8f11136f641c976980a59b0094bbf08abf9ed05df8653649e2e541",
+      "printed_to_pdf_offset": 1,
+      "pages_extracted": [
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167
+      ],
+      "visual_reviewed_pages": [
+        161,
+        162,
+        163,
+        164,
+        165,
+        166,
+        167
+      ],
+      "publisher": "Wizards of the Coast",
+      "edition": "D&D 3.5",
+      "extraction_is_review": false,
+      "reviewer": "Codex /root/conclusao",
+      "visual_review_scope": "Source paragraphs, price and crafting blocks; no automatic approval of extraction."
+    },
+    "boed": {
+      "book_id": 52,
+      "filename": "DnD 3.5e - Book of Exalted Deeds.pdf",
+      "sha256": "3b96cc83ffe16900224dc6c439cd7cef9540fc8a1ebd0425a91282983b71e708",
+      "printed_to_pdf_offset": 1,
+      "pages_extracted": [
+        112,
+        113,
+        114
+      ],
+      "visual_reviewed_pages": [
+        112,
+        113,
+        114
+      ],
+      "publisher": "Wizards of the Coast",
+      "edition": "D&D 3.5",
+      "extraction_is_review": false,
+      "reviewer": "Codex /root/conclusao",
+      "visual_review_scope": "Source paragraphs, price and crafting blocks; no automatic approval of extraction."
+    },
+    "pgf": {
+      "book_id": 22,
+      "filename": "DnD 3.5e - Player's Guide to Faerun.pdf",
+      "sha256": "8c83c97b39b860a05094aa4eafef241af9dd05bde068c159378fa852e1ba4af7",
+      "printed_to_pdf_offset": 1,
+      "pages_extracted": [
+        120
+      ],
+      "visual_reviewed_pages": [
+        120
+      ],
+      "publisher": "Wizards of the Coast",
+      "edition": "D&D 3.5",
+      "extraction_is_review": false,
+      "reviewer": "Codex /root/conclusao",
+      "visual_review_scope": "Source paragraphs, price and crafting blocks; no automatic approval of extraction."
+    }
+  },
+  "record_hashes": {
+    "3": "1bce34093c0406e04b21a98bebf849b28216d42bc9a8090f7257c55d84d7c121",
+    "4": "c469a41205f6dc7ab31889abf751336a9ecfebe7812ad092ceede67cae58098c",
+    "6": "f1da99df288b33aa80035e6728bfb2cdd8159a585d055af7ef2820c99ca41d63",
+    "7": "a083ede4591055f4b05e333959a4497ecb3899648a82f7bd27f123182bf1887c",
+    "8": "c1be9eaf886a1342e44ac80b0dbd7565025f82a345c9ced88e3c37940f50ac07",
+    "9": "3f14978533dd558b5c1c9fe06a429a6b0b70ef4107650b23e4df679199bc0a71",
+    "10": "2bc6e340d76b8f30906575dca7845a7ffd388240d738c515b294ee4c9a821b5b",
+    "11": "88f6a0b02feb14dd1d1115c9b74f285c743bd11dad102fd5f6c87198091bd917",
+    "12": "ac94f24bd77f90a832da138c065404d354d583d6b47fe920404041df75c08784",
+    "13": "0eff15481d71ce60b5f3357577a32c75625410718ee24218b63e1887bf6fab83",
+    "14": "ff6d5bee10a115690e8fd13d45ef289bf740d4ff85c52191f45e3a4671edca97",
+    "15": "54f1a4b9396bdbc3ab659e8613e91cccd11d2395feb2f47c95e0b017540f7b7d",
+    "16": "8cbf847542375ae326996de854b681fa57ef4664da745249b01d1bdc953ea49f",
+    "17": "f7d98344a26164a419447560f3f81b9531969097d4d6aa4b4b56083ae66dfd21",
+    "18": "1c8e5da593124fc071f85ff8242d73da27817d0eef092162b6bd47f8dbfea24f",
+    "19": "b674a0a0f3df08901fe5404a35c08cfae70fd585c2bd0d00d012aa4a1d69b108",
+    "20": "3826440a4a2f1c95be99fb315a0f009d9b5fe3b266274d9a013f494b03fcd35e",
+    "21": "9ad0fda9c4653856dd99e28686028aeed00a4015017e092f8f86382a1b5fcc1d",
+    "22": "70abdf6f929bfec2cdac96d2a09e4e389754d267c0d4589e277851c2ed0eda8b",
+    "23": "c29b480a2ba12659997503284ffc3db20500391bcd296d790caa0fa4dfc57077",
+    "24": "90d140c72c4fedfe7a1510d02cd83e1ac3ddb0d9ff6027d0b09f281807baf29d",
+    "25": "7e990dd7652eed727651f8f94883353d5d3e8c43d6a3c972e83ad90b5bed9a18",
+    "26": "5f34099b9649d4d0a6eabaff34c543fab833c2a8f36007a3dd9c866672ae2705",
+    "27": "422537328535a57ff3dfc88dd3e4a58efd480176655664214af9e584a3cf4279",
+    "28": "83b7f4e31885a63dc7671024a118e7e22a9bb657937c300cf04523172059b17d",
+    "29": "f6795bd5bfd6b0d8a2d1ef8fef059d9b51d2711f02bb491cebe7f1fcfb41f78d",
+    "30": "79d2ec460286b6de3c8872ec1226270ff79120e1375e054195b681fb5bb3bc93",
+    "31": "92592692c1cbf11ecf1e1ba097dadb0e4720e1cb3b755dab03dc07f6e643eea9",
+    "32": "f42e1e8650937d639ddb8fc1a4c585a3559ab64720b51e58c368c13d5d271438",
+    "36": "3e9940c717f54b7e9ff94202614facad39ebc84b5bfc5422a2fc1f67acef0a95",
+    "37": "dd3bb32a0b5e57c6e125a07fcf3e428e3b16a44b55704de91770c2ba0195d9f8",
+    "38": "d93e1aedafdba22cad8a2b0969ef87c3f713be46751c946759a3db76ef578124",
+    "39": "73e296cc1184e5f8ef990c46c740742caab58f9d289f6b0fcc74f074b8fc29c2",
+    "40": "3c1190bf03467099bde0c8e909f974e70a119e0581b66e4ca6a8acc96f2b74aa",
+    "41": "82424fe51c1b06aa6a272cb42de8720844963f7e30d8232a54a47120b295620f",
+    "42": "6b9753665cc2662b6d96cf8412e26ac0da138169837a90f4d1cd9944056c9be0",
+    "43": "41436275881524f43dd9c6d02439a5e9630457ae089b86568163fd5cfaaebc54",
+    "44": "93d32b5980168eee9f88cd9fe16517902fdc89dfb732b642197b72ee8700ff49",
+    "45": "6c54320661c5a0dbe322b67340452755891805d1ffb7fc5e1d19e224461a9c0c",
+    "46": "662e5dc42c1b332ea0382a4df3bf47b671cb38b5495d156ca896426596fa3dea",
+    "47": "cdb98ae87ac8396c6c8ccfb9930b925aa1df1d956586d9c7a5224aedcefe5741",
+    "48": "f46f18707b1c83aab2e51816100032f2ecb3d0f645251de546222008f1d690c6",
+    "54": "b2b1a510cd6c0b432ff8954784f1f7eb445c3ae92016b5349dbbc7384a00c9cc",
+    "55": "1a8330b6d2ed0328b8085a21a05e50eb100269acc5f9e311543a0a0b0af3318f",
+    "56": "fb4b618da75a2ab1b7ec99485ccbb8d119ecba5a145424adcad6e565b37b498b",
+    "57": "80de4e61ed0fc7ae48cd8c090dc18432aee64775fb06b88dbd75a7cb186d9b14",
+    "58": "9a81978149149367b84f95a935c04df9958ad62362eefbdd84d586048ea3af20",
+    "59": "ee5779974c2ca1e602254b688649a8594cd4863564c3b7f06706b17038db050a",
+    "60": "5d5ad6ace8d77d9180baaca4d188be2b228044ac5dd0f227b338333ef59b5327",
+    "126": "08bdbe614747f2da5cbc1b9359676e5fb51dfbc7d93bb7ec770ccbc38f2a79a8",
+    "127": "90ad976f38d16b023195e7a174ef111480298df88528aa570ab29a31deaaa2c6",
+    "134": "313a6356b98de2021f7956200a8c0abada4aabd1e26125087d843e934f30ce65",
+    "141": "b7f38248c683d36efd481035da690609f64ceb492cc0e9a547cade20d8369d6e",
+    "142": "4e32b8642943121cb4ec662b009fceac744937dc0981335cddba07d76d6f473d",
+    "143": "ced3e99e16f50a876264176b455af43278f1d25753f4e00db7a1fe6b39b31ac0",
+    "144": "80b60f6e01fb02e3ff55aeffa328a7e622a7994a868c7d5270438714b3006e60",
+    "145": "d9065a1c6fbb6bff07e0b7c72860a03e345d79102a99248f020c1564e47006b5",
+    "146": "df30415bfd69a5a555319aa53887bb9c806e4c299d808c9a0b9c9bea44d143e8",
+    "147": "80c860441bf4efab3c6aa787b7311cd6aa0d812385f79d07c8d889cac61fe824",
+    "148": "6617a111f558e39109ebb3a62421243c5907c8b52dcc065bfe36f5034680c405",
+    "149": "61c3bcd3c20cc35ebd6a302bc37af1efa02fc5b5b77c48235baf26580af86e16",
+    "150": "c0919d2b6c811c95add5e59d82572f70bb9765762efd65447d930a53307bf6e1",
+    "151": "65269b01ff414f26f28a5cc28c045d61dc25f191742955578117f05a3caf336c",
+    "152": "3ded2d98e4fecd1e256349a5028493aeae282532672f83ace1e7e2e0398a8b68",
+    "153": "6bf6f54c6a4a4d227befbaab3dd5bbdca5d5ef4dbbb02c062b36b7f4d748e18b",
+    "154": "fba4b81828470d0e0c4474d9c41b1d0f491fe3c8069c56e01bd071f552c1c0fc",
+    "155": "f5c9903967ebc65d253892bdb1316000958abcf8c5b39a167df3b7bacdb1d5c2",
+    "156": "939fb7d319fa961527f52c144308f2e1f9488ab957687e992cdb1a929be81cec",
+    "157": "3701479b0d06230b8e288171ed6e506f675ddf20705fe3370915827b3a8d1913",
+    "158": "1789b830791ff83f0268c18ea1b64f9023df2422d390032e88779fee72357035",
+    "159": "c82c37cc6c626c9ba5db0b32b18a453051ddf3a40d5a5d7db685a63b6fc14184",
+    "160": "28c196c0e02a90502b22ebd5fbb2af4b8b446b296f03388dcaa8f9ddc5d1af3d",
+    "161": "724714b8497c795d076884bec52d5891f516ecdea85579e5aecc0933c61aed33",
+    "162": "6abf84d9459ed4cccb17e54f0f8a45778f232f1ca58074c16087b54b16515d5f",
+    "163": "1f46625a47319c541bffd2be283a070382ef7a702beaf3ccf7bb6d15b184be72",
+    "164": "c6bd4e3af80f6dfd0c08e033ccb4a47904e582e60f43dd7891a7b133b29bea1d",
+    "165": "63c8c118a3db5100760a4649e7138f0586646d2fed40be18e08a0f972ae3fe00",
+    "166": "e9f74e524450b35f1b8739f5db08e7a956fe4c4327664169e98701ffceca02a0",
+    "246": "822b1fa396650f9325a4907f9b3125b21e7135588a04df889f57ad3ad97e8a6d",
+    "247": "b5486b139dd71420cf289e94ca30448cfe0e9169cb41e422df6e5ada86c5eb7c",
+    "248": "63e93758bdb6e348a8ab22ec9f10c4d2c36d4122ec9fe7a70afaa37ac625b096",
+    "249": "8610336ab636a36e0cc6d88b50e3c95e258b7677fb3eade17f05b9986c7e9246",
+    "250": "74d4a8835f00944cfc4fb5ef9f314ef588f0855c18dcd81605c87a8ce538e432",
+    "251": "3ade843e8445e2ab90a82f3fffead21c2a52dba41e31bbd08367fef65aac2aeb",
+    "252": "5c220589fdc1d7c820e5405e889cb457a32f2ae7a24f1d34e26f545943dc88a9",
+    "253": "d5d26464a8fcb681477aa28d9a59ec4de4a7e824a05c8d0dddb0f1be9882beeb",
+    "254": "9317f0a503b3153379b1e10f64b122bf9e9fcdc8dea902f364ec39117575723c",
+    "255": "4e626565c2056c302768d1538b1d82ed2d9ef2907c4e050175f6d7d627919521",
+    "256": "3f7dbcff62f69718603c4b7342a7575383504f0271dba8d54f1aeb8f50d053c8",
+    "257": "b73a3a6f7202d2c1ea2df6a79bc0fea13e2a4c7ffbb64cb199fd28b3420aeb5b",
+    "258": "df1a48335daf22e5ab1bccec35b0e6903438d8a1e892ae0960aca089e9667ff1",
+    "259": "66289ab41a13a81a23c4a4b9db76cdc9af8eab1e58d1ea24bd2e435c769e4359",
+    "260": "1325b07e48e1709dcb201f42e8a9d32a4dd66769f62794d19ebbafd456a8e218",
+    "261": "348e5318a5ae3c9003dcea0aa809ad295b3f38a9a4fcbd0527c43d77c1f2d68f",
+    "262": "a29a1f8c8e6c0dd82250438aab06e68c339fb452c94617639477575bfbd3aa41",
+    "263": "91f555d4aa62b1b6b480f3c2eaaa4c741bc8ca2847453756464b5574fc57a0bf",
+    "264": "6ba67359feca8eb818c352bee53db71c3cd30ac5f2339c9988c88e17b0c32b97",
+    "265": "0db06d0b578097e5a2a893c9107ca93711a461b4302d4bdb4181f39216152892",
+    "266": "a55e641891a231ffe777d331e41428c01370a5a1cd18ccb6ab2ac5c91c1ec5f1",
+    "267": "a153941e5908aa8626b6e7420576af17265731b3d4848858a23e5b4d545d090c",
+    "268": "acc31ec88c523398f176d4ad7dcd99b613871af079770e2599483b3a462d8007",
+    "269": "c9010a8fe3df5783f2b04ee1b19c6d6f700e2efc26634e55ed039233c42c2021",
+    "270": "e32ed693b9cb79122347154271aec3f7f0ea16ee7b83ce6307c24f13a319a96f",
+    "271": "2dcab50d68f6e49f579a51d5ce0c8d6eaba1f062bc88bdceb3a39cd5f63b53b3",
+    "272": "697830931481af75f945a949fac1cb97cd533ef45d8b906738743eba66d695d4",
+    "273": "b60ca2d90f82a13594785c4765b91e6b3f3c219c211ca61cf0ab5e34178bf6e8",
+    "274": "f6144d26b75dfd651f4d3a7978c483d2317465e175941b395f381890212e2e85",
+    "275": "9bbaf9d8688f16c5294e18911a73c37f46bb6015228011419a997ba9bd769b42",
+    "299": "8d684e36cd5c30da2ae31c5c17b060fc77a6ef34c08c48dae1babb4e0ed50e73",
+    "300": "f65d1e43d7f50eb7bb90a4fcd82289678c9a43c8692c7a772e894c42d0641049",
+    "311": "daf276419948570396b06a689dac6b410ef724ffc424802c8de96eaef26ad3ce",
+    "323": "1b49791eef26af64ae5055fc3c6b5f13cb77920b99f90ab3967bcb971fc11fc4",
+    "324": "7fbddd7a13e1835018e83c1c0271314530223055fcae3d07197e6d354360f438",
+    "325": "2d0368597af8ac2116a29c5c443ec2a6855b33a5999e7df88d1c32714d2bfabf",
+    "326": "49fd0c5ab8f8884d45f45ae9c4bc7f612428d9bfcd259a59a9c96cbf0f435914",
+    "327": "f3678f68c4e341ed853eceb5fcf556bc3096ac7454f144c4e846c1a077a3af15",
+    "328": "1848cc50a874d791fa2c83a385a027c4812bc0871ea48cfdc1a75042a4c85dae",
+    "329": "20b945f572d4a2d5da35bb0df9bbabc6ead828a0956b8fe65721f438be628714",
+    "330": "5b337ea1a305a6078d5f874ecd53ba49fd33f2d98f517e481df747b907d2546e",
+    "331": "920d4b1b0f70687db9d2a7329aab0ce33eb03d3d34195d6e0f038e1994bdd72d",
+    "332": "774b6a5f4cfaa0aa538e7284fb36818c9ef9cc711c4695f7a0572a5905c29668",
+    "333": "f911421cd673fccd2abf3b2c5edabd399a146283993aa33cf67661f5b4450a1c",
+    "334": "9817e051d50cbf8c0097add0576f8bfd9efa92c5034aaf2dce86b4ea07edafed",
+    "335": "bd823323ae6e2959f3f0797173824e559d4aee246cc61356fae934b730df1d2f",
+    "336": "238a6b19024b80d8beb6d259e9e1c8716ba6a0ae4ceac118684e834bcaa4575a",
+    "337": "2021873c263922cc51612cb1117ec410d2b12f1929d3ed5aa3ae24f886da989b",
+    "338": "3e5d43f8343045facc5c6bd7f2c3ee92d653f982d89011ca59830c97c61833f7",
+    "339": "9aaa510c345fcb2ab04837108f66f154bf799d1abfb511ca00d21dfb6c794fda",
+    "340": "4bafd3fe4f96994de8cb8117fc2fe4150ffa492986704e2c8e0a7269e0981fc1",
+    "341": "7300dd6b387fa53dc06225bfc9949f85e9b6ec98ce370dbe262f654d6d59c596",
+    "342": "972ca305fb4b2cca5d2e746ac89cd7388903331dab795bbeaf60b976c8503a7c",
+    "343": "0629a39ee4c2a9511bfe5152511aa1db5d401ba86ae9386ff5b0798f756e9329",
+    "344": "39043d3d50d2125aedb6c3038a1355f78e441bfff9a45c276085b179bb248824",
+    "345": "3500a51a5570dbb5d6848d128ca26fd2de3143b80e51788b217c90ca35640a22",
+    "346": "fbabd84dea6f8943684be471dcb3abd9717885b8725ac4a00ceb590201da16d9",
+    "347": "acd200399790048a859ee7c75a14df15e04dc3403ed93e0c16a0f2b0ad2a2381",
+    "348": "a19fb5f829c2139a78ca1b0c9c8969fdb72f3667abef8a23d3a051473f6da1e3",
+    "349": "987cd4e829b0331d3265ee9ce8fb54b74f288829abcd919bc84027e20ab6039d",
+    "350": "e49a41183591ad2b365221b927d5fcf700497ce884e559534f89dc1e061b9fbd",
+    "351": "26328eca344c4670d3e677796ad4b3f5afc9d8ef34815fefb048de7482435ccb",
+    "352": "6724cbafb4753e7471c44a1fa2cd34538515012a100c30b220811556a6e1c197",
+    "353": "dfbb06e6b5f645232838b72a3e4e5d74cd053cd43640fb9d9a4e87169c8cdd0a",
+    "354": "44da418021504bbfdacf125519a547724ce51ee4c482a7243b7f8fd7b2fa14ef",
+    "355": "f3ebbbe5d2653100c997c2d2f7fbb1cc6185b520c6e67f610ae0030c731db710",
+    "356": "d4c92e8820c06f9f4297143e7f0c7b911ec25d98090f06405ad7eea3a1ad13c5",
+    "357": "0cc7a80aa838c5e4d8a27af2ff9dac42a4b275d28332b2d8e9f854f8c39ad827",
+    "358": "cea1dd5bcf2fb8506d9fca4abe95c3139913c709055ed32fe27d2806b8f3e121",
+    "359": "b7558e24db7c99c1c708984d1650978f34b12755230947c59f45e4325b111795",
+    "360": "88522b1d2b1dd833c9222c6d41156527ed7d6e678499f87c616c4df8201f2011",
+    "361": "9a6eaf2cb7df16b96e577f1731e790889870768f63836112fd8b0d255446488a",
+    "564": "bcdd97d5d39148d11af3c9fd111a3a250b975607886e5f5aab7eb01f4b3b14dd",
+    "579": "0082f58293735da5ee64d170bb1e9471a22dcfc26c0641a469772edc7285302a",
+    "580": "4a3e4e25388233d79111d3bca3155f144e157b37c6fca977fd2fc7e2661884d2",
+    "581": "ff0e7ad38f3d14e655ee526a59e053a91ebeb70ee8efff42661582f72d4e01c1",
+    "582": "a2eb7bce7ea7fb6bcee637ac1affefa106b8caff4a17dcbaf877f02d1e5b4c96",
+    "583": "6bd5720fe361c3fffdd3c741907ff58f83c3b1a2d114b8ea7919f362969573ed",
+    "584": "ac80da459c76291028db1234abd121a2d9960c0c5c86a5885d9966ffd3e570e4",
+    "585": "2724cba07a348979d1f17b6639d3ff9c8802ebbcacb63de3c3db6e16156fa108",
+    "586": "19017ac6dcaa27c72fe8fd7f476b8da190956bca96569fe6c12f5f0b26271b06",
+    "587": "87019a2bdffba5217a0d829c482d116966a47943b58828748ac9469c89f2b962",
+    "588": "2ae09038d9d91589256f5faebc4692e3995d862bd3f838f38ccf3c4825407c00",
+    "589": "9814e0ff5de8e37f9a21e585063da5e5babe4c2b77dc1b7dcbfa3e1bd3235ab1",
+    "590": "be9d980e53293f0918c25dc721df9a6f8ebb76a81310bbc721d8c9711e204b73",
+    "591": "9bc5bac4ffdd7e0e4e45d187c0621e8b617b5073d194479309e08e2594a09b8e",
+    "592": "fe06fc650f4b71570f4f61be44da1f6c4c9353827f20f06b9ba292b933bf5604",
+    "593": "107052d5c891426f28edeee7932590ccabf7c4f68af33553e55c8f6ddb6e3b4d",
+    "594": "7a659cadb8c54b1e634ffc47142ffd86060e3ac3108733121f121af3c1339cf2",
+    "595": "7960819b417f14f5f9477b92109f96dcb76e5004b2892602ae72bccfd80ed62e",
+    "596": "8d4d3814be7cd8a79f062114610840b64ae76fe2179d5390197502b84dec370f",
+    "597": "87c247024911e24457b01a7eb771860bd32741dad602dc0843cbb18b23b404f4",
+    "598": "278a7c62baf05eb8b9a09f7d81107b07f7d5dcac70fe62849435c92775fb70ce",
+    "599": "0e5dbc240ee4c6b55489eba54327775291a4f0c6f29e2a14a687c9248c2056c2",
+    "600": "c9066cfb6a30e02b34a7cdd1871872c2255b5b734b63e3103b0033db15d88313",
+    "601": "6612f453e1d1dfefc30ff2689fe8976c8fe756b8531aba19b9927e1a92ec3e50",
+    "602": "a33962a8d7001531cadbed5b6241728533fd53642f27e56183e8bd7ab252deb1",
+    "603": "bac23392e53709ca68f686cc1c692813d06062b7d3f37a65978fac886869487f",
+    "604": "6254af38f9d86a0ab650c57323ae7fb2c7eb939b377805fc6f6f7fe14c9f2382",
+    "605": "e4c68a805638f6571490d0adb1b8ecdaace6c80346c9f271b2727550dde51f32",
+    "606": "cc4a6a159d1f56ec884cf344a107174d0040951fc978b8061d44998418e92cb1",
+    "607": "baeea92296cabf2e2440ac842bfdb5c4762665b745b8531d48a7ff70802b2ab7",
+    "608": "cc231387a37899cebbb10a157c55098a83b458ada826dc69b9309244dee387d6",
+    "609": "be37b4ea29b47bd47d8b4a2994afbf1b8fc098123d06823abc117c3f313ccd34",
+    "610": "b9abb0c292009716c42bd1dd5a31009c0dc58d7dd85ededde15c95c8e3ba822d",
+    "611": "01480f64f6ebebdaaf8345effe0b5d965d02df3aa251e8412652347db959ecaa",
+    "612": "f6d66f1418c0935454a8f70dbf914c838ab906aa13e491b8577c3b4ee44cbdaa",
+    "613": "ca283a65f58187475a3525cdaba789ee11d66be4ef5a62a96705ff7a955bc995",
+    "614": "3a6405a72f08f83d2606166c7ebcc4738361357049549c82352be8f650608e38",
+    "615": "52d456ddf51ffe1022326e854a5831c0ffae60061da1b8c49c6676f44e2232f4",
+    "616": "1b33e90b7b154cb64a93bf095330ea2b7c2559465f79daded57d3640148c0d3b",
+    "617": "caa9ccb8594d90f11c485b3b9426ba0fca2aa1bf7365bb54499bb074d2d00a5b",
+    "618": "416d9d46da8de7a66695091bb25d6c5242329e3a804abcd08928bdf32dabf877",
+    "619": "0e2ff7b59c9b7c8888e8019a4a8beeeaf61bdd9c1ceb4d38976fa12b5dd209da",
+    "620": "2c73f2769d69a411b9510fdd3f84620c2a51518b98b49fefd5c159e954c79a2a",
+    "621": "5905cb6252a505385ae4b63e64d7cf5f4fa90976559bd522d09e3bd6552cfdfe",
+    "622": "f7bd45b293bc1f5beafa4bf611f24b86b5f29437f1ea73e9e6739b97c5ac6db2",
+    "623": "051c089931ef31e7a63c21eb6af59009e5edf55378c357f4b4b6ed3789ee03a5",
+    "624": "d5fb4245f5793edebd15413ada24102aee8f8a4064efe8982e74c412f96c8170",
+    "625": "5dd333e75ca45873f5dee6960311d68d9b5741f3c153b79801b421a87e189e7b",
+    "626": "9f25331e648b5ef27fb467863ebd0132f6f59b5beb62ee4006831e82920f164f",
+    "627": "a985d47ca48f2fc9394330824fa95e7f4c9e76962fb66d33bdd0aa99b9899c04",
+    "628": "681c87169d7f0b15d281599e00e4511918aee0376bf0e80772fdfe31ff16ccbf",
+    "629": "7d82369203c0556e6cd515461f6635f3059e1130208702dc4348d66ef5e2de35",
+    "630": "ea910c4c7bf09c9f5ac10faa666abe4b1a806582b4f61ace32a3fda4296161a5",
+    "631": "acae9d8e2e0c99b628aa99510f48c127a6433b51aebee9c89994e772ec9449b3",
+    "632": "20b6ddce26b980c04c9d4dc9df0bd53e5880cb267941c664ebffb41e444fc488",
+    "633": "9e592153fb646479f157c4fcc9d3fcc1aa85afe55d4d3a53be2100e453cb6db7",
+    "634": "c42600255e72ea94399cfd34c0715e0aafeaa15cd76b9c908ed992b6eedd7f77",
+    "635": "a8fd9b4548b23d671817257db3b6466b5c482db65ff49612051ee91f6001ae79",
+    "636": "17f728cca5a6d7f1d9e1411d5d98ea0d46bd04398a57ceb0aa58d514d7e58f30",
+    "637": "77ce5458c6c92f7e5a92edf268243910971370e50d447886380a8c213d2f2e18",
+    "638": "34d603a8bc64e487d41685e6dba5d4628b027b37cdcae6500509dc4bbebb5feb",
+    "639": "87e52b5b817205a6458cd060ddad6b5914a0b96893ab5444a189f362d8c885ae",
+    "640": "7e8445ead1284eb4aaf3d22a803e388619e909cb0003a21c917927f391a3137e",
+    "641": "781ab0d898ac5889b6191222ec1b2aa2f5f5f067ff819236b2e92ea0fcf4ce6a",
+    "642": "f17f7e9e97d782b95a7aa5ca097a2fe9953734bd8963a8c5bf20936394846b67",
+    "643": "74ccb9275ac3bc908873fac6bf4e5a88b6e0ee54df6f141b8dedd64d3b273a03",
+    "644": "f902483805f455d2eabe31516dd4cbf30d5267c2477c6f2eed51e21b250e19e6",
+    "645": "9178b58a3debe81bb81e54e08121ead3a2f61b3232648d0c153ca5194146ce4a",
+    "646": "c0599a3537b922cbf816a71905121bed5c86740b30affaf4dc6e824fb7fd0794",
+    "647": "27f6f0b2fcf29ad5eb84020ce870cafe258cd37a14e6dead885a25c44265cf32",
+    "648": "fe0487b4969c4009fdafdf698f355343416b7ad2a80094ae101707907c5b5d3d",
+    "649": "e9d9f984af9abc2fad36a0240af032c7bc5d424e0ff6e565be7672544bebcf27",
+    "650": "25aac614fe6d90619e598b1d75af1529b6bcce3f620715c03f4136e0900d57a0",
+    "651": "b235defdf88e22d55e7c35f2b20322081544da17bcc7ccea4e6a5d6f3a54daaa",
+    "652": "fd81ba6c8cf831e00bf2685aca117efe44579faecb26d9eb9dab59c23fd4076f",
+    "653": "20a2df22afa4d63f7a97ee65f64b47dd7ede37e590a5c1e0bba7ab099a15276a",
+    "654": "0640482926a630dc082d0ffb60f866767647c5de20ea0169dd442129297367db",
+    "655": "ec25295b9c4fbbbbd56868bf8ec13786209d53d5cb7420cc86c6de15730f8c52",
+    "656": "df8bd8bee41f4a7120e7833d2eb56f1f8481eb4267a6c0475e0c3b39cbd72092",
+    "657": "bcaddd9c888d3a149c82b36383eb6a85e0723c5b540e682a54eba8e914c4fd09",
+    "658": "1609cd8ad05f630e1ac0118eb04bd51ef4bacd28ff831af281d6a68d3a0897ec",
+    "659": "13c042d522fa108031b7b8d78bc4a7eb89544e3030eda45ef38ebe47d805778b",
+    "660": "ef83e3dced646a1c80e7ed862ed83f7100b3ea1b60fd32024679f42ac0bb8d0c",
+    "661": "c0af0eff1dec1821fe384d724e461e28431bbe7cadbc0b14a1d1e34d776b7100",
+    "662": "39a206ebc817405c92dcacfc2452d3d730754eb31160c87e5e9e9c3f06e4a28b",
+    "663": "13d36ea52eed60a260446d0148d0dd1b205d954996f646919a88c5744f057862",
+    "664": "388aa96deb9f17dc34c8104f31d45c0f093b406370d7838286903686b07aa302",
+    "665": "522cd35e5165de58f8c548236aeeba9fbb733f7ae42b24616ee9d92aaa19c3db",
+    "666": "60b121573b8378a02c98a358ba8cf218a96bb96bb6f1b63d6354ab986e844f86",
+    "667": "22685f0aa5beb819bc37947e53d0e0e8cf21d906da2a6dc655e762d9d44cd36f",
+    "668": "622c36e9e65f7e087946dfe405ea4f8b38aa4adfe0cc8ec20fa28cc6f6f46394",
+    "669": "40eb0483e3b41eac4de51901ac6e3f404e337f01104fc267eef18aa59bb7a394",
+    "670": "e3e0dde725391ec65127344f937d1b5c7f6a96fba9b3c9619f283e0cbfacf67b",
+    "671": "1c7f43a03827eab912bb00d0ade14713f2a840aef20e2068bffd0694b5b4a4f8",
+    "672": "8a869f87186681b28d6e754168660bbfe06483d369ecd7ae673997a45d3f8e5f",
+    "673": "8a38317e80dc67667aaeb9bd550b3e8c0dda722ba7c9feb55a3da5863d2807ba",
+    "674": "f8bfb7b75c2e44ea97b0d5e2a017cf233014e59447d5ad8b87cf63709982abbe",
+    "675": "d86ae0a1ea125bce00830ebfd82d14fbb88e80965c4359a398ddd73e317a3c69",
+    "676": "1df3be43325d095a87ae76d776f553e4fffef3453da18f3e1f384a6aaa260b3a",
+    "677": "b51d90a23c36533428fd7e045b964f4a830e6c5829c71bf14f56f91d82871f75",
+    "678": "b3efa934da8847224714c61299c4cfed7a4a8707425c54968270f84aec391f2a",
+    "679": "ec4005400885e56aa7a699117ab73ff28c3a1cbde40d44abb6d306794dabf833",
+    "680": "e747bb6b9d4c6ed001f721c26ca20a35196a36b6c97ec2b58de453e1de6172d5",
+    "681": "a7ef8357cf3685235a1cc4a5b0a2457b6a526ce04856237fa41fc1333e95f586",
+    "682": "329e3d8c64edbb71738336f8a0c946eabf3c2e05353cf4ef0f73becf8fbc823b",
+    "683": "51f835c63f23fc8522b108e42b2e8711531dd6acdb8c3f932b9c8a7f20c31323",
+    "684": "f1eaac6fcdca8d4c104704b31ec4abd43a3e9b2c17d6c5b934f00caf0d819bbe",
+    "685": "8f1c4fc78efe442eaa9237b0f792e2bdf69666a9162e8a27cfdb5387677c2ef0",
+    "686": "71f02ca692a363fc4640818d05e198995c9242c906e92f1a46a9bc1062dfa61a",
+    "687": "b9f031b6fee5843507364e478ee353dd6948f0d91c9e0fee5bb62980f4e2930d",
+    "688": "8fd78a46bf02012f4d87f8108a266c5b66741ca5c633d0e53cd003455d29da67",
+    "689": "b722e044b897c46b68ce67c61107225dac175fd95820221623820dd34bb73dc3",
+    "690": "f90f56705c3b21b9214e538f2eaee625c3dd8344503601e6c2b6528df501011c",
+    "617:acid": "e7d00da80fe6e587cb45dc961c30fa953a577fc17426d2df4deb59ddc2c85706",
+    "617:fire": "d65dbe1cc486dfe93b46b0c2c3e3d05a43224b8e5726de9bb8f67b69779b8f4a",
+    "617:cold": "9c4c2a36ee577b559dba72fef732d1584db3b87db8b284f8122f9d979917402b",
+    "617:electricity": "5551b323503338318fcd2aff838b97e6f325c7b659fc00ba56dcbca1e432f404",
+    "source:dmg:energy-resistance:acid:10": "64d0b607feb2ddf743122678fffc8f54e5fb7504e0b674a24faea54337f8761c",
+    "source:dmg:energy-resistance:acid:20": "e8ec55bd3036444c51db2cd9f0f4f59b2323a66625ac337d85a16af752875ee6",
+    "source:dmg:energy-resistance:acid:30": "acb533a56deacb95b245b07eafec2c6adcd862416faf8b4fb1df3386d5cf7d11",
+    "55:acid": "eab213ee367e7dd04f017f10fdb67a59f336b567c7bc4f06bd790b113ee17226",
+    "source:dmg:energy-resistance:cold:10": "97e96042ed5092a62f3bea654bf8b72777eee600c1366b764bbc506abe722a01",
+    "source:dmg:energy-resistance:cold:20": "221e6e2d4f1253dd6965c9d44bc7627c37283df011aecf2dcd6244e3080a9026",
+    "source:dmg:energy-resistance:cold:30": "109ee7201d6b57b3ffb0841be88fb15b69965ec0fd7bb4f9d088c774cb61422b",
+    "55:cold": "959c6c536c470197119e882cb41f8e183bfdd4eb79d986bf08b6fe4e39a1db99",
+    "source:dmg:energy-resistance:electricity:10": "7706a520429574c9b3851770b37226a6a0110e32ab0bb9b97a42e0f8469338be",
+    "source:dmg:energy-resistance:electricity:20": "5a3c541ed316b4b2f2475347127700f8c7c2725d82bc2d8c86a34a05bea0699b",
+    "source:dmg:energy-resistance:electricity:30": "b535d52e430c05d689825bf994c833d6dcfc3baf28c15bc6fdb832bf54515efd",
+    "55:electricity": "dc430edc14a857a52e3168f96e6c45c0a27919a2a3f9033628187cfc22e16233",
+    "source:dmg:energy-resistance:fire:10": "b81f3b94568121ddb85129070ee000cf3a2b7b196e30590b303710c476cbaf0f",
+    "source:dmg:energy-resistance:fire:20": "c6e865b3279aa52dcfd11bdcc7af141973b4aad809da935b6f20da4f0eac65d8",
+    "source:dmg:energy-resistance:fire:30": "9c9d9ac44ea43ac188ae03e6286471bdf340f5b39ec758e912279aaa8afabd40",
+    "55:fire": "7cc11bc2c5d5ef83af194cc83309adfb059ed303af22765d061fb29283526044",
+    "source:dmg:energy-resistance:sonic:10": "17dbf6303a0d22c41d8a5b2cb9aabe4cbce58199a00a284210663c280a549e3b",
+    "source:dmg:energy-resistance:sonic:20": "053f8076a3b2e51c5b7d1b92d86fec4221828de630c2d6b1c0f99ef6011b796d",
+    "source:dmg:energy-resistance:sonic:30": "09a67ee6d65d365b2e3baa88de097b12ed2b6589e8c512f4e916f5b648b0c351",
+    "55:sonic": "57d709afe6187639e582b26b1f648e814acf592e8220ab16f657b6d4f3c11879",
+    "334:13": "5a7412b46650561cf1da765880e74ae35fa172360aad213fe83c8348d6c8200b",
+    "334:15": "fa60f847c0c2c24bfd4c9b7d2451d7595584bd901feb86092f6695d5a6658758",
+    "334:17": "a6584de474bf0454092345762869f11f30d1bdc61c30b723291e25821d80efa9",
+    "334:19": "fc5913e1a59773d75e15e02809a0f257ac35ae6bb3a3962a0712316dcd5c6926"
+  }
+}

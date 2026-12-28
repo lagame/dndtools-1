@@ -40,6 +40,9 @@
 .item-statistics .item-aura-dc { white-space: nowrap; }
 .item-detail-copy { overflow-wrap: anywhere; }
 .item-detail-copy { max-width: 72ch; }
+.item-original-image { max-width: min(100%, 32rem); margin: 0 0 1.5rem; }
+.item-original-image img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; }
+.item-original-image figcaption { margin-top: .4rem; color: var(--muted); font-size: .875rem; }
 .item-detail-copy h2 { font-size: 1.25rem; margin: 0 0 .5rem; }
 .item-appearance { color: var(--muted); }
 .item-rules { display: flow-root; }

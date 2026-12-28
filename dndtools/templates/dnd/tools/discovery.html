@@ -1,0 +1,35 @@
+{% extends 'dnd/tools/tool_layout.html' %}
+{% load i18n l10n tool_format catalog_i18n %}
+{% block title %}{% translate 'Find items you can create' %}{% endblock %}
+{% block content %}
+<header class="tool-heading"><span class="eyebrow">{% translate 'Explore the possibilities' %}</span><h1>{% translate 'Find items you can create' %}</h1>
+<p>{% translate 'Start with an item format, a budget or your campaign books. Compare spell versions and open the full calculation.' %}</p></header>
+<form class="tool-form" method="get">
+<div class="tool-fields">
+<div class="tool-field"><label for="discover-kind">{% translate 'Item format' %}</label><select id="discover-kind" name="kind">{% for key, label in kinds %}<option value="{{ key }}"{% if key == kind %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+<div class="tool-field"><label for="discover-class">{% translate 'Caster class' %}</label><select id="discover-class" name="cls"><option value="">{% translate 'All verified progressions' %}</option>{% for option in classes %}<option value="{{ option.slug }}"{% if option.slug == class_slug %} selected{% endif %}>{{ option.display_name }}</option>{% endfor %}</select></div>
+<div class="tool-field"><label for="discover-budget">{% translate 'Available gold (optional)' %}</label><input id="discover-budget" name="budget" type="number" min="0" max="10000000" step="0.01" value="{{ budget|default_if_none:''|unlocalize }}"></div>
+<div class="tool-field"><label for="discover-basis">{% translate 'Use the budget to' %}</label><select id="discover-basis" name="basis"><option value="buy"{% if basis == 'buy' %} selected{% endif %}>{% translate 'Buy the finished item' %}</option><option value="create"{% if basis == 'create' %} selected{% endif %}>{% translate 'Pay the crafting materials' %}</option></select></div>
+<div class="tool-field"><label for="discover-cl">{% translate 'Creator caster level (optional)' %}</label><input id="discover-cl" name="creator_cl" type="number" min="0" max="20" value="{{ creator_cl }}"><small>{% translate 'Zero means no creator-level filter.' %}</small></div>
+<div class="tool-field"><label for="discover-q">{% translate 'Spell name' %}</label><input type="text" id="discover-q" name="q" value="{{ query }}" maxlength="80"></div>
+</div>
+<details class="tool-advanced"{% if source_ids %} open{% endif %}><summary>{% translate 'Books allowed by the DM' %}</summary><p>{% translate 'No selection means all cataloged D&D 3.5 books. Different publications remain separate.' %}</p><div class="tool-fields">{% for book in books %}<label><input type="checkbox" name="books" value="{{ book.pk }}"{% if book.pk in source_ids %} checked{% endif %}> {{ book.display_name }}</label>{% endfor %}</div></details>
+<p><label><input type="checkbox" name="components" value="yes"{% if include_components %} checked{% endif %}> {% translate 'Also show base prices whose material, focus or XP costs still need checking' %}</label></p>
+<button class="tool-submit" type="submit">{% translate 'Find options' %}</button>
+</form>
+<section class="tool-output">
+<h2>{% blocktranslate with count=page.paginator.count %}{{ count }} spell/class options{% endblocktranslate %}</h2>
+<p>{% translate 'These options match the format and the verified basic-class progression. The creator still needs the creation feat, access to the spell and any specific prerequisites. Budget results use the minimum caster level shown.' %}</p>
+<p>{% translate 'Required feat' %}: {{ feat_name }}. {% if needs_review %}{% blocktranslate with count=needs_review %}{{ count }} entries were left out because a header, component or special class condition needs confirmation.{% endblocktranslate %}{% endif %}</p>
+<ul class="tool-cards">{% for row in page %}<li class="tool-card"><div>
+<h3><a href="{{ row.spell.get_absolute_url }}">{{ row.spell.display_name }}</a></h3>
+<p>{% localized_value row.spell.rulebook 'name' %}{% if row.spell.page %}, p. {{ row.spell.page }}{% endif %} · {{ row.class.display_name }} {{ row.level }}</p>
+<p><strong>{{ row.amount|tool_number }} {% translate 'gp' %}</strong> · {% if basis == 'create' %}{{ row.quote.create_xp|tool_number }} XP{% else %}{% translate 'Purchase price' %}{% endif %}</p>
+<p>{% translate 'Caster level of the item' %} {{ row.cl }} · {% translate 'Creator minimum caster level' %} {{ row.creator_cl }}</p>
+{% if row.component_pending %}<p class="tool-problem">{% translate 'Base price only: extra component or focus costs may exceed this budget. Check the spell before using this option.' %}</p>{% endif %}
+<a href="{{ row.url }}">{% translate 'Compare formats and check the calculation' %} →</a>
+</div></li>{% empty %}<li><p>{% translate 'No compatible option matches these filters. Try another book, class, format or budget.' %}</p></li>{% endfor %}</ul>
+{% if page.has_other_pages %}<nav class="tool-effect-actions" aria-label="{% translate 'Results pages' %}">{% if page.has_previous %}<a href="?{{ page_query }}&amp;page={{ page.previous_page_number }}">← {% translate 'Previous' %}</a>{% endif %}<span>{{ page.number }} / {{ page.paginator.num_pages }}</span>{% if page.has_next %}<a href="?{{ page_query }}&amp;page={{ page.next_page_number }}">{% translate 'Next' %} →</a>{% endif %}</nav>{% endif %}
+<details class="tool-advanced"><summary>{% translate 'Sources and coverage' %}</summary><p>{% translate 'DMG pp. 282–288. Catalog spell levels and target/range headers are checked for the selected publication. Domain-only access and unverified class progressions are not inferred. Material and focus components require checking their individual prices; an ordinary inexpensive material is not necessarily a surcharge.' %}</p></details>
+</section>
+{% endblock %}

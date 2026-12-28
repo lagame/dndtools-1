@@ -1,0 +1,15 @@
+{% extends "dnd/tools/tool_layout.html" %}
+{% load i18n %}
+{% block title %}{% translate 'Magic item creation' %} – {% translate 'Tools' %}{% endblock %}
+{% block meta_description %}{% translate 'D&D 3.5 calculator for scroll, potion, wand and magic item prices and creation costs in gold, XP and days.' %}{% endblock %}
+{% block breadcrumbs %}&raquo; <a href="{% url 'tools_index' %}">{% translate 'Tools' %}</a> &raquo; {% translate 'Magic item creation' %}{% endblock %}
+{% block content %}
+<header class="page-heading tool-heading">
+  <span class="eyebrow">{% translate 'Tools' %}</span>
+  <h1>{% translate 'Magic item creation' %}</h1>
+  <p>{% translate 'Price and creation cost of scrolls, potions, wands and other magic items.' %}</p>
+</header>
+<div class="tool-app" data-tool-root>
+{% include "dnd/tools/item_creation_body.html" %}
+</div>
+{% endblock %}

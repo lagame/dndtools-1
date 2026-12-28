@@ -1,0 +1,131 @@
+{% load i18n l10n tool_format catalog_i18n %}
+<form class="tool-form" method="get" action="{% url 'tools_item_upgrades' %}" data-tool-form>
+  <fieldset class="tool-step">
+    <legend><span class="tool-step-number">1</span> {% translate 'What do you want to do?' %}</legend>
+    <label for="upgrade-method">{% translate 'Operation' %}</label>
+    <select id="upgrade-method" name="method">
+      <option value="common"{% if method == 'common' %} selected{% endif %}>{% translate 'Add or improve a common bonus (Table 6–11)' %}</option>
+      <option value="improve"{% if method == 'improve' %} selected{% endif %}>{% translate 'Replace an effect with its stronger published version' %}</option>
+      <option value="combine"{% if method == 'combine' %} selected{% endif %}>{% translate 'Combine several effects and check body-slot affinity' %}</option>
+    </select>
+    <noscript><button type="submit">{% translate 'Continue' %}</button></noscript>
+  </fieldset>
+  <fieldset class="tool-step">
+    <legend><span class="tool-step-number">2</span> {% translate 'Your existing item' %}</legend>
+    <input type="hidden" name="item_base" value="{{ item_signature }}">
+    {% if item %}
+      <input type="hidden" name="item" value="{{ item.pk }}">
+      <p class="tool-picked"><a href="{{ item.get_absolute_url }}">{{ item.display_name }}</a> · {% localized_value item.rulebook 'name' %}{% if item.page %}, p. {{ item.page }}{% endif %}
+      <a href="{% url 'tools_item_upgrades' %}?method={{ method }}">{% translate 'Change' %}</a></p>
+    {% else %}
+      <label for="upgrade-item-search">{% translate 'Search a magic item in Portuguese or English' %}</label>
+      <div class="tool-search">
+        <input id="upgrade-item-search" type="search" name="q" value="{{ query }}" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="upgrade-options"
+          data-tool-search data-endpoint="{% url 'tools_search' %}?type=upgrade-item" data-target="item" data-msg-empty="{% translate 'Nothing found.' %}">
+        <input type="hidden" name="item" value="">
+        <button type="submit">{% translate 'Search' %}</button>
+        <ul id="upgrade-options" class="tool-options" role="listbox" hidden></ul>
+      </div>
+      {% if candidates %}<ul class="tool-candidates">{% for candidate in candidates %}<li><a href="?method={{ method }}&amp;item={{ candidate.pk }}">{{ candidate.display_name }}</a> · {{ candidate.rulebook.name }}</li>{% endfor %}</ul>{% endif %}
+    {% endif %}
+    <div class="tool-fields">
+      <div class="tool-field"><label for="upgrade-kind">{% translate 'Item type' %}</label><select id="upgrade-kind" name="item_kind">
+        <option value="wondrous"{% if item_kind == 'wondrous' %} selected{% endif %}>{% translate 'Wondrous item' %}</option>
+        <option value="ring"{% if item_kind == 'ring' %} selected{% endif %}>{% translate 'Ring' %}</option>
+        <option value="armor"{% if item_kind == 'armor' %} selected{% endif %}>{% translate 'Armor' %}</option>
+      </select></div>
+      <div class="tool-field"><label for="upgrade-slot">{% translate 'Body slot' %}</label>
+        {% if known_slot %}<input type="hidden" name="slot" value="{{ known_slot }}">{% endif %}
+        <select id="upgrade-slot" name="slot"{% if known_slot %} disabled{% endif %}>
+          <option value="">{% translate 'Choose a body slot' %}</option>
+          {% for key, label in slots %}<option value="{{ key }}"{% if slot == key %} selected{% endif %}>{{ label }}</option>{% endfor %}
+        </select>
+      </div>
+      <div class="tool-field"><label for="upgrade-old-price">{% translate 'Current published price (gp)' %}{% if method == 'common' %} · {% translate '(optional)' %}{% endif %}</label>
+        <input id="upgrade-old-price" name="old_price" type="number" min="0" max="10000000" value="{{ old_price }}">
+        <p class="tool-hint">{% translate 'Used to show the final item value. You already own this item; its price is not paid again.' %}</p>
+      </div>
+    </div>
+  </fieldset>
+  <fieldset class="tool-step">
+    <legend><span class="tool-step-number">3</span> {% translate 'Improvement' %}</legend>
+    {% if method == 'common' %}
+      <input type="hidden" name="effect_base" value="{{ effect_key }}">
+      <div class="tool-field"><label for="upgrade-effect">{% translate 'Common effect' %}</label>
+        <select id="upgrade-effect" name="effect">{% for key, entry in effects %}<option value="{{ key }}"{% if effect_key == key %} selected{% endif %}>{{ entry.label }}</option>{% endfor %}</select>
+      </div>
+      <p class="tool-hint">{% translate 'Supported slots' %}: {{ supported_slots|join:', ' }}.</p>
+      <div class="tool-fields">
+        <div class="tool-field"><label for="upgrade-old">{% translate 'Current bonus or resistance' %}</label><select id="upgrade-old" name="old">{% for value in values %}<option value="{{ value }}"{% if old == value %} selected{% endif %}>{{ value }}{% if value == 0 %} · {% translate 'None' %}{% endif %}</option>{% endfor %}</select></div>
+        <div class="tool-field"><label for="upgrade-new">{% translate 'Desired bonus or resistance' %}</label><select id="upgrade-new" name="new">{% for value in values %}{% if value %}<option value="{{ value }}"{% if new == value %} selected{% endif %}>{{ value }}</option>{% endif %}{% endfor %}</select></div>
+      </div>
+      {% if effect_key == 'energy' %}<label for="upgrade-energy">{% translate 'Energy type (the same before and after)' %}</label><select id="upgrade-energy" name="energy">{% for key, label in energies %}<option value="{{ key }}"{% if key == energy %} selected{% endif %}>{{ label }}</option>{% endfor %}</select>{% endif %}
+      {% if effect_key == 'armor' %}<label for="upgrade-physical">{% translate 'Does the item already provide nonmagical armor or shield AC?' %}</label><select id="upgrade-physical" name="physical_armor"><option value="">{% translate 'Choose' %}</option><option value="yes"{% if physical_armor == 'yes' %} selected{% endif %}>{% translate 'Yes' %}</option><option value="no"{% if physical_armor == 'no' %} selected{% endif %}>{% translate 'No' %}</option></select>{% endif %}
+      <p class="tool-hint">{% translate 'The common-effect table has no 50% surcharge. Improve the existing bonus; bonuses of the same type do not stack.' %}</p>
+    {% else %}
+      <input type="hidden" name="added_base" value="{{ added_signature }}">
+      {% if added_item %}
+        <input type="hidden" name="added_item" value="{{ added_item.pk }}">
+        <p class="tool-picked"><a href="{{ added_item.get_absolute_url }}">{{ added_item.display_name }}</a> · {% localized_value added_item.rulebook 'name' %}{% if added_item.page %}, p. {{ added_item.page }}{% endif %}</p>
+      {% else %}
+        <label for="upgrade-added-search">{% translate 'Find the added effect or stronger version in the catalog' %}</label>
+        <div class="tool-search">
+          <input id="upgrade-added-search" type="search" name="q_added" value="{{ added_query }}" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="upgrade-added-options"
+            data-tool-search data-endpoint="{% url 'tools_search' %}?type=upgrade-item" data-target="added_item" data-msg-empty="{% translate 'Nothing found.' %}">
+          <input type="hidden" name="added_item" value="">
+          <button type="submit">{% translate 'Search' %}</button>
+          <ul id="upgrade-added-options" class="tool-options" role="listbox" hidden></ul>
+        </div>
+        {% if added_candidates %}<ul class="tool-candidates">{% for candidate in added_candidates %}<li><a href="?method={{ method }}&amp;item={{ item.pk|default:'' }}&amp;added_item={{ candidate.pk }}">{{ candidate.display_name }}</a> · {{ candidate.rulebook.name }}</li>{% endfor %}</ul>{% endif %}
+      {% endif %}
+      {% if method == 'combine' %}
+        <input type="hidden" name="new_price" value="{{ new_price|unlocalize }}">
+        {% include 'dnd/tools/effect_list.html' %}
+      {% else %}
+        <div class="tool-field"><label for="upgrade-new-price">{% translate 'Published price of the stronger version (gp)' %}</label><input id="upgrade-new-price" name="new_price" type="number" min="0" max="10000000" value="{{ new_price }}"></div>
+        <p>{% translate 'Use two published versions of the same effect. Subtract the old price from the new price; do not pay for the old effect again. Unchanged masterwork parts cancel out.' %}</p>
+        <label><input type="checkbox" name="confirmed" value="yes"{% if confirmed %} checked{% endif %}> {% translate 'The prices refer to versions of the same effect with unchanged mundane parts and no extra material or XP costs.' %}</label>
+      {% endif %}
+    {% endif %}
+  </fieldset>
+  <div class="tool-actions"><button class="tool-submit" type="submit">{% translate 'Calculate improvement' %}</button></div>
+</form>
+<section class="tool-output" id="upgrade-output" data-tool-live aria-live="polite">
+{% if errors %}<div class="tool-empty"><h2>{% translate 'Complete these choices' %}</h2><ul>{% for error in errors %}<li>{{ error }}</li>{% endfor %}</ul></div>
+{% elif result %}
+  <article class="tool-result tool-result-wide is-ok">
+    <h2>{% if method == 'combine' %}{% translate 'Estimated cost of the improvement' %}{% else %}{% translate 'Cost of the improvement' %}{% endif %}</h2>
+    <p class="tool-price"><span class="tool-price-value">{{ result.increase|tool_number }}</span> {% translate 'gp' %}</p>
+    <p>{% translate 'Price increase / price to hire a crafter' %}</p>
+    <dl class="tool-facts">
+      <div><dt>{% translate 'Gold if you craft it' %}</dt><dd>{{ result.gp|tool_number }} {% translate 'gp' %}</dd></div>
+      <div><dt>{% translate 'XP paid by the crafter' %}</dt><dd>{{ result.xp|tool_number }} XP</dd></div>
+      <div><dt>{% translate 'Workdays (8 hours each)' %}</dt><dd>{{ result.days }}</dd></div>
+      {% if result.final_price %}<div><dt>{% translate 'Final item market price' %}</dt><dd>{{ result.final_price|tool_number }} {% translate 'gp' %}</dd></div>{% endif %}
+    </dl>
+    <details><summary>{% translate 'Understand the calculation' %}</summary>
+      {% if method == 'common' %}<p>{{ result.new_effect_price|tool_number }} − {{ result.old_effect_price|tool_number }} = {{ result.increase|tool_number }} {% translate 'gp' %}. {% translate 'No 50% surcharge for Table 6–11 effects.' %}</p>
+      {% elif method == 'combine' %}
+      <p>{{ result.final_price|tool_number }} − {{ result.before_price|tool_number }} = {{ result.increase|tool_number }} {% translate 'gp' %}.</p>
+      <p>{% translate 'After adjusting affinity, the most expensive ordinary effect has its full price; each other ordinary effect costs 50% extra. Common effects from Table 6–11 are added at their table prices without that surcharge.' %}</p>
+      <ul>{% for row in result.effects %}<li>{{ row.name|default:row.label|default:forloop.counter }}: {{ row.after|tool_number }} {% translate 'gp' %}{% if not row.common %} ({% translate 'Reference price' %} {{ row.price|tool_number }} × {{ row.affinity_factor }}){% endif %}.</li>{% endfor %}</ul>
+      <p>{% translate 'Combination surcharge' %}: {{ result.surcharge|tool_number }} {% translate 'gp' %}.</p>
+      {% else %}<p>{{ new_price|tool_number }} − {{ old_price|tool_number }} = {{ result.increase|tool_number }} {% translate 'gp' %}.</p>{% endif %}
+      <p>{% translate 'Crafting uses half the increase in gold and 1/25 in XP. Allow one 8-hour workday per 1,000 gp, rounded up. Prerequisites still apply.' %}</p>
+    </details>
+    <h3>{% translate 'What the crafter needs' %}</h3>
+    {% if method == 'common' %}<ul>
+      <li>{% translate 'Required feat' %}: {% if required_feat %}<a href="{{ required_feat.get_absolute_url }}">{{ required_feat.display_name }}</a>{% else %}{{ required_feat_name }}{% endif %} ({% translate 'Caster level' %} {{ creator_minimum }}).</li>
+      <li>{% translate 'Required spell' %}: {% if required_spell %}<a href="{{ required_spell.get_absolute_url }}">{{ required_spell.display_name }}</a>{% else %}{{ required_spell_name }}{% endif %}.</li>
+      {% if result.minimum_caster_level %}<li>{% translate 'Caster level' %} ≥ {{ result.minimum_caster_level }} (3 × {{ new }}).</li>{% endif %}
+    </ul>{% else %}<p>{% translate 'Meet all creation prerequisites of the resulting item, including its feat and spell access. A price calculation does not verify your character sheet.' %}</p>
+    {% if method == 'combine' %}<ul>{% for row in combination_rows %}{% if row.common %}<li>{{ row.label }}: {% if row.spell %}<a href="{{ row.spell.get_absolute_url }}">{{ row.spell.display_name }}</a>{% else %}{{ row.spell_name }}{% endif %}{% if row.common == 'saves' %}; {% translate 'minimum caster level: three times the desired bonus' %}{% endif %}.</li>{% endif %}{% endfor %}</ul>{% endif %}{% endif %}
+    <p>{% translate 'You may cooperate to supply prerequisites. The character supplying the creation feat pays the XP. Focuses are required when applicable but are not consumed. Only one item can be crafted at a time.' %}</p>
+  </article>
+{% endif %}
+<details class="tool-advanced"><summary>{% translate 'Sources and rule details' %}</summary>
+<p>{% if reference_book %}<a href="{{ reference_book.get_absolute_url }}">Magic Item Compendium</a>{% else %}Magic Item Compendium{% endif %}, pp. 232–234; {% translate 'Dungeon Master’s Guide' %}, pp. 282–288.</p>
+<p>{% translate 'Common effects follow Table 6–11, including its slot restrictions and armor footnote. The example on page 234 says eight days for +2 to +4 Dexterity, but the 12,000 gp increase and the stated 1,000 gp/day rule give twelve days; this calculator follows the table and rule.' %}</p>
+<p>{% translate 'A new custom effect has no guaranteed formula price. Published item prices and specific creation rules take precedence. Synergy properties and weapon/armor bonus limits belong to the planned forge.' %}</p>
+</details>
+</section>

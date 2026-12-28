@@ -1,0 +1,6 @@
+# Local development only. Relative bind resolves against compose.yaml.
+# docker compose -p dndtools -f compose.yaml -f compose.workspace.local.yaml up -d --no-deps app
+services:
+  app:
+    volumes:
+      - ./dndtools:/app/dndtools:ro
