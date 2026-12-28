@@ -108,6 +108,10 @@
       "pt": "Amuleto da Saúde +4"
     },
     {
+      "en": "Amulet of Health +6",
+      "pt": "Amuleto da Saúde +6"
+    },
+    {
       "en": "Amulet of Mighty Fists +1",
       "pt": "Amuleto dos Punhos Poderosos +1"
     },
@@ -1748,6 +1752,10 @@
       "pt": "Duraak'ash"
     },
     {
+      "en": "Dust of Appearance",
+      "pt": "Pó do Aparecimento"
+    },
+    {
       "en": "Dvati",
       "pt": "Dvati"
     },
@@ -2500,6 +2508,10 @@
       "pt": "Glória do mártir"
     },
     {
+      "en": "Gloves of Dexterity +6",
+      "pt": "Luvas da Destreza +6"
+    },
+    {
       "en": "Gnoll",
       "pt": "Gnoll"
     },
@@ -2670,6 +2682,10 @@
     {
       "en": "Hawk",
       "pt": "Falcão"
+    },
+    {
+      "en": "Headband of Intellect +6",
+      "pt": "Tiara do Intelecto +6"
     },
     {
       "en": "Healing Circle",
@@ -3780,6 +3796,14 @@
       "pt": "Despistar"
     },
     {
+      "en": "Mithral",
+      "pt": "Mitral"
+    },
+    {
+      "en": "Mithral Heavy Shield",
+      "pt": "Escudo Grande de Mitral"
+    },
+    {
       "en": "Mobility",
       "pt": "Mobilidade"
     },
@@ -4652,6 +4676,10 @@
       "pt": "Anel de Armazenar Magias (Menor)"
     },
     {
+      "en": "Ring of Protection +4",
+      "pt": "Anel de Proteção +4"
+    },
+    {
       "en": "Ring of Regeneration",
       "pt": "Anel de Regeneração"
     },
@@ -4678,6 +4706,10 @@
     {
       "en": "Roaring",
       "pt": "Rugidora"
+    },
+    {
+      "en": "Rod of Cancellation",
+      "pt": "Bastão do Cancelamento"
     },
     {
       "en": "Rod of Negation",
@@ -5744,6 +5776,10 @@
       "pt": "Guardião de Tumbas"
     },
     {
+      "en": "Tome of Clear Thought +2",
+      "pt": "Tomo dos Grandes Pensamentos +2"
+    },
+    {
       "en": "Tongue of the Devil",
       "pt": "Língua do diabo"
     },
@@ -6382,42 +6418,6 @@
     {
       "en": "Zulkir's Favor",
       "pt": "Favor do zulkir"
-    },
-    {
-      "en": "Amulet of Health +6",
-      "pt": "Amuleto da Saúde +6"
-    },
-    {
-      "en": "Dust of Appearance",
-      "pt": "Pó do Aparecimento"
-    },
-    {
-      "en": "Gloves of Dexterity +6",
-      "pt": "Luvas da Destreza +6"
-    },
-    {
-      "en": "Headband of Intellect +6",
-      "pt": "Tiara do Intelecto +6"
-    },
-    {
-      "en": "Mithral",
-      "pt": "Mitral"
-    },
-    {
-      "en": "Mithral Heavy Shield",
-      "pt": "Escudo Grande de Mitral"
-    },
-    {
-      "en": "Ring of Protection +4",
-      "pt": "Anel de Proteção +4"
-    },
-    {
-      "en": "Rod of Cancellation",
-      "pt": "Bastão do Cancelamento"
-    },
-    {
-      "en": "Tome of Clear Thought +2",
-      "pt": "Tomo dos Grandes Pensamentos +2"
     }
   ]
 }
