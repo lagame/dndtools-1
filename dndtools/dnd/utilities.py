@@ -188,6 +188,15 @@ def normalize_markdown_table_headers(value):
     return ''.join(output)
 
 
+def normalize_legacy_negative_penalties(value):
+    """Disambiguate legacy minus signs from Textile em dashes in rule text.
+
+    Match only an isolated numeric penalty/size modifier. Never rewrite URL
+    IDs, numeric ranges (01--80), or ordinary prose dashes. Source stays intact.
+    """
+    return re.sub(r'(?<![\w/\-])--(?=\d+\s+(?:penalty|competence penalty|size|tamanho)\b)', '-', value)
+
+
 def update_html_cache_attributes(object, *args, normalize_source=True):
     for attr_name in args:
         if isinstance(attr_name, tuple):
@@ -205,6 +214,7 @@ def update_html_cache_attributes(object, *args, normalize_source=True):
         if attr_name in ('advancement', 'class_features'):
             value = normalize_legacy_class_tables(value)
         value = normalize_markdown_table_headers(value)
+        value = normalize_legacy_negative_penalties(value)
 
         # apply textile
         value = escape(value)
