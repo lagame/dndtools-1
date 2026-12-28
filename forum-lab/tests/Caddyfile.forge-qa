@@ -1,0 +1,8 @@
+:80 {
+    handle_path /forum/* {
+        reverse_proxy dnd-forge-visual-forum:80
+    }
+    handle {
+        reverse_proxy host.docker.internal:8873
+    }
+}

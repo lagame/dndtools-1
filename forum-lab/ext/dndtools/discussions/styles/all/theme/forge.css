@@ -1,0 +1,12 @@
+.dnd-forge-saved { max-width: 52rem; margin: 1rem auto; padding: 0 1rem; color: var(--forum-ink, #203044); font: 1rem/1.55 system-ui, sans-serif; overflow-wrap: anywhere; }
+.dnd-forge-saved h1 { margin: .8rem 0; color: var(--forum-ink, #203044); font-size: 1.8rem; line-height: 1.25; }
+.dnd-forge-saved p, .dnd-forge-saved ul { margin: .8rem 0; font-size: 1rem; }
+.dnd-forge-saved dl { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: .4rem 1rem; margin: 1rem 0; }
+.dnd-forge-saved dt { font-weight: 600; }
+.dnd-forge-saved dd { margin: 0; }
+.dnd-forge-saved form { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin: 1rem 0; }
+.dnd-forge-saved .inputbox { flex: 1 1 18rem; min-width: 0; max-width: 100%; box-sizing: border-box; min-height: 2.5rem; padding: .4rem; font: inherit; }
+.dnd-forge-saved .button { font: inherit; min-height: 2.5rem; white-space: normal; }
+.dnd-forge-saved :focus-visible { outline: 2px solid var(--forum-accent, #18678a); outline-offset: 2px; }
+.dnd-forge-saved [role=alert] { border: 2px solid currentColor; padding: .7rem; }
+@media (max-width: 480px) { .dnd-forge-saved form > label { flex-basis: 100%; } .dnd-forge-saved h1 { font-size: 1.5rem; } }

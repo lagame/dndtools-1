@@ -1,0 +1,11 @@
+{% extends "dnd/tools/tool_layout.html" %}
+{% load i18n %}
+{% block title %}{% translate 'Improve magic items' %} – {% translate 'Tools' %}{% endblock %}
+{% block meta_description %}{% translate 'Add common bonuses, improve an existing effect or combine several worn-item effects using Magic Item Compendium rules.' %}{% endblock %}
+{% block breadcrumbs %}&raquo; <a href="{% url 'tools_index' %}">{% translate 'Tools' %}</a> &raquo; {% translate 'Improve magic items' %}{% endblock %}
+{% block content %}
+<header class="page-heading tool-heading"><span class="eyebrow">Magic Item Compendium · 233–234</span>
+<h1>{% translate 'Improve magic items' %}</h1>
+<p>{% translate 'Keep your item and pay only for the improvement. Start by choosing what you want to change.' %}</p></header>
+<div class="tool-app" data-tool-root>{% include "dnd/tools/item_upgrades_body.html" %}</div>
+{% endblock %}

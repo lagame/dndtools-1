@@ -1,0 +1,34 @@
+{
+  "schema": "dndtools.forge.saved-models.v1",
+  "version": 1,
+  "registry_sha256": "7f696f01b50e7a35f2f5215ce826c2b88ac007bb08bb8b73cb6c37cb5906b60e",
+  "models": {
+    "longsword": {
+      "labels": {
+        "en": "Longsword",
+        "pt-br": "Espada longa"
+      },
+      "available": true,
+      "asset": "items.webp",
+      "asset_sha256": "e8b1d22338bba8cc4a54d742d50e6cdcafd4073b44c40a033baf6987fab6680d"
+    },
+    "shield": {
+      "labels": {
+        "en": "Shield",
+        "pt-br": "Escudo"
+      },
+      "available": true,
+      "asset": "items.webp",
+      "asset_sha256": "e8b1d22338bba8cc4a54d742d50e6cdcafd4073b44c40a033baf6987fab6680d"
+    },
+    "armor": {
+      "labels": {
+        "en": "Armor",
+        "pt-br": "Armadura"
+      },
+      "available": true,
+      "asset": "items.webp",
+      "asset_sha256": "e8b1d22338bba8cc4a54d742d50e6cdcafd4073b44c40a033baf6987fab6680d"
+    }
+  }
+}

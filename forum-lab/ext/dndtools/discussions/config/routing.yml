@@ -30,3 +30,27 @@ dndtools_collections_save:
     requirements:
         id: \d+
     methods: [GET, POST]
+dndtools_forge_index:
+    path: /my-dnd/forge
+    defaults:
+        _controller: dndtools.discussions.forge:index
+    methods: [GET, POST]
+dndtools_forge_review:
+    path: /my-dnd/forge/review
+    defaults:
+        _controller: dndtools.discussions.forge:review
+    methods: [POST]
+dndtools_forge_detail:
+    path: /my-dnd/forge/{forge_id}
+    defaults:
+        _controller: dndtools.discussions.forge:detail
+    requirements:
+        forge_id: \d+
+    methods: [GET, POST]
+dndtools_forge_open:
+    path: /my-dnd/forge/{forge_id}/open
+    defaults:
+        _controller: dndtools.discussions.forge:open
+    requirements:
+        forge_id: \d+
+    methods: [GET]

@@ -5,9 +5,12 @@
 <div class="sidebar-card tool-sidebar">
   <span class="eyebrow">{% translate 'Tools' %}</span>
   <ul>
+    <li><a href="{% url 'tools_forge' %}">{% translate 'Weapon and armor forge' %}</a></li>
+    <li><a href="{% url 'tools_discover' %}">{% translate 'Find items you can create' %}</a></li>
     <li><a href="{% url 'tools_item_creation' %}">{% translate 'Magic item creation' %}</a></li>
+    <li><a href="{% url 'tools_item_upgrades' %}">{% translate 'Improve magic items' %}</a></li>
     <li><a href="{% url 'tools_ability_scores' %}">{% translate 'Ability scores' %}</a></li>
   </ul>
-  <p>{% translate 'Rules from the D&D 3.5 Dungeon Master’s Guide. Results are a guide: your DM has the final word.' %}</p>
+  <p>{% translate 'D&D 3.5 rules with sources shown in each result. Check your campaign’s books and your DM’s decisions.' %}</p>
 </div>
 {% endblock %}

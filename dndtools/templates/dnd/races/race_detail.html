@@ -32,6 +32,7 @@
     {% endif %}
   <div class="race-details">
     <h3>{% translate 'Attributes' %}</h3>
+    <p><a href="{% url 'tools_ability_scores' %}?race={{ race.pk }}">{% translate 'Plan ability scores with this race' %} →</a></p>
 
     <table class="race-attributes">
         <tr>

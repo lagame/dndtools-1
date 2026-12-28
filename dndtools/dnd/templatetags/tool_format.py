@@ -8,6 +8,18 @@ register = template.Library()
 
 
 @register.filter
+def has_forge_identity(item):
+    """Offer a shortcut only for an explicitly mapped catalog identity."""
+    from dnd.tools.forge import catalog_configuration
+    from dnd.tools.forge_data import ABILITIES
+    if getattr(item, 'type', '') == 'ENH':
+        return any(str(a.get('catalog_id')) == str(item.pk) for a in ABILITIES.values())
+    if getattr(item, 'type', '') == 'MUN':
+        return catalog_configuration(item.pk)['status'] in ('mapped', 'needs_equipment')
+    return False
+
+
+@register.filter
 def tool_number(value):
     """Thousands separators and at most two decimals (12.5 gp, 4,315 gp), per language."""
     if value is None or value == '':

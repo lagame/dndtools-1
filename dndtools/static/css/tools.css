@@ -34,7 +34,7 @@
 .tool-field-inline { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .8rem; margin-top: .8rem; }
 .tool-field-inline input { width: 6rem; }
 .tool-field label, .tool-label { color: var(--ink); font-size: .9rem; font-weight: 650; }
-.tool-form input[type="number"], .tool-form input[type="search"], .tool-form select {
+.tool-form input[type="number"], .tool-form input[type="search"], .tool-form input[type="text"], .tool-form select {
   box-sizing: border-box; width: 100%; min-height: 2.75rem; padding: .5rem .75rem; border: 1px solid var(--line); border-radius: 10px;
   background: var(--paper); color: var(--ink); font: inherit; font-size: 1rem;
 }
@@ -46,6 +46,7 @@
 .tool-advanced[open] summary { margin-bottom: .8rem; }
 .tool-actions { display: flex; justify-content: flex-end; }
 .js-tools .tool-actions { display: none; }
+.tool-effect-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-block: 1rem; }
 
 .tool-form button { font: inherit; cursor: pointer; }
 .tool-form button:disabled { cursor: not-allowed; opacity: .4; }

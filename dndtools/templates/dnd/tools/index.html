@@ -11,6 +11,15 @@
 </header>
 
 <ul class="tool-cards">
+  <li class="tool-card"><a href="{% url 'tools_discover' %}"><span class="tool-card-icon" aria-hidden="true">{% include 'dnd/tools/icon.html' with icon='scroll' %}</span><span class="tool-card-title">{% translate 'Find items you can create' %}</span><span class="tool-card-text">{% translate 'Start with your budget, an item format and the books allowed in your campaign. Compare the possibilities in the catalog.' %}</span><span class="tool-card-action">{% translate 'Find options' %} →</span></a></li>
+  <li class="tool-card">
+    <a href="{% url 'tools_item_upgrades' %}">
+      <span class="tool-card-icon" aria-hidden="true">{% include "dnd/tools/icon.html" with icon="ring" %}</span>
+      <span class="tool-card-title">{% translate 'Improve magic items' %}</span>
+      <span class="tool-card-text">{% translate 'Add common bonuses, improve an existing effect or combine several worn-item effects using Magic Item Compendium rules.' %}</span>
+      <span class="tool-card-action">{% translate 'Open calculator' %} →</span>
+    </a>
+  </li>
   <li class="tool-card">
     <a href="{% url 'tools_item_creation' %}">
       <span class="tool-card-icon" aria-hidden="true">{% include "dnd/tools/icon.html" with icon="scroll" %}</span>
@@ -27,12 +36,13 @@
       <span class="tool-card-action">{% translate 'Open calculator' %} <span aria-hidden="true">→</span></span>
     </a>
   </li>
-  <li class="tool-card is-planned">
-    <div>
+  <li class="tool-card">
+    <a href="{% url 'tools_forge' %}">
       <span class="tool-card-icon" aria-hidden="true">{% include "dnd/tools/icon.html" with icon="anvil" %}</span>
-      <span class="tool-card-title">{% translate 'Weapon and armor forge' %} <span class="tool-badge">{% translate 'Coming soon' %}</span></span>
-      <span class="tool-card-text">{% translate 'Base item, special material, size, enhancement bonus and special abilities, with the final price. We are first completing the weapon, armor and material tables.' %}</span>
-    </div>
+      <span class="tool-card-title">{% translate 'Weapon and armor forge' %}</span>
+      <span class="tool-card-text">{% translate 'Build and compare equipment with special materials, magical properties and upgrade costs. Keep the sources and calculation with your creation.' %}</span>
+      <span class="tool-card-action">{% translate 'Open calculator' %} →</span>
+    </a>
   </li>
 </ul>
 {% endblock %}

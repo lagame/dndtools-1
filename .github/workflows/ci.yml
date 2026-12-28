@@ -51,6 +51,8 @@ jobs:
         run: |
           docker compose exec -T app python manage.py shell -c "from dnd.models import Item, Spell; assert not Item.objects.exists() and not Spell.objects.exists(), 'Tools fixtures require an empty disposable catalog'; from dnd.test_tools import ToolPagesTest; ToolPagesTest.setUpTestData()"
           python scripts/browser_tools_smoke.py
+          python scripts/browser_forge_smoke.py
+          python scripts/browser_forge_visual.py
       - name: Stop containers
         if: always()
         run: docker compose down

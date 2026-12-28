@@ -12,6 +12,23 @@ STANDARD_ARRAYS = {
     'nonelite': (13, 12, 11, 10, 9, 8),
 }
 
+CASTING_ABILITIES = {'wizard': 'int', 'cleric': 'wis', 'druid': 'wis',
+                     'paladin': 'wis', 'ranger': 'wis', 'sorcerer': 'cha', 'bard': 'cha'}
+
+
+def casting_insight(scores, class_slug, spell_level):
+    """Attribute prerequisite and base save DC, not access to a spell/class level."""
+    ability = CASTING_ABILITIES.get(class_slug)
+    if ability is None or not 0 <= spell_level <= 9:
+        raise ValueError('Choose a basic casting class and a spell level from 0 to 9.')
+    score = scores.get(ability)
+    maximum = 6 if class_slug == 'bard' else 4 if class_slug in ('paladin', 'ranger') else 9
+    class_has_level = spell_level <= maximum and not (spell_level == 0 and class_slug in ('paladin', 'ranger'))
+    meets_ability = score is not None and score >= 10 + spell_level
+    return {'ability': ability, 'score': score, 'required': 10 + spell_level,
+            'class_has_level': class_has_level, 'meets_ability': meets_ability,
+            'dc': 10 + spell_level + ability_modifier(score) if meets_ability and class_has_level else None}
+
 
 def ability_modifier(score):
     return (score - 10) // 2

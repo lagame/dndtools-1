@@ -1,4 +1,12 @@
 services:
+    dndtools.discussions.forge:
+        class: dndtools\discussions\controller\forge_controller
+        arguments: ['@dbal.conn', '@controller.helper', '@request', '@template', '@user', '%tables.dndtools.forge_configs%']
+    dndtools.discussions.forge_cleanup:
+        class: dndtools\discussions\event\forge_cleanup_listener
+        arguments: ['@dbal.conn', '%tables.dndtools.forge_configs%']
+        tags:
+            - { name: event.listener }
     dndtools.discussions.spam_guard:
         class: dndtools\discussions\service\spam_guard
         arguments: ['@dbal.conn', '%tables.dndtools.news_comments%']
@@ -35,6 +43,7 @@ services:
         tags:
             - { name: event.listener }
 parameters:
+    tables.dndtools.forge_configs: '%core.table_prefix%dnd_forge_configs'
     tables.dndtools.news_reactions: '%core.table_prefix%dnd_news_reactions'
     tables.dndtools.news_comments: '%core.table_prefix%dnd_news_comments'
     tables.dndtools.record_topics: '%core.table_prefix%dnd_record_topics'

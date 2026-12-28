@@ -115,22 +115,24 @@ def quote_spell_item(kind, spell_level, caster_level, material_gp=0, xp_componen
     return SpellItemQuote(
         kind=kind, spell_level=spell_level, caster_level=caster_level, base_price=base,
         component_price=material + xp * 5, market_price=base + material + xp * 5,
-        create_gp=base / 2 + material, create_xp=base / 25 + xp,
+        create_gp=base / 2 + material, create_xp=math.ceil(base / 25) + xp,
         days=1 if kind == 'potion' else max(1, math.ceil(base / 1000)),
         charges=item.charges, multiplier=item.multiplier, problems=problems, checks=checks,
     )
 
 
-def item_creation_cost(magic_price, full_cost=0):
+def item_creation_cost(magic_price, full_cost=0, *, round_gold=True):
     """Creation cost of a magic item: half of the magic part in gold, plus parts paid in full
     (masterwork item, special material, costly components), 1/25 of the magic part in XP and
     one day per 1,000 gp of it. Rounded up to whole gp and XP as the item pages do."""
     if magic_price < 0 or full_cost < 0:
         raise ValueError('prices cannot be negative')
+    half = Fraction(magic_price) / 2
+    gold = math.ceil(half) if round_gold else half
     return {
-        'gp': math.ceil(Fraction(magic_price) / 2) + full_cost,
+        'gp': gold + full_cost if round_gold else gold + Fraction(full_cost),
         'xp': math.ceil(Fraction(magic_price) / 25),
         'days': max(1, math.ceil(Fraction(magic_price) / 1000)),
-        'magic_gp': math.ceil(Fraction(magic_price) / 2),
+        'magic_gp': gold,
         'full_cost': full_cost,
     }

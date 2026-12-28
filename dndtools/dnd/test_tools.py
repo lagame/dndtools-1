@@ -11,6 +11,7 @@ from dnd.models import (
 )
 from dnd.templatetags.tool_format import tool_number, tool_signed
 from dnd.tools import abilities, pricing
+from dnd.editorial import source_digest
 
 
 class PricingRulesTest(SimpleTestCase):
@@ -27,6 +28,7 @@ class PricingRulesTest(SimpleTestCase):
         scroll = pricing.quote_spell_item('scroll', 0, 1)
         self.assertEqual(scroll.market_price, Fraction(25, 2))
         self.assertEqual(scroll.create_gp, Fraction(25, 4))
+        self.assertEqual(scroll.create_xp, 1)  # DMG p. 287, level-zero scroll table.
 
     def test_components_are_paid_per_charge(self):
         wand = pricing.quote_spell_item('wand', 2, 3, material_gp=10, xp_component=1)
@@ -41,6 +43,9 @@ class PricingRulesTest(SimpleTestCase):
 
     def test_potion_takes_one_day(self):
         self.assertEqual(pricing.quote_spell_item('potion', 3, 5).days, 1)
+        self.assertEqual(pricing.quote_spell_item('potion', 3, 5, material_gp=10000).days, 1)
+        self.assertEqual(pricing.quote_spell_item('scroll', 5, 9).days, 2)
+        self.assertEqual(pricing.quote_spell_item('wand', 3, 5).days, 12)
         self.assertEqual(pricing.quote_spell_item('scroll', 9, 17).days, 4)
 
     def test_eligibility(self):
@@ -99,6 +104,15 @@ class AbilityRulesTest(SimpleTestCase):
 
 
 class ToolFormatTest(SimpleTestCase):
+    def test_casting_insight_is_not_class_access(self):
+        scores = {'int': 18, 'wis': 12, 'cha': 9}
+        self.assertEqual(abilities.casting_insight(scores, 'wizard', 3)['dc'], 17)
+        self.assertIsNone(abilities.casting_insight(scores, 'wizard', 9)['dc'])
+        self.assertIsNone(abilities.casting_insight(scores, 'sorcerer', 0)['dc'])
+        self.assertFalse(abilities.casting_insight(scores, 'paladin', 0)['class_has_level'])
+        self.assertFalse(abilities.casting_insight({'cha': 30}, 'bard', 7)['class_has_level'])
+        self.assertFalse(abilities.casting_insight({'int': None}, 'wizard', 1)['meets_ability'])
+
     def test_numbers_follow_language(self):
         with translation.override('en-us'):
             self.assertEqual(tool_number(4315), '4,315')
@@ -111,6 +125,19 @@ class ToolFormatTest(SimpleTestCase):
 
 
 class ToolPagesTest(TestCase):
+    def test_ability_export_and_casting_requirements(self):
+        params = dict.fromkeys(abilities.ABILITIES, 8)
+        params.update(int=18, budget=25, spell_level=3, casting_class='wizard')
+        page = self.client.get('/pt-br/tools/ability-scores/', params)
+        self.assertEqual(page.context['casting_insight']['dc'], 17)
+        data = self.client.get('/tools/ability-scores/', {**params, 'export': 'json'}).json()
+        self.assertTrue(data['valid_point_buy'])
+        self.assertEqual(data['final_scores']['int'], 18)
+        self.assertNotIn('export', data['configuration'])
+        bad = self.client.get('/tools/ability-scores/', {**params, 'budget': 0, 'export': 'json'})
+        self.assertEqual(bad.status_code, 422)
+        self.assertFalse(bad.json()['valid_point_buy'])
+
     @classmethod
     def setUpTestData(cls):
         edition = DndEdition.objects.create(name='3.5 Core', system='DnD 3.5', slug='core-35', core=True)
@@ -159,6 +186,9 @@ class ToolPagesTest(TestCase):
         self.assertEqual(page.context['caster_level'], 5)
         self.assertEqual([quote.market_price for quote in page.context['quotes']], [375, 750, 11250])
         self.assertEqual([quote.eligible for quote in page.context['quotes']], [True, False, True])
+        potion = page.content.decode().split('data-kind="potion">', 1)[1].split('</article>', 1)[0]
+        self.assertNotIn('tool-price-value', potion)
+        self.assertNotIn('tool-facts', potion)
         self.assertNotIn('swordsage', [option['slug'] for option in page.context['class_options']])
         self.assertContains(page, self.fireball.get_absolute_url())
         sorcerer = self.client.get(reverse('tools_item_creation'), {
@@ -175,6 +205,16 @@ class ToolPagesTest(TestCase):
         potion = page.context['quotes'][1]
         self.assertFalse(potion.eligible)
         self.assertContains(page, 'Spells with a range of Personal cannot be potions.')
+
+    def test_costly_components_do_not_silently_default_to_free(self):
+        self.fireball.xp_component = True
+        self.fireball.save()
+        page = self.client.get('/tools/item-creation/', {'spell': self.fireball.pk})
+        self.assertFalse(page.context['quotes'][0].eligible)
+        self.assertContains(page, 'Confirm the costly components')
+        page = self.client.get('/tools/item-creation/', {'spell': self.fireball.pk, 'xp': 100, 'component_reviewed': 'yes', 'component_spell': self.fireball.pk})
+        self.assertTrue(page.context['quotes'][0].eligible)
+        self.assertEqual(page.context['quotes'][0].create_xp, 115)
 
     def test_potion_targets_and_missing_headers(self):
         for target, area, effect, expected in (
@@ -217,7 +257,7 @@ class ToolPagesTest(TestCase):
     def test_manual_level_without_spell_and_search_fallback(self):
         page = self.client.get(reverse('tools_item_creation'), {'level': 0, 'cls': 'wizard'})
         self.assertEqual(page.context['quotes'][0].market_price, Fraction(25, 2))
-        self.assertContains(page, '12.5')
+        self.assertContains(page, 'Choose a spell from the catalog')
         search = self.client.get(reverse('tools_item_creation'), {'q': 'fire'})
         self.assertContains(search, '?spell=%d' % self.fireball.pk)
         portuguese = self.client.get('/pt-br/tools/item-creation/', {'q': 'bola de'})
@@ -266,6 +306,33 @@ class ToolPagesTest(TestCase):
         changed = self.client.get(url, {'mode': 'item', 'item': other.pk, 'item_base': str(self.sword.pk),
                                        'price': 8000, 'full': 315})
         self.assertEqual((changed.context['price'], changed.context['full']), (6000, 0))
+
+    def test_specific_item_cost_is_preserved_and_fresh_translation_used(self):
+        self.sword.cost_to_create = '1,200 gp, 80 XP, 2 days.'
+        self.sword.save()
+        reviewer = User.objects.get(username='tools-reviewer')
+        row = PublishedTranslation.objects.create(
+            resource='Item', target_pk=self.sword.pk, locale='pt-br',
+            payload={'name': 'Anel de Teste', 'cost_to_create': '1.200 po, 80 XP, 2 dias.'},
+            source_digest=source_digest(self.sword, translation=True), author=reviewer, reviewer=reviewer)
+        en = self.client.get(reverse('tools_item_creation'), {'mode': 'item', 'item': self.sword.pk})
+        self.assertEqual(en.context['book_cost'], '1,200 gp, 80 XP, 2 days')
+        self.assertContains(en, 'Published creation cost')
+        pt = self.client.get('/pt-br/tools/item-creation/', {'mode': 'item', 'item': self.sword.pk})
+        self.assertEqual(pt.context['book_cost'], '1.200 po, 80 XP, 2 dias')
+        self.assertContains(pt, 'Custo de criação publicado')
+        self.assertEqual(pt.context['cost']['gp'], 1000)  # Explicitly a separate generic estimate.
+        row.source_digest = 'obsolete'
+        row.save(update_fields=['source_digest'])
+        stale = self.client.get('/pt-br/tools/item-creation/', {'mode': 'item', 'item': self.sword.pk})
+        self.assertEqual(stale.context['book_cost'], '1,200 gp, 80 XP, 2 days')
+
+    def test_money_inputs_keep_copper_precision(self):
+        page = self.client.get(reverse('tools_item_creation'), {'mode': 'item', 'price': '1001', 'full': '0.5'})
+        self.assertEqual(page.context['cost']['gp'], 501)
+        self.assertEqual(page.context['market_price'], Fraction(2003, 2))
+        page = self.client.get(reverse('tools_item_creation'), {'spell': self.fireball.pk, 'material': '0.5'})
+        self.assertEqual(page.context['quotes'][0].create_gp, 188)
 
     def test_ability_scores(self):
         page = self.client.get(reverse('tools_ability_scores'))
