@@ -25,7 +25,10 @@ def save_data(name, data):
     (OUT/name).write_bytes(base64.b64decode(data.split(',', 1)[1]))
 
 def main():
-    parser=argparse.ArgumentParser();parser.add_argument('--fast',action='store_true');parser.add_argument('--ffprobe');args=parser.parse_args()
+    global OUT
+    parser=argparse.ArgumentParser();parser.add_argument('--fast',action='store_true');parser.add_argument('--ffprobe');parser.add_argument('--output',type=Path);args=parser.parse_args()
+    if args.output:
+      OUT=args.output.resolve();OUT.relative_to(ROOT);OUT.mkdir(parents=True,exist_ok=True)
     server = ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Handler, directory=str(ROOT)))
     threading.Thread(target=server.serve_forever, daemon=True).start()
     errors, requests, checks, exports = [], [], [], []
@@ -92,7 +95,7 @@ def main():
         report['requests']=requests
         cards=''.join(f'<figure><img src="{model}-{effect}.png"><figcaption>{model} / {effect} / 35%</figcaption></figure>' for effect in families for model in ['longsword','shield'])
         (OUT/'contact-sheet.html').write_text('<style>body{margin:0;background:#ddd;display:grid;grid-template-columns:repeat(4,240px);font:12px sans-serif}figure{margin:2px;background:repeating-conic-gradient(#ddd 0% 25%,#fff 0% 50%) 0/16px 16px}img{width:240px;height:240px}figcaption{background:white;padding:5px}</style>'+cards,encoding='utf-8')
-        page.goto(f'http://127.0.0.1:{server.server_port}/_artefatos-agentes/forja-visual-a/media-tests/contact-sheet.html')
+        page.goto(f'http://127.0.0.1:{server.server_port}/{OUT.relative_to(ROOT).as_posix()}/contact-sheet.html')
         page.screenshot(path=str(OUT/'contact-sheet.png'),full_page=True)
         browser.close()
       for row in exports:

@@ -170,3 +170,11 @@ Adaga e espada bastarda ainda não têm arte validada: a indicação de ausênci
 substitui a espada incorreta. Os rascunhos genéricos da conversa não foram usados.
 A referência visual posterior foi a prancha da página 120 do PHB 3.5 local;
 não apresentar as artes existentes como reproduções ou medidas oficiais do livro.
+
+## Revisão seguinte: ácido e veneno
+
+Os dois efeitos passaram a usar película sobre a superfície, gotas na borda
+inferior, alongamento e desprendimento. Ácido escorre mais rápido; veneno é mais
+viscoso. Ver `forge-visual-media.md` e `_artefatos-agentes/forge-liquids/` para
+provas animadas, testes e limites. As ilustrações originais e regras foram
+preservadas; os dois ambientes locais servem o renderizador atualizado.

@@ -1,7 +1,46 @@
 # Forja Visual: motor e exportações locais
 
-Estado em 28/12/2026: implementação local, sem commit, merge ou implantação
-executados por esta frente. O motor de regras é independente da aparência.
+Registro inicial em 28/12/2026: implementação local. A consolidação e as revisões
+posteriores estão em `workspace-continuity.md`. O motor de regras é independente
+da aparência; este documento não constitui recibo de publicação em produção.
+
+## Revisão dos líquidos: ácido e veneno
+
+A revisão solicitada pelo usuário substitui círculos e filamentos soltos por
+líquido aderido à superfície da peça. A máscara alfa e o recorte da lâmina
+definem a superfície molhada e os pontos de gotejamento na borda inferior.
+As gotas acumulam volume, alongam a ligação com a superfície, se desprendem
+e caem com aceleração. Gradientes e pequenos reflexos dão volume sem contornos
+neon; a textura original do metal continua visível.
+
+Ácido: película mais clara e translúcida, ciclos rápidos de escorrimento,
+gotas menores e algumas microgotas. Veneno: película verde mais escura, gotas
+maiores, ligação viscosa mais longa e desprendimento mais lento. O efeito não
+altera propriedades, dano, preços, nomes ou a arte-base do equipamento.
+
+Evidências locais em `_artefatos-agentes/forge-liquids/`:
+
+- `comparison.png`: três momentos de cada efeito, capturados no renderizador.
+- `acid.webp`, `poison.webp`, `acid.gif`, `poison.gif`: loops reais exportados.
+  WebP tem 80 quadros distintos de 640×640 e alfa; GIF tem 80 quadros de 400×400,
+  totalizando quatro segundos. A transparência de GIF continua sendo de um bit.
+- `report.json`: hash do código, intensidade zero, determinismo, igualdade das
+  extremidades do loop e tempo médio medido de renderização no navegador local.
+- `regression/report-fast.json`: 14 famílias em duas peças, transparência,
+  cancelamento, retomada de exportação, descarte e alternativa sem worker.
+- `live-check.json`: animação, pausa e preço inalterado nas portas 8765 e 18776.
+  O JavaScript servido foi comparado com o arquivo do workspace.
+
+Reprodução no workspace atual, com Playwright/Chromium e Pillow instalados:
+
+```powershell
+python scripts/test_forge_liquids.py
+python scripts/test_forge_visual_media.py --fast --output '_artefatos-agentes/forge-liquids/regression'
+```
+
+Os quadros `baseline.png` e `composite.png` da regressão foram comparados com as
+evidências anteriores: fogo e a composição anterior mantiveram os mesmos pixels.
+Esta rodada não executou CI remoto nem alterou produção.
 
 ## Implementação
 

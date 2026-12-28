@@ -88,8 +88,31 @@ function ForgeEngine(sheet,create,registry){
       if(dist[i]<32||mask[i]>.01)points.push(i)
     }
     for(let k=0;k<260;k++){const [x,y]=rim[Math.floor(random()*rim.length)];embers.push({x:x*2,y:y*2,offset:random(),cycles:2+Math.floor(random()*3),size:.56+random()*1.52,reach:38+random()*126,dir:random()*60-23})}
+    // Liquid can wet only the selected surface and detach from its lower edge.
+    const wetPixels=sc.createImageData(m,m), lowerEdge=[];
+    const wetInside=new Uint8Array(count);
+    for(let y=1;y<m-1;y++)for(let x=1;x<m-1;x++){
+      const i=y*m+x, excluded=region.exclude_rect;
+      if(!inside[i] || (region.diagonal_min!==undefined && x-y<region.diagonal_min) ||
+         (excluded && x>excluded[0]&&y>excluded[1]&&x<excluded[2]&&y<excluded[3]))continue;
+      wetInside[i]=1;wetPixels.data[i*4+3]=pix[i*4+3];
+    }
+    for(let x=2;x<m-2;x++)for(let y=m-3;y>1;y--){
+      if(wetInside[y*m+x]&&!inside[(y+1)*m+x]){lowerEdge.push([x*2,y*2]);break;}
+    }
+    const wetMask=make(m);get(wetMask).putImageData(wetPixels,0,0);
+    const liquidMask=make(size);get(liquidMask).drawImage(wetMask,0,0,size,size);
+    const drips=[];
+    for(let attempt=0;attempt<160&&drips.length<13&&lowerEdge.length;attempt++){
+      const [x,y]=lowerEdge[Math.floor(random()*lowerEdge.length)];
+      if(drips.some(drop=>Math.hypot(drop.x-x,drop.y-y)<23))continue;
+      let top=y;
+      while(top>2&&wetInside[Math.floor((top-2)/2)*m+Math.floor(x/2)])top-=2;
+      drips.push({x,y,top,offset:random(),radius:1.65+random()*1.3,
+                  length:14+random()*15,fall:58+random()*60,lean:(random()-.5)*2});
+    }
     const shine=Float32Array.from(dist,d=>Math.exp(-d/12)), core=Float32Array.from(dist,d=>Math.exp(-d/2.6));
-    return props[cacheKey]={art,inside,dist,mask,embers,rim,shine,core,points:Uint32Array.from(points)};
+    return props[cacheKey]={art,inside,dist,mask,embers,rim,shine,core,liquidMask,drips,coatings:{},points:Uint32Array.from(points)};
   }
   function lightning(g,info,t,power){
     // Os arcos nascem em segmentos aleatórios do contorno, com pequenas ramificações.
@@ -107,9 +130,81 @@ function ForgeEngine(sheet,create,registry){
     }g.restore()
   }
 
+  const liquidFilm=make(size),film=get(liquidFilm);
+  function drawLiquid(g,obj,family,t,power){
+    const viscous=family==='poison', strength=Math.min(1.25,power);
+    const palette=viscous
+      ? {dark:'#142f22',body:'#386b39',light:'#b5cb86',shine:'#e9ecc6'}
+      : {dark:'#35491b',body:'#82ac35',light:'#c2df71',shine:'#edf3c2'};
+    if(!obj.coatings[family]){
+      const coating=make(size),ctx=get(coating);
+      const wash=ctx.createLinearGradient(80,540,560,80);
+      wash.addColorStop(0,palette.dark);wash.addColorStop(.43,palette.body);wash.addColorStop(1,palette.light);
+      ctx.fillStyle=wash;ctx.fillRect(0,0,size,size);
+      ctx.globalCompositeOperation='destination-in';ctx.drawImage(obj.liquidMask,0,0);
+      obj.coatings[family]=coating;
+    }
+    g.save();g.globalCompositeOperation='source-over';
+    g.globalAlpha=(viscous?.38:.28)*strength;g.drawImage(obj.coatings[family],0,0);g.globalAlpha=1;
+    film.clearRect(0,0,size,size);film.globalCompositeOperation='source-over';
+    // Fine moving rivulets are clipped to the blade instead of floating beside it.
+    for(const drop of obj.drips){
+      const pulse=.5+.5*Math.sin(t*tau*(viscous?1:2)+drop.offset*tau);
+      film.lineCap='round';film.lineWidth=(viscous?2.6:1.4)*strength;
+      film.strokeStyle=palette.body;film.globalAlpha=.32+.20*pulse;
+      film.beginPath();film.moveTo(drop.x-2,drop.top-1);
+      film.bezierCurveTo(drop.x+2,drop.top+(drop.y-drop.top)*.3,drop.x-1,drop.y-5,drop.x,drop.y+2);film.stroke();
+      film.strokeStyle=palette.shine;film.lineWidth=.65;film.globalAlpha=.13+.16*pulse;
+      film.beginPath();film.moveTo(drop.x-1,drop.top);film.lineTo(drop.x-1,drop.y);film.stroke();
+    }
+    film.globalAlpha=1;film.globalCompositeOperation='destination-in';film.drawImage(obj.liquidMask,0,0);
+    film.globalCompositeOperation='source-over';g.drawImage(liquidFilm,0,0);
+    for(const drop of obj.drips){
+      const age=(t*(viscous?1:(drop.offset>.55?3:2))+drop.offset)%1, release=viscous?.70:.43;
+      const attached=age<release, growth=Math.min(1,age/release);
+      const fall=attached?0:(age-release)/(1-release);
+      const radius=drop.radius*(viscous?1.85:1.45)*(.7+.3*strength)*(.22+.78*Math.sqrt(growth));
+      const neck=drop.length*(viscous?1.35:.75)*Math.pow(growth,2.7);
+      const distance=neck+(attached?0:drop.fall*(viscous?.70:1.2)*fall*fall+fall*8);
+      const x=drop.x+drop.lean*fall*3,y=drop.y+distance;
+      const alpha=strength*clamp(age/.055)*(1-clamp((fall-.73)/.27));
+      if(alpha<=0)continue;
+      // The attached meniscus stretches, narrows, then separates under gravity.
+      if(attached){
+        const width=radius*(viscous?.65:.44)*(1-.78*Math.pow(growth,3));
+        const liquid=g.createLinearGradient(drop.x-radius,drop.y,drop.x+radius,drop.y);
+        liquid.addColorStop(0,palette.dark);liquid.addColorStop(.35,palette.light);liquid.addColorStop(1,palette.body);
+        g.fillStyle=liquid;g.globalAlpha=alpha*.76;
+        g.beginPath();g.moveTo(drop.x-radius*.8,drop.y-2);
+        g.bezierCurveTo(drop.x-width,drop.y+neck*.35,x-width,y-radius*.7,x-radius*.6,y);
+        g.lineTo(x+radius*.6,y);
+        g.bezierCurveTo(x+width,y-radius*.7,drop.x+width,drop.y+neck*.35,drop.x+radius*.8,drop.y-2);
+        g.closePath();g.fill();
+      }else if(fall<.17){
+        g.globalAlpha=alpha*(1-fall/.17)*.6;g.strokeStyle=palette.body;g.lineWidth=.8;
+        g.beginPath();g.moveTo(drop.x,drop.y-1);g.lineTo(drop.x,drop.y+drop.length*(1-fall/.17));g.stroke();
+      }
+      g.save();g.translate(x,y);g.scale(1,attached?1.12:1.2+.35*fall);
+      const body=g.createRadialGradient(-radius*.35,-radius*.45,radius*.08,0,0,radius*1.2);
+      body.addColorStop(0,palette.light);body.addColorStop(.48,palette.body);body.addColorStop(1,palette.dark);
+      g.globalAlpha=alpha*(viscous?.90:.79);g.fillStyle=body;
+      g.beginPath();g.ellipse(0,0,radius,radius,0,0,tau);g.fill();
+      g.globalAlpha=alpha*.65;g.strokeStyle=palette.shine;g.lineWidth=.7;
+      g.beginPath();g.ellipse(-radius*.18,-radius*.2,radius*.53,radius*.55,-.35,Math.PI,Math.PI*1.57);g.stroke();
+      g.restore();
+      // Sparse microdroplets follow the same falling stream, never rising bubbles.
+      if(!viscous&&fall>.25&&fall<.85&&drop.offset>.55){
+        g.globalAlpha=alpha*.45;g.fillStyle=palette.light;
+        g.beginPath();g.ellipse(x-drop.lean,y-6-7*fall,radius*.28,radius*.40,0,0,tau);g.fill();
+      }
+    }
+    g.restore();
+  }
+
   // Distinct families share geometry, never gameplay bonuses or renamed colors.
   function drawExtra(g,obj,definition,t,power){
     const family=definition.family,c=definition.particle_rgb;
+    if(family==='acid'||family==='poison'){drawLiquid(g,obj,family,t,power);return;}
     if(!['acid','sonic','protection','abjuration','concealment','force','light','negative','positive','healing','poison'].includes(family))throw new Error('Visual family has no renderer.');
     const color=(alpha=1)=>`rgba(${c[0]},${c[1]},${c[2]},${Math.min(1,alpha)})`;
     const path=(points,alpha,width=1)=>{g.strokeStyle=color(alpha*power);g.lineWidth=width;g.beginPath();points.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.stroke();};
@@ -117,12 +212,8 @@ function ForgeEngine(sheet,create,registry){
     const cycle=t*tau;
     for(let i=0;i<64;i++){
       const e=obj.embers[i],age=(t*e.cycles+e.offset)%1,x=e.x,y=e.y;
-      const fade=Math.sin(age*Math.PI),a=Math.min(.8,power*.64*fade),r=2+e.size*2;
-      if(family==='acid'){
-        const xx=x+Math.sin(age*8+e.offset*6)*7,yy=y+age*45;
-        g.fillStyle=color(a);g.beginPath();g.ellipse(xx,yy,r*(1-age*.4),r*(1.5+age),0,0,tau);g.fill();
-        g.strokeStyle=color(a*.8);g.lineWidth=1;g.beginPath();g.arc(x+Math.sin(cycle+i)*5,y-age*13,2+age*7,0,tau);g.stroke();
-      }else if(family==='sonic'){
+      const fade=Math.sin(age*Math.PI),a=Math.min(.8,power*.64*fade);
+      if(family==='sonic'){
         if(i%5)continue;
         g.strokeStyle=color(a*.7);g.lineWidth=1.4;g.beginPath();g.ellipse(x,y,4+age*45,3+age*22,e.offset*3,0,tau);g.stroke();
         path([[x-10-age*20,y],[x-4-age*20,y-4],[x+4+age*20,y+4],[x+10+age*20,y]],a*.4,.8);
@@ -168,11 +259,6 @@ function ForgeEngine(sheet,create,registry){
         const gap=(1-age)*8;path([[x-9,y-4],[x-gap,y+3],[x+gap,y-3],[x+9,y+4]],a,1.6);
         path([[x-5,y-7],[x-3,y+6]],a*.6,.8);path([[x+3,y-6],[x+5,y+7]],a*.6,.8);
         g.fillStyle=color(a*.55);g.beginPath();g.arc(x,y,1.5+fade,0,tau);g.fill();
-      }else if(family==='poison'){
-        if(i%2)continue;
-        const xx=x+Math.sin(cycle*2+e.offset*8)*5,yy=y+Math.cos(cycle+e.offset*9)*3;
-        g.fillStyle=color(.25*power+.3*power*fade);g.beginPath();g.arc(xx,yy,1.8+e.size,0,tau);g.fill();
-        g.strokeStyle=color(a*.55);g.lineWidth=1.3;g.beginPath();g.moveTo(x,y);g.bezierCurveTo(x-12,y-13,x+17,y-21,x+Math.sin(cycle+i)*12,y-32);g.stroke();
       }
     }
     g.restore();
