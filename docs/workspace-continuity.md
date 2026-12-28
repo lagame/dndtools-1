@@ -257,3 +257,28 @@ Registro/manifesto sincronizados e ajuda específica traduzida. Evidências em
 `_artefatos-agentes/forge-sonic/`, comandos e limites em `forge-visual-media.md`.
 GIF/WebP, prévia/PNG, intensidade, zero, determinismo e regressão verificados
 localmente. Sem publicação em produção.
+
+
+## Refinamento restante, áudio e controles — 28/12/2026
+
+No mesmo checkout/branch, refinados os oito efeitos ainda baseados em motivos
+simples: fogo, frio, eletricidade, abjuração, ocultação, força, positiva e cura.
+Som opcional local para as 14 famílias: Ativar som/Silenciar, volume geral e
+resposta à intensidade individual. Não inicia sozinho; pausa/aba oculta/zero
+suspendem a reprodução. Downloads continuam silenciosos. Nenhum estado sonoro
+entra no contrato My D&D, nas URLs ou nos cálculos.
+
+Corrigidos os extremos visuais dos sliders (padding herdado de modern.css) e
+reduzida a indicação das etapas para “1 de 3”, com nome acessível completo.
+Preservado o limite de três efeitos e a posição dos ajustes junto da prévia.
+Evidências e comandos em `docs/forge-visual-media.md`, seção de refinamento;
+artefatos em `_artefatos-agentes/forge-refinement/`. Não publicado em produção.
+
+
+Feedback auditivo seguinte: primeira síntese de sônico abafada e fogo genérico.
+Fogo e sônico passaram a usar bases originais do Sound, com carregamento local
+somente ao ativar, sem filtro grave excessivo. Outras 12 famílias mantêm síntese.
+Originais WAV/DAT privados preservados; assets públicos e procedência em
+`dndtools/static/audio/forge/`. Validação auditiva direta indisponível nesta
+sessão; medidas e ciclo funcional testados, escuta subjetiva permanece com o
+usuário. Não declarar aprovação auditiva ou publicação a partir desses testes.

@@ -1,0 +1,28 @@
+{
+  "source": "Sound, original nonmusical sound effects",
+  "processing": "Mono 24 kHz PCM16, anti-alias filter, 350 ms cosine loop crossfade, DC removal, soft peak containment and RMS normalization",
+  "assets": [
+    {
+      "effect": "fire",
+      "source_sha256": "8ccd9b1981cc774e944c39c812393149cdc573efe0abc95c9196e08a07c5a29f",
+      "asset": "fire-v1.wav",
+      "sha256": "3b211ebcff35bb91b4cfd1df388ccf5e665f5ada51ee572db5557c1bca4e73a7",
+      "seconds": 7.65,
+      "bytes": 367244,
+      "rms": 0.13000000004622334,
+      "peak": 0.7799999010830005,
+      "join_difference": 0.03449010800750689
+    },
+    {
+      "effect": "sonic",
+      "source_sha256": "0c61237edbb75d0ee3f94c733ef628f3c1a0a05419fd4421736bd5c1dc30b78b",
+      "asset": "sonic-v1.wav",
+      "sha256": "f36360ef1908fb21c6a77f63eb97284c79c215b2f61a50a2fce322d3fd8cd8c5",
+      "seconds": 7.65,
+      "bytes": 367244,
+      "rms": 0.13000000022065852,
+      "peak": 0.7665644651176496,
+      "join_difference": 0.05406222025238461
+    }
+  ]
+}

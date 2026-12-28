@@ -149,19 +149,29 @@ function ForgeEngine(sheet,create,registry){
       wardDistance,wardPoints:Uint32Array.from(wardPoints),smokePoints:Uint32Array.from(smokePoints),lightPoints:Uint32Array.from(lightPoints),points:Uint32Array.from(points)};
   }
   function lightning(g,info,t,power){
-    // Os arcos nascem em segmentos aleatórios do contorno, com pequenas ramificações.
-    let step=Math.floor(t*32),random=(step+1)*613;
+    // Discharges connect actual points on the metal; smaller branches detach
+    // briefly. A soft corona, blue sheath and white core share the same path.
+    let step=Math.floor(t*24),random=(step+1)*613;
     const next=()=>{random=random*16807%2147483647;return random/2147483647};
     g.save();g.globalCompositeOperation='lighter';
     const reach=.4+.6*power;
-    for(let bolt=0;bolt<Math.ceil(9*power);bolt++){
+    for(let bolt=0;bolt<Math.ceil(4*power);bolt++){
       const pair=info.rim[Math.floor(next()*info.rim.length)];
-      let x=pair[0]*2,y=pair[1]*2;const destX=x+(next()-.5)*150*reach,destY=y-(50+next()*52)*reach;
-      let a=x,b=y;g.beginPath();g.moveTo(x,y);
-      for(let i=1;i<=12;i++){a=x+(destX-x)*i/12+(next()-.5)*17;b=y+(destY-y)*i/12+(next()-.5)*12;g.lineTo(a,b);
-        if(i===5){g.lineTo(a+12,b-9);g.lineTo(a+21,b-8);g.lineTo(a+28,b-23);g.moveTo(a,b)}}
-      g.globalAlpha=.17*power;g.lineWidth=6;g.strokeStyle='#7833ff';g.stroke();
-      g.globalAlpha=Math.min(.83,power*(.40+next()*.42));g.lineWidth=1.6;g.strokeStyle='#cea7ff';g.stroke();
+      const x=pair[0]*2,y=pair[1]*2;
+      const target=info.rim[Math.floor(next()*info.rim.length)];
+      const length=Math.hypot(target[0]*2-x,target[1]*2-y);
+      const ratio=Math.min(1,(65+110*power)/Math.max(1,length));
+      const destX=x+(target[0]*2-x)*ratio,destY=y+(target[1]*2-y)*ratio;
+      g.beginPath();g.moveTo(x,y);
+      for(let i=1;i<=16;i++){
+        const taper=Math.sin(i/16*Math.PI),a=x+(destX-x)*i/16+(next()-.5)*23*reach*taper,
+          b=y+(destY-y)*i/16+(next()-.5)*23*reach*taper;
+        g.lineTo(a,b);
+        if(i===7){g.lineTo(a+12*reach,b-8*reach);g.lineTo(a+17*reach,b-24*reach);g.moveTo(a,b);}
+      }
+      for(const [width,alpha,color] of [[8,.10,'#436bd9'],[2.5,.48,'#8ebeff'],[.8,.92,'#edf5ff']]){
+        g.globalAlpha=alpha*Math.min(1,power);g.lineWidth=width;g.strokeStyle=color;g.stroke();
+      }
     }g.restore()
   }
 
@@ -399,53 +409,70 @@ function ForgeEngine(sheet,create,registry){
     g.drawImage(fx,0,0,size,size);g.restore();
   }
 
-  // Distinct families share geometry, never gameplay bonuses or renamed colors.
-  function drawExtra(g,obj,definition,t,power){
-    const family=definition.family,c=definition.particle_rgb;
-    if(family==='acid'||family==='poison'){drawLiquid(g,obj,family,t,power);return;}
-    if(family==='negative'){drawNegative(g,obj,t,power);return;}
-    if(family==='protection'){drawProtection(g,obj,t,power);return;}
-    if(family==='light'){drawLight(g,obj,t,power);return;}
-    if(family==='sonic'){drawSonic(g,obj,t,power);return;}
-    if(!['acid','sonic','protection','abjuration','concealment','force','light','negative','positive','healing','poison'].includes(family))throw new Error('Visual family has no renderer.');
-    const color=(alpha=1)=>`rgba(${c[0]},${c[1]},${c[2]},${Math.min(1,alpha)})`;
-    const path=(points,alpha,width=1)=>{g.strokeStyle=color(alpha*power);g.lineWidth=width;g.beginPath();points.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.stroke();};
-    g.save();g.globalCompositeOperation='source-over';
-    const cycle=t*tau;
-    for(let i=0;i<64;i++){
-      const e=obj.embers[i],age=(t*e.cycles+e.offset)%1,x=e.x,y=e.y;
-      if(e.offset>Math.min(1,power))continue;
-      const spacing={abjuration:3,concealment:3,force:3,healing:2}[family]||1;
-      if(i%spacing)continue;
-      // Scale each motif around its emitter, never scale the equipment artwork.
-      const spread=.4+.6*power;
-      g.save();g.translate(x,y);g.scale(spread,spread);g.translate(-x,-y);
-      const fade=Math.sin(age*Math.PI),a=Math.min(.8,power*.64*fade);
+  // Surface fields replace repeated floating symbols. Each family has its own
+  // transport: cancellation, displacement, tension, emission or convergence.
+  function drawArcane(g,obj,family,t,power){
+    const data=heat.data;data.fill(0);
+    const cycle=t*tau,cx=Math.cos(cycle),sy=Math.sin(cycle),reach=4+17*power;
+    const palette={abjuration:[113,91,198],concealment:[91,110,133],force:[126,78,198],
+      positive:[223,166,67],healing:[49,166,131]}[family];
+    for(const i of obj.wardPoints){
+      const x=i%m,y=(i/m)|0,d=obj.wardDistance[i],outside=Math.max(0,d),solid=obj.inside[i];
+      const broad=noise(x*.026+cx*.7,y*.026+sy*.7),fine=noise(x*.11+broad*3+sy,y*.09+cx);
+      const edge=Math.exp(-Math.abs(d)/(1.3+power)),fall=Math.exp(-((outside/reach)**2));
+      const border=clamp(x/12)*clamp(y/12)*clamp((319-x)/12)*clamp((319-y)/12)*clamp((40-d)/9);
+      let energy=0,highlight=0;
       if(family==='abjuration'){
-        const span=8+4*fade;g.save();g.translate(x,y);g.rotate(e.offset*tau+cycle*.12);
-        path([[-span,-span],[span,-span],[span,span],[-span,span],[-span,-span]],a,1);
-        path([[-span,0],[0,-span*.6],[span,0],[0,span*.6],[-span,0]],a*.7,1);
-        path([[0,-span-3],[0,span+3]],a*.6,.8);g.restore();
+        // Broken counterflow ribbons extinguish as the sweep passes the metal.
+        const ribbon=Math.pow(.5+.5*Math.cos((x-y)*(.055+.02*power)+broad*11+fine*2-cycle*2),22);
+        const cut=clamp((fine-.35)*3),sweep=.5+.5*Math.sin((x-y)*.025+cycle*2);
+        energy=(ribbon*.96*cut*fall+edge*.38*sweep)*(solid?.27:1);
+        highlight=ribbon*cut;
       }else if(family==='concealment'){
-        const xx=x+Math.sin(cycle+e.offset*tau)*22,yy=y-12+Math.cos(cycle+e.offset*9)*9;
-        const fog=g.createRadialGradient(xx,yy,0,xx,yy,27);fog.addColorStop(0,color(.12*power));fog.addColorStop(1,color(0));g.fillStyle=fog;g.fillRect(xx-27,yy-27,54,54);
-        path([[xx-22,yy+2],[xx-8,yy-5],[xx+7,yy-2],[xx+24,yy-9]],a*.13,4);
+        const fog=clamp((broad*.7+fine*.3-.34)*2.3);
+        energy=fog*fall*(solid?.13:.47)*(.65+.35*Math.sin((x+y)*.022+cycle));
+        highlight=fine*.25;
       }else if(family==='force'){
-        const span=7+age*13;g.fillStyle=color(.07*power*fade);g.strokeStyle=color(a*.6);g.lineWidth=1;
-        g.beginPath();g.moveTo(x-span,y);g.lineTo(x,y-span*.6);g.lineTo(x+span,y);g.lineTo(x,y+span*.6);g.closePath();g.fill();g.stroke();
-        path([[x-span,y],[x+span,y]],a*.65,1);
+        const tension=Math.pow(.5+.5*Math.sin((x-y)*(.045+.018*power)+broad*9+Math.sin((x+y)*.04-cycle)*2+cycle*2),18);
+        const flow=Math.pow(.5+.5*Math.cos((x+y)*.06+broad*9+cycle*3),5);
+        energy=(tension*.90*fall*(.35+.65*flow)+edge*.44)*(solid?.25:1);
+        highlight=tension*.7+edge*.3;
       }else if(family==='positive'){
-        const xx=x+Math.cos(age*tau+e.offset*tau)*age*17,yy=y-age*45;
-        g.fillStyle=color(a);g.beginPath();g.arc(xx,yy,1+fade*2,0,tau);g.fill();
-        if(i%6===0){g.strokeStyle=color(a*.5);g.beginPath();g.arc(x,y,3+age*12,0,tau);g.stroke();}
+        const ray=Math.pow(clamp((fine*.35+broad*.65-.25)*3.2),1.4);
+        const lift=.55+.45*Math.sin(y*.06+cycle*3+broad*7);
+        energy=(ray*.85*fall*lift+edge*.48)*(solid?.32:1);
+        highlight=ray*lift+edge*.4;
       }else if(family==='healing'){
-        const gap=(1-age)*8;path([[x-9,y-4],[x-gap,y+3],[x+gap,y-3],[x+9,y+4]],a,1.6);
-        path([[x-5,y-7],[x-3,y+6]],a*.6,.8);path([[x+3,y-6],[x+5,y+7]],a*.6,.8);
-        g.fillStyle=color(a*.55);g.beginPath();g.arc(x,y,1.5+fade,0,tau);g.fill();
+        const thread=Math.pow(.5+.5*Math.sin((x+y)*.11+broad*12+Math.sin((x-y)*.03+cycle)*3+cycle*2),28);
+        const pulse=Math.pow(.5+.5*Math.cos((x+y)*.024-cycle*2),3);
+        energy=(thread*.95*fall*(.4+.6*pulse)+edge*.42*pulse)*(solid?.55:1);
+        highlight=thread*pulse;
       }
-      g.restore();
+      const a=clamp(energy*Math.sqrt(power)*1.25)*border;
+      if(a<.003)continue;
+      const at=i*4,white=clamp(highlight)*.65;
+      for(let c=0;c<3;c++)data[at+c]=palette[c]+(255-palette[c])*white;
+      data[at+3]=a*255;
     }
-    g.restore();
+    paint.putImageData(heat,0,0);
+    g.save();g.globalCompositeOperation='source-over';
+    if(family==='concealment'){
+      // A displaced silhouette accompanies the mist; no independent bubbles.
+      g.globalAlpha=.13*Math.min(1,power);
+      g.drawImage(obj.art,Math.sin(cycle)*7*power,Math.cos(cycle)*3*power);
+      g.globalAlpha=1;
+    }
+    g.drawImage(fx,0,0,size,size);g.restore();
+  }
+  function drawExtra(g,obj,definition,t,power){
+    const family=definition.family;
+    if(family==='acid'||family==='poison')return drawLiquid(g,obj,family,t,power);
+    if(family==='negative')return drawNegative(g,obj,t,power);
+    if(family==='protection')return drawProtection(g,obj,t,power);
+    if(family==='light')return drawLight(g,obj,t,power);
+    if(family==='sonic')return drawSonic(g,obj,t,power);
+    if(['abjuration','concealment','force','positive','healing'].includes(family))return drawArcane(g,obj,family,t,power);
+    throw new Error('Visual family has no renderer.');
   }
   function render(id,effect,t,intensity=100,effectsOnly=false,tier='base'){
     if(!registry.models[id]||!registry.effects[effect])throw new Error('Unknown visual model or effect.');
@@ -482,12 +509,13 @@ function ForgeEngine(sheet,create,registry){
         blue=Math.pow(fire,3.6)*72+halo*5;
       }else if(style===1){
         const frost=clamp((noise(x*.17+3*sy,y*.18+4*cx)*.47+h*.53-.32)*2.7);
-        const v=edge*1.2+frost*s*(1+n);
-        red=v*80;green=v*186+s*22;blue=v*244+s*34;
+        const vein=Math.pow(.5+.5*Math.sin(x*.63+y*.39+noise(x*.09,y*.09)*7),16);
+        const v=edge*.65+frost*s*(.45+n*.55)+vein*s*.75;
+        red=v*155;green=v*207+s*12;blue=v*232+s*18;
       }else{
         const arc=clamp(.6+Math.sin(T*14+x*.008-y*.018)*.18+.38*k);
-        const v=(edge*1.6+s*(.5+1.45*n))*arc;
-        red=113*v;green=55*v+edge*44;blue=v*233;
+        const v=(edge*.7+s*(.16+.48*n))*arc;
+        red=100*v;green=145*v+edge*22;blue=v*233;
       }
       const o=i*4; const mult=power*(solid?(style===0?.56:.74):1)*clamp(y/16)*clamp((32-d)/10+(style===0?mask[i]*6:0))*(region.diagonal_fade_start!==undefined?clamp((x-y-region.diagonal_fade_start)/region.diagonal_fade_width):1);
       // Encode emitted light with real per-pixel alpha. Zero light stays transparent.
@@ -508,12 +536,19 @@ function ForgeEngine(sheet,create,registry){
       if(x<=1||y<=2||y>637||x>638)continue;
       out.globalAlpha=strength*clamp(y/30)*clamp((638-y)/26);
       out.fillStyle='rgb('+r+','+g+','+b+')';
-      out.fillRect(x,y,sz,(style===0?1.9:1)*sz);
-      if(index%6===0){
-        out.fillStyle=style===0?'#ffb143':'#d5f3ff';
-        out.fillRect(x,y,sz,sz);
-        if(style===1){out.fillRect(x-3*sz,y,7*sz,.75);out.fillRect(x,y-3*sz,.75,7*sz)}
+      if(style===0){
+        if(index%3)continue;
+        out.strokeStyle=index%9===0?'#ffe5a0':'#ed7834';out.lineWidth=Math.max(.65,sz*.65);
+        out.lineCap='round';out.beginPath();out.moveTo(x,y);
+        out.quadraticCurveTo(x-dx*.1,y+sz*2,x-dx*.16,y+sz*(3+power*2));out.stroke();
+      }else if(style===1){
+        if(index%4)continue;
+        out.save();out.translate(x,y);out.rotate(e.offset*tau+Math.sin(T)*.25);
+        out.beginPath();out.moveTo(0,-sz*3);out.lineTo(sz,0);out.lineTo(0,sz*2);out.lineTo(-sz*.6,0);out.closePath();
+        out.fillStyle='#a4cddd';out.fill();out.strokeStyle='#e4f7ff';out.lineWidth=.6;out.stroke();
+        out.beginPath();out.moveTo(0,-sz*3);out.lineTo(0,sz*2);out.stroke();out.restore();
       }
+
     }
     out.restore();return frame;
   }
@@ -551,6 +586,7 @@ async function create(options={}) {
     if (destroyed) throw new Error('Visual renderer has been disposed.');
     phase=((time%1)+1)%1;
     context.clearRect(0,0,640,640);context.drawImage(engine.renderStack(state.model,state.effects,phase,state.intensity,state.art_tier,state.effect_intensities),0,0);
+    if(options.onFrame)options.onFrame(phase,state);
     return canvas;
   }
   function tick(now) {

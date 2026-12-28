@@ -16,7 +16,7 @@ def main():
     global OUT
     parser = argparse.ArgumentParser()
     parser.add_argument('--output', type=Path)
-    parser.add_argument('--effects', nargs='+', choices=('negative', 'acid', 'poison', 'protection', 'light', 'sonic'), default=['negative', 'acid', 'poison'])
+    parser.add_argument('--effects', nargs='+', choices=('acid', 'poison', 'negative', 'protection', 'light', 'sonic', 'fire', 'ice', 'lightning', 'abjuration', 'concealment', 'force', 'positive', 'healing'), default=['negative', 'acid', 'poison'])
     args = parser.parse_args()
     if args.output:
         OUT = args.output.resolve()
@@ -48,7 +48,7 @@ def main():
                 if(!(residual>.01))throw Error(model+'/'+effect+' opacity-only: '+residual);
                 rows.push({model,effect,non_opacity_residual:residual});
               }
-              const primary=effects.includes('sonic')?'sonic':effects.includes('light')?'light':effects.includes('protection')?'protection':'negative';
+              const primary=effects.find(id=>!['acid','poison'].includes(id))||'negative';
               const levels={[primary]:150,acid:0,poison:35};
               ctrl.update({model:'longsword',effects:[primary,'acid','poison'],effect_intensities:levels});ctrl.render(.22);
               const before=pixels(ctrl.canvas),snapshot=ctrl.getState();snapshot.effect_intensities[primary]=0;
@@ -61,11 +61,11 @@ def main():
                 canvas.getContext('2d').drawImage(image,0,0);image.close();
                 if(!same(before,pixels(canvas)))throw Error('Export lost individual levels: worker='+useWorker);
               }
-              for(const effect of effects)for(const model of (['protection','light','sonic'].includes(effect)?['longsword','shield']:['longsword']))for(const level of [35,100,150]){
+              for(const effect of effects)for(const model of ['longsword','shield'])for(const level of [35,100,150]){
                 const figure=document.createElement('figure'),canvas=F.makeCanvas(640,640),caption=document.createElement('figcaption');
                 ctrl.update({model,effects:[effect],effect_intensities:{[effect]:level}});ctrl.render(.38);
                 canvas.getContext('2d').drawImage(ctrl.canvas,0,0);
-                caption.textContent=({negative:'Energia negativa',acid:'Ácido',poison:'Veneno',protection:'Proteção',light:'Luz e iluminação',sonic:'Sônico'}[effect])+' · '+(model==='shield'?'escudo · ':'')+level+'%';
+                caption.textContent=({negative:'Energia negativa',acid:'Ácido',poison:'Veneno',protection:'Proteção',light:'Luz e iluminação',sonic:'Sônico',fire:'Fogo',ice:'Frio',lightning:'Eletricidade',abjuration:'Abjuração',concealment:'Ocultação',force:'Força',positive:'Energia positiva',healing:'Cura'}[effect])+' · '+(model==='shield'?'escudo · ':'')+level+'%';
                 figure.append(canvas,caption);document.querySelector('main').append(figure);
               }
               for(const bad of [{negative:151},{negative:-1},{negative:true},{negative:'80'},{fire:80},[],null]){

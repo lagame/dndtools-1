@@ -19,6 +19,32 @@
   let hasArtwork = initial.has_artwork;
   const mediaPreference = matchMedia('(prefers-reduced-motion: reduce)');
   let preferredPaused = mediaPreference.matches;
+  const soundButton = root.querySelector('#forge-sound-toggle');
+  const soundVolume = root.querySelector('#forge-sound-volume');
+  const rangeFill = input => input.style.setProperty('--forge-level', ((Number(input.value) - Number(input.min)) / (Number(input.max) - Number(input.min)) * 100) + '%');
+  rangeFill(soundVolume);
+  let soundEnabled = false;
+  function soundControls(enabled) {
+    soundEnabled = enabled;
+    soundButton.textContent = enabled ? labels.soundMute : labels.soundEnable;
+    soundButton.setAttribute('aria-pressed', String(enabled));
+    soundVolume.hidden = !enabled;
+    root.querySelector('#forge-sound-volume-label').hidden = !enabled;
+  }
+  const sound = window.ForgeVisualAudio?.create({onError() {
+    soundControls(false); root.querySelector('#forge-sound-status').textContent = labels.soundFailed;
+  }});
+  soundButton.addEventListener('click', async () => {
+    soundButton.disabled = true;
+    root.querySelector('#forge-sound-status').textContent = '';
+    const enabled = await sound.enable(!soundEnabled);
+    soundControls(enabled); soundButton.disabled = false;
+  });
+  soundVolume.addEventListener('input', () => {
+    rangeFill(soundVolume);
+    sound.setVolume(Number(soundVolume.value) / 100);
+    root.querySelector('#forge-sound-volume-value').textContent = soundVolume.value + '%';
+  });
   const mobileLayout = matchMedia('(max-width: 1000px)');
   const labelOf = row => row.labels && row.labels[bootstrap.locale] || (bootstrap.locale === 'pt-br' && row.label_pt ? row.label_pt : row.label);
   const canonicalVisual = () => ({model: visual.model, art_tier: visual.art_tier || 'base', effects: [...visual.effects], intensity: Number(visual.intensity), ...(visual.effects.length ? {effect_intensities: {...visual.effect_intensities}} : {}), duration: 4, follow_equipment: followEquipment});
@@ -40,7 +66,9 @@
     root.querySelector('.forge-guide-controls').hidden = mode !== 'guided';
     root.querySelector('#forge-guide-back').disabled = step === 1;
     root.querySelector('#forge-guide-next').hidden = step === 3;
-    root.querySelector('#forge-guide-position').textContent = `${labels.step} ${step} ${labels.of} 3`;
+    const position = root.querySelector('#forge-guide-position');
+    position.textContent = `${step} ${labels.of} 3`;
+    position.setAttribute('aria-label', `${labels.step} ${step} ${labels.of} 3`);
     root.querySelector('[data-forge-review-panel]').classList.toggle('forge-guide-hidden', mode === 'guided' && step !== 3);
     root.querySelector('#forge-visual-controls').open = mode === 'advanced' || step === 2;
     syncUrl();
@@ -78,6 +106,7 @@
       const caption = make('label', labels.intensity + ' '), output = make('output');
       const input = make('input'); input.type = 'range'; input.id = 'forge-intensity-' + id;
       input.min = 0; input.max = 150; input.step = 1; input.value = visual.effect_intensities[id];
+      rangeFill(input);
       caption.htmlFor = input.id; output.htmlFor = input.id; output.id = input.id + '-value';
       output.textContent = Math.round(visual.effect_intensities[id]) + '%'; caption.append(output);
       const hint = make('p', labels['hint' + id[0].toUpperCase() + id.slice(1)] || labels.hintGeneric, 'forge-hint');
@@ -99,7 +128,7 @@
     if (patch.effects) effectControls();
     for (const id of visual.effects) {
       const value = visual.effect_intensities[id], input = root.querySelector('#forge-intensity-' + id);
-      if (input) { input.value = value; root.querySelector('#forge-intensity-' + id + '-value').textContent = Math.round(value) + '%'; }
+      if (input) { input.value = value; rangeFill(input); root.querySelector('#forge-intensity-' + id + '-value').textContent = Math.round(value) + '%'; }
     }
     syncUrl(); associations(); updateCaption();
   }
@@ -188,7 +217,8 @@
       const automatic = make('option', labels.automatic); automatic.value = 'auto'; modelSelect.append(automatic);
       for (const [id, row] of Object.entries(registry.models)) { if (row.available === false) continue; const option = make('option', labelOf(row)); option.value = id; modelSelect.append(option); } modelSelect.value = followEquipment ? 'auto' : visual.model;
       for (const [id, row] of Object.entries(registry.effects)) { if (id === 'none') continue; const label = make('label'), input = make('input'); input.type = 'checkbox'; input.value = id; input.checked = visual.effects.includes(id); label.append(input, make('span', labelOf((visualCatalog.families || []).find(f => f.id === id) || row))); effectBox.append(label); }
-      renderer = await window.ForgeVisual.create({canvas: root.querySelector('#forge-visual-canvas'), assetUrl: panel.dataset.asset, registry, initialState: {...visual, paused: mediaPreference.matches}});
+      renderer = await window.ForgeVisual.create({canvas: root.querySelector('#forge-visual-canvas'), assetUrl: panel.dataset.asset, registry, initialState: {...visual, paused: mediaPreference.matches}, onFrame: (phase, state) => sound?.update(state, phase)});
+      soundButton.disabled = !sound || !(window.AudioContext || window.webkitAudioContext);
       pause(preferredPaused); if (followEquipment) followSelectedEquipment(); updateTiers(); associations(); effectControls(); updateCaption(); root.querySelector('#forge-visual-loading').hidden = true;
       const capabilities = window.ForgeVisualExport ? await window.ForgeVisualExport.getCapabilities() : {formats: {}};
       for (const [id, available] of Object.entries(capabilities.formats)) { if (!['png','gif','mp4','webp'].includes(id) || !available) continue; const button = make('button', id.toUpperCase(), 'forge-button-light'); button.type = 'button'; button.dataset.forgeMediaFormat = id; button.addEventListener('click', () => exportMedia(id)); root.querySelector('#forge-media-formats').append(button); }
@@ -201,6 +231,6 @@
   }
   mobileLayout.addEventListener('change', placePreview);
   placePreview(); applyGuide(); updateSave(); initializeVisual();
-  window.addEventListener('pagehide', () => { if (renderer) renderer.destroy(); if (exportAbort) exportAbort.abort(); });
+  window.addEventListener('pagehide', () => { sound?.destroy(); if (renderer) renderer.destroy(); if (exportAbort) exportAbort.abort(); });
   window.addEventListener('pageshow', event => { if (event.persisted) location.reload(); });
 })();

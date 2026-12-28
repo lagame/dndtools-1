@@ -2,7 +2,7 @@
 {% load i18n versioned_static %}
 {% block title %}{% translate 'The Forge' %} – {% translate 'Tools' %}{% endblock %}
 {% block meta_description %}{% translate 'Build weapons, armor and shields with verified D&D 3.5 prices, materials, special abilities and crafting requirements.' %}{% endblock %}
-{% block extra_link %}{{ block.super }}<link rel="stylesheet" href="{% versioned_static 'css/forge.css' %}"><script defer src="{% versioned_static 'js/forge.js' %}"></script><script defer src="{% versioned_static 'js/forge-visual-render.js' %}"></script><script defer src="{% versioned_static 'js/forge-visual-export.js' %}"></script><script defer src="{% versioned_static 'js/forge-visual-ui.js' %}"></script>{% endblock %}
+{% block extra_link %}{{ block.super }}<link rel="stylesheet" href="{% versioned_static 'css/forge.css' %}"><script defer src="{% versioned_static 'js/forge.js' %}"></script><script defer src="{% versioned_static 'js/forge-visual-render.js' %}"></script><script defer src="{% versioned_static 'js/forge-visual-export.js' %}"></script><script defer src="{% versioned_static 'js/forge-visual-audio.js' %}"></script><script defer src="{% versioned_static 'js/forge-visual-ui.js' %}"></script>{% endblock %}
 {% block breadcrumbs %}&raquo; <a href="{% url 'tools_index' %}">{% translate 'Tools' %}</a> &raquo; {% translate 'The Forge' %}{% endblock %}
 {% block content %}
 <header class="forge-heading"><span class="eyebrow">D&amp;D 3.5 · {% translate 'Equipment workshop' %}</span><h1>{% translate 'The Forge' %}</h1><p>{% translate 'From a simple blade to your signature weapon. Choose the equipment, shape its properties and see the complete item take form.' %}</p></header>

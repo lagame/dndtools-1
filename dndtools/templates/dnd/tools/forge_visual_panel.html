@@ -3,6 +3,12 @@
  data-asset="{% versioned_static 'images/forge-visual/items.webp' %}" data-registry="{% versioned_static 'images/forge-visual/registry.json' %}">
   <header><div><span class="eyebrow">{% translate 'Visual workshop' %}</span><h2 id="forge-visual-title">{% translate 'Give your item a presence' %}</h2></div><button type="button" class="forge-button-light" id="forge-visual-pause" aria-pressed="false">{% translate 'Pause animation' %}</button></header>
   <div class="forge-canvas-frame"><canvas id="forge-visual-canvas" width="640" height="640" role="img" aria-label="{% translate 'Illustrative preview of the item; game statistics are shown separately.' %}"></canvas><p id="forge-visual-loading" role="status">{% translate 'Loading the illustration…' %}</p><p id="forge-visual-missing" hidden role="status">{% translate 'No matching artwork is available for this equipment yet. Your choices and calculations still work. You can explicitly choose an independent illustration below.' %}</p></div>
+  <div class="forge-sound-controls">
+    <button type="button" class="forge-button-light" id="forge-sound-toggle" aria-pressed="false" disabled>{% translate 'Enable sound' %}</button>
+    <label for="forge-sound-volume" id="forge-sound-volume-label" hidden>{% translate 'Volume' %} <output id="forge-sound-volume-value" for="forge-sound-volume">25%</output></label>
+    <input type="range" id="forge-sound-volume" min="0" max="100" value="25" hidden aria-labelledby="forge-sound-volume-label" aria-describedby="forge-sound-help">
+  </div>
+  <span id="forge-sound-status" class="forge-hint" role="status"></span>
   <p id="forge-visual-caption" class="forge-visual-caption"></p><p id="forge-visual-unmatched" class="forge-warning" hidden>{% translate 'The selected equipment has no matching artwork here. This is a representative illustration you can choose independently.' %}</p>
   <p class="forge-illustration-notice">{% translate 'Illustration, not an exact model of your equipment. Appearance never grants abilities, damage or bonuses.' %}</p>
   {% for warning in visual.warnings %}<p class="forge-warning">{{ warning }}</p>{% endfor %}
@@ -13,6 +19,7 @@
     <fieldset class="forge-effect-fieldset"><legend>{% translate 'Visual families' %}</legend><div id="forge-visual-effects" class="forge-effect-options"></div></fieldset>
     <div class="forge-visual-actions"><button id="forge-visual-clear" type="button" class="forge-button-light">{% translate 'Original artwork' %}</button><span id="forge-visual-limit" role="status"></span></div>
     <p class="forge-hint">{% translate 'Adjust each selected effect separately. Zero hides only that effect. The other effects keep their settings.' %}</p>
+    <p class="forge-hint" id="forge-sound-help">{% translate 'Sound follows each effect intensity. Volume adjusts the mix. Pausing the animation also pauses sound. Downloads are silent.' %}</p>
     <p class="forge-hint">{% translate 'Combine up to three visual effects. This limit belongs to the animation, not to the game rules.' %}</p>
     <p class="forge-hint">{% translate 'A different illustration, not a rarity or a game bonus. Choose the artwork independently of effect intensity.' %} {% translate 'Only tiers with available artwork can be selected.' %}</p>
     <p class="forge-hint">{% translate 'Visual associations describe selected properties. They do not approve an invalid configuration; check the item calculation.' %}</p><div id="forge-visual-associations" aria-live="polite"></div>
@@ -25,6 +32,13 @@
   <details id="forge-interest"><summary>{% translate 'Help shape the next visual features' %}</summary><p>{% translate 'Edit this draft before copying it. Nothing is sent automatically, and this is not an order or a promise of availability.' %}</p><label for="forge-interest-draft">{% translate 'Your feedback draft' %}</label><textarea id="forge-interest-draft" rows="5" maxlength="2000">{% translate 'I would like to see more visual options in the Forge. The equipment and effects I would use are: ' %}</textarea><div class="forge-visual-actions"><button type="button" id="forge-interest-copy" class="forge-button-light">{% translate 'Copy edited draft' %}</button><a href="{% if LANGUAGE_CODE == 'pt-br' %}/pt-br{% endif %}/contacts/" target="_blank" rel="noopener">{% translate 'Open the feedback channel' %}</a></div><span id="forge-interest-status" role="status"></span></details>
 </section>
 <div hidden id="forge-visual-labels"
+ data-sound-enable="{% translate 'Enable sound' %}" data-sound-mute="{% translate 'Mute sound' %}"
+ data-sound-failed="{% translate 'Sound could not start on this device. Try enabling it again.' %}"
+ data-hint-abjuration="{% translate 'Changes the reach and breaks in the counterflow ribbons.' %}"
+ data-hint-concealment="{% translate 'Changes mist density and displacement of the silhouette.' %}"
+ data-hint-force="{% translate 'Changes the reach and tension of the energy field.' %}"
+ data-hint-positive="{% translate 'Changes the reach and density of the rising radiance.' %}"
+ data-hint-healing="{% translate 'Changes the reach and concentration of the converging filaments.' %}"
  data-intensity="{% translate 'Intensity' %}" data-subtle="{% translate 'Subtle' %}" data-normal="{% translate 'Normal' %}" data-strong="{% translate 'Intense' %}"
  data-hint-negative="{% translate 'Changes smoke volume, turbulence and violet filaments.' %}"
  data-hint-acid="{% translate 'Changes the number of streams, drop size and dripping distance.' %}"

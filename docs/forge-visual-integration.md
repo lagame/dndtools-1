@@ -43,7 +43,9 @@ Contagens por família se sobrepõem; variantes não viram novos registros do si
 Ordem: energias recorrentes; defensivas; força/luz; drenagem; positiva/cura; veneno.
 O tratamento artístico não é uma regra de aparência universal. Há referências
 com aparência descrita explicitamente, e outras cuja representação é ilustrativa.
-Sonic não implica áudio. Holy não implica energia positiva. Psychokinetic do XPH
+A família Sônico não exige áudio. Por pedido posterior do usuário, a prévia
+oferece sonorização artística opcional para as 14 famílias, ativada por gesto
+explícito e independente das regras. Holy não implica energia positiva. Psychokinetic do XPH
 não é tratado como a versão do MIC. Energia negativa não cria um tipo de dano
 "necrótico" adicional. Cura vampírica não é reclassificada como energia positiva.
 

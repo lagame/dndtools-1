@@ -8684,3 +8684,33 @@ msgstr "Altera a extensão do brilho e a largura e o movimento dos reflexos sobr
 
 msgid "Changes the reach and spacing of pressure waves and the strength of the visual vibration."
 msgstr "Altera o alcance e o espaçamento das ondas de pressão e a força da vibração visual."
+
+msgid "Enable sound"
+msgstr "Ativar som"
+
+msgid "Mute sound"
+msgstr "Silenciar"
+
+msgid "Volume"
+msgstr "Volume"
+
+msgid "Sound could not start on this device. Try enabling it again."
+msgstr "Não foi possível iniciar o som neste dispositivo. Tente ativá-lo novamente."
+
+msgid "Sound follows each effect intensity. Volume adjusts the mix. Pausing the animation also pauses sound. Downloads are silent."
+msgstr "O som acompanha a intensidade de cada efeito. Volume ajusta o conjunto. Pausar a animação também pausa o som. Os arquivos baixados não têm áudio."
+
+msgid "Changes the reach and breaks in the counterflow ribbons."
+msgstr "Altera o alcance e as interrupções dos fluxos de anulação."
+
+msgid "Changes mist density and displacement of the silhouette."
+msgstr "Altera a densidade da névoa e o deslocamento da silhueta."
+
+msgid "Changes the reach and tension of the energy field."
+msgstr "Altera o alcance e a tensão do campo de energia."
+
+msgid "Changes the reach and density of the rising radiance."
+msgstr "Altera o alcance e a densidade da luminosidade ascendente."
+
+msgid "Changes the reach and concentration of the converging filaments."
+msgstr "Altera o alcance e a concentração dos filamentos que convergem sobre a peça."

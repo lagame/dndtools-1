@@ -282,3 +282,79 @@ fora do cálculo e a representação não correspondente é sinalizada. As suít
 os cenários bilíngues da UI são evidências de B, não testes reproduzidos por A.
 A revisão independente final do código de mídia e a consolidação do fluxo
 My D&D permanecem na coordenação da raiz; não são declaradas concluídas aqui.
+
+
+## Refinamento restante e som opcional — 28/12/2026
+
+Revisados Fogo (brasas curvas), Frio (veios e fragmentos facetados), Eletricidade
+(descargas ligadas ao metal), Abjuração (fluxos interrompidos), Ocultação (névoa
+com silhueta deslocada), Força (campo com filamentos), Energia positiva (emissão
+ascendente) e Cura (filamentos convergentes). Os seis efeitos já revisados
+mantêm seus renderizadores. A intensidade continua modificando geometria e
+alcance; não se limita à transparência. Até três camadas, com ajustes próprios.
+
+O módulo `forge-visual-audio.js` combina duas bases não musicais originais do
+Sound (fogo e sônico) e síntese local para as demais 12 famílias. As duas bases
+são servidas pelo próprio site, com cerca de 735 KB no total, buscadas apenas
+ao ativar o som. Só cria AudioContext após clicar em Ativar som.
+Volume inicial 25%; a intensidade individual altera ganho e filtragem de cada
+voz. O envelope acompanha a fase da prévia, sem sincronizar cada gota ou faísca.
+Pausa, aba oculta, ausência de arte, volume zero e efeitos zerados suspendem o
+áudio. Saída da página fecha o contexto. Habilitação/volume não são persistidos
+nem enviados ao My D&D; reabrir a página continua silencioso. Exportações de
+imagem e animação permanecem sem áudio, conforme a ajuda na própria interface.
+
+Correções da interface: ranges não herdam padding/borda dos campos de texto;
+a trilha termina nos centros do marcador, com percurso completo em 0–150% e
+área de toque de 44 px. O volume usa o mesmo controle. O indicador guiado mostra
+“1 de 3” em 0,75rem e mantém “Etapa 1 de 3” como nome acessível. Intensidades
+continuam imediatamente acima de Arte e efeitos visuais.
+
+Evidências locais: `_artefatos-agentes/forge-refinement/`. `controls/report.json`
+verifica as 14 famílias em espada/escudo, alteração estrutural, independência
+em zero e PNG idêntico na prévia/worker/fallback. `regression/report-fast.json`
+contém a regressão do motor. `loops/` contém os oito GIF/WebP de quatro segundos;
+`final-fields/` repete Abjuração, Força e Cura após o ajuste final de filamentos.
+Os demais cinco não foram alterados nessa última revisão. `audio/report.json`
+mede 14 sinais em 0/35/100/150%, mistura, silêncio e volume; os WAV permitem
+escuta manual. Testes de sinal não substituem avaliação auditiva subjetiva. A ferramenta de
+audição desta sessão não aceitou áudio de entrada; a sonoridade das novas bases
+não foi avaliada por audição aqui.
+Também cobre o ciclo real de ativação/pausa/retomada/fechamento, os extremos dos
+sliders e etapas guiadas em Chromium, PT-BR/EN, 360/1440 px, quatro temas. Não
+houve teste em telefone físico nem auditoria auditiva por ouvintes externos.
+
+Comandos de reprodução (PowerShell, na raiz):
+
+```powershell
+python scripts/test_forge_audio.py
+python scripts/test_forge_effect_controls.py --effects fire ice lightning abjuration concealment force positive healing --output _artefatos-agentes/forge-refinement/controls
+python scripts/test_forge_liquids.py --effects fire ice lightning abjuration concealment force positive healing --output _artefatos-agentes/forge-refinement/loops
+python scripts/test_forge_visual_media.py --fast --output _artefatos-agentes/forge-refinement/regression
+docker exec dnd-tools-pr73-browser python manage.py test dnd.test_tools_forge_visual_ui dnd.test_forge_visual_catalog --noinput
+```
+
+Os 70 testes Django passaram. Os assets servidos em 8765/8873 foram comparados
+byte a byte com o workspace em `served-assets.json`. Trabalho local, sem deploy.
+
+
+### Correção após feedback auditivo do usuário
+
+O usuário identificou que o primeiro sônico estava abafado e o fogo não parecia
+fogo. Substituídas essas duas sínteses por tomadas originais do Sound: crepitação
+com combustão para fogo; ataques de pressão com ressonância para sônico. Removido
+o corte forte de agudos dessas famílias. Bases de 7,65 s, mono/24 kHz, junção de
+350 ms e contenção suave de picos; originais WAV e continuação DAT preservados
+privadamente em `_artefatos-agentes/forge-refinement/sound-originals/`. As bases
+públicas ficam em `static/audio/forge/`, com hashes e processamento em
+`provenance.json`. `scripts/build_forge_sound_loops.py` reproduz a preparação
+usando os originais existentes, sem nova geração. Nenhuma melodia ou música.
+
+
+Validação final adicional: `responsive-report.json` confirma teclado/arraste de
+toque, independência e reabertura em PT-BR/EN, 360/390/1440 px, quatro temas.
+`preserved-effects.json` confirma 12 quadros idênticos dos seis efeitos anteriores
+em espada/escudo. `audio/load-recovery.json` comprova erro visível ao faltar WAV
+e recuperação após nova ativação. As 14 famílias tiveram RMS crescente nas três
+intensidades; pico da mistura testada de três efeitos a 150% foi 0,470, abaixo
+da saturação digital. Estes são testes técnicos, não aprovação auditiva.
