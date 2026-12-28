@@ -353,7 +353,7 @@ def main():
             assert visit(portuguese, '/').status == 200
             expect(portuguese.get_by_role('heading', name='Sua privacidade')).to_be_visible()
             assert portuguese.url == BASE + '/pt-br/'
-            expect(portuguese.get_by_role('heading', name='Toda aventura começa com uma descoberta.')).to_be_visible()
+            expect(portuguese.get_by_role('heading', name='Regras, livros e descobertas.')).to_be_visible()
             assert portuguese.get_by_role('navigation', name='Idioma').get_by_role('button', name='Português (Brasil)').get_attribute('aria-current') == 'page'
             portuguese.get_by_role('button', name='Entendi').click()
             assert visit(portuguese, '/pt-br/rules/alignment-and-description/').status == 200
