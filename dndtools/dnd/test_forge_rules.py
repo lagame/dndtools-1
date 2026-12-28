@@ -138,6 +138,22 @@ class ForgeRulesTests(TestCase):
         self.assertEqual(r['prices']['market_gp'],'231')
         self.assertEqual(r['statistics']['total_weight_lb'],'0.5')
 
+    def test_thrown_shuriken_add_strength_without_changing_ammunition_cost(self):
+        for strength in (-2, 0, 3):
+            with self.subTest(strength=strength):
+                r=calculate_forge({'equipment_id':'shuriken_5','enhancement':1,'quantity':5,
+                                   'strength_mod':strength,'dex_mod':2,'base_attack_bonus':4},ABILITIES)
+                self.assertTrue(r['valid'],r['errors'])
+                self.assertEqual(r['statistics']['strength_damage'],strength)
+                self.assertEqual(r['statistics']['damage_modifier'],strength+1)
+                self.assertEqual(r['statistics']['attack_bonus'],7)
+                self.assertEqual(r['prices']['market_gp'],'231')
+
+    def test_launcher_ammunition_still_requires_launcher_for_strength_damage(self):
+        r=calculate_forge({'equipment_id':'arrows_20','enhancement':1,'strength_mod':3},ABILITIES)
+        self.assertIsNone(r['statistics']['strength_damage'])
+        self.assertNotIn('damage_modifier',r['statistics'])
+
     def test_double_heads_independent(self):
         r=calculate_forge({'equipment_id':'quarterstaff','enhancement':1,'secondary':{'enhancement':2}},ABILITIES)
         self.assertEqual(r['prices']['market_gp'],'10600')

@@ -48,6 +48,8 @@ jobs:
           docker compose up -d app
           python scripts/browser_smoke.py
       - name: Tools browser regression checks
+        env:
+          DND_TEST_BASE_URL: http://127.0.0.1:8765
         run: |
           docker compose exec -T app python manage.py shell -c "from dnd.models import Item, Spell; assert not Item.objects.exists() and not Spell.objects.exists(), 'Tools fixtures require an empty disposable catalog'; from dnd.test_tools import ToolPagesTest; ToolPagesTest.setUpTestData()"
           python scripts/browser_tools_smoke.py

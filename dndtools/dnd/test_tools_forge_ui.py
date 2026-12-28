@@ -156,6 +156,14 @@ class ForgeInterfaceTests(SimpleTestCase):
         self.assertEqual(data['configuration']['equipment_id'], 'longsword')
         self.assertEqual(response['Content-Disposition'], 'attachment; filename="forge-item.json"')
 
+    def test_shuriken_export_preserves_strength_damage(self):
+        response = self.request(equipment='shuriken_5', enhancement=1, strength_mod=3, export='json')
+        self.assertEqual(response.status_code, 200)
+        data = json.loads(response.content)
+        self.assertTrue(data['result']['valid'])
+        self.assertEqual(data['result']['statistics']['strength_damage'], 3)
+        self.assertEqual(data['result']['statistics']['damage_modifier'], 4)
+
     def test_upgrade_retains_mundane_base_and_charges_increment(self):
         data = self.data(equipment='longsword', operation='upgrade', masterwork='yes', enhancement=2, existing_enhancement=1)
         self.assertTrue(data['valid'], data['result']['errors'])

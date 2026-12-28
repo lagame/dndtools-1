@@ -328,3 +328,12 @@ My D&D: fluxo integrado de salvar/reabrir passou, com URL de 41 bytes e conteúd
 exato; a suíte PHP/browser passou em 46 verificações, incluindo isolamento e CSRF.
 Dados: 33 testes do pacote e 21 testes no motor real passaram. O motor deve ser
 executado no contêiner com Django; o Python global não tem essa dependência.
+
+A revisão automática do PR #73 apontou perda do modificador de Força no dano de
+shuriken. Corrigido o ramo de munição dependente de lançador, preservando os custos
+por unidade das shuriken. Testes cobrem Força positiva/zero/negativa, ataque,
+preço, munição de lançador e JSON exportado: 103 testes de regras/interface passaram.
+
+O CI também revelou que os scripts de navegador da Forja usavam a porta padrão
+do laboratório (8873), enquanto o Compose do runner usa 8765. O workflow agora
+informa DND_TEST_BASE_URL explicitamente para toda a etapa de ferramentas.

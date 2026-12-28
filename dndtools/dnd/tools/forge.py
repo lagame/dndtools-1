@@ -408,7 +408,8 @@ def _combat(stats, equipment, enchant, masterwork, config, errors):
     for name,value in [('strength_mod',str_mod),('dex_mod',dex_mod),('base_attack_bonus',bab)]:
         if value is not None: _int(value,-100 if name!='base_attack_bonus' else 0,100,name,errors)
     if str_mod is not None and type(str_mod) is int:
-        if equipment.get('ammunition'):
+        # Shuriken use ammunition pricing/recovery, but are thrown independently.
+        if equipment.get('ammunition') and not equipment.get('thrown'):
             damage=None
         elif 'crossbow' in equipment['id'] or not equipment.get('damage'):damage=0
         elif 'bow' in equipment['id']:
