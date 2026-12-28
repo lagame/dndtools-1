@@ -1,0 +1,36 @@
+{% if expert_note_cards %}
+<aside class="expert-notes" aria-labelledby="expert-notes-heading">
+  <h2 id="expert-notes-heading">{% if request.LANGUAGE_CODE == 'pt-br' %}Notas dos Especialistas{% else %}Expert Notes{% endif %}</h2>
+  {% for note in expert_note_cards %}
+  <article class="expert-note">
+    <h3>{{ note.title }}</h3>
+    <p class="expert-note-kind">{% if request.LANGUAGE_CODE == 'pt-br' %}{% if note.kind == 'official_erratum' %}Errata oficial{% elif note.kind == 'independent_review' %}Revisão independente{% elif note.kind == 'interpretation' %}Interpretação editorial{% else %}Contexto bibliográfico{% endif %}{% else %}{% if note.kind == 'official_erratum' %}Official erratum{% elif note.kind == 'independent_review' %}Independent review{% elif note.kind == 'interpretation' %}Editorial interpretation{% else %}Bibliographic context{% endif %}{% endif %}</p>
+    <p class="expert-note-byline">{{ note.byline }}</p>
+    {% if note.source_changed %}<p role="note">{% if request.LANGUAGE_CODE == 'pt-br' %}O registro mudou após a revisão desta nota. A referência precisa ser reconferida.{% else %}The record changed after this note was reviewed; its references need checking.{% endif %}</p>{% endif %}
+    <p class="expert-note-summary">{% if note.summary %}{{ note.summary }}{% else %}{{ note.body|truncatewords:25 }}{% endif %}</p>
+    <details class="expert-note-details">
+    <summary>{% if request.LANGUAGE_CODE == 'pt-br' %}Detalhes e fontes{% else %}Details and sources{% endif %}</summary>
+    <div class="expert-note-body">{{ note.body|linebreaksbr }}</div>
+    {% if note.change %}
+    <dl class="expert-note-change">
+      <dt>{% if request.LANGUAGE_CODE == 'pt-br' %}Antes{% else %}Before{% endif %}</dt><dd>{{ note.change.before }}</dd>
+      <dt>{% if request.LANGUAGE_CODE == 'pt-br' %}Depois{% else %}After{% endif %}</dt><dd>{{ note.change.after }}</dd>
+      <dt>{% if request.LANGUAGE_CODE == 'pt-br' %}Motivo{% else %}Reason{% endif %}</dt><dd>{{ note.change.reason }}</dd>
+    </dl>
+    <p>{% if request.LANGUAGE_CODE == 'pt-br' %}{% if note.applied %}Correção aplicada ao cadastro.{% else %}Correção proposta; ainda não aplicada.{% endif %}{% else %}{% if note.applied %}Applied to the catalog.{% else %}Proposed; not yet applied.{% endif %}{% endif %}</p>
+    {% endif %}
+    {% for media in note.media %}
+    <figure>
+      {% if media.kind == 'image' %}<a class="expert-note-image" href="{{ media.url }}" target="_blank" rel="noopener noreferrer"><img src="{{ media.url }}" alt="{{ media.alt }}" loading="lazy"><span>{% if request.LANGUAGE_CODE == 'pt-br' %}Abrir imagem em tamanho original (nova aba){% else %}Open full-size image (new tab){% endif %}</span></a>
+      {% elif media.kind == 'video' %}<video controls preload="none" aria-label="{{ media.caption }}"><source src="{{ media.url }}"><a href="{{ media.url }}">{{ media.caption }}</a></video>
+      {% else %}<a href="{{ media.url }}" rel="noopener noreferrer">{{ media.caption }}</a>{% endif %}
+      <figcaption>{{ media.caption }} — {{ media.source }}</figcaption>
+    </figure>
+    {% endfor %}
+    <h4>{% if request.LANGUAGE_CODE == 'pt-br' %}Fontes{% else %}Sources{% endif %}</h4>
+    <ul>{% for source in note.sources %}<li>{% if source.url %}<a href="{{ source.url }}" rel="noopener noreferrer">{{ source.label }}</a>{% else %}{{ source.label }}{% endif %}</li>{% endfor %}</ul>
+    </details>
+  </article>
+  {% endfor %}
+</aside>
+{% endif %}

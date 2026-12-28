@@ -1,0 +1,23 @@
+.expert-record-layout { clear: both; display: grid; gap: 1.4rem; align-items: start; }
+.expert-record-content { min-width: 0; }
+.expert-notes { padding: 1rem; border: 1px solid var(--line, #ccd5db); border-radius: 12px; background: var(--paper, #fff); color: var(--ink, #17212b); min-width: 0; overflow-wrap: anywhere; }
+.expert-notes > h2 { margin-top: 0; font-size: 1.25rem; }
+.expert-note + .expert-note { border-top: 1px solid var(--line, #ccd5db); margin-top: 1.3rem; padding-top: .7rem; }
+.expert-note-byline { font-size: .9rem; opacity: .8; margin: .35rem 0; }
+.expert-note h3 { font-size: 1.1rem; margin: .5rem 0; line-height: 1.35; }
+.expert-note-kind { font-size: .85rem; margin: .35rem 0; }
+.expert-note-summary { margin: .6rem 0; line-height: 1.45; }
+.expert-note h4 { margin-bottom: .3rem; }
+.expert-note ul { padding-left: 1.2rem; }
+.expert-note dd { margin: 0 0 .7rem; }
+.expert-note dt { font-weight: bold; }
+.expert-note figure { margin: 1rem 0; }
+.expert-note img, .expert-note video { max-width: 100%; height: auto; }
+.expert-note figcaption { font-size: .85rem; }
+.expert-note-details { margin-top: .6rem; }
+.expert-note-details > summary { cursor: pointer; font-weight: bold; }
+.expert-note-details > summary:focus-visible, .expert-note-image:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.expert-note-image { display: block; }
+.expert-note-image img { cursor: zoom-in; }
+.expert-note-image span { display: block; font-size: .9rem; }
+@media (min-width: 1180px) { .expert-record-layout { grid-template-columns: minmax(0, 1fr) minmax(230px, .42fr); } }

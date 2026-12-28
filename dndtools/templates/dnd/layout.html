@@ -1,4 +1,4 @@
-{% load static versioned_static i18n seo_tags discussion_tags %}<!doctype html>
+{% load static versioned_static i18n seo_tags discussion_tags expert_note_tags %}{% catalog_expert_notes as expert_note_cards %}<!doctype html>
 <html lang="{% if request.LANGUAGE_CODE == 'pt-br' %}pt-BR{% else %}en{% endif %}">
 <head>
   <meta charset="utf-8">
@@ -18,6 +18,7 @@
   <noscript><link rel="stylesheet" href="{% versioned_static 'css/identity.css' %}"><link rel="icon" href="{% static 'favicon.ico' %}"></noscript>
   <link rel="stylesheet" href="{% versioned_static 'css/privacy.css' %}">
   <link rel="stylesheet" href="{% versioned_static 'css/themes.css' %}">
+  {% if expert_note_cards %}<link rel="stylesheet" href="{% versioned_static 'css/expert-notes.css' %}">{% endif %}
   {% if forum_enabled %}<link rel="stylesheet" href="{% versioned_static 'css/discussions.css' %}">{% endif %}
   {% block extra_meta %}{% endblock %}
   {% block extra_link %}{% endblock %}
@@ -58,7 +59,9 @@
           {% if inaccurate_url %}<a class="report-link" href="{% url 'inaccurate_content' %}?url={{ inaccurate_url|urlencode }}">{% translate 'Report an issue with this page' %}</a>{% endif %}
           {% if is_admin %}<div class="edit">{% block admin_edit %}{% endblock %}</div>{% endif %}
         {% endblock %}
+        {% if expert_note_cards %}<div class="expert-record-layout"><div class="expert-record-content">{% endif %}
         {% block content %}{% endblock %}
+        {% if expert_note_cards %}</div>{% include 'expert_notes/block.html' %}</div>{% endif %}
         {% record_discussions %}
       </main>
       <aside class="sidebar" aria-label="{% translate 'Related information' %}">

@@ -62,6 +62,34 @@ class TranslationCentralTests(TestCase):
         self.book.description = 'A changed English source.'
         self.assertEqual(translation_state(self.book, row), 'stale')
 
+    def test_edition_menu_uses_published_name_only_in_portuguese(self):
+        from django.test import RequestFactory
+        from dnd.navigation import catalog_navigation
+        PublishedTranslation.objects.create(
+            resource='DndEdition', target_pk=self.edition.pk, locale='pt-br',
+            payload={'name': 'Livros básicos'}, author=self.owner, reviewer=self.owner,
+            source_digest=source_digest(self.edition, translation=True))
+
+        def links(items):
+            for item in items:
+                yield item['url'], item['label']
+                yield from links(item['children'])
+
+        for locale, expected in [('pt-br', 'Livros básicos'), ('en-us', self.edition.name)]:
+            request = RequestFactory().get('/')
+            request.LANGUAGE_CODE = locale
+            self.assertIn((self.edition.get_absolute_url(), expected), list(links(catalog_navigation(request))))
+
+    def test_unchanged_source_url_is_not_english_prose(self):
+        from dnd.models import DeityPortfolio
+        url = 'https://example.org/' + 'the-heroes-and-the-book-with-you-' * 3
+        obj = DeityPortfolio(name='Heroes', source_url=url)
+        row = PublishedTranslation(payload={'name': 'Heróis', 'source_url': url},
+                                   source_digest=source_digest(obj, translation=True))
+        self.assertEqual(translation_state(obj, row), 'current')
+        row.payload.pop('source_url')
+        self.assertEqual(translation_state(obj, row), 'partial')
+
     def test_unchanged_english_prose_is_partial(self):
         self.book.description = 'The heroes and the book show you how to play with your friends. ' * 3
         self.book.save()

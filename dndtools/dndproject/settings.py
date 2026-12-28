@@ -51,6 +51,9 @@ INSTALLED_APPS = (
     'axes',
     'csp',
     'dnd',
+    'spell_workflow',
+    'expert_notes',
+    'catalog_metrics',
     'django.contrib.sitemaps',
 )
 
@@ -133,6 +136,11 @@ DEFAULT_AUTO_FIELD = 'django.db.models.AutoField'
 ALLOWED_HOSTS = ['127.0.0.1', 'localhost']
 
 MIGRATION_MODULES = {'dnd': 'dnd.migrations_modern'}
+
+# Activation follows the explicit handover of both editorial lanes.
+SPELL_TRANSLATION_WORKFLOW_ENABLED = os.environ.get('DND_SPELL_WORKFLOW_ENABLED') == '1'
+EXPERT_NOTES_ENABLED = os.environ.get('DND_EXPERT_NOTES_ENABLED') == '1'
+SPELL_TRANSLATION_COORDINATION_ACK = tuple(filter(None, os.environ.get('DND_SPELL_COORDINATION_ACK', '').split(',')))
 
 required = ('DND_DB_HOST', 'DND_DB_NAME', 'DND_DB_USER', 'DND_DB_PASSWORD', 'DND_SECRET_KEY')
 missing = [name for name in required if not os.environ.get(name)]

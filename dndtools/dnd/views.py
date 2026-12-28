@@ -87,10 +87,12 @@ def is_admin(request):
 @submenu_item(MenuItem.Contacts.NEWS)
 def index(request):
     recent_news_entries, legacy_news_entries = get_home_news_entries(request)
+    from catalog_metrics.service import public_panel
 
     response = render_to_response('dnd/index.html',
                                   {
                                       'request': request,
+                                      'catalog_panel': public_panel(),
                                       'recent_news_entries': recent_news_entries,
                                       'legacy_news_entries': legacy_news_entries,
                                       'news_entries': legacy_news_entries,

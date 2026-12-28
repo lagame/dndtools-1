@@ -4,6 +4,7 @@ from django import template
 from django.db import models
 from django.utils.translation import gettext
 from types import SimpleNamespace
+from copy import copy
 
 from dnd.editorial import source_digest
 from dnd.models import PublishedTranslation
@@ -55,6 +56,19 @@ def localized_value(context, obj, field, fallback=None):
     if fallback is None:
         fallback = getattr(obj, field, '')
     return values.get(field, fallback) if values else fallback
+
+
+@register.simple_tag(takes_context=True)
+def localized_prerequisite(context, requirement):
+    """Translate prerequisite arguments without mutating their source record."""
+    values = translation_payload(context, requirement)
+    if not values:
+        return requirement.localized_value()
+    localized_requirement = copy(requirement)
+    for field in ('value_1', 'value_2'):
+        if field in values:
+            setattr(localized_requirement, field, values[field])
+    return localized_requirement.localized_value()
 
 
 @register.simple_tag(takes_context=True)

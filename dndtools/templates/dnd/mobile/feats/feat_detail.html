@@ -13,7 +13,7 @@
 <br/>
 
 {% if feat_category_list.count > 0 %}
-    [{% for feat_category in feat_category_list %}{% if not forloop.first %}, {% endif %}<a href="{{ feat_category.get_absolute_url_mobile }}">{{ feat_category.name }}</a>{% endfor %}]
+    [{% for feat_category in feat_category_list %}{% if not forloop.first %}, {% endif %}<a href="{{ feat_category.get_absolute_url_mobile }}">{% localized_value feat_category 'name' %}</a>{% endfor %}]
 {% endif %}
 <br/>
 <br/>
@@ -35,13 +35,13 @@
         {% endif %},
     {% endfor %}
     {% for req_skill in required_skills %}
-        <a href="{{ req_skill.skill.get_absolute_url_mobile }}">{{ req_skill.skill.name }}</a> {% if req_skill.extra %}({{ req_skill.extra }}){% endif %} {{ req_skill.min_rank }} ranks,
+        <a href="{{ req_skill.skill.get_absolute_url_mobile }}">{{ req_skill.skill.name }}</a> {% if req_skill.extra %}({% localized_value req_skill 'extra' %}){% endif %} {{ req_skill.min_rank }} ranks,
     {% endfor %}
     {% for req_special in special_prerequisities %}
-        {{ req_special.localized_value }},
+        {% localized_prerequisite req_special %},
     {% endfor %}
     {% for req_text in feat.textfeatprerequisite_set.all %}
-        {{ req_text.text }},
+        {% localized_value req_text 'text' %},
     {% endfor %}
 </p>
 {% if required_by_feats %}

@@ -56,6 +56,22 @@ class NewsTestCase(TestCase):
 
 
 class NewsTests(NewsTestCase):
+    def test_long_article_uses_cover_before_reading_column(self):
+        self.entry.body = 'Unique opening. ' + ('Article content for reading. ' * 220)
+        self.entry.featured_image = prepare_news_image(upload())
+        self.entry.featured_image_alt = 'Translation desk'
+        self.entry.save()
+        response = self.client.get(self.entry.get_absolute_url())
+        self.assertContains(response, 'news-longform')
+        self.assertContains(response, 'news-article-cover')
+        markup = response.content.decode()
+        self.assertLess(markup.index('news-article-cover'), markup.index('Unique opening.'))
+
+    def test_short_news_keeps_existing_layout(self):
+        response = self.client.get(self.entry.get_absolute_url())
+        self.assertNotContains(response, 'news-longform')
+        self.assertNotContains(response, 'news-article-cover')
+
     def test_home_previews_opening_paragraph_and_keeps_full_localized_article(self):
         self.entry.body = 'Opening *paragraph* about the moon.\n\nh2. Full details\n\nExclusive article detail.'
         self.entry.featured_image = prepare_news_image(upload())

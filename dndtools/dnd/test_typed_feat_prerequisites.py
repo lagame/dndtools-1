@@ -8,6 +8,30 @@ from dnd.models import (DndEdition, Feat, FeatRequiresFeat, FeatSpecialFeatPrere
 
 
 class TypedFeatPrerequisiteTests(TestCase):
+    def test_skirmish_keeps_damage_and_armor_bonus(self):
+        definition = SpecialFeatPrerequisite(print_format='Skirmish +%sd6/+%s AC')
+        req = FeatSpecialFeatPrerequisite(special_feat_prerequisite=definition, value_1='3', value_2='2')
+        with override('pt-br'):
+            self.assertEqual(req.localized_value(), 'Escaramuça +3d6/+2 na CA')
+        with override('en-us'):
+            self.assertEqual(req.localized_value(), 'Skirmish +3d6/+2 AC')
+
+    def test_required_skill_uses_translated_specialty_without_changing_ranks(self):
+        from dnd.models import FeatRequiresSkill, Skill
+        edition = DndEdition.objects.create(name='Core', slug='core', core=True, system='DnD 3.5')
+        book = Rulebook.objects.create(name='Test Book', slug='test-book', dnd_edition=edition)
+        feat = Feat.objects.create(name='Test', slug='test', rulebook=book)
+        skill = Skill.objects.create(name='Craft', slug='craft', base_skill='INT',
+                                     trained_only=False, armor_check_penalty=False)
+        link = FeatRequiresSkill.objects.create(feat=feat, skill=skill, extra='alchemy', min_rank=8)
+        user = User.objects.create_user('reviewer')
+        PublishedTranslation.objects.create(resource='FeatRequiresSkill', target_pk=link.pk, locale='pt-br',
+            author=user, reviewer=user, source_digest=source_digest(link, translation=True),
+            payload={'extra': 'alquimia'})
+        for url in (feat.get_absolute_url(), feat.get_absolute_url_mobile()):
+            self.assertContains(self.client.get('/pt-br' + url, follow=True), '(alquimia) 8')
+            self.assertContains(self.client.get(url, follow=True), '(alchemy) 8')
+
     def test_linked_feat_uses_the_reviewed_relationship_text_for_the_selected_language(self):
         edition = DndEdition.objects.create(name='Core', slug='core', core=True, system='DnD 3.5')
         book = Rulebook.objects.create(name='Test Book', slug='test-book', dnd_edition=edition)
