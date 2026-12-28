@@ -5254,7 +5254,7 @@ msgid "Tools"
 msgstr "Ferramentas"
 
 msgid "D&D 3.5 point-buy calculator with the DMG cost table, standard arrays and racial ability adjustments for every race in the catalog."
-msgstr "Calculadora de compra de pontos do D&D 3.5 com a tabela do Guia do Mestre, conjuntos padrão e ajustes raciais de todas as raças do catálogo."
+msgstr "Calculadora de compra de pontos do D&D 3.5 com a tabela do Livro do Mestre, conjuntos padrão e ajustes raciais de todas as raças do catálogo."
 
 msgid "Buy your scores with points, apply the racial adjustments and see the modifiers."
 msgstr "Compre seus atributos com pontos, aplique os ajustes raciais e veja os modificadores."
@@ -5269,7 +5269,7 @@ msgid "Campaign budget"
 msgstr "Pontos da campanha"
 
 msgid "DMG budgets"
-msgstr "Pontos sugeridos pelo Guia do Mestre"
+msgstr "Pontos sugeridos pelo Livro do Mestre"
 
 msgid "Low-powered"
 msgstr "Baixo poder"
@@ -5332,7 +5332,7 @@ msgid "Copy summary"
 msgstr "Copiar resumo"
 
 msgid "Point cost table (DMG)"
-msgstr "Tabela de custo (Guia do Mestre)"
+msgstr "Tabela de custo (Livro do Mestre)"
 
 msgid "Score"
 msgstr "Valor"
@@ -5380,7 +5380,7 @@ msgid "Open calculator"
 msgstr "Abrir calculadora"
 
 msgid "Point buy with the DMG table, standard arrays and racial adjustments for every race in the catalog, with the resulting modifiers."
-msgstr "Compra de pontos com a tabela do Guia do Mestre, conjuntos padrão e ajustes raciais de todas as raças do catálogo, com os modificadores resultantes."
+msgstr "Compra de pontos com a tabela do Livro do Mestre, conjuntos padrão e ajustes raciais de todas as raças do catálogo, com os modificadores resultantes."
 
 msgid "Weapon and armor forge"
 msgstr "Forja de armas e armaduras"
@@ -5521,7 +5521,7 @@ msgid "The minimum caster level of this class is estimated with the wizard progr
 msgstr "O nível de conjurador mínimo desta classe foi estimado pela progressão do mago. Confira a tabela da classe."
 
 msgid "Gold to create: half the base price plus costly components. XP: 1/25 of the base price plus XP components. Rules from the Dungeon Master’s Guide, chapter 7."
-msgstr "Ouro para criar: metade do preço base mais os componentes caros. XP: 1/25 do preço base mais os componentes de XP. Regras do Guia do Mestre, capítulo 7."
+msgstr "Ouro para criar: metade do preço base mais os componentes caros. XP: 1/25 do preço base mais os componentes de XP. Regras do Livro do Mestre, capítulo 7."
 
 msgid "Catalog price: %(price)s gp."
 msgstr "Preço no catálogo: %(price)s po."
@@ -5557,7 +5557,7 @@ msgid "Calculate scroll, potion or wand"
 msgstr "Calcular pergaminho, poção ou varinha"
 
 msgid "Rules from the D&D 3.5 Dungeon Master’s Guide. Results are a guide: your DM has the final word."
-msgstr "Regras do Guia do Mestre do D&D 3.5. Os resultados são uma referência: a palavra final é do seu Mestre."
+msgstr "Regras do Livro do Mestre do D&D 3.5. Os resultados são uma referência: a palavra final é do seu Mestre."
 
 msgid "Scroll"
 msgstr "Pergaminho"

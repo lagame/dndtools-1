@@ -15,7 +15,7 @@ atributos. A etapa 3 depende da curadoria de dados descrita abaixo.
 Decisões tomadas na implementação:
 
 - **Ferramentas** fica no topo do menu, depois de **Itens**; a forja aparece como planejada.
-- Classes fora da tabela do Guia do Mestre usam a progressão do mago para o nível de
+- Classes fora da tabela do Livro do Mestre usam a progressão do mago para o nível de
   conjurador mínimo, com aviso. Swordsage, warblade e crusader ficam de fora (manobras).
 - Componentes materiais caros e custo em XP são informados pelo usuário; a ferramenta avisa
   quando a magia tem componente de XP ou cita preço em po na descrição.
@@ -76,7 +76,7 @@ nível de magia e calcula:
 - custo de criação: metade do preço, 1/25 em XP e dias de trabalho.
 
 Avisar quando a magia não é elegível: poções até o 3º nível, varinhas até o 4º, e as
-demais restrições do Guia do Mestre. A página de cada magia ganha o atalho
+demais restrições do Livro do Mestre. A página de cada magia ganha o atalho
 “Calcular pergaminho, poção ou varinha”, já preenchido.
 
 **Itens mágicos.** A página de cada item mostra o custo de criação pelo módulo comum,
@@ -86,7 +86,7 @@ Tamanho: pequeno a médio.
 
 ## Etapa 2: calculadora de atributos
 
-- Compra de pontos com a tabela do Guia do Mestre (8 = 0 … 18 = 16) e orçamentos
+- Compra de pontos com a tabela do Livro do Mestre (8 = 0 … 18 = 16) e orçamentos
   15, 22, 25, 28 e 32, além de valor livre.
 - Ajustes raciais das 160 raças do catálogo, com link para cada raça.
 - Modificadores resultantes e aviso de valores fora da tabela.
@@ -103,7 +103,7 @@ Antes da interface, completar os dados:
    duas mãos; corpo a corpo ou distância; arma dupla; munição).
 2. **Tabela de armaduras e escudos**: preço, bônus na CA, bônus máximo de Destreza,
    penalidade de armadura, falha de magia arcana, deslocamento e peso.
-3. **Materiais especiais** do Guia do Mestre e suplementos: adamante, ferro frio, madeira
+3. **Materiais especiais** do Livro do Mestre e suplementos: adamante, ferro frio, madeira
    negra, couro de dragão, mitral e prata alquímica, com as regras de preço por tipo de
    arma ou armadura.
 4. **Auditoria dos 263 aprimoramentos**: bônus equivalente ou preço fixo, restrições
