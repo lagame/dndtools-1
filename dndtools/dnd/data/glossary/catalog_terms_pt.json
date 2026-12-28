@@ -149,7 +149,7 @@
     },
     {
       "en": "Amulet of Proof against Detection and Location",
-      "pt": "Amuleto da Proteção contra Detecção e Localização"
+      "pt": "Amuleto de Proteção contra Detecção e Localização"
     },
     {
       "en": "Amulet of the Planes",
@@ -249,7 +249,7 @@
     },
     {
       "en": "Apparatus of Kwalish",
-      "pt": "Aparato de Kwalish"
+      "pt": "Aparelho de Kwalish"
     },
     {
       "en": "Aquan",
@@ -425,19 +425,19 @@
     },
     {
       "en": "Bag of Holding I",
-      "pt": "Bolsa de Contenção I"
+      "pt": "Mochila de Carga I"
     },
     {
       "en": "Bag of Holding II",
-      "pt": "Bolsa de Contenção II"
+      "pt": "Mochila de Carga II"
     },
     {
       "en": "Bag of Holding III",
-      "pt": "Bolsa de Contenção III"
+      "pt": "Mochila de Carga III"
     },
     {
       "en": "Bag of Holding IV",
-      "pt": "Bolsa de Contenção IV"
+      "pt": "Mochila de Carga IV"
     },
     {
       "en": "Bag of Tricks, Gray",
@@ -449,7 +449,7 @@
     },
     {
       "en": "Bag of Tricks, Tan",
-      "pt": "Bolsa de Truques, Bege"
+      "pt": "Bolsa de Truques, Bronze"
     },
     {
       "en": "Bakemono",
@@ -525,7 +525,7 @@
     },
     {
       "en": "Bead of Force",
-      "pt": "Conta de Força"
+      "pt": "Conta de Energia"
     },
     {
       "en": "Bear Form",
@@ -569,15 +569,15 @@
     },
     {
       "en": "Belt of Dwarvenkind",
-      "pt": "Cinto da Espécie Anã"
+      "pt": "Cinto dos Anões"
     },
     {
       "en": "Belt of Giant Strength +4",
-      "pt": "Cinto da Força do Gigante +4"
+      "pt": "Cinto da Força de Gigante +4"
     },
     {
       "en": "Belt of Giant Strength +6",
-      "pt": "Cinto da Força do Gigante +6"
+      "pt": "Cinto da Força de Gigante +6"
     },
     {
       "en": "Belt, monk's",
@@ -2461,7 +2461,7 @@
     },
     {
       "en": "Ghost Touch",
-      "pt": "Toque Fantasmagórico"
+      "pt": "Toque Espectral"
     },
     {
       "en": "Ghost Walk",
@@ -2889,7 +2889,7 @@
     },
     {
       "en": "Icy Burst",
-      "pt": "Explosão Gélida"
+      "pt": "Explosão Congelante"
     },
     {
       "en": "Identify",
@@ -3257,7 +3257,7 @@
     },
     {
       "en": "Ki Focus",
-      "pt": "Foco de Ki"
+      "pt": "Foco Chi"
     },
     {
       "en": "Ki Power",
@@ -3729,7 +3729,7 @@
     },
     {
       "en": "Merciful",
-      "pt": "Misericordiosa"
+      "pt": "Misericórdia"
     },
     {
       "en": "Metallic Dragon",
@@ -3953,7 +3953,7 @@
     },
     {
       "en": "Net of Snaring",
-      "pt": "Rede da Captura"
+      "pt": "Rede do Aprisionamento"
     },
     {
       "en": "Nezumi",
@@ -4549,23 +4549,23 @@
     },
     {
       "en": "Ring of Animal Friendship",
-      "pt": "Anel da Amizade Animal"
+      "pt": "Anel de Cativar Animais"
     },
     {
       "en": "Ring of Blinking",
-      "pt": "Anel do Piscamento"
+      "pt": "Anel do Movimento Súbito"
     },
     {
       "en": "Ring of Chameleon Power",
-      "pt": "Anel do Poder Camaleônico"
+      "pt": "Anel do Poder do Camaleão"
     },
     {
       "en": "Ring of Climbing",
-      "pt": "Anel da Escalada"
+      "pt": "Anel de Escalada"
     },
     {
       "en": "Ring of Clumsiness",
-      "pt": "Anel da Descoordenação"
+      "pt": "Anel da Inabilidade"
     },
     {
       "en": "Ring of Counterspells",
@@ -4573,23 +4573,23 @@
     },
     {
       "en": "Ring of Djinni Calling",
-      "pt": "Anel do Chamado do Djinni"
+      "pt": "Anel de Convocar Djinn"
     },
     {
       "en": "Ring of Elemental Command (air)",
-      "pt": "Anel do Comando Elemental (ar)"
+      "pt": "Anel de Comandar Elementais (ar)"
     },
     {
       "en": "Ring of Elemental Command (earth)",
-      "pt": "Anel do Comando Elemental (terra)"
+      "pt": "Anel de Comandar Elementais (terra)"
     },
     {
       "en": "Ring of Elemental Command (fire)",
-      "pt": "Anel do Comando Elemental (fogo)"
+      "pt": "Anel de Comandar Elementais (fogo)"
     },
     {
       "en": "Ring of Elemental Command (water)",
-      "pt": "Anel do Comando Elemental (água)"
+      "pt": "Anel de Comandar Elementais (água)"
     },
     {
       "en": "Ring of Evasion",
@@ -4601,7 +4601,7 @@
     },
     {
       "en": "Ring of Force Shield",
-      "pt": "Anel do Escudo de Força"
+      "pt": "Anel do Escudo de Energia"
     },
     {
       "en": "Ring of Freedom of Movement",
@@ -4609,15 +4609,15 @@
     },
     {
       "en": "Ring of Friend Shield",
-      "pt": "Anel do Escudo do Companheiro"
+      "pt": "Anel do Escudo Aliado"
     },
     {
       "en": "Ring of Greater Energy Resistance",
-      "pt": "Anel da Resistência a Energia Superior"
+      "pt": "Anel da Resistência a Elementos (Superior)"
     },
     {
       "en": "Ring of Improved Climbing",
-      "pt": "Anel da Escalada Aprimorada"
+      "pt": "Anel de Escalada Aprimorado"
     },
     {
       "en": "Ring of Improved Jumping",
@@ -4633,27 +4633,27 @@
     },
     {
       "en": "Ring of Major Energy Resistance",
-      "pt": "Anel da Resistência a Energia Maior"
+      "pt": "Anel da Resistência a Elementos (Maior)"
     },
     {
       "en": "Ring of Major Spell Storing",
-      "pt": "Anel Maior de Armazenar Magias"
+      "pt": "Anel de Armazenar Magias (Maior)"
     },
     {
       "en": "Ring of Mind Shielding",
-      "pt": "Anel da Blindagem Mental"
+      "pt": "Anel do Escudo Mental"
     },
     {
       "en": "Ring of Minor Energy Resistance",
-      "pt": "Anel da Resistência a Energia Menor"
+      "pt": "Anel da Resistência a Elementos (Menor)"
     },
     {
       "en": "Ring of Minor Spell Storing",
-      "pt": "Anel Menor de Armazenar Magias"
+      "pt": "Anel de Armazenar Magias (Menor)"
     },
     {
       "en": "Ring of Regeneration",
-      "pt": "Anel da Regeneração"
+      "pt": "Anel de Regeneração"
     },
     {
       "en": "Ring of Shooting Stars",
@@ -4665,11 +4665,11 @@
     },
     {
       "en": "Ring of Spell Turning",
-      "pt": "Anel da Reflexão de Magias"
+      "pt": "Anel de Refletir Magias"
     },
     {
       "en": "Ring of the Ram",
-      "pt": "Anel do Carneiro"
+      "pt": "Anel do Aríete"
     },
     {
       "en": "Risen Martyr",
@@ -5237,7 +5237,7 @@
     },
     {
       "en": "Spell Storing",
-      "pt": "Armazenar Magia"
+      "pt": "Armazenar Magias"
     },
     {
       "en": "Spell Turning",
@@ -6382,6 +6382,42 @@
     {
       "en": "Zulkir's Favor",
       "pt": "Favor do zulkir"
+    },
+    {
+      "en": "Amulet of Health +6",
+      "pt": "Amuleto da Saúde +6"
+    },
+    {
+      "en": "Dust of Appearance",
+      "pt": "Pó do Aparecimento"
+    },
+    {
+      "en": "Gloves of Dexterity +6",
+      "pt": "Luvas da Destreza +6"
+    },
+    {
+      "en": "Headband of Intellect +6",
+      "pt": "Tiara do Intelecto +6"
+    },
+    {
+      "en": "Mithral",
+      "pt": "Mitral"
+    },
+    {
+      "en": "Mithral Heavy Shield",
+      "pt": "Escudo Grande de Mitral"
+    },
+    {
+      "en": "Ring of Protection +4",
+      "pt": "Anel de Proteção +4"
+    },
+    {
+      "en": "Rod of Cancellation",
+      "pt": "Bastão do Cancelamento"
+    },
+    {
+      "en": "Tome of Clear Thought +2",
+      "pt": "Tomo dos Grandes Pensamentos +2"
     }
   ]
 }
