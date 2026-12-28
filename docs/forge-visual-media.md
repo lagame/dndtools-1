@@ -6,6 +6,32 @@ da aparência; este documento não constitui recibo de publicação em produçã
 
 ## Revisão dos líquidos: ácido e veneno
 
+### Revisão seguinte: luz e iluminação
+
+Removidos os símbolos de cruz/estrela. Luz passa a nascer da superfície da peça:
+halo dourado difuso, borda luminosa e reflexos claros que percorrem o metal.
+A máscara própria mantém o efeito na lâmina; no escudo ele acompanha suas bordas.
+É diferente da película de proteção, que envolve a silhueta completa à distância.
+A intensidade altera alcance do halo, largura e atividade dos reflexos, sem
+substituir a textura da arte. Não concede iluminação ou poderes nas regras.
+
+Evidências em `_artefatos-agentes/forge-light/`: `comparison.png` mostra fases em
+fundos claro/escuro; `controls/intensity-comparison.png` compara 35/100/150 em
+espada e escudo. `report.json` registra GIF/WebP de quatro segundos/80 quadros,
+80 quadros distintos no WebP, zero, determinismo e aproximadamente 5,6 ms por
+quadro no navegador local. `controls/report.json` verifica intensidade além de
+opacidade, independência de camadas e igualdade de pixels entre prévia e PNG
+com/sem worker. `regression/report-fast.json` cobre as guardas de mídia.
+`live-check.json` registra PT/EN em 390/1440 px e quatro temas, animação, pausa,
+zero, preço e igualdade dos arquivos servidos nas duas portas locais; também
+compara os 26 quadros das outras 13 famílias, idênticos à revisão de proteção.
+
+```powershell
+python scripts/test_forge_liquids.py --effects light --output '_artefatos-agentes/forge-light'
+python scripts/test_forge_effect_controls.py --effects light --output '_artefatos-agentes/forge-light/controls'
+python scripts/test_forge_visual_media.py --fast --output '_artefatos-agentes/forge-light/regression'
+```
+
 ### Revisão seguinte: campo de proteção
 
 Proteção deixa de usar hexágonos pulsantes. O motor constrói um campo contínuo

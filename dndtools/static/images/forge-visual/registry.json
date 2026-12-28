@@ -269,7 +269,7 @@
         236,
         161
       ],
-      "visual_language": "rays_and_starbursts"
+      "visual_language": "surface_emission_and_travelling_sheen"
     },
     "negative": {
       "id": "negative",

@@ -1,7 +1,7 @@
 {
   "schema": "dndtools.forge.saved-models.v1",
   "version": 1,
-  "registry_sha256": "f234e671812fdfdd21bb05ae66c68e73e80bbbdde6e68a5509db75cd0263b4ef",
+  "registry_sha256": "656694c5674fd505993478188faa76d862c5466e014ee1f8676456429ab0a85e",
   "models": {
     "longsword": {
       "labels": {

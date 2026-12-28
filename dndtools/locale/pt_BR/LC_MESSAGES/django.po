@@ -8678,3 +8678,6 @@ msgstr "Altera a quantidade e o tamanho dos elementos visuais ao redor do item."
 
 msgid "Changes the reach of the protective field and the movement of its reflections and ripples."
 msgstr "Altera a extensão do campo de proteção e o movimento dos reflexos e das ondulações."
+
+msgid "Changes the reach of the glow and the width and movement of reflections on the metal."
+msgstr "Altera a extensão do brilho e a largura e o movimento dos reflexos sobre o metal."

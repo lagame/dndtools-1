@@ -306,12 +306,39 @@ function ForgeEngine(sheet,create,registry){
     g.drawImage(fx,0,0,size,size);g.restore();
   }
 
+  function drawLight(g,obj,t,power){
+    const data=heat.data;data.fill(0);
+    const cycle=t*tau,cx=Math.cos(cycle),sy=Math.sin(cycle);
+    const reach=3+10*power,activity=.35+.65*power;
+    // Light is emitted by the metal itself: a warm diffuse bloom and a white
+    // travelling sheen. No detached stars, crosses or polygon particles.
+    for(const i of obj.points){
+      const x=i%m,y=(i/m)|0,d=obj.dist[i],solid=obj.inside[i];
+      const flow=noise(x*.023+cx*.7*activity,y*.023+sy*.7*activity);
+      const sweep=Math.pow(.5+.5*Math.sin((x-y)*.020-cycle+(flow-.5)*1.5),10/(.5+.5*power));
+      const glint=Math.pow(.5+.5*Math.sin((x+y)*.035+cycle*2+flow),12);
+      const halo=Math.exp(-Math.pow(d/reach,2))*(.40+.60*sweep);
+      const core=Math.exp(-Math.pow(d/(.6+power),2))*(.22+.55*sweep+.12*glint*activity);
+      const surface=Math.exp(-d/8)*(.025+sweep*.27*activity+glint*.06*activity);
+      const border=clamp(x/10)*clamp(y/10)*clamp((m-1-x)/10)*clamp((m-1-y)/10)*clamp((32-d)/8);
+      const alpha=clamp(((solid?surface:halo*.23)+core*.48)*power)*border;
+      if(alpha<.003)continue;
+      const white=clamp(core*1.6+(solid?sweep*.55:0)),offset=i*4;
+      data[offset]=255;data[offset+1]=211+white*43;data[offset+2]=126+white*120;
+      data[offset+3]=alpha*255;
+    }
+    paint.putImageData(heat,0,0);
+    g.save();g.globalCompositeOperation='source-over';g.imageSmoothingEnabled=true;
+    g.drawImage(fx,0,0,size,size);g.restore();
+  }
+
   // Distinct families share geometry, never gameplay bonuses or renamed colors.
   function drawExtra(g,obj,definition,t,power){
     const family=definition.family,c=definition.particle_rgb;
     if(family==='acid'||family==='poison'){drawLiquid(g,obj,family,t,power);return;}
     if(family==='negative'){drawNegative(g,obj,t,power);return;}
     if(family==='protection'){drawProtection(g,obj,t,power);return;}
+    if(family==='light'){drawLight(g,obj,t,power);return;}
     if(!['acid','sonic','protection','abjuration','concealment','force','light','negative','positive','healing','poison'].includes(family))throw new Error('Visual family has no renderer.');
     const color=(alpha=1)=>`rgba(${c[0]},${c[1]},${c[2]},${Math.min(1,alpha)})`;
     const path=(points,alpha,width=1)=>{g.strokeStyle=color(alpha*power);g.lineWidth=width;g.beginPath();points.forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.stroke();};
@@ -320,7 +347,7 @@ function ForgeEngine(sheet,create,registry){
     for(let i=0;i<64;i++){
       const e=obj.embers[i],age=(t*e.cycles+e.offset)%1,x=e.x,y=e.y;
       if(e.offset>Math.min(1,power))continue;
-      const spacing={sonic:5,abjuration:3,concealment:3,force:3,light:3,healing:2}[family]||1;
+      const spacing={sonic:5,abjuration:3,concealment:3,force:3,healing:2}[family]||1;
       if(i%spacing)continue;
       // Scale each motif around its emitter, never scale the equipment artwork.
       const spread=.4+.6*power;
@@ -342,10 +369,6 @@ function ForgeEngine(sheet,create,registry){
         const span=7+age*13;g.fillStyle=color(.07*power*fade);g.strokeStyle=color(a*.6);g.lineWidth=1;
         g.beginPath();g.moveTo(x-span,y);g.lineTo(x,y-span*.6);g.lineTo(x+span,y);g.lineTo(x,y+span*.6);g.closePath();g.fill();g.stroke();
         path([[x-span,y],[x+span,y]],a*.65,1);
-      }else if(family==='light'){
-        const length=5+fade*14;path([[x-length,y],[x+length,y]],a,1);path([[x,y-length],[x,y+length]],a,1);
-        path([[x-length*.6,y-length*.6],[x+length*.6,y+length*.6]],a*.6,.7);
-        g.fillStyle=`rgba(255,251,220,${a})`;g.fillRect(x-1,y-1,2,2);
       }else if(family==='positive'){
         const xx=x+Math.cos(age*tau+e.offset*tau)*age*17,yy=y-age*45;
         g.fillStyle=color(a);g.beginPath();g.arc(xx,yy,1+fade*2,0,tau);g.fill();

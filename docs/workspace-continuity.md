@@ -220,3 +220,13 @@ Provas e comandos em `forge-visual-media.md`, pasta `_artefatos-agentes/forge-pr
 Exportações GIF/WebP e PNG verificadas; as outras 13 famílias mantiveram pixels
 idênticos nas duas peças da regressão. Apenas implementação/validação local,
 sem publicação em produção.
+
+## Revisão seguinte: luz e iluminação
+
+As cruzes/estrelas foram substituídas por emissão sobre o metal, halo dourado
+suave e reflexos claros móveis. O ajuste individual altera extensão e largura
+dos reflexos. Organização dos controles e contrato privado preservados.
+Registro visual e manifesto do fórum sincronizados; provas em
+`_artefatos-agentes/forge-light/` e comandos em `forge-visual-media.md`.
+GIF/WebP, prévia/PNG, intensidade, pausa, zero e regressão das demais famílias
+conferidos localmente. Sem publicação em produção.
