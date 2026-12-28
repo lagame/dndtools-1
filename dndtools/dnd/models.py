@@ -2175,18 +2175,21 @@ class ItemActivationType(models.Model):
         return self.name
 
 
-def item_image_filename(instance, filename):
+def _item_art_filename(instance, filename, directory):
     from pathlib import PurePath
+    from uuid import uuid4
     suffix = PurePath(filename).suffix.lower()
     suffix = suffix if suffix in ('.jpg', '.jpeg', '.png') else '.jpg'
-    return 'item_art/%d%s' % (instance.pk, suffix)
+    identity = str(instance.pk) if instance.pk is not None else uuid4().hex
+    return '%s/%s%s' % (directory, identity, suffix)
+
+
+def item_image_filename(instance, filename):
+    return _item_art_filename(instance, filename, 'item_art')
 
 
 def item_original_image_filename(instance, filename):
-    from pathlib import PurePath
-    suffix = PurePath(filename).suffix.lower()
-    suffix = suffix if suffix in ('.jpg', '.jpeg', '.png') else '.jpg'
-    return 'item_original/%d%s' % (instance.pk, suffix)
+    return _item_art_filename(instance, filename, 'item_original')
 
 
 class Item(models.Model):

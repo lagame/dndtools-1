@@ -337,3 +337,9 @@ preço, munição de lançador e JSON exportado: 103 testes de regras/interface 
 O CI também revelou que os scripts de navegador da Forja usavam a porta padrão
 do laboratório (8873), enquanto o Compose do runner usa 8765. O workflow agora
 informa DND_TEST_BASE_URL explicitamente para toda a etapa de ferramentas.
+
+Segunda revisão automática: upload de arte ao criar item novo falhava por formatar
+PK ausente como inteiro. Nomes de arquivos de itens ainda não salvos agora usam
+UUID; itens existentes mantêm seus caminhos por ID. Seis testes de arte passaram,
+incluindo criação de dois itens com ambos os uploads, leitura dos bytes gravados,
+nomes distintos e preservação dos caminhos ao editar. Nenhuma migração adicional.

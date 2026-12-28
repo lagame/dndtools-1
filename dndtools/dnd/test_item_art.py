@@ -1,5 +1,6 @@
 import hashlib
 import json
+from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
@@ -7,6 +8,7 @@ from unittest.mock import patch
 from PIL import Image
 from django.core.management import call_command
 from django.core.management.base import CommandError
+from django.core.files.base import ContentFile
 from django.test import TestCase, override_settings
 
 from dnd.models import DndEdition, Item, Rulebook
@@ -19,6 +21,37 @@ class ItemOriginalArtTests(TestCase):
         self.book = Rulebook.objects.create(dnd_edition=edition, name='Player Handbook', abbr='PHB', slug='phb')
         self.item = Item.objects.create(rulebook=self.book, type=Item.ItemType.MUNDANE,
                                         name='Longsword', slug='longsword', description='A sword.')
+
+    def test_create_items_with_both_images_preserves_each_upload(self):
+        with TemporaryDirectory() as media, override_settings(MEDIA_ROOT=media):
+            names = set()
+            for index, color in enumerate(('red', 'blue')):
+                stream = BytesIO()
+                Image.new('RGB', (20, 12), color).save(stream, format='PNG')
+                payload = stream.getvalue()
+                item = Item.objects.create(rulebook=self.book, type=Item.ItemType.MUNDANE,
+                    name='New item', slug='new-item-%s' % index,
+                    image=ContentFile(payload, name='same-name.png'),
+                    image_original=ContentFile(payload, name='same-name.png'))
+                item.refresh_from_db()
+                before = (item.image.name, item.image_original.name)
+                for field in (item.image, item.image_original):
+                    self.assertNotIn(field.name, names)
+                    names.add(field.name)
+                    self.assertEqual(Path(field.path).read_bytes(), payload)
+                item.name = 'Renamed item'
+                item.save()
+                item.refresh_from_db()
+                self.assertEqual((item.image.name, item.image_original.name), before)
+
+    def test_existing_item_upload_keeps_id_based_path(self):
+        with TemporaryDirectory() as media, override_settings(MEDIA_ROOT=media):
+            stream = BytesIO()
+            Image.new('RGB', (20, 12), 'white').save(stream, format='PNG')
+            for name, directory in (('image', 'item_art'), ('image_original', 'item_original')):
+                field = getattr(self.item, name)
+                field.save('upload.PNG', ContentFile(stream.getvalue()))
+                self.assertEqual(field.name, '%s/%s.png' % (directory, self.item.pk))
 
     def _manifest(self, directory, item=None):
         directory = Path(directory)
