@@ -110,10 +110,14 @@ def main():
             check(page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), 'mobile no overflow')
             page.screenshot(path=str(OUT / 'saved-mobile.png'), full_page=True)
             reopened = page.request.get(url + '/open', max_redirects=0)
-            check(reopened.status == 200 and 'private, no-store' in reopened.headers['cache-control'], 'owner gets private POST handoff')
-            check('action="/pt-br/tools/forge/"' in reopened.text(), 'same-origin fixed PT Forge POST target')
+            cache_directives = {part.strip().lower() for part in reopened.headers.get('cache-control', '').split(',')}
+            check(reopened.status == 200 and {'private', 'no-store'} <= cache_directives,
+                  'owner gets private POST handoff')
             open_page = ctx.new_page()
             open_page.goto(url + '/open')
+            open_form = open_page.locator('form:has(input[name="forge_query"])')
+            check(open_form.get_attribute('action') == '/pt-br/tools/forge/'
+                  and open_form.get_attribute('method') == 'post', 'same-origin fixed PT Forge POST target')
             query = parse_qs(open_page.locator('input[name="forge_query"]').input_value())
             check(query['abilities'] == ['145', '147'], 'repeated choices preserved in POST payload')
             check(open_page.locator('input[name="visual_effects"]').count() == 3, 'repeated visual effects preserved in POST payload')
@@ -122,10 +126,10 @@ def main():
             check(query['name'] == ['João&A'] and len(config['forge_query'].encode()) > 20000, 'large Unicode query preserved over POST')
             sent = []
             open_page.on('request', lambda request: sent.append((request.method, request.url, request.post_data or '')) if '/tools/forge/' in request.url else None)
-            open_page.locator('form').evaluate('(form) => form.requestSubmit()')
+            open_form.locator('button[type=submit]').click()
             open_page.wait_for_url('**/pt-br/tools/forge/')
             check(any(method == 'POST' and len(request_url.encode()) < 4094 and len(body.encode()) > 20000 for method, request_url, body in sent), 'actual long Unicode handoff uses small-URL POST')
-            check(open_page.locator('#forge-name').input_value() == 'João&A' and open_page.locator('input[name="saved_revision"]').input_value() == '1', 'POST reopens exact custom text and revision')
+            check(open_page.locator('#forge-name').input_value() == 'João&A' and open_page.locator('#forge-form input[name="saved_revision"]').input_value() == '1', 'POST reopens exact custom text and revision')
             # Owner scope includes read, reopen, review/update and delete.
             other_ctx = browser.new_context()
             other = other_ctx.new_page()
@@ -182,7 +186,11 @@ def main():
             first_link = page.locator('main li a').first.get_attribute('href')
             page.goto(BASE + first_link)
             english_open = page.request.get(page.url + '/open', max_redirects=0)
-            check(english_open.headers['location'].startswith('/tools/forge/?'), 'EN forge reopen path')
+            open_page.goto(page.url + '/open')
+            open_form = open_page.locator('form:has(input[name="forge_query"])')
+            check(english_open.status == 200 and 'location' not in english_open.headers
+                  and open_form.get_attribute('action') == '/tools/forge/'
+                  and open_form.get_attribute('method') == 'post', 'EN forge private POST reopen path')
             page.set_viewport_size({'width': 1440, 'height': 1000})
             page.screenshot(path=str(OUT / 'saved-desktop-en.png'), full_page=True)
             check(json.loads(php('forge-fixtures.php', 'delete_account', users[0][0]))['account_cleanup'], 'account deletion removes configurations and collections')

@@ -65,15 +65,22 @@ def main():
                     page.screenshot(path=str(OUTPUT / f'forge-{language.strip("/") or "en"}-{width}.png'), full_page=True)
                     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), 'Horizontal overflow'
                     # Server export preserves the configuration and safely renders custom text.
-                    export_url = page.locator('[data-forge-export=json]').get_attribute('href')
-                    exported = page.request.get(export_url)
+                    export_data = page.evaluate("Object.fromEntries(new URLSearchParams(window.DNDForge.getState().query))")
+                    exported = page.request.post(BASE + language + '/tools/forge/', form={**export_data, 'export': 'json'})
                     assert exported.status == 200
                     assert exported.json()['configuration']['enhancement'] == 2
-                    printed = page.request.get(page.locator('[data-forge-export=html]').get_attribute('href'))
+                    printed = page.request.post(BASE + language + '/tools/forge/', form={**export_data, 'export': 'html'})
                     assert printed.status == 200 and '&lt;script&gt;' in printed.text()
                     assert '<script>' not in printed.text()
-                    # Shared address reopens the same state, including the signed comparison.
-                    shared = page.url
+                    # Sharing is explicit; the address bar keeps private state out.
+                    assert '?' not in page.url
+                    page.context.grant_permissions(['clipboard-read', 'clipboard-write'])
+                    page.locator('#forge-copy').click()
+                    shared = page.evaluate('navigator.clipboard.readText()')
+                    if not language and width == 1440:
+                        page.evaluate("() => { navigator.clipboard.writeText = async () => { throw new Error('QA clipboard denied'); }; }")
+                        page.locator('#forge-copy').click()
+                        expect(page.locator('#forge-status input')).to_have_value(shared)
                     page.goto(shared, wait_until='networkidle')
                     expect(page.locator('#forge-name')).to_have_value('Aurora <script>')
                     expect(page.locator('.forge-comparison')).to_be_visible()
@@ -102,6 +109,18 @@ def main():
             assert response.status == 200
             expect(page.locator('.forge-native-abilities').first).to_be_visible()
             expect(page.locator('#forge-form button[type=submit]')).to_be_visible()
+            page.locator('#forge-name').fill('Private no-JS <script>')
+            page.locator('#forge-description').fill('á' * 1800)
+            # Native keyboard submission also covers accessibility without JS.
+            page.locator('#forge-form button[type=submit]').press('Enter')
+            page.wait_for_load_state('networkidle')
+            assert '?' not in page.url
+            expect(page.locator('#forge-description')).to_have_value('á' * 1800)
+            with page.expect_popup() as printed_info:
+                page.locator('[data-forge-export=html]').click()
+            printed = printed_info.value
+            printed.wait_for_load_state('networkidle')
+            assert '?' not in printed.url and 'á' * 1800 in printed.locator('body').inner_text()
             checks.append({'javascript': False, 'status': 'passed'})
             context.close()
         finally:

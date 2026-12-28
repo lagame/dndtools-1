@@ -3,6 +3,7 @@ import json
 import secrets
 import subprocess
 from pathlib import Path
+from urllib.parse import unquote
 from playwright.sync_api import sync_playwright, expect
 
 BASE = 'http://127.0.0.1:18776'
@@ -26,6 +27,12 @@ def main():
         with sync_playwright() as p:
             browser = p.chromium.launch()
             context = browser.new_context(viewport={'width': 1440, 'height': 1000}, reduced_motion='reduce')
+            leaks = []
+            def check_private_request(request):
+                for field, value in [('url', request.url), ('referer', request.headers.get('referer', ''))]:
+                    if any(marker in unquote(value) for marker in ('Aurora privada', 'á' * 20)):
+                        leaks.append({'field': field, 'method': request.method})
+            context.on('request', check_private_request)
             page = context.new_page(); errors = []
             page.on('pageerror', lambda error: errors.append(str(error)))
             page.goto(BASE + '/pt-br/tools/forge/?equipment=longsword&enhancement=1&mode=advanced', wait_until='networkidle')
@@ -85,13 +92,40 @@ def main():
             expect(review.locator('#forge-form input[name=saved_id]')).to_have_value(str(stored['rows'][0]['forge_id']))
             expect(review.locator('#forge-form input[name=saved_revision]')).to_have_value('1')
             expect(review.locator('.forge-value strong')).to_be_visible()
+            # Recalculation, visual controls, comparison and exports stay private too.
+            review.locator('#forge-enhancement').select_option('2')
+            review.wait_for_function("!document.querySelector('[data-forge-root]').matches('[aria-busy],.is-stale')")
+            expect(review.locator('.forge-value strong')).to_contain_text('8.315')
+            review.locator('#forge-visual-intensity').fill('123')
+            review.locator('#forge-pin').click()
+            expect(review.locator('.forge-comparison')).to_be_visible()
+            review.wait_for_function("!document.querySelector('[data-forge-root]').matches('[aria-busy],.is-stale')")
+            assert '?' not in review.url
+            with review.expect_popup() as printed_info:
+                review.locator('[data-forge-export=html]').click()
+            printed = printed_info.value
+            printed.wait_for_load_state('networkidle')
+            assert '?' not in printed.url
+            assert description in printed.locator('body').inner_text()
+            printed.close()
+            with review.expect_download() as download_info:
+                review.locator('[data-forge-export=json]').click()
+            exported = json.loads(Path(download_info.value.path()).read_text(encoding='utf-8'))
+            assert exported['custom']['description'] == description
+            assert exported['configuration']['enhancement'] == 2
+            assert exported['visual']['intensity'] == 123
+            review.locator('#forge-copy').click()
+            expect(review.locator('#forge-status')).to_contain_text('Salve-a no My D&D')
+            assert '?' not in review.url
+            assert not leaks, leaks
             result.update({'guest_draft_preserved': True, 'login_in_separate_tab': True,
                            'review_did_not_save': True, 'explicit_csrf_save': True,
                            'reopened_private_definition': True,
                            'reopened_url_bytes': len(review.url.encode('utf-8')),
-                           'reopen_transport': handoffs[-1],
+                           'reopen_transport': handoffs[0],
                            'revision_roundtrip': True, 'rules_recalculated': True,
                            'game_name_description_exact': True, 'errors': errors,
+                           'no_private_url_or_referer': True, 'private_recalculation_and_exports': True,
                            'limit': 'Reopen uses bounded same-site POST body; URL stays under default Gunicorn request-line limit.'})
             assert not errors, errors
             review.screenshot(path=str(OUT / 'reopened.png'), full_page=True)

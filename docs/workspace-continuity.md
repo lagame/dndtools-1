@@ -115,10 +115,49 @@ de evidências. Não apresentar teste local como aprovação do CI remoto ou dep
   `item-publication-verification.md` e `deployment-integrity.md`.
 - A avaliação de segurança original registrou dois alertas locais: texto privado
   aparecendo na URL após reabrir a Forja e identificador excessivamente longo
-  causando 500. São pendências preexistentes; consolidar arquivos não as corrige.
+  causando 500. A consolidação preservou esses alertas; a correção posterior está
+  descrita abaixo, com evidências separadas da execução original.
 - Scripts legados `_tmp*` e evidências editoriais anteriores continuam preservados
   localmente. Sua existência não autoriza executá-los ou usá-los para publicar.
 - A automação diária de traduções permanece pausada.
 
 A apostila em `output/pdf/` foi atualizada para usar este workspace. Os registros
 históricos continuam identificados como históricos, sem reescrever seus resultados.
+
+## Correção posterior: transporte privado da Forja
+
+Ainda em 28/12/2026, neste mesmo workspace e branch, foi corrigido o JavaScript
+que recolocava a definição privada na URL depois do POST do fórum. Reabrir,
+recalcular, comparar e exportar agora transporta os dados no corpo do POST.
+O formulário nativo também usa POST, conservando efeitos, revisão e filtros de
+livros sem JavaScript. Respostas usam `private, no-store` e `no-referrer`.
+
+Compartilhamento continua explícito no botão Copiar link. Links acima de 3.500
+caracteres não são copiados: a interface orienta salvar no My D&D ou exportar JSON.
+O limite de linha do Gunicorn permanece o padrão de 4.094 bytes.
+
+Identificadores e revisões recebidos por POST são limitados a dez dígitos ASCII
+e ao intervalo positivo de inteiro de 32 bits antes da conversão. Valores enormes,
+Unicode numérico e metadados duplicados no envelope são rejeitados com 400.
+O Django continua sem gravar configurações; alterações de conta continuam no
+phpBB, com autenticação, verificação de proprietário e CSRF.
+
+Evidências locais em `reconciliacao-workspace-20261228/forge-private-*.log`:
+
+- 572 testes Django da aplicação/catálogo/notas aprovados, incluindo regressões
+  de POST, limites e exportações; não somar novamente os 62 da seleção preliminar.
+- Reabertura integrada do My D&D: URL de 41 bytes, preservação de descrição Unicode,
+  recálculo, comparação e exportações sem texto privado em URL ou Referer.
+- Navegador EN/PT-BR em 390/1440 px, quatro temas e envio/exportação nativos sem
+  JavaScript. O envio sem JavaScript também cobre acionamento por teclado.
+- Gunicorn real no contêiner descartável existente: POST com mais de 10 KB aceito,
+  GET longo recusado pelo limite padrão e identificadores gigantes respondendo 400.
+- Fórum: 46 verificações aprovadas, incluindo CSRF, isolamento entre contas,
+  concorrência, HTML escapado, limites e reabertura PT/EN. O teste confere as
+  diretivas de cache sem depender da ordem e o destino do formulário pelo DOM,
+  preservando a validação mesmo com escape HTML dos atributos.
+- Aplicação local em 8765 reiniciada; rotas retornam 200 e o JavaScript servido
+  foi comparado byte a byte com o arquivo deste workspace.
+
+Esses resultados são locais; não representam revisão independente, CI remoto ou
+publicação. A produção e a automação diária permanecem sem alterações.

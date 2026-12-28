@@ -16,6 +16,7 @@
   const fold = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase();
   let controller, timer, sequence = 0, pageSize = 20, quoteToken = result.dataset.quoteToken || '';
   let currentState = catalog.current || {};
+  let privateTransport = !!catalog.private_transport;
   let compatibility = catalog.compatibility || null;
   let materialCompatibility = catalog.material_compatibility || {};
   const make = (tag, text, cls) => { const node = document.createElement(tag); if (text !== undefined) node.textContent = text; if (cls) node.className = cls; return node; };
@@ -24,6 +25,11 @@
     for (const [key, value] of new FormData(form)) if (value !== '' && !['format', 'partial', 'export'].includes(key)) url.searchParams.append(key, value);
     return url;
   };
+  const needsPrivateTransport = () => {
+    privateTransport ||= !!(form.elements.saved_id.value || form.elements.name.value || form.elements.description.value || form.elements.compare.value) || urlForForm().toString().length > 3500;
+    return privateTransport;
+  };
+  const syncHistory = () => history.replaceState(null, '', needsPrivateTransport() ? form.action : urlForForm());
   const selectedIds = name => new Set(Array.from(form.querySelector(`select[name="${name}"]`).selectedOptions, option => option.value));
   const fields = ['abilities', 'secondary_abilities', 'shield_abilities', 'existing_abilities', 'existing_secondary_abilities', 'existing_shield_abilities'];
   const bookIds = row => (row.book_ids || (row.sources || []).map(source => String(source.book_id || source.id || source.book || ''))).map(String);
@@ -135,7 +141,12 @@
     root.classList.add('is-refreshing'); root.classList.remove('is-stale'); root.setAttribute('aria-busy', 'true');
     root.querySelector('#forge-pin').disabled = true; status.textContent = labels.updating;
     try {
-      const response = await fetch(url, { signal: controller.signal, headers: { 'Accept': 'application/json' } });
+      const options = { signal: controller.signal, headers: { 'Accept': 'application/json' } };
+      if (needsPrivateTransport()) {
+        options.method = 'POST'; options.body = url.searchParams.toString();
+        options.headers['Content-Type'] = 'application/x-www-form-urlencoded'; url.search = '';
+      }
+      const response = await fetch(url, options);
       if (!response.ok) throw new Error('quote');
       const data = await response.json(); if (current !== sequence) return;
       result.innerHTML = data.html; quoteToken = data.quote_token || ''; compatibility = data.compatibility || null; materialCompatibility = data.material_compatibility || {}; applyMaterials();
@@ -143,9 +154,7 @@
       currentState = {configuration: data.configuration, valid: data.valid};
       root.dispatchEvent(new CustomEvent('forge:quote', {detail: data}));
       root.querySelector('#forge-clear-comparison').hidden = !form.elements.compare.value;
-      const completedUrl = urlForForm();
-      for (const link of result.querySelectorAll('[data-forge-export]')) { const href = new URL(completedUrl); href.searchParams.set('export', link.dataset.forgeExport); link.href = href.toString(); }
-      history.replaceState(null, '', completedUrl); status.textContent = labels.updated; renderAbilities();
+      syncHistory(); status.textContent = labels.updated; renderAbilities();
     } catch (error) {
       if (error.name !== 'AbortError' && current === sequence) { status.textContent = labels.error; root.classList.add('is-stale'); }
     } finally { if (current === sequence) { root.classList.remove('is-refreshing'); root.removeAttribute('aria-busy'); } }
@@ -154,12 +163,20 @@
   for (const ability of abilities) for (const source of ability.sources || []) {
     const id = String(source.book_id || source.id || source.book || ''); if (id) books.set(id, source.book || source.label || id);
   }
-  const currentBooks = new Set(new URL(location.href).searchParams.getAll('books'));
+  const currentBooks = new Set(catalog.books || []);
   for (const [id, name] of Array.from(books.entries()).sort((a, b) => a[1].localeCompare(b[1]))) {
     const label = make('label'), input = make('input'); input.type = 'checkbox'; input.name = 'books'; input.value = id; input.checked = currentBooks.has(id);
     label.append(input, make('span', name)); root.querySelector('#forge-books').append(label);
   }
   form.addEventListener('submit', event => { event.preventDefault(); refresh(); });
+  root.addEventListener('submit', event => {
+    const exportForm = event.target;
+    if (!exportForm.matches('[data-forge-export-form]')) return;
+    exportForm.querySelectorAll('input[type="hidden"]').forEach(input => input.remove());
+    for (const [name, value] of urlForForm().searchParams) {
+      const input = make('input'); input.type = 'hidden'; input.name = name; input.value = value; exportForm.append(input);
+    }
+  });
   form.addEventListener('change', event => {
     if ([query, slot].includes(event.target) || event.target.id === 'forge-equipment-filter') return;
     // Text/number inputs already refresh on input. Repeating on blur cancels
@@ -182,14 +199,21 @@
     for (const option of equipmentSelect.options) option.hidden = !!option.value && !option.selected && !fold(option.text).includes(term);
   });
   root.querySelector('#forge-copy').addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(urlForForm().toString()); status.textContent = labels.copied; }
-    catch (_) { status.textContent = labels.copyFailed; }
+    const sharedUrl = urlForForm().toString();
+    if (sharedUrl.length > 3500) { status.textContent = labels.shareTooLong; return; }
+    try { await navigator.clipboard.writeText(sharedUrl); status.textContent = labels.copied; }
+    catch (_) {
+      status.textContent = labels.copyFailed;
+      const input = make('input'); input.type = 'text'; input.readOnly = true;
+      input.value = sharedUrl; input.setAttribute('aria-label', labels.copyFailed);
+      status.append(input); input.focus(); input.select();
+    }
   });
   root.querySelector('#forge-pin').addEventListener('click', () => { if (!quoteToken || root.classList.contains('is-refreshing') || root.classList.contains('is-stale')) return; form.elements.compare.value = quoteToken; refresh(); });
   root.querySelector('#forge-clear-comparison').addEventListener('click', () => { form.elements.compare.value = ''; refresh(); });
   root.querySelector('#forge-reset').addEventListener('click', () => { location.href = form.action; });
   window.addEventListener('popstate', () => location.reload());
-  window.DNDForge = {getState: () => ({...currentState, query: urlForForm().searchParams.toString(), custom: {name: form.elements.name.value, description: form.elements.description.value}}), urlForForm, refresh};
+  window.DNDForge = {getState: () => ({...currentState, query: urlForForm().searchParams.toString(), custom: {name: form.elements.name.value, description: form.elements.description.value}}), urlForForm, syncHistory, refresh};
   root.classList.add('forge-ready'); adaptEquipment(); applyMaterials();
 
 })();

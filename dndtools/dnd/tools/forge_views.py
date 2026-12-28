@@ -56,7 +56,7 @@ def _number(params, key, default, errors, low=-100, high=100000):
 
 
 def parse_forge_params(params):
-    """Bounded GET envelope; a malformed value never becomes a valid quote."""
+    """Bounded query/form envelope; malformed values never become a valid quote."""
     errors = []
     if len(params.urlencode()) > MAX_QUERY_LENGTH:
         errors.append(_('This configuration is too long. Remove some options and try again.'))
@@ -368,7 +368,7 @@ def _book_policy_errors(config, books, equipment, materials, abilities, template
     return list(dict.fromkeys(errors))
 
 
-@csrf_exempt  # Cross-app handoff is read-only and equivalent to the public GET state.
+@csrf_exempt  # Calculations/exports are read-only; account writes remain in phpBB with CSRF.
 @require_http_methods(['GET', 'POST'])
 def forge_view(request):
     if request.method == 'POST':
@@ -380,15 +380,27 @@ def forge_view(request):
             return JsonResponse({'error': _('This configuration is too long. Remove some options and try again.')}, status=413)
         allowed = {'forge_query', 'saved_id', 'saved_revision', 'visual_model', 'visual_intensity',
                    'visual_duration', 'visual_art_tier', 'visual_effects', 'visual_effect'}
-        if set(request.POST) - allowed or not request.POST.get('forge_query'):
-            return JsonResponse({'error': _('Invalid Forge handoff.')}, status=400)
-        params = QueryDict(request.POST['forge_query'], mutable=True)
-        for key in allowed - {'forge_query'}:
-            for value in request.POST.getlist(key):
-                params.appendlist(key, value)
-        if not all(params.get(key, '').isdigit() and 0 < int(params[key]) <= 2147483647
-                   for key in ('saved_id', 'saved_revision')):
-            return JsonResponse({'error': _('Invalid Forge handoff.')}, status=400)
+        if 'forge_query' in request.POST:
+            if (set(request.POST) - allowed or not request.POST['forge_query'] or
+                    any(len(request.POST.getlist(key)) != 1 for key in request.POST
+                        if key != 'visual_effects')):
+                return JsonResponse({'error': _('Invalid Forge handoff.')}, status=400)
+            params = QueryDict(request.POST['forge_query'], mutable=True)
+            if any(key in params for key in allowed - {'forge_query'}):
+                return JsonResponse({'error': _('Invalid Forge handoff.')}, status=400)
+            for key in allowed - {'forge_query'}:
+                params.setlist(key, request.POST.getlist(key))
+            identity_required = True
+        else:
+            # Native forms and live recalculation keep private text in the body.
+            params = request.POST
+            identity_required = any(params.get(key) for key in ('saved_id', 'saved_revision'))
+        if identity_required:
+            for key in ('saved_id', 'saved_revision'):
+                value = params.get(key, '')
+                if (len(params.getlist(key)) != 1 or not 1 <= len(value) <= 10 or
+                        not value.isascii() or not value.isdigit() or not 0 < int(value) <= 2147483647):
+                    return JsonResponse({'error': _('Invalid Forge handoff.')}, status=400)
     else:
         params = request.GET
     locale = 'pt-br' if getattr(request, 'LANGUAGE_CODE', '') == 'pt-br' else 'en'
@@ -479,6 +491,8 @@ def forge_view(request):
     state = {'config': config, 'custom': custom}
     quote_token = signing.dumps(state, salt=COMPARE_SALT, compress=True) if result and result.get('valid') else ''
     context = {
+        'post_fields': [(key, value) for key, values in params.lists()
+                        if key not in ('export', 'format', 'partial') for value in values],
         'config': config, 'custom': custom, 'budget_value': params.get('budget', ''),
         'item_name': custom['name'] or (chosen['label'] if chosen else config['equipment_id']),
         'equipment': equipment, 'materials': materials, 'chosen': chosen, 'catalog_abilities': abilities,
@@ -499,7 +513,8 @@ def forge_view(request):
                                           for s in row.get('sources', []) if _source_book_key(s)}.values()),
                       'abilities': [{**{k: a.get(k) for k in ('key', 'name', 'label', 'description', 'url', 'bonus_equivalent', 'fixed_gp', 'manual_conditions', 'price_label', 'requires_abilities', 'requires_any_abilities')},
                                      'sources': [{k: s.get(k) for k in ('book_id', 'book', 'page')} for s in a.get('sources', [])]} for a in abilities],
-                      'locale': locale, 'compatibility': compatibility, 'material_compatibility': material_compatibility},
+                      'locale': locale, 'books': books, 'private_transport': request.method == 'POST',
+                      'compatibility': compatibility, 'material_compatibility': material_compatibility},
     }
     from dnd.tools.forge_visual_ui import visual_context
     from dnd.tools.forge_visual_catalog import visual_catalog
@@ -526,6 +541,7 @@ def forge_view(request):
         else:
             return JsonResponse({'error': _('Unknown export format.')}, status=400)
         response['Cache-Control'] = 'private, no-store'
+        response['Referrer-Policy'] = 'no-referrer'
         response['X-Content-Type-Options'] = 'nosniff'
         return response
     if params.get('format') == 'json':
@@ -538,4 +554,5 @@ def forge_view(request):
     else:
         response = render(request, 'dnd/tools/forge.html', context)
     response['Cache-Control'] = 'private, no-store'
+    response['Referrer-Policy'] = 'no-referrer'
     return response

@@ -7196,8 +7196,8 @@ msgstr "Configurar as duas extremidades da arma dupla"
 msgid "Copy link"
 msgstr "Copiar link"
 
-msgid "Copy the address from your browser to share this configuration."
-msgstr "Copie o endereço do navegador para compartilhar esta configuração."
+msgid "Copy the selected link to share this configuration."
+msgstr "Copie o link selecionado para compartilhar esta configuração."
 
 msgid "Cost to improve your item"
 msgstr "Custo para melhorar seu item"
@@ -8582,3 +8582,6 @@ msgstr "Crédito da imagem original"
 
 #~ msgid "Rulebooks in"
 #~ msgstr "Livros em"
+
+msgid "This configuration is too long to share as a link. Save it in My D&D or export JSON."
+msgstr "Esta configuração é longa demais para compartilhar por link. Salve-a no My D&D ou exporte o JSON."

@@ -46,6 +46,50 @@ class ForgeInterfaceTests(SimpleTestCase):
     def data(self, **params):
         return json.loads(self.request(format='json', **params).content)
 
+    def post(self, params):
+        request = self.factory.post('/tools/forge/', params)
+        request.LANGUAGE_CODE = 'en'
+        return views.forge_view(request)
+
+    def test_private_post_recalculates_and_exports_without_redirect(self):
+        params = {'equipment': 'longsword', 'enhancement': '1', 'name': 'Private <script>', 'partial': '1',
+                  'description': 'á' * 1800, 'visual_effects': ['fire', 'ice'],
+                  'visual_intensity': '123.5', 'saved_id': '123', 'saved_revision': '4'}
+        for export in ('', 'json', 'html'):
+            with self.subTest(export=export):
+                response = self.post(dict(params, **({'export': export} if export else {})))
+                self.assertEqual(response.status_code, 200)
+                self.assertNotIn('Location', response)
+                self.assertIn('no-store', response['Cache-Control'])
+                self.assertEqual(response['Referrer-Policy'], 'no-referrer')
+                if export == 'json':
+                    data = json.loads(response.content)
+                    self.assertEqual(data['custom']['description'], params['description'])
+                    self.assertEqual(data['custom']['name'], params['name'])
+                    self.assertEqual(data['result']['prices']['market_gp'], '2315')
+                    self.assertEqual(data['visual']['effects'], ['fire', 'ice'])
+                else:
+                    self.assertContains(response, 'Private &lt;script&gt;')
+
+    def test_handoff_requires_bounded_ascii_identity_without_duplicate_fields(self):
+        base = {'forge_query': 'equipment=longsword&name=Private&partial=1', 'saved_id': '123', 'saved_revision': '4'}
+        self.assertEqual(self.post(base).status_code, 200)
+        for key in ('saved_id', 'saved_revision'):
+            for value in ('', '0', '-1', '2147483648', '１２', '²', '9' * 5000, ['1', '2']):
+                with self.subTest(key=key, value=str(value)[:20]):
+                    self.assertEqual(self.post(dict(base, **{key: value})).status_code, 400)
+                    direct = dict(base, equipment='longsword', **{key: value})
+                    direct.pop('forge_query')
+                    self.assertEqual(self.post(direct).status_code, 400)
+        for query in ('equipment=longsword&saved_id=456', 'equipment=longsword&visual_model=shield'):
+            self.assertEqual(self.post(dict(base, forge_query=query)).status_code, 400)
+        self.assertEqual(self.post(dict(base, forge_query=['equipment=longsword'] * 2)).status_code, 400)
+
+    def test_post_transport_is_bounded_and_preserves_book_filters(self):
+        response = self.post({'equipment': 'longsword', 'format': 'json', 'books': ['missing-book']})
+        self.assertFalse(json.loads(response.content)['valid'])
+        self.assertEqual(self.post({'description': 'x' * (views.MAX_HANDOFF_BODY + 1)}).status_code, 413)
+
     def test_real_engine_quote_has_components_and_budget(self):
         data = self.data(equipment='longsword', enhancement=1, budget=3000)
         self.assertTrue(data['valid'])
@@ -122,7 +166,7 @@ class ForgeInterfaceTests(SimpleTestCase):
     def test_form_is_usable_without_js_and_has_unique_controls(self):
         response = self.request(equipment='longsword', partial='1')
         html = response.content.decode()
-        self.assertIn('method="get"', html)
+        self.assertIn('method="post"', html)
         self.assertIn('name="abilities"', html)
         self.assertNotIn('class="tool-actions"', html)
         self.assertIn('name="secondary_material"', html)

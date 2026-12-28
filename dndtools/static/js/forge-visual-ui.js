@@ -25,8 +25,7 @@
     for (const [name, value] of Object.entries(fields)) { const input = make('input'); input.type = 'hidden'; input.name = name; input.value = value; holder.append(input); }
     for (const value of visual.effects) { const input = make('input'); input.type = 'hidden'; input.name = 'visual_effects'; input.value = value; holder.append(input); }
     form.elements.mode.value = mode; form.elements.step.value = step;
-    history.replaceState(null, '', window.DNDForge.urlForForm());
-    for (const link of root.querySelectorAll('[data-forge-export]')) { const url = window.DNDForge.urlForForm(); url.searchParams.set('export', link.dataset.forgeExport); link.href = url; }
+    window.DNDForge.syncHistory();
   }
   function applyGuide(focus = false) {
     root.dataset.forgeMode = mode; root.dataset.forgeStep = step;

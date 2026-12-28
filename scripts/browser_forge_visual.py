@@ -80,8 +80,11 @@ def main():
                     assert 'prices' not in definition and 'result' not in definition
                     assert 'compare=' not in definition['forge_query']
                     assert 'visual_' not in definition['forge_query']
-                    # Same URL restores rules, mode and visual state.
-                    share = page.url
+                    # Only the explicit sharing action includes private text.
+                    assert '?' not in page.url
+                    page.context.grant_permissions(['clipboard-read', 'clipboard-write'])
+                    page.locator('#forge-copy').click()
+                    share = page.evaluate('navigator.clipboard.readText()')
                     page.goto(share, wait_until='networkidle')
                     expect(page.locator('#forge-visual-loading')).to_be_hidden(timeout=30000)
                     expect(page.locator('#forge-name')).to_have_value('Aurora visual')
