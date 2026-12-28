@@ -2293,7 +2293,7 @@ class Item(models.Model):
     )
 
     required_extra = models.CharField(
-        max_length=64,
+        max_length=255,
         blank=True,
         help_text='Anything extra in Prerequisites field. No textile!',
     )
