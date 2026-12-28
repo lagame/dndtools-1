@@ -18,7 +18,7 @@ from dnd.editorial import source_digest
 from dnd.management.commands.publish_project_update import owner_user
 from dnd.models import NewsEntry, PublishedTranslation
 from dnd.news_images import prepare_news_image
-from dnd.templatetags.catalog_html import safe_catalog_html
+from dnd.templatetags.news_html import safe_news_html
 from dnd.utilities import update_html_cache_attributes
 
 
@@ -102,11 +102,11 @@ class Command(BaseCommand):
             rendered = SimpleNamespace(body=item['body'])
             update_html_cache_attributes(rendered, 'body')
             parser = Links()
-            parser.feed(safe_catalog_html(rendered.body_html))
+            parser.feed(safe_news_html(rendered.body_html))
             if '":/' in ''.join(parser.text) or '":http' in ''.join(parser.text):
                 raise CommandError(locale + ': a Textile link did not render. Use a label without commas, # or &.')
             texts[locale] = {'title': item['title'].strip(), 'body': rendered.body}
-            previews[locale] = {'title': item['title'].strip(), 'html': safe_catalog_html(rendered.body_html), 'links': parser.links}
+            previews[locale] = {'title': item['title'].strip(), 'html': safe_news_html(rendered.body_html), 'links': parser.links}
         with transaction.atomic():
             if 'id' in payload:
                 entry = NewsEntry.objects.select_for_update().get(pk=payload['id'])

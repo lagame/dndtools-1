@@ -1,14 +1,15 @@
-{% load i18n catalog_html %}
-<article class="news-entry news-card{% if not news_detail %} news-card-summary{% endif %}" id="news-{{ news_entry.pk }}">
+{% load i18n catalog_html news_html %}
+<article class="news-entry news-card{% if not news_detail %} news-card-summary{% endif %}{% if news_longform %} news-longform{% endif %}" id="news-{{ news_entry.pk }}">
   {% if news_detail %}<header class="news-card-header">
     <span class="news-publisher-avatar" aria-hidden="true">D20</span>
     <div class="news-publisher"><strong>{{ news_author }}</strong><span>{% translate 'Site author' %}</span><a href="{{ news_entry.get_absolute_url }}"><time datetime="{{ news_entry.published|date:'Y-m-d' }}">{{ news_entry.published }}</time></a></div>
     <div class="news-card-tools">{% if news_detail %}{% include 'dnd/news/follow.html' %}{% else %}<a class="news-permalink" href="{{ news_entry.get_absolute_url }}" aria-label="{% translate 'Open this post' %}" title="{% translate 'Open this post' %}">↗</a>{% endif %}</div>
   </header>{% endif %}
   {% if news_detail %}<h1 class="news-post-title">{{ news_entry.title }}</h1>
-  <div class="news-story{% if news_entry.featured_image %} news-story-with-image{% endif %}">
-    <div class="nice-textile news-copy">{{ news_entry.body_html|safe_catalog_html }}</div>
-    {% if news_entry.featured_image %}<a class="news-thumbnail" href="{{ news_entry.get_absolute_url }}"><img data-theme-src="{{ news_entry.featured_image.url }}" alt="{{ news_entry.featured_image_alt }}" loading="lazy" decoding="async" width="480" height="320"><noscript><img src="{{ news_entry.featured_image.url }}" alt="{{ news_entry.featured_image_alt }}" width="480" height="320"></noscript></a>{% endif %}
+  <div class="news-story{% if news_entry.featured_image and not news_longform %} news-story-with-image{% endif %}">
+    {% if news_longform and news_entry.featured_image %}<figure class="news-article-cover"><img data-theme-src="{{ news_entry.featured_image.url }}" alt="{{ news_entry.featured_image_alt }}" decoding="async" width="960" height="540"><noscript><img src="{{ news_entry.featured_image.url }}" alt="{{ news_entry.featured_image_alt }}" width="960" height="540"></noscript></figure>{% endif %}
+    <div class="nice-textile news-copy">{{ news_entry.body_html|safe_news_html }}</div>
+    {% if news_entry.featured_image and not news_longform %}<a class="news-thumbnail" href="{{ news_entry.get_absolute_url }}"><img data-theme-src="{{ news_entry.featured_image.url }}" alt="{{ news_entry.featured_image_alt }}" loading="lazy" decoding="async" width="480" height="320"><noscript><img src="{{ news_entry.featured_image.url }}" alt="{{ news_entry.featured_image_alt }}" width="480" height="320"></noscript></a>{% endif %}
   </div>
   {% else %}
   <div class="news-preview{% if news_entry.featured_image %} news-preview-with-image{% endif %}">

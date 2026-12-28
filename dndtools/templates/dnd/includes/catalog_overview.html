@@ -1,0 +1,49 @@
+{% load i18n l10n %}
+<section class="catalog-overview" aria-labelledby="catalog-overview-heading">
+  <div class="catalog-overview-intro">
+    <div class="catalog-overview-copy">
+      <p class="catalog-kicker"><span aria-hidden="true">✦</span> {% translate 'D&D · Sources, translation & community' %}</p>
+      <h1 id="catalog-overview-heading">{% translate 'The rules. The sources.' %}<br><span>{% translate 'More context for your table.' %}</span></h1>
+      <p>{% translate 'Explore the catalog in English and Portuguese, find each entry’s source and follow the growth of the collection.' %}</p>
+      <div class="catalog-overview-actions"><a class="catalog-primary-action" href="{% url 'search' %}">{% translate 'Search the catalog' %} <span aria-hidden="true">↗</span></a><a href="{% url 'rulebook_list' %}">{% translate 'Explore rulebooks' %}</a></div>
+    </div>
+    <div class="catalog-coverage-card">
+      <p class="catalog-small-label">{% translate 'Portuguese availability' %}</p>
+      <div class="catalog-donut" style="--coverage: {{ catalog_panel.percent|unlocalize }}" aria-hidden="true"><div><strong>{{ catalog_panel.percent|floatformat:1 }}<small>%</small></strong><span>PT-BR</span></div></div>
+      <p><strong>{{ catalog_panel.portuguese|floatformat:'0g' }}</strong> {% translate 'entries with Portuguese content' %}</p>
+      <span class="catalog-status-pill"><i aria-hidden="true"></i>{% translate 'Measured from the published catalog' %}</span>
+    </div>
+  </div>
+  <div class="catalog-number-grid">
+    <div><span class="catalog-number-icon" aria-hidden="true">⌘</span><div><strong>{{ catalog_panel.total|floatformat:'0g' }}</strong><span>{% translate 'reference entries' %}</span></div></div>
+    <div><span class="catalog-number-icon catalog-icon-teal" aria-hidden="true">文</span><div><strong>{{ catalog_panel.portuguese|floatformat:'0g' }}</strong><span>{% translate 'with Portuguese content' %}</span></div></div>
+    <div><span class="catalog-number-icon catalog-icon-amber" aria-hidden="true">▤</span><div><strong>{{ catalog_panel.publications|floatformat:'0g' }}</strong><span>{% translate 'cataloged publications' %}</span></div></div>
+  </div>
+  <div class="catalog-charts">
+    <section class="catalog-trend" aria-labelledby="catalog-trend-title">
+      <div class="catalog-chart-heading"><div><p class="catalog-small-label">{% translate 'A growing library' %}</p><h2 id="catalog-trend-title">{% translate 'Progress over time' %}</h2></div><span class="catalog-chart-badge">{% translate 'Real observations' %}</span></div>
+      <div class="catalog-chart-legend"><span><i class="catalog-dot-total"></i>{% translate 'Catalog entries' %}</span><span><i class="catalog-dot-pt"></i>{% translate 'With Portuguese content' %}</span></div>
+      <div class="catalog-trend-controls" aria-label="{% translate 'Chart period' %}"><button type="button" data-catalog-period="30" aria-pressed="true">30 {% translate 'days' %}</button><button type="button" data-catalog-period="90" aria-pressed="false">90 {% translate 'days' %}</button><button type="button" data-catalog-period="all" aria-pressed="false">{% translate 'All observations' %}</button></div>
+      <div class="catalog-chart-canvas"><svg id="catalog-history-chart" viewBox="0 0 600 240" role="img" aria-labelledby="catalog-chart-title catalog-chart-description"><title id="catalog-chart-title">{% translate 'Catalog and Portuguese content over time' %}</title><desc id="catalog-chart-description">{% translate 'The same observations are available in the table below.' %}</desc></svg></div>
+      <p class="catalog-chart-caption" id="catalog-chart-caption">{% translate 'History begins with the first saved observation. Unrecorded dates are not estimated.' %}</p>
+      <p class="catalog-chart-readout" id="catalog-chart-readout" aria-live="polite"></p>
+      <details class="catalog-history-details"><summary>{% translate 'See dates and exact numbers' %}</summary><div class="catalog-history-table-wrap"><table><thead><tr><th scope="col">{% translate 'Date' %}</th><th scope="col">{% translate 'Catalog entries' %}</th><th scope="col">PT-BR</th></tr></thead><tbody id="catalog-history-rows">{% for sample in catalog_panel.history %}<tr><th scope="row">{{ sample.date }}</th><td>{{ sample.total|floatformat:'0g' }}</td><td>{{ sample.portuguese|floatformat:'0g' }}</td></tr>{% empty %}<tr><td colspan="3">{% translate 'No historical observations saved yet.' %}</td></tr>{% endfor %}</tbody></table></div></details>
+      <noscript><p>{% translate 'Use the table to consult the saved observations.' %}</p></noscript>
+    </section>
+    <section class="catalog-category-coverage" aria-labelledby="catalog-coverage-heading">
+      <p class="catalog-small-label">{% translate 'Inside the collection' %}</p><h2 id="catalog-coverage-heading">{% translate 'Portuguese by category' %}</h2>
+      <p class="catalog-chart-hint">{% translate 'Colored bars show entries with Portuguese content.' %}</p>
+      {% for row in catalog_panel.categories %}<div class="catalog-coverage-row">
+        <div><span>{% if row.resource == 'Spell' %}{% translate 'Spells & techniques' %}{% elif row.resource == 'Feat' %}{% translate 'Feats' %}{% elif row.resource == 'CharacterClass' %}{% translate 'Classes' %}{% elif row.resource == 'Race' %}{% translate 'Races' %}{% elif row.resource == 'Monster' %}{% translate 'Monsters' %}{% elif row.resource == 'Item' %}{% translate 'Items' %}{% else %}{% translate 'Skills' %}{% endif %}</span><span><strong>{{ row.portuguese|floatformat:'0g' }}</strong> / {{ row.total|floatformat:'0g' }}</span></div>
+        <div class="catalog-progress-track" role="img" aria-label="{{ row.portuguese }} / {{ row.total }}"><span style="width:{{ row.percent|unlocalize }}%"></span></div>
+      </div>{% endfor %}
+    </section>
+  </div>
+  <div class="catalog-method">
+    <div><span>01</span><h3>{% translate 'Know the source' %}</h3><p>{% translate 'Entries identify books and editions so you can consult the right version of a rule.' %}</p></div>
+    <div><span>02</span><h3>{% translate 'Translate with consistency' %}</h3><p>{% translate 'Our editorial work compares the original PDFs and uses the project’s terminology decisions.' %}</p></div>
+    <div><span>03</span><h3>{% translate 'Read with context' %}</h3><p>{% translate 'When available, Expert Notes explain variants, errata and documented editorial corrections.' %}</p></div>
+  </div>
+  <p class="catalog-counting-note">{% translate 'Counts cover these seven categories. Portuguese content may be partial; availability does not certify completed editorial review. Spells & techniques includes maneuvers and infusions. Drafts are not counted.' %}</p>
+  {{ catalog_panel|json_script:'catalog-overview-data' }}
+</section>

@@ -158,3 +158,13 @@ html[data-theme="simple"] :is(.news-reaction-choice, .news-primary, .news-commen
   .news-detail-page .news-thumbnail img { height: 100%; max-height: none; object-fit: cover; object-position: center 20%; }
 }
 @media (prefers-reduced-motion: reduce) { .news-emoji { transition: none; } }
+/* Long articles use a cover and a comfortable single reading column. */
+.news-longform .news-post-title{max-width:950px;font-size:clamp(1.8rem,4vw,3rem);line-height:1.15;letter-spacing:-.035em;margin:1.5rem auto}
+.news-article-cover{width:100%;max-width:960px;margin:0 auto 1rem;overflow:hidden;border-radius:14px}
+.news-article-cover img{display:block;width:100%;height:auto}
+.news-longform .news-copy{max-width:760px;width:100%;margin:0 auto;font-size:1.05rem;line-height:1.85}
+.news-longform .news-copy>p:first-child{font-size:1.2rem;line-height:1.65;color:var(--news-ink)}
+.news-longform .news-copy h2{font-size:1.5rem;line-height:1.3;letter-spacing:-.025em;margin:2.3rem 0 1rem}
+.news-longform .news-copy li{margin:.7rem 0}
+.news-longform .news-copy blockquote{margin:1.5rem 0;padding:1rem 1.3rem;border-left:4px solid var(--news-accent);background:var(--news-soft);border-radius:0 10px 10px 0}
+@media(max-width:620px){.news-longform .news-copy{font-size:1rem}.news-longform .news-copy>p:first-child{font-size:1.1rem}.news-longform .news-post-title{font-size:1.9rem}.news-longform .news-copy h2{font-size:1.3rem}}

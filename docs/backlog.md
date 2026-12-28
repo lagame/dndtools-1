@@ -1,0 +1,45 @@
+# Backlog do D&D Tools
+
+## Ferramentas de jogo
+
+Ideia trazida pela comunidade em 27/12/2026: calculadora de atributos, criação de
+pergaminhos e itens mágicos e forja de armas e armaduras. Plano em
+[plano-ferramentas.md](plano-ferramentas.md).
+
+## Notas dos Especialistas
+
+Ideia registrada em 22/12/2026 para desenvolvimento futuro, sem data definida.
+
+Quem consulta uma regra, magia, criatura, item ou outro registro do catálogo poderá
+ler comentários de especialistas sobre aquele recurso na própria página.
+
+### Exibição
+
+- Mostrar a seção **Notas dos Especialistas** somente quando houver pelo menos
+  uma nota publicada para o registro. Sem notas, ocultar também o título e
+  liberar o espaço. A mesma regra vale quando a última nota sair de publicação.
+- No desktop, usar como referência a página **Arco Longo**. A área indicada fica
+  à direita dos dados e da descrição, abaixo das ações de edição e acima de
+  **Discutir este registro**. A moldura vermelha da referência apenas indica a posição.
+- Em telas estreitas, sugerimos colocar as notas depois da descrição e antes da discussão.
+
+### Conteúdo
+
+Uma nota pode trazer texto, links, imagens ou vídeo. Pode explicar a intenção
+dos autores, apresentar uma curiosidade ou documentar uma correção. Identificar
+quem assina a nota e citar a fonte quando houver. Distinguir declarações
+documentadas dos autores de interpretações dos especialistas.
+
+Para correções, mostrar o que mudou e por quê. Indicar se veio de errata
+oficial ou de revisão independente e se já foi aplicada ao cadastro.
+
+### Exemplo para validar a proposta
+
+O **Assassino Luminoso (ND 3)** ilustra duas notas para o mesmo registro.
+
+- **Errata oficial aplicada.** As poções foram retiradas do equipamento conforme
+  a errata do Player’s Handbook II, página 2, referente à página 117 do livro.
+- **Revisão de Ronassic.** O livro imprime 1d6+1 para o arco curto obra-prima.
+  O cadastro manteve 1d6, com crítico ×3. O bônus de obra-prima afeta apenas
+  a jogada de ataque. A nota pode apontar para o complemento editorial de
+  Ronassic, v1.0, nota 001, e para as [regras de armas](https://www.d20srd.org/srd/equipment/weapons.htm).

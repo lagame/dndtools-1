@@ -1,3 +1,4 @@
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: D&D Tools\n"
@@ -56,7 +57,8 @@ msgstr "Bestiário"
 #: dnd/editorial.py:36 dnd/editorial.py:66 dnd/filters.py:358
 #: dnd/navigation.py:26 dnd/search.py:35 templates/dnd/index.html:21
 #: templates/dnd/items/item_detail.html:10
-#: templates/dnd/items/item_index.html:9 templates/dnd/items/item_index.html:14
+#: templates/dnd/items/item_index.html:9
+#: templates/dnd/items/item_index.html:14
 #: templates/dnd/items/item_list_by_rulebook.html:11
 #: templates/dnd/items/items_in_rulebook.html:10
 #: templates/dnd/mobile/items/item_index.html:8
@@ -94,8 +96,9 @@ msgstr "Livros"
 #: dnd/editorial.py:41 dnd/navigation.py:10 dnd/search.py:41
 #: templates/dnd/rules/condition_detail.html:5
 #: templates/dnd/rules/condition_list.html:5
-#: templates/dnd/rules/rule_detail.html:16 templates/dnd/rules/rule_list.html:7
-#: templates/dnd/rules/rule_list.html:10 templates/dnd/rules/rule_list.html:15
+#: templates/dnd/rules/rule_detail.html:16
+#: templates/dnd/rules/rule_list.html:7 templates/dnd/rules/rule_list.html:10
+#: templates/dnd/rules/rule_list.html:15
 msgid "Rules"
 msgstr "Regras"
 
@@ -103,7 +106,8 @@ msgstr "Regras"
 msgid "Rule conditions"
 msgstr "Condições das regras"
 
-#: dnd/editorial.py:42 dnd/filters.py:358 dnd/navigation.py:11 dnd/search.py:26
+#: dnd/editorial.py:42 dnd/filters.py:358 dnd/navigation.py:11
+#: dnd/search.py:26
 #: templates/dnd/character_classes/character_class_detail.html:9
 #: templates/dnd/character_classes/character_class_list.html:13
 #: templates/dnd/character_classes/character_class_list.html:18
@@ -143,7 +147,8 @@ msgstr "Categorias de talentos"
 #: dnd/navigation.py:12 dnd/search.py:25
 #: templates/dnd/feats/feat_category_detail.html:9
 #: templates/dnd/feats/feat_category_list.html:11
-#: templates/dnd/feats/feat_detail.html:8 templates/dnd/feats/feat_index.html:7
+#: templates/dnd/feats/feat_detail.html:8
+#: templates/dnd/feats/feat_index.html:7
 #: templates/dnd/feats/feat_index.html:10
 #: templates/dnd/feats/feat_index.html:15
 #: templates/dnd/feats/feats_in_rulebook.html:10 templates/dnd/index.html:17
@@ -174,8 +179,9 @@ msgstr "Dependências entre talentos"
 msgid "Feat skill requirements"
 msgstr "Requisitos de perícia dos talentos"
 
-#: dnd/editorial.py:53 dnd/filters.py:285 dnd/navigation.py:14 dnd/search.py:28
-#: templates/dnd/index.html:22 templates/dnd/mobile/layout.html:47
+#: dnd/editorial.py:53 dnd/filters.py:285 dnd/navigation.py:14
+#: dnd/search.py:28 templates/dnd/index.html:22
+#: templates/dnd/mobile/layout.html:47
 #: templates/dnd/mobile/rulebooks/rulebook_detail.html:16
 #: templates/dnd/mobile/skills/skill_layout.html:5
 #: templates/dnd/mobile/skills/skill_list.html:8
@@ -210,8 +216,9 @@ msgstr "Divindades"
 msgid "Languages"
 msgstr "Idiomas"
 
-#: dnd/editorial.py:55 dnd/filters.py:357 dnd/navigation.py:16 dnd/search.py:24
-#: templates/dnd/index.html:16 templates/dnd/mobile/layout.html:45
+#: dnd/editorial.py:55 dnd/filters.py:357 dnd/navigation.py:16
+#: dnd/search.py:24 templates/dnd/index.html:16
+#: templates/dnd/mobile/layout.html:45
 #: templates/dnd/mobile/rulebooks/rulebook_detail.html:13
 #: templates/dnd/mobile/spells/spell_index.html:8
 #: templates/dnd/mobile/spells/spell_layout.html:5
@@ -262,12 +269,14 @@ msgstr "Domínios"
 msgid "Domain variants"
 msgstr "Variantes de domínio"
 
-#: dnd/editorial.py:59 dnd/filters.py:359 dnd/navigation.py:21 dnd/search.py:29
-#: templates/dnd/index.html:19 templates/dnd/mobile/races/race_index.html:8
+#: dnd/editorial.py:59 dnd/filters.py:359 dnd/navigation.py:21
+#: dnd/search.py:29 templates/dnd/index.html:19
+#: templates/dnd/mobile/races/race_index.html:8
 #: templates/dnd/mobile/races_monsters_layout.html:14
 #: templates/dnd/mobile/rulebooks/rulebook_detail.html:18
 #: templates/dnd/races/race_detail.html:12
-#: templates/dnd/races/race_index.html:9 templates/dnd/races/race_index.html:14
+#: templates/dnd/races/race_index.html:9
+#: templates/dnd/races/race_index.html:14
 #: templates/dnd/races/race_list_by_rulebook.html:11
 #: templates/dnd/races/race_type_detail.html:10
 #: templates/dnd/races/race_type_index.html:9
@@ -296,8 +305,8 @@ msgstr "Deslocamentos das raças"
 msgid "Race favored classes"
 msgstr "Classes favorecidas das raças"
 
-#: dnd/editorial.py:63 dnd/filters.py:359 dnd/navigation.py:23 dnd/search.py:30
-#: templates/dnd/index.html:20
+#: dnd/editorial.py:63 dnd/filters.py:359 dnd/navigation.py:23
+#: dnd/search.py:30 templates/dnd/index.html:20
 #: templates/dnd/mobile/monsters/monster_index.html:8
 #: templates/dnd/mobile/races_monsters_layout.html:6
 #: templates/dnd/monsters/monster_detail.html:10
@@ -394,8 +403,8 @@ msgstr "Traços monstruosos"
 msgid "Name"
 msgstr "Nome"
 
-#: dnd/editorial.py:80 dnd/filters.py:158 dnd/filters.py:220 dnd/filters.py:262
-#: dnd/filters.py:380 dnd/filters.py:478 dnd/filters.py:496
+#: dnd/editorial.py:80 dnd/filters.py:158 dnd/filters.py:220
+#: dnd/filters.py:262 dnd/filters.py:380 dnd/filters.py:478 dnd/filters.py:496
 #: dnd/spells/filtering.py:32 dnd/spells/filtering.py:52
 #: templates/dnd/character_classes/character_class_list.html:29
 #: templates/dnd/creature_templates/index.html:9
@@ -407,9 +416,9 @@ msgstr "Nome"
 msgid "Rulebook"
 msgstr "Livro"
 
-#: dnd/editorial.py:80 dnd/filters.py:155 dnd/filters.py:217 dnd/filters.py:266
-#: dnd/filters.py:345 dnd/filters.py:384 dnd/filters.py:482 dnd/filters.py:500
-#: templates/dnd/items/item_list_by_rulebook.html:24
+#: dnd/editorial.py:80 dnd/filters.py:155 dnd/filters.py:217
+#: dnd/filters.py:266 dnd/filters.py:345 dnd/filters.py:384 dnd/filters.py:482
+#: dnd/filters.py:500 templates/dnd/items/item_list_by_rulebook.html:24
 #: templates/dnd/items/item_table.html:14
 #: templates/dnd/mobile/items/item_list_by_rulebook.html:15
 #: templates/dnd/mobile/monsters/monster_list_by_rulebook.html:15
@@ -1041,11 +1050,18 @@ msgstr "Combate"
 msgid "Special Attacks"
 msgstr "Ataques especiais"
 
-msgid "Combat rules for D&D 3.5, starting with special attacks from the Player’s Handbook."
-msgstr "Regras de combate de D&D 3.5, começando pelos ataques especiais do Livro do Jogador."
+msgid ""
+"Combat rules for D&D 3.5, starting with special attacks from the Player’s "
+"Handbook."
+msgstr ""
+"Regras de combate de D&D 3.5, começando pelos ataques especiais do Livro do "
+"Jogador."
 
-msgid "Special attack options used in combat, such as sunder, trip, and disarm."
-msgstr "Opções de ataque especial usadas em combate, como Separar, Derrubar e Desarmar."
+msgid ""
+"Special attack options used in combat, such as sunder, trip, and disarm."
+msgstr ""
+"Opções de ataque especial usadas em combate, como Separar, Derrubar e "
+"Desarmar."
 
 msgid "No special attacks published yet."
 msgstr "Nenhum ataque especial publicado ainda."
@@ -1210,8 +1226,12 @@ msgid "Catalog workspace"
 msgstr "Painel do catálogo"
 
 #: templates/admin/index.html
-msgid "Keep the library accurate, review sourcebooks and manage the content your community explores."
-msgstr "Mantenha a biblioteca correta, revise os livros e organize o conteúdo da comunidade."
+msgid ""
+"Keep the library accurate, review sourcebooks and manage the content your "
+"community explores."
+msgstr ""
+"Mantenha a biblioteca correta, revise os livros e organize o conteúdo da "
+"comunidade."
 
 #: templates/admin/index.html
 msgid "Edit the catalog"
@@ -1282,8 +1302,11 @@ msgid "All content and settings"
 msgstr "Todo o conteúdo e configurações"
 
 #: templates/admin/index.html
-msgid "Find supporting rules, publication tools, accounts and security records."
-msgstr "Encontre regras complementares, ferramentas de publicação, contas e registros de segurança."
+msgid ""
+"Find supporting rules, publication tools, accounts and security records."
+msgstr ""
+"Encontre regras complementares, ferramentas de publicação, contas e "
+"registros de segurança."
 
 #: templates/admin/index.html templates/admin/app_list.html
 msgid "You don’t have permission to view or edit anything."
@@ -1302,17 +1325,29 @@ msgid "Editorial grants"
 msgstr "Permissões editoriais"
 
 #: dnd/editorial_import.py
-msgid "JSON records must declare resource. Download the current example for this importer."
-msgstr "Cada registro JSON deve declarar resource. Baixe o exemplo atual deste importador."
+msgid ""
+"JSON records must declare resource. Download the current example for this "
+"importer."
+msgstr ""
+"Cada registro JSON deve declarar resource. Baixe o exemplo atual deste "
+"importador."
 
 #: dnd/editorial_import.py
 #, python-format
-msgid "This file declares %(actual)s, but this form imports %(expected)s. Use the correct importer."
-msgstr "Este arquivo declara %(actual)s, mas este formulário importa %(expected)s. Use o importador correto."
+msgid ""
+"This file declares %(actual)s, but this form imports %(expected)s. Use the "
+"correct importer."
+msgstr ""
+"Este arquivo declara %(actual)s, mas este formulário importa %(expected)s. "
+"Use o importador correto."
 
 #: templates/admin/editorial/import.html
-msgid "Each JSON record must declare the resource shown in the downloaded example. Files for another catalog type are rejected."
-msgstr "Cada registro JSON deve declarar o recurso mostrado no exemplo para download. Arquivos de outro tipo de catálogo são recusados."
+msgid ""
+"Each JSON record must declare the resource shown in the downloaded example. "
+"Files for another catalog type are rejected."
+msgstr ""
+"Cada registro JSON deve declarar o recurso mostrado no exemplo para "
+"download. Arquivos de outro tipo de catálogo são recusados."
 
 #: dnd/editorial_views.py:149
 msgid ""
@@ -1690,7 +1725,8 @@ msgstr "Manobras"
 msgid "Races by rulebook"
 msgstr "Raças por livro"
 
-#: dnd/navigation.py:23 templates/dnd/monsters/monster_list_by_rulebook.html:17
+#: dnd/navigation.py:23
+#: templates/dnd/monsters/monster_list_by_rulebook.html:17
 msgid "Monsters by rulebook"
 msgstr "Monstros por livro"
 
@@ -1933,8 +1969,8 @@ msgid ""
 "Submit catalog additions, corrections, removals and complete PT-BR "
 "translations. All submissions wait for Ronassic's review."
 msgstr ""
-"Envie inclusões, correções, remoções e traduções completas para PT-BR. Todas "
-"as propostas aguardam revisão de Ronassic."
+"Envie inclusões, correções, remoções e traduções completas para PT-BR. Todas"
+" as propostas aguardam revisão de Ronassic."
 
 #: templates/admin/editorial/dashboard.html:6
 #, python-format
@@ -2000,7 +2036,8 @@ msgid ""
 msgstr ""
 "Escolha os tipos de registro e as ações permitidas. A pessoa receberá um "
 "código de ativação por e-mail e não poderá publicar diretamente. Um novo "
-"convite substitui o código e as permissões de uma conta pendente ou revogada."
+"convite substitui o código e as permissões de uma conta pendente ou "
+"revogada."
 
 #: templates/admin/editorial/invite.html:7
 msgid "Create invitation"
@@ -2120,14 +2157,22 @@ msgid "Page not found"
 msgstr "Página não encontrada"
 
 #: templates/404.html
-msgid "Check the address or return to the catalog to find what you were looking for."
-msgstr "Confira o endereço ou volte ao catálogo para encontrar o que procurava."
+msgid ""
+"Check the address or return to the catalog to find what you were looking "
+"for."
+msgstr ""
+"Confira o endereço ou volte ao catálogo para encontrar o que procurava."
 
 #: templates/admin/editorial/dashboard.html
-msgid "Choose a resource to open its records, submit a proposal or import a file. Proposals go through review before publication."
-msgstr "Escolha um recurso para ver os registros, enviar uma proposta ou importar um arquivo. As propostas passam por revisão antes da publicação."
+msgid ""
+"Choose a resource to open its records, submit a proposal or import a file. "
+"Proposals go through review before publication."
+msgstr ""
+"Escolha um recurso para ver os registros, enviar uma proposta ou importar um"
+" arquivo. As propostas passam por revisão antes da publicação."
 
-#: templates/admin/editorial/catalog.html templates/admin/editorial/dashboard.html
+#: templates/admin/editorial/catalog.html
+#: templates/admin/editorial/dashboard.html
 msgid "Propose an addition"
 msgstr "Propor inclusão"
 
@@ -2136,8 +2181,12 @@ msgid "View records"
 msgstr "Ver registros"
 
 #: templates/admin/editorial/dashboard.html
-msgid "No catalog permissions assigned. Contact the project maintainer to request access."
-msgstr "Você ainda não tem permissões no catálogo. Fale com o responsável pelo projeto para solicitar acesso."
+msgid ""
+"No catalog permissions assigned. Contact the project maintainer to request "
+"access."
+msgstr ""
+"Você ainda não tem permissões no catálogo. Fale com o responsável pelo "
+"projeto para solicitar acesso."
 
 #: templates/dnd/character_classes/character_class_detail.html:21
 #: templates/dnd/deities/deity_detail.html:15
@@ -2474,25 +2523,29 @@ msgstr[1] "%(count)s ativos"
 
 #: templates/dnd/filter_form.html:6 templates/dnd/spells/spell_filters.html:6
 msgid ""
-"These filters could not be applied. Correct the highlighted fields; the list "
-"below is unfiltered."
+"These filters could not be applied. Correct the highlighted fields; the list"
+" below is unfiltered."
 msgstr ""
 "Não foi possível aplicar os filtros. Corrija os campos destacados; a lista "
 "abaixo está sem filtros."
 
-#: templates/dnd/filter_form.html:10 templates/dnd/spells/spell_filters.html:38
+#: templates/dnd/filter_form.html:10
+#: templates/dnd/spells/spell_filters.html:38
 msgid "Apply filters"
 msgstr "Aplicar filtros"
 
-#: templates/dnd/filter_form.html:10 templates/dnd/spells/spell_filters.html:38
+#: templates/dnd/filter_form.html:10
+#: templates/dnd/spells/spell_filters.html:38
 msgid "Clear all"
 msgstr "Limpar tudo"
 
-#: templates/dnd/filter_form.html:13 templates/dnd/spells/spell_filters.html:41
+#: templates/dnd/filter_form.html:13
+#: templates/dnd/spells/spell_filters.html:41
 msgid "Active filters"
 msgstr "Filtros ativos"
 
-#: templates/dnd/filter_form.html:14 templates/dnd/spells/spell_filters.html:42
+#: templates/dnd/filter_form.html:14
+#: templates/dnd/spells/spell_filters.html:42
 #, python-format
 msgid "Remove %(label)s"
 msgstr "Remover %(label)s"
@@ -2523,13 +2576,13 @@ msgstr "Página para mencionar no seu relato:"
 
 #: templates/dnd/inaccurate_content.html:8
 msgid ""
-"Open a GitHub issue and describe what is wrong, the rulebook and page number "
-"if available, and your proposed correction. Do not upload the private "
+"Open a GitHub issue and describe what is wrong, the rulebook and page number"
+" if available, and your proposed correction. Do not upload the private "
 "database or scans of sourcebooks."
 msgstr ""
 "Abra uma issue no GitHub e descreva o problema, o livro e a página, se "
-"disponíveis, além da correção proposta. Não envie o banco privado nem cópias "
-"digitalizadas dos livros."
+"disponíveis, além da correção proposta. Não envie o banco privado nem cópias"
+" digitalizadas dos livros."
 
 #: templates/dnd/index.html:3
 msgid "Explore the library"
@@ -2619,14 +2672,15 @@ msgstr ""
 #: templates/dnd/index.html:31
 msgid ""
 "The <a href=\"https://github.com/lagame/dndtools-1#readme\">README</a> "
-"explains how to run and host a copy with MySQL. To contribute or request the "
-"private database, <a href=\"https://github.com/lagame/dndtools-1/"
-"issues\">open a project issue</a>; file transfer is arranged privately."
+"explains how to run and host a copy with MySQL. To contribute or request the"
+" private database, <a "
+"href=\"https://github.com/lagame/dndtools-1/issues\">open a project "
+"issue</a>; file transfer is arranged privately."
 msgstr ""
-"O <a href=\"https://github.com/lagame/dndtools-1#readme\">README</a> explica "
-"como executar e hospedar uma cópia com MySQL. Para colaborar ou solicitar o "
-"banco privado, <a href=\"https://github.com/lagame/dndtools-1/issues\">abra "
-"uma issue</a>; a transferência do arquivo é combinada em particular."
+"O <a href=\"https://github.com/lagame/dndtools-1#readme\">README</a> explica"
+" como executar e hospedar uma cópia com MySQL. Para colaborar ou solicitar o"
+" banco privado, <a href=\"https://github.com/lagame/dndtools-1/issues\">abra"
+" uma issue</a>; a transferência do arquivo é combinada em particular."
 
 #: templates/dnd/index.html:34
 msgid "Original project archive"
@@ -3295,8 +3349,8 @@ msgid ""
 "A verified summary is not available yet. You can still browse the catalog "
 "entries linked to this book."
 msgstr ""
-"Ainda não há resumo verificado. Você pode consultar os registros do catálogo "
-"ligados a este livro."
+"Ainda não há resumo verificado. Você pode consultar os registros do catálogo"
+" ligados a este livro."
 
 #: templates/dnd/rulebooks/rulebook_detail.html:50
 msgid "Publication details"
@@ -3363,8 +3417,12 @@ msgstr "Biblioteca"
 msgid "Find spells, feats, classes, books and more."
 msgstr "Encontre magias, talentos, classes, livros e muito mais."
 
-msgid "Find spells, feats, classes, books and more. Class features appear under Classes."
-msgstr "Encontre magias, talentos, classes, livros e muito mais. Habilidades de classe aparecem em Classes."
+msgid ""
+"Find spells, feats, classes, books and more. Class features appear under "
+"Classes."
+msgstr ""
+"Encontre magias, talentos, classes, livros e muito mais. Habilidades de "
+"classe aparecem em Classes."
 
 #: templates/dnd/search.html:9
 msgid "Search terms"
@@ -3523,9 +3581,6 @@ msgstr "Buscar nomes"
 msgid "No published entries yet."
 msgstr "Ainda não há registros publicados."
 
-#~ msgid "Rulebooks in"
-#~ msgstr "Livros em"
-
 #: dnd/supplemental/catalog.py
 msgid "Path"
 msgstr "Caminho"
@@ -3552,8 +3607,9 @@ msgid "Psionic accesses"
 msgstr "Acessos psiônicos"
 
 msgid ""
-"Use canonical English names. One line per access: class | Name | Level | Specialty | PP, "
-"or mantle | Name | Level | | PP. Omit trailing fields that do not apply."
+"Use canonical English names. One line per access: class | Name | Level | "
+"Specialty | PP, or mantle | Name | Level | | PP. Omit trailing fields that "
+"do not apply."
 msgstr ""
 "Use os nomes canônicos em inglês. Preencha um acesso por linha no formato "
 "class | Nome | Nível | Especialidade | PP ou mantle | Nome | Nível | | PP. "
@@ -3587,7 +3643,8 @@ msgid "Too many psionic accesses."
 msgstr "Limite de acessos psiônicos excedido."
 
 msgid "Use either psionic accesses or the legacy class levels."
-msgstr "Preencha os acessos psiônicos ou os níveis por classe do formato anterior."
+msgstr ""
+"Preencha os acessos psiônicos ou os níveis por classe do formato anterior."
 
 msgid "Enter at least one psionic access."
 msgstr "Informe pelo menos um acesso psiônico."
@@ -3720,11 +3777,17 @@ msgstr "Mente Divina"
 msgid "General Psion list"
 msgstr "Lista geral do Psiônico"
 
-msgid "Consult the power list of the class whose manifesting you advance. The progression table below specifies which levels count."
-msgstr "Consulte a lista de poderes da classe cuja manifestação você escolheu avançar. A tabela de progressão abaixo indica em quais níveis isso ocorre."
+msgid ""
+"Consult the power list of the class whose manifesting you advance. The "
+"progression table below specifies which levels count."
+msgstr ""
+"Consulte a lista de poderes da classe cuja manifestação você escolheu "
+"avançar. A tabela de progressão abaixo indica em quais níveis isso ocorre."
 
 msgid "Consult the class features below for psionic abilities and their uses."
-msgstr "Consulte as características de classe abaixo para saber quais habilidades psiônicas ela concede e como usá-las."
+msgstr ""
+"Consulte as características de classe abaixo para saber quais habilidades "
+"psiônicas ela concede e como usá-las."
 
 msgid "Feats in this book"
 msgstr "Talentos deste livro"
@@ -3747,17 +3810,33 @@ msgstr "Mantos com poderes publicados"
 msgid "Choose a mantle your character has adopted."
 msgstr "Escolha um manto que seu personagem tenha adotado."
 
-msgid "Consult your deity’s mantles in the class description and choose one your character has adopted."
-msgstr "Consulte os mantos da sua divindade na descrição da classe e escolha um que seu personagem tenha adotado."
+msgid ""
+"Consult your deity’s mantles in the class description and choose one your "
+"character has adopted."
+msgstr ""
+"Consulte os mantos da sua divindade na descrição da classe e escolha um que "
+"seu personagem tenha adotado."
 
-msgid "The level links open the general list. Choose a specialty to see its exclusive powers."
-msgstr "Os links por nível abrem a lista geral. Escolha uma especialidade para consultar seus poderes exclusivos."
+msgid ""
+"The level links open the general list. Choose a specialty to see its "
+"exclusive powers."
+msgstr ""
+"Os links por nível abrem a lista geral. Escolha uma especialidade para "
+"consultar seus poderes exclusivos."
 
-msgid "The level links open the general Psion list. Additional discipline powers follow the Erudite acquisition rules below."
-msgstr "Os links por nível abrem a lista geral do Psiônico. Para aprender poderes adicionais de disciplina, consulte as regras do Erudito abaixo."
+msgid ""
+"The level links open the general Psion list. Additional discipline powers "
+"follow the Erudite acquisition rules below."
+msgstr ""
+"Os links por nível abrem a lista geral do Psiônico. Para aprender poderes "
+"adicionais de disciplina, consulte as regras do Erudito abaixo."
 
-msgid "This class learns powers from the Psychic Warrior list using its own progression."
-msgstr "Esta classe aprende poderes da lista do Guerreiro Psíquico e segue sua própria tabela de progressão."
+msgid ""
+"This class learns powers from the Psychic Warrior list using its own "
+"progression."
+msgstr ""
+"Esta classe aprende poderes da lista do Guerreiro Psíquico e segue sua "
+"própria tabela de progressão."
 
 msgid "Death"
 msgstr "Morte"
@@ -3826,8 +3905,11 @@ msgid "Save DC"
 msgstr "CD de resistência"
 
 #: dnd/supplemental/forms.py
-msgid "One class per line: Class name | Level. Use the printed class and level."
-msgstr "Uma classe por linha: Nome da classe | Nível. Use a classe e o nível impressos na fonte."
+msgid ""
+"One class per line: Class name | Level. Use the printed class and level."
+msgstr ""
+"Uma classe por linha: Nome da classe | Nível. Use a classe e o nível "
+"impressos na fonte."
 
 msgid "Use one class per line: Class name | Level."
 msgstr "Use uma classe por linha: Nome da classe | Nível."
@@ -3938,8 +4020,12 @@ msgstr "Fórum"
 msgid "Discuss this record"
 msgstr "Discutir este registro"
 
-msgid "Questions, interpretations and corrections stay connected to this catalog entry."
-msgstr "Dúvidas, interpretações e correções ficam ligadas a este registro do catálogo."
+msgid ""
+"Questions, interpretations and corrections stay connected to this catalog "
+"entry."
+msgstr ""
+"Dúvidas, interpretações e correções ficam ligadas a este registro do "
+"catálogo."
 
 msgid "Open the forum"
 msgstr "Abrir o fórum"
@@ -3980,8 +4066,12 @@ msgstr "Publicar importações validadas diretamente"
 msgid "Direct import also requires permission to add records."
 msgstr "A importação direta também exige permissão para incluir registros."
 
-msgid "Direct import is available for spells, feats, monsters, items, creature templates and supplemental rules only."
-msgstr "A importação direta está disponível para magias, talentos, monstros, itens, modelos de criaturas e regras suplementares."
+msgid ""
+"Direct import is available for spells, feats, monsters, items, creature "
+"templates and supplemental rules only."
+msgstr ""
+"A importação direta está disponível para magias, talentos, monstros, itens, "
+"modelos de criaturas e regras suplementares."
 
 msgid "Import preview expired. Upload the file again."
 msgstr "A prévia expirou. Envie o arquivo novamente."
@@ -3989,17 +4079,27 @@ msgstr "A prévia expirou. Envie o arquivo novamente."
 msgid "Nothing was published: %(error)s"
 msgstr "Nenhum registro foi publicado: %(error)s"
 
-msgid "The catalog changed while publishing. Nothing was saved. Upload the file again."
-msgstr "O catálogo mudou durante a publicação. Nenhum registro foi salvo. Envie o arquivo novamente."
+msgid ""
+"The catalog changed while publishing. Nothing was saved. Upload the file "
+"again."
+msgstr ""
+"O catálogo mudou durante a publicação. Nenhum registro foi salvo. Envie o "
+"arquivo novamente."
 
 msgid "D&D Tools: direct catalog import"
 msgstr "D&D Tools: importação direta no catálogo"
 
-msgid "%(email)s published %(count)s records in %(resource)s. Review the private editorial history."
-msgstr "%(email)s publicou %(count)s registro(s) em %(resource)s. Consulte o histórico no Espaço editorial."
+msgid ""
+"%(email)s published %(count)s records in %(resource)s. Review the private "
+"editorial history."
+msgstr ""
+"%(email)s publicou %(count)s registro(s) em %(resource)s. Consulte o "
+"histórico no Espaço editorial."
 
 msgid "Records published, but the email alert could not be sent."
-msgstr "Os registros foram publicados, mas não foi possível enviar o aviso por e-mail."
+msgstr ""
+"Os registros foram publicados, mas não foi possível enviar o aviso por "
+"e-mail."
 
 msgid "Published %(count)s catalog record."
 msgid_plural "Published %(count)s catalog records."
@@ -4022,8 +4122,11 @@ msgstr "JSON inválido ou nome de campo repetido."
 msgid "JSON must be an array of record objects."
 msgstr "O JSON precisa conter uma lista de objetos, um por registro."
 
-msgid "CSV needs unique headers including source_reference, name and rulebook."
-msgstr "O CSV precisa ter cabeçalhos sem nomes repetidos, incluindo source_reference, name e rulebook."
+msgid ""
+"CSV needs unique headers including source_reference, name and rulebook."
+msgstr ""
+"O CSV precisa ter cabeçalhos sem nomes repetidos, incluindo "
+"source_reference, name e rulebook."
 
 msgid "Row %(row)s does not match the CSV header."
 msgstr "A linha %(row)s não tem o mesmo número de campos do cabeçalho CSV."
@@ -4031,14 +4134,20 @@ msgstr "A linha %(row)s não tem o mesmo número de campos do cabeçalho CSV."
 msgid "The file contains fields that cannot be imported: %(fields)s"
 msgstr "O arquivo contém campos que não podem ser importados: %(fields)s"
 
-msgid "Related record “%(value)s” must have one exact match; use its ID if the name is ambiguous."
-msgstr "O valor “%(value)s” precisa corresponder a um único registro relacionado. Use o ID se houver nomes iguais."
+msgid ""
+"Related record “%(value)s” must have one exact match; use its ID if the name"
+" is ambiguous."
+msgstr ""
+"O valor “%(value)s” precisa corresponder a um único registro relacionado. "
+"Use o ID se houver nomes iguais."
 
 msgid "Use true or false for yes/no fields."
 msgstr "Use true ou false nos campos de sim ou não."
 
 msgid "Use text or a number, or a list for multiple related records."
-msgstr "Use texto ou número. Para vários registros relacionados, você também pode usar uma lista."
+msgstr ""
+"Use texto ou número. Para vários registros relacionados, você também pode "
+"usar uma lista."
 
 msgid "The file exceeds the %(mib)s MiB limit."
 msgstr "O arquivo excede o limite de %(mib)s MiB."
@@ -4068,23 +4177,37 @@ msgid "The file has no records."
 msgstr "O arquivo não contém registros."
 
 msgid "Catalog values changed after the preview. Upload the file again."
-msgstr "Os dados do catálogo mudaram depois da prévia. Envie o arquivo novamente."
+msgstr ""
+"Os dados do catálogo mudaram depois da prévia. Envie o arquivo novamente."
 
 #: templates/admin/editorial/catalog.html
 msgid "Import records directly"
 msgstr "Importar registros diretamente"
 
 #: templates/admin/editorial/invite.html
-msgid "Choose the resources and actions this collaborator may use. Ronassic reviews proposals before publication. An activation code will be emailed. Reinviting a pending or revoked account replaces its code and permissions."
-msgstr "Escolha os recursos e ações que o colaborador poderá usar. Ronassic revisa as propostas antes da publicação. O colaborador receberá um código de ativação por e-mail. Reenviar o convite de uma conta pendente ou revogada substitui seu código e suas permissões."
+msgid ""
+"Choose the resources and actions this collaborator may use. Ronassic reviews"
+" proposals before publication. An activation code will be emailed. "
+"Reinviting a pending or revoked account replaces its code and permissions."
+msgstr ""
+"Escolha os recursos e ações que o colaborador poderá usar. Ronassic revisa "
+"as propostas antes da publicação. O colaborador receberá um código de "
+"ativação por e-mail. Reenviar o convite de uma conta pendente ou revogada "
+"substitui seu código e suas permissões."
 
 #: templates/admin/editorial/review.html
 msgid "Published by direct import:"
 msgstr "Publicado por importação direta:"
 
 #: templates/admin/editorial/import.html
-msgid "Upload up to %(max_rows)s new D&D 3.5 records in one UTF-8 file of up to %(max_mib)s MiB. Enter the official book and page in source_reference. Review the preview before publishing."
-msgstr "Envie até %(max_rows)s novos registros de D&D 3.5 em um arquivo UTF-8 de até %(max_mib)s MiB. Informe o livro oficial e a página em source_reference. Confira a prévia antes de publicar."
+msgid ""
+"Upload up to %(max_rows)s new D&D 3.5 records in one UTF-8 file of up to "
+"%(max_mib)s MiB. Enter the official book and page in source_reference. "
+"Review the preview before publishing."
+msgstr ""
+"Envie até %(max_rows)s novos registros de D&D 3.5 em um arquivo UTF-8 de até"
+" %(max_mib)s MiB. Informe o livro oficial e a página em source_reference. "
+"Confira a prévia antes de publicar."
 
 #: templates/admin/editorial/import.html
 msgid "Download an example"
@@ -4094,8 +4217,14 @@ msgstr "Baixar um modelo"
 msgid "Upload a file"
 msgstr "Enviar um arquivo"
 
-msgid "Replace the example values with verified data. Related records accept an exact name or numeric ID. For multiple relations, separate values with | in CSV or use a JSON array."
-msgstr "Substitua os valores do exemplo por dados conferidos. Para registros relacionados, use o nome exato ou o ID numérico. Se houver vários, separe os valores com | no CSV ou use uma lista no JSON."
+msgid ""
+"Replace the example values with verified data. Related records accept an "
+"exact name or numeric ID. For multiple relations, separate values with | in "
+"CSV or use a JSON array."
+msgstr ""
+"Substitua os valores do exemplo por dados conferidos. Para registros "
+"relacionados, use o nome exato ou o ID numérico. Se houver vários, separe os"
+" valores com | no CSV ou use uma lista no JSON."
 
 msgid "Download CSV example (comma)"
 msgstr "Baixar exemplo de CSV com vírgula"
@@ -4126,8 +4255,12 @@ msgstr "Fonte"
 msgid "All submitted fields"
 msgstr "Ver campos enviados"
 
-msgid "This is a preview. No record has been published yet. Check the source and fields before publishing."
-msgstr "Esta é apenas uma prévia. Nenhum registro foi publicado. Confira a fonte e os campos antes de publicar."
+msgid ""
+"This is a preview. No record has been published yet. Check the source and "
+"fields before publishing."
+msgstr ""
+"Esta é apenas uma prévia. Nenhum registro foi publicado. Confira a fonte e "
+"os campos antes de publicar."
 
 msgid "Publish %(count)s record now"
 msgid_plural "Publish %(count)s records now"
@@ -4162,9 +4295,11 @@ msgid "Your import permission has changed. Nothing was published."
 msgstr "Sua permissão de importação mudou. Nenhum registro foi publicado."
 
 msgid "The import could not be processed. Nothing was published."
-msgstr "Não foi possível processar a importação. Nenhum registro foi publicado."
+msgstr ""
+"Não foi possível processar a importação. Nenhum registro foi publicado."
 
-msgid "Finish or cancel the current batch before uploading another large file."
+msgid ""
+"Finish or cancel the current batch before uploading another large file."
 msgstr "Conclua ou cancele o lote atual antes de enviar outro arquivo grande."
 
 msgid "Import batch #%(number)s"
@@ -4173,8 +4308,12 @@ msgstr "Lote de importação nº %(number)s"
 msgid "View your latest queued batch"
 msgstr "Ver seu lote mais recente na fila"
 
-msgid "Large files run in the background. You can close the page and return to check their status."
-msgstr "Arquivos grandes são processados em segundo plano. Você pode fechar a página e voltar para acompanhar o andamento."
+msgid ""
+"Large files run in the background. You can close the page and return to "
+"check their status."
+msgstr ""
+"Arquivos grandes são processados em segundo plano. Você pode fechar a página"
+" e voltar para acompanhar o andamento."
 
 msgid "Records validated so far"
 msgstr "Registros validados até agora"
@@ -4197,11 +4336,18 @@ msgstr "Esta prévia expirou. Envie o arquivo novamente para conferi-lo."
 msgid "Cancel batch"
 msgstr "Cancelar lote"
 
-msgid "Check the names, books and sources. This preview is available for 24 hours."
-msgstr "Confira os nomes, os livros e as fontes. A prévia fica disponível por 24 horas."
+msgid ""
+"Check the names, books and sources. This preview is available for 24 hours."
+msgstr ""
+"Confira os nomes, os livros e as fontes. A prévia fica disponível por 24 "
+"horas."
 
-msgid "Another batch is publishing records in this rulebook. Try again when it finishes."
-msgstr "Outro lote está publicando registros neste livro. Tente novamente quando ele terminar."
+msgid ""
+"Another batch is publishing records in this rulebook. Try again when it "
+"finishes."
+msgstr ""
+"Outro lote está publicando registros neste livro. Tente novamente quando ele"
+" terminar."
 
 msgid "Mundane Item"
 msgstr "Item mundano"
@@ -4284,7 +4430,9 @@ msgid "List the printed pages that were reviewed."
 msgstr "Informe as páginas impressas que foram conferidas."
 
 msgid "This file is not a supported item creation prerequisites file."
-msgstr "Este arquivo não está no formato aceito para pré-requisitos de criação de itens."
+msgstr ""
+"Este arquivo não está no formato aceito para pré-requisitos de criação de "
+"itens."
 
 msgid "Include between 1 and 250 items in the file."
 msgstr "Inclua de 1 a 250 itens no arquivo."
@@ -4296,7 +4444,8 @@ msgid "Row %(row)s · %(error)s"
 msgstr "Linha %(row)s · %(error)s"
 
 msgid "Row %(row)s · Item name, book or page does not match item #%(item)s."
-msgstr "Linha %(row)s · Nome, livro ou página não corresponde ao item #%(item)s."
+msgstr ""
+"Linha %(row)s · Nome, livro ou página não corresponde ao item #%(item)s."
 
 msgid "Row %(row)s · The reviewed source book does not exist."
 msgstr "Linha %(row)s · O livro conferido não existe no catálogo."
@@ -4307,8 +4456,11 @@ msgstr "Linha %(row)s · Confira a referência de %(name)s."
 msgid "Choose a UTF-8 .json file up to 1 MiB."
 msgstr "Escolha um arquivo .json em UTF-8 de até 1 MiB."
 
-msgid "Choose a source rulebook and enter the printed pages separated by commas."
-msgstr "Escolha o livro usado como fonte e informe as páginas impressas separadas por vírgulas."
+msgid ""
+"Choose a source rulebook and enter the printed pages separated by commas."
+msgstr ""
+"Escolha o livro usado como fonte e informe as páginas impressas separadas "
+"por vírgulas."
 
 msgid "This proposal must target an item."
 msgstr "Esta proposta deve se referir a um item."
@@ -4317,7 +4469,8 @@ msgid "The preview expired. Preview the prerequisites again."
 msgstr "A prévia expirou. Gere uma nova prévia dos pré-requisitos."
 
 msgid "The original changed after preview. Preview the prerequisites again."
-msgstr "O registro mudou depois da prévia. Gere uma nova prévia dos pré-requisitos."
+msgstr ""
+"O registro mudou depois da prévia. Gere uma nova prévia dos pré-requisitos."
 
 msgid "Add requirement"
 msgstr "Adicionar requisito"
@@ -4392,19 +4545,33 @@ msgid "Structure creation prerequisites"
 msgstr "Estruturar pré-requisitos de criação"
 
 msgid "The group editor needs JavaScript. You can still propose a JSON file."
-msgstr "O editor de grupos requer JavaScript. Você também pode enviar uma proposta por arquivo JSON."
+msgstr ""
+"O editor de grupos requer JavaScript. Você também pode enviar uma proposta "
+"por arquivo JSON."
 
-msgid "The published groups need a new source check. The public page shows the original prerequisites in the meantime."
-msgstr "Os grupos publicados precisam de nova conferência na fonte. Enquanto isso, o registro público mostra os pré-requisitos originais."
+msgid ""
+"The published groups need a new source check. The public page shows the "
+"original prerequisites in the meantime."
+msgstr ""
+"Os grupos publicados precisam de nova conferência na fonte. Enquanto isso, o"
+" registro público mostra os pré-requisitos originais."
 
 msgid "Upload prerequisite groups"
 msgstr "Enviar grupos de pré-requisitos"
 
-msgid "Use groups to show which conditions are required together and which may be alternatives. Check the printed source before submitting."
-msgstr "Use grupos para indicar quais condições precisam ser cumpridas juntas e quais são alternativas. Confira a fonte impressa antes de enviar."
+msgid ""
+"Use groups to show which conditions are required together and which may be "
+"alternatives. Check the printed source before submitting."
+msgstr ""
+"Use grupos para indicar quais condições precisam ser cumpridas juntas e "
+"quais são alternativas. Confira a fonte impressa antes de enviar."
 
-msgid "Use the example to prepare a UTF-8 JSON file for up to 250 existing items, with a maximum size of 1 MiB."
-msgstr "Use o exemplo para preparar um arquivo JSON em UTF-8 com até 250 itens já cadastrados e no máximo 1 MiB."
+msgid ""
+"Use the example to prepare a UTF-8 JSON file for up to 250 existing items, "
+"with a maximum size of 1 MiB."
+msgstr ""
+"Use o exemplo para preparar um arquivo JSON em UTF-8 com até 250 itens já "
+"cadastrados e no máximo 1 MiB."
 
 msgid "Row %(row)s · The reviewed source is from a different rules edition."
 msgstr "Linha %(row)s · A fonte conferida é de outra edição das regras."
@@ -4412,8 +4579,11 @@ msgstr "Linha %(row)s · A fonte conferida é de outra edição das regras."
 msgid "Row %(row)s · Include the item’s printed page in the reviewed source."
 msgstr "Linha %(row)s · Inclua a página impressa do item na fonte conferida."
 
-msgid "These requirements apply to creation. See the rules for using the item."
-msgstr "Estes requisitos são para criar. Para saber como usar o item, consulte as regras."
+msgid ""
+"These requirements apply to creation. See the rules for using the item."
+msgstr ""
+"Estes requisitos são para criar. Para saber como usar o item, consulte as "
+"regras."
 
 #, python-format
 msgctxt "typed feat prerequisite"
@@ -4554,7 +4724,8 @@ msgid "Mention"
 msgstr "Menção"
 
 msgid "No matches for “%(query)s”. Try another name, category, or edition."
-msgstr "Nenhum resultado para “%(query)s”. Tente outro nome, categoria ou edição."
+msgstr ""
+"Nenhum resultado para “%(query)s”. Tente outro nome, categoria ou edição."
 
 msgid "Armor and shields"
 msgstr "Armaduras e escudos"
@@ -4649,14 +4820,24 @@ msgstr "Fonte das regras do teste"
 msgid "Check options by source"
 msgstr "Opções de teste por fonte"
 
-msgid "Take 10 normally requires no threats or distractions. Take 20 requires time, repeated attempts and no consequences for failure. Conditional entries depend on the task; read the source conditions."
-msgstr "Escolher 10 normalmente exige ausência de ameaça ou distração. Escolher 20 exige tempo, novas tentativas e ausência de consequências por falhar. Registros condicionais dependem da tarefa; consulte as condições na fonte."
+msgid ""
+"Take 10 normally requires no threats or distractions. Take 20 requires time,"
+" repeated attempts and no consequences for failure. Conditional entries "
+"depend on the task; read the source conditions."
+msgstr ""
+"Escolher 10 normalmente exige ausência de ameaça ou distração. Escolher 20 "
+"exige tempo, novas tentativas e ausência de consequências por falhar. "
+"Registros condicionais dependem da tarefa; consulte as condições na fonte."
 
 msgid "Check conditions (PT-BR)"
 msgstr "Condições do teste (PT-BR)"
 
-msgid "The filters cover source variants catalogued for the selected edition. Records without a source variant have no edition assigned."
-msgstr "Os filtros abrangem as variantes por fonte cadastradas para a edição selecionada. Registros sem variante bibliográfica não têm edição atribuída."
+msgid ""
+"The filters cover source variants catalogued for the selected edition. "
+"Records without a source variant have no edition assigned."
+msgstr ""
+"Os filtros abrangem as variantes por fonte cadastradas para a edição "
+"selecionada. Registros sem variante bibliográfica não têm edição atribuída."
 
 msgctxt "ability abbreviation"
 msgid "STR"
@@ -4685,8 +4866,12 @@ msgstr "Car"
 msgid "Skill trick"
 msgstr "Truque de perícia"
 
-msgid "These tricks list this skill as a prerequisite. Check each record for other requirements and alternatives."
-msgstr "Estes truques citam esta perícia como pré-requisito. Consulte cada registro para outros requisitos e alternativas."
+msgid ""
+"These tricks list this skill as a prerequisite. Check each record for other "
+"requirements and alternatives."
+msgstr ""
+"Estes truques citam esta perícia como pré-requisito. Consulte cada registro "
+"para outros requisitos e alternativas."
 
 msgid "any specialization"
 msgstr "qualquer especialização"
@@ -4698,7 +4883,8 @@ msgid "alternative prerequisite"
 msgstr "pré-requisito alternativo"
 
 msgid "No skill tricks are catalogued for this skill in this edition."
-msgstr "Nenhum truque de perícia está catalogado para esta perícia nesta edição."
+msgstr ""
+"Nenhum truque de perícia está catalogado para esta perícia nesta edição."
 
 msgid "Browse skill tricks"
 msgstr "Consultar truques de perícia"
@@ -4796,8 +4982,12 @@ msgid "This image could not be reduced to 128 KiB. Choose another image."
 msgstr "Não foi possível reduzir esta imagem a 128 KiB. Escolha outra imagem."
 
 #: news
-msgid "Static JPEG, PNG or WebP up to 8 MiB. Stored as a thumbnail of at most 960 × 640 pixels and 128 KiB; the original is not kept."
-msgstr "JPEG, PNG ou WebP estático de até 8 MiB. Armazenado como miniatura de até 960 × 640 pixels e 128 KiB; o original não é mantido."
+msgid ""
+"Static JPEG, PNG or WebP up to 8 MiB. Stored as a thumbnail of at most 960 ×"
+" 640 pixels and 128 KiB; the original is not kept."
+msgstr ""
+"JPEG, PNG ou WebP estático de até 8 MiB. Armazenado como miniatura de até "
+"960 × 640 pixels e 128 KiB; o original não é mantido."
 
 #: news
 msgid "Image description (PT-BR)"
@@ -4820,7 +5010,9 @@ msgid "Follow via RSS"
 msgstr "Seguir por RSS"
 
 msgid "Receive new posts in your feed reader. No site account needed."
-msgstr "Receba novas postagens no seu leitor de feeds. Não é preciso ter conta no site."
+msgstr ""
+"Receba novas postagens no seu leitor de feeds. Não é preciso ter conta no "
+"site."
 
 msgid "Feed address"
 msgstr "Endereço do feed"
@@ -4843,117 +5035,93 @@ msgstr "Notícias D&D Tools (RSS)"
 msgid "D&D Tools news (Atom)"
 msgstr "Notícias D&D Tools (Atom)"
 
-
 #: editorial form labels
 msgid "Alignments"
 msgstr "Tendências"
-
 
 #: editorial form labels
 msgid "Favored weapons"
 msgstr "Armas favoritas"
 
-
 #: editorial form labels
 msgid "Source URL"
 msgstr "URL da fonte"
-
 
 #: editorial form labels
 msgid "Source references"
 msgstr "Referências de fontes"
 
-
 #: editorial form labels
 msgid "Domain references"
 msgstr "Referências de domínios"
-
 
 #: editorial form labels
 msgid "Spell references"
 msgstr "Referências de magias"
 
-
 #: deity catalog filters
 msgid "Name or keyword"
 msgstr "Nome ou palavra-chave"
-
 
 #: deity catalog filters
 msgid "Pantheon name"
 msgstr "Nome do panteão"
 
-
 #: deity catalog filters
 msgid "Portfolio name"
 msgstr "Nome do portfólio"
-
 
 #: deity catalog filters
 msgid "Minimum number of deities"
 msgstr "Quantidade mínima de divindades"
 
-
 #: deity catalog filters
 msgid "Maximum number of deities"
 msgstr "Quantidade máxima de divindades"
-
 
 #: deity catalog filters
 msgid "The maximum must be greater than or equal to the minimum."
 msgstr "O valor máximo deve ser maior ou igual ao mínimo."
 
-
 #: deity catalog filters
 msgid "Lawful good"
 msgstr "Leal e Bom"
-
 
 #: deity catalog filters
 msgid "Neutral good"
 msgstr "Neutro e Bom"
 
-
 #: deity catalog filters
 msgid "Chaotic good"
 msgstr "Caótico e Bom"
-
 
 #: deity catalog filters
 msgid "Lawful neutral"
 msgstr "Leal e Neutro"
 
-
 #: deity catalog filters
 msgid "Neutral"
 msgstr "Neutro"
-
 
 #: deity catalog filters
 msgid "Chaotic neutral"
 msgstr "Caótico e Neutro"
 
-
 #: deity catalog filters
 msgid "Lawful evil"
 msgstr "Leal e Mau"
-
 
 #: deity catalog filters
 msgid "Neutral evil"
 msgstr "Neutro e Mau"
 
-
 #: deity catalog filters
 msgid "Chaotic evil"
 msgstr "Caótico e Mau"
 
-
-
 #: news preview
 msgid "Read full article"
 msgstr "Ler notícia completa"
-
 
 #: news preview
 msgid "Read full article: %(title)s"
@@ -4962,8 +5130,12 @@ msgstr "Ler notícia completa: %(title)s"
 msgid "Translation central"
 msgstr "Central de traduções"
 
-msgid "Follow catalog coverage, inspect retained records and compare published translations with their original sources."
-msgstr "Acompanhe a cobertura do catálogo, examine registros retidos e compare as traduções publicadas com suas fontes originais."
+msgid ""
+"Follow catalog coverage, inspect retained records and compare published "
+"translations with their original sources."
+msgstr ""
+"Acompanhe a cobertura do catálogo, examine registros retidos e compare as "
+"traduções publicadas com suas fontes originais."
 
 msgid "Refresh coverage"
 msgstr "Atualizar cobertura"
@@ -4971,8 +5143,12 @@ msgstr "Atualizar cobertura"
 msgid "Calculated at"
 msgstr "Calculado em"
 
-msgid "Coverage is cached for up to one minute. Published does not mean independently reviewed."
-msgstr "A cobertura é atualizada em até um minuto. Publicado não significa revisado de forma independente."
+msgid ""
+"Coverage is cached for up to one minute. Published does not mean "
+"independently reviewed."
+msgstr ""
+"A cobertura é atualizada em até um minuto. Publicado não significa revisado "
+"de forma independente."
 
 msgid "Current translations among records with source text"
 msgstr "Traduções atuais entre os registros com texto-fonte"
@@ -4992,20 +5168,35 @@ msgstr "lotes"
 msgid "Reported at"
 msgstr "Informado em"
 
-msgid "No recent worker signal. This does not confirm that the routine is still running."
-msgstr "Sem sinal recente da rotina. Isso não confirma que ela continua em execução."
+msgid ""
+"No recent worker signal. This does not confirm that the routine is still "
+"running."
+msgstr ""
+"Sem sinal recente da rotina. Isso não confirma que ela continua em execução."
 
-msgid "No worker report has been synchronized yet. Catalog coverage above comes directly from the database."
-msgstr "Nenhum relatório da rotina foi sincronizado ainda. A cobertura acima vem diretamente do banco de dados."
+msgid ""
+"No worker report has been synchronized yet. Catalog coverage above comes "
+"directly from the database."
+msgstr ""
+"Nenhum relatório da rotina foi sincronizado ainda. A cobertura acima vem "
+"diretamente do banco de dados."
 
-msgid "Daily schedule: midnight, America/Sao_Paulo. The Windows computer must be on with its user session signed in."
-msgstr "Agendamento diário: meia-noite, horário de Brasília. O computador Windows deve estar ligado e com a sessão do usuário conectada."
+msgid ""
+"Daily schedule: midnight, America/Sao_Paulo. The Windows computer must be on"
+" with its user session signed in."
+msgstr ""
+"Agendamento diário: meia-noite, horário de Brasília. O computador Windows "
+"deve estar ligado e com a sessão do usuário conectada."
 
 msgid "Retained for review"
 msgstr "Retidos para revisão"
 
-msgid "These candidates were not published. Open the comparison to inspect the reason and prepare an editorial correction."
-msgstr "Estas propostas de tradução não foram publicadas. Abra a comparação para conferir o motivo e preparar uma correção editorial."
+msgid ""
+"These candidates were not published. Open the comparison to inspect the "
+"reason and prepare an editorial correction."
+msgstr ""
+"Estas propostas de tradução não foram publicadas. Abra a comparação para "
+"conferir o motivo e preparar uma correção editorial."
 
 msgid "Record"
 msgstr "Registro"
@@ -5022,8 +5213,12 @@ msgstr "Nenhum registro retido pendente no último relatório."
 msgid "Eligible for a fresh retry"
 msgstr "Liberados para nova tentativa"
 
-msgid "The blocking validator was corrected. These records still need a fresh translation and validation; they are not published by this change."
-msgstr "O validador que causava o bloqueio foi corrigido. Estes registros ainda precisam de nova tradução e validação; esta alteração não os publica."
+msgid ""
+"The blocking validator was corrected. These records still need a fresh "
+"translation and validation; they are not published by this change."
+msgstr ""
+"O validador que causava o bloqueio foi corrigido. Estes registros ainda "
+"precisam de nova tradução e validação; esta alteração não os publica."
 
 msgid "Browse translations"
 msgstr "Consultar traduções"
@@ -5061,8 +5256,12 @@ msgstr "Limpar filtros"
 msgid "Coverage by book"
 msgstr "Cobertura por livro"
 
-msgid "A book presentation is only one record. Shared records count once globally and may appear under more than one book."
-msgstr "A apresentação de um livro é apenas um registro. Registros compartilhados contam uma vez no total e podem aparecer em mais de um livro."
+msgid ""
+"A book presentation is only one record. Shared records count once globally "
+"and may appear under more than one book."
+msgstr ""
+"A apresentação de um livro é apenas um registro. Registros compartilhados "
+"contam uma vez no total e podem aparecer em mais de um livro."
 
 msgid "Show book coverage"
 msgstr "Mostrar cobertura dos livros"
@@ -5082,26 +5281,46 @@ msgstr "Abrir página em português"
 msgid "Unpublished candidate"
 msgstr "Tradução candidata não publicada"
 
-msgid "The English source changed after this candidate was generated. It cannot prefill a correction; compare it with the current source first."
-msgstr "A fonte em inglês mudou depois que esta tradução foi gerada. Ela não pode preencher uma correção; compare primeiro com a fonte atual."
+msgid ""
+"The English source changed after this candidate was generated. It cannot "
+"prefill a correction; compare it with the current source first."
+msgstr ""
+"A fonte em inglês mudou depois que esta tradução foi gerada. Ela não pode "
+"preencher uma correção; compare primeiro com a fonte atual."
 
-msgid "Publication approval may have been automated; compare the text before considering it independently reviewed."
-msgstr "A aprovação da publicação pode ter sido automática; compare o texto antes de considerá-lo revisado de forma independente."
+msgid ""
+"Publication approval may have been automated; compare the text before "
+"considering it independently reviewed."
+msgstr ""
+"A aprovação da publicação pode ter sido automática; compare o texto antes de"
+" considerá-lo revisado de forma independente."
 
-msgid "The source digest changed. The published translation may fall back to English on the public page."
-msgstr "O conteúdo da fonte mudou. A página pública pode exibir o original em inglês no lugar da tradução desatualizada."
+msgid ""
+"The source digest changed. The published translation may fall back to "
+"English on the public page."
+msgstr ""
+"O conteúdo da fonte mudou. A página pública pode exibir o original em inglês"
+" no lugar da tradução desatualizada."
 
 msgid "Glossary reference"
 msgstr "Referência do glossário"
 
-msgid "Approved terminology guides the review. Context still matters; this screen does not replace words automatically."
-msgstr "A terminologia aprovada orienta a revisão. O contexto continua importante; esta tela não substitui palavras automaticamente."
+msgid ""
+"Approved terminology guides the review. Context still matters; this screen "
+"does not replace words automatically."
+msgstr ""
+"A terminologia aprovada orienta a revisão. O contexto continua importante; "
+"esta tela não substitui palavras automaticamente."
 
 msgid "No matching formal glossary terms for this record."
 msgstr "Nenhum termo correspondente do glossário formal para este registro."
 
-msgid "Text is shown safely as source markup so links, tables and mechanical values can be inspected without executing HTML."
-msgstr "O texto é exibido com sua marcação original, de forma segura, para conferir links, tabelas e valores de regras sem executar HTML."
+msgid ""
+"Text is shown safely as source markup so links, tables and mechanical values"
+" can be inspected without executing HTML."
+msgstr ""
+"O texto é exibido com sua marcação original, de forma segura, para conferir "
+"links, tabelas e valores de regras sem executar HTML."
 
 msgid "English source"
 msgstr "Fonte em inglês"
@@ -5148,11 +5367,13 @@ msgstr "Em execução"
 msgid "Interrupted"
 msgstr "Interrompida"
 
-#: dnd/character_classes/filtering.py templates/dnd/character_classes/reference_filter.html
+#: dnd/character_classes/filtering.py
+#: templates/dnd/character_classes/reference_filter.html
 msgid "Accepted alignment"
 msgstr "Tendência aceita"
 
-#: dnd/character_classes/filtering.py templates/dnd/character_classes/reference_filter.html
+#: dnd/character_classes/filtering.py
+#: templates/dnd/character_classes/reference_filter.html
 msgid "Also include conditional or unspecified alignments"
 msgstr "Incluir também tendências condicionais ou não informadas"
 
@@ -5164,29 +5385,39 @@ msgstr "Qualquer"
 msgid "Both"
 msgstr "Ambas"
 
-#: dnd/character_classes/filtering.py templates/dnd/character_classes/reference_filter.html
+#: dnd/character_classes/filtering.py
+#: templates/dnd/character_classes/reference_filter.html
 msgid "Chaotic"
 msgstr "Caótico"
 
-#: dnd/character_classes/filtering.py templates/dnd/character_classes/reference_filter.html
+#: dnd/character_classes/filtering.py
+#: templates/dnd/character_classes/reference_filter.html
 msgid "Good and evil"
 msgstr "Bem e mal"
 
-#: dnd/character_classes/filtering.py templates/dnd/character_classes/reference_filter.html
+#: dnd/character_classes/filtering.py
+#: templates/dnd/character_classes/reference_filter.html
 msgid "Invalid search request."
 msgstr "Solicitação de busca inválida."
 
-#: dnd/character_classes/filtering.py templates/dnd/character_classes/reference_filter.html
+#: dnd/character_classes/filtering.py
+#: templates/dnd/character_classes/reference_filter.html
 msgid "Lawful"
 msgstr "Leal"
 
-#: dnd/character_classes/filtering.py templates/dnd/character_classes/reference_filter.html
+#: dnd/character_classes/filtering.py
+#: templates/dnd/character_classes/reference_filter.html
 msgid "Load more"
 msgstr "Carregar mais"
 
-#: dnd/character_classes/filtering.py templates/dnd/character_classes/reference_filter.html
-msgid "Matches at least one selected combination. Leave an axis empty to accept any value."
-msgstr "Aceita pelo menos uma das combinações selecionadas. Deixe um eixo vazio para aceitar qualquer valor."
+#: dnd/character_classes/filtering.py
+#: templates/dnd/character_classes/reference_filter.html
+msgid ""
+"Matches at least one selected combination. Leave an axis empty to accept any"
+" value."
+msgstr ""
+"Aceita pelo menos uma das combinações selecionadas. Deixe um eixo vazio para"
+" aceitar qualquer valor."
 
 #: dnd/filters.py
 msgid "Maximum"
@@ -5196,11 +5427,13 @@ msgstr "Máximo"
 msgid "Minimum"
 msgstr "Mínimo"
 
-#: dnd/character_classes/filtering.py templates/dnd/character_classes/reference_filter.html
+#: dnd/character_classes/filtering.py
+#: templates/dnd/character_classes/reference_filter.html
 msgid "No matches found."
 msgstr "Nenhum resultado encontrado."
 
-#: dnd/character_classes/filtering.py templates/dnd/character_classes/reference_filter.html
+#: dnd/character_classes/filtering.py
+#: templates/dnd/character_classes/reference_filter.html
 msgid "Order and chaos"
 msgstr "Ordem e caos"
 
@@ -5208,11 +5441,16 @@ msgstr "Ordem e caos"
 msgid "Required skills"
 msgstr "Perícias exigidas"
 
-#: dnd/character_classes/filtering.py templates/dnd/character_classes/reference_filter.html
-msgid "Search by name in Portuguese or English. Select multiple options if needed."
-msgstr "Busque pelo nome em português ou inglês. Selecione várias opções, se necessário."
+#: dnd/character_classes/filtering.py
+#: templates/dnd/character_classes/reference_filter.html
+msgid ""
+"Search by name in Portuguese or English. Select multiple options if needed."
+msgstr ""
+"Busque pelo nome em português ou inglês. Selecione várias opções, se "
+"necessário."
 
-#: dnd/character_classes/filtering.py templates/dnd/character_classes/reference_filter.html
+#: dnd/character_classes/filtering.py
+#: templates/dnd/character_classes/reference_filter.html
 msgid "Search unavailable. Try again."
 msgstr "Busca indisponível. Tente novamente."
 
@@ -5220,15 +5458,22 @@ msgstr "Busca indisponível. Tente novamente."
 msgid "Selected combinations"
 msgstr "Combinações selecionadas"
 
-#: dnd/character_classes/filtering.py templates/dnd/character_classes/reference_filter.html
+#: dnd/character_classes/filtering.py
+#: templates/dnd/character_classes/reference_filter.html
 msgid "Selected options"
 msgstr "Opções selecionadas"
 
-#: dnd/character_classes/filtering.py templates/dnd/character_classes/reference_filter.html
-msgid "Some restrictions depend on a deity or another choice. These are not assumed to accept every alignment."
-msgstr "Algumas restrições dependem de uma divindade ou outra escolha. Esses casos não são considerados automaticamente compatíveis com todas as tendências."
+#: dnd/character_classes/filtering.py
+#: templates/dnd/character_classes/reference_filter.html
+msgid ""
+"Some restrictions depend on a deity or another choice. These are not assumed"
+" to accept every alignment."
+msgstr ""
+"Algumas restrições dependem de uma divindade ou outra escolha. Esses casos "
+"não são considerados automaticamente compatíveis com todas as tendências."
 
-#: dnd/character_classes/filtering.py templates/dnd/character_classes/reference_filter.html
+#: dnd/character_classes/filtering.py
+#: templates/dnd/character_classes/reference_filter.html
 msgid "Type to search…"
 msgstr "Digite para buscar…"
 
@@ -5246,3 +5491,265 @@ msgstr "Bom"
 msgctxt "Skill filter type"
 msgid "Class skills"
 msgstr "De classe (possui)"
+
+msgctxt "typed feat prerequisite"
+msgid "Ability to cast arcane spells without preparation"
+msgstr "Capacidade de conjurar magias arcanas sem preparação"
+
+msgctxt "typed feat prerequisite"
+msgid "Ability to turn or rebuke undead"
+msgstr "Capacidade de expulsar ou fascinar mortos-vivos"
+
+#, python-format
+msgctxt "typed feat prerequisite"
+msgid "Abjurer level %s"
+msgstr "Nível de abjurador %s"
+
+#, python-format
+msgctxt "typed feat prerequisite"
+msgid "able to cast level %s spells"
+msgstr "capaz de conjurar magias de nível %s"
+
+#, python-format
+msgctxt "typed feat prerequisite"
+msgid "arcane caster level %s"
+msgstr "nível de conjurador arcano %s"
+
+#, python-format
+msgctxt "typed feat prerequisite"
+msgid "Base attack bonus +%s"
+msgstr "Bônus base de ataque +%s"
+
+#, python-format
+msgctxt "typed feat prerequisite"
+msgid "Base Fortitude save +%s"
+msgstr "Bônus base de Fortitude +%s"
+
+#, python-format
+msgctxt "typed feat prerequisite"
+msgid "ability to spontaneously cast %s-level arcane spells"
+msgstr "capacidade de conjurar espontaneamente magias arcanas de nível %s"
+
+#, python-format
+msgctxt "typed feat prerequisite"
+msgid "CHA %s"
+msgstr "Carisma %s"
+
+msgctxt "typed feat prerequisite"
+msgid "Cleric level"
+msgstr "Nível de clérigo"
+
+#, python-format
+msgctxt "typed feat prerequisite"
+msgid "CON %s"
+msgstr "Constituição %s"
+
+#, python-format
+msgctxt "typed feat prerequisite"
+msgid "Divine caster level %s"
+msgstr "Nível de conjurador divino %s"
+
+#, python-format
+msgctxt "typed feat prerequisite"
+msgid "Fighter level %s"
+msgstr "Nível de guerreiro %s"
+
+msgctxt "typed feat prerequisite"
+msgid "Flurry of Blows Class Feature"
+msgstr "Habilidade de classe rajada de golpes"
+
+#, python-format
+msgctxt "typed feat prerequisite"
+msgid "INT %s"
+msgstr "Inteligência %s"
+
+#, python-format
+msgctxt "typed feat prerequisite"
+msgid "Monk level %s"
+msgstr "Nível de monge %s"
+
+msgctxt "typed feat prerequisite"
+msgid "Patron Deity"
+msgstr "Divindade patrona"
+
+#, python-format
+msgctxt "typed feat prerequisite"
+msgid "Base Reflex save +%s"
+msgstr "Bônus base de Reflexos +%s"
+
+#, python-format
+msgctxt "typed feat prerequisite"
+msgid "Skirmish +%sd6/+%s AC"
+msgstr "Escaramuça +%sd6/+%s na CA"
+
+#, python-format
+msgctxt "typed feat prerequisite"
+msgid "Sneak attack +%sd6"
+msgstr "Ataque furtivo +%sd6"
+
+#, python-format
+msgctxt "typed feat prerequisite"
+msgid "Sorcerer level %s"
+msgstr "Nível de feiticeiro %s"
+
+#, python-format
+msgctxt "typed feat prerequisite"
+msgid "Spellcaster Level %s"
+msgstr "Nível de conjurador %s"
+
+#, python-format
+msgctxt "typed feat prerequisite"
+msgid "Weapon Proficiency with %s"
+msgstr "Usar Arma (%s)"
+
+#, python-format
+msgctxt "typed feat prerequisite"
+msgid "Base Will save +%s"
+msgstr "Bônus base de Vontade +%s"
+
+#, python-format
+msgctxt "typed feat prerequisite"
+msgid "Will save bonus +%s"
+msgstr "Bônus no teste de Vontade +%s"
+
+#, python-format
+msgctxt "typed feat prerequisite"
+msgid "Wizard level %s"
+msgstr "Nível de mago %s"
+
+msgid "D&D · Sources, translation & community"
+msgstr "D&D · Acervo, tradução e comunidade"
+
+msgid "The rules. The sources."
+msgstr "Regras, livros e descobertas."
+
+msgid "More context for your table."
+msgstr "Um acervo cada vez mais acessível."
+
+msgid ""
+"Explore the catalog in English and Portuguese, find each entry’s source and "
+"follow the growth of the collection."
+msgstr ""
+"Consulte o material em inglês e português, encontre o livro de origem e "
+"acompanhe a evolução das traduções."
+
+msgid "Portuguese availability"
+msgstr "Disponível em português"
+
+msgid "entries with Portuguese content"
+msgstr "registros com conteúdo em português"
+
+msgid "Measured from the published catalog"
+msgstr "Números do catálogo publicado"
+
+msgid "reference entries"
+msgstr "registros no acervo"
+
+msgid "with Portuguese content"
+msgstr "com conteúdo em português"
+
+msgid "cataloged publications"
+msgstr "publicações catalogadas"
+
+msgid "A growing library"
+msgstr "O acervo em movimento"
+
+msgid "Progress over time"
+msgstr "Evolução das traduções"
+
+msgid "Real observations"
+msgstr "Medições reais"
+
+msgid "Catalog entries"
+msgstr "Total de registros"
+
+msgid "With Portuguese content"
+msgstr "Com conteúdo em português"
+
+msgid "Chart period"
+msgstr "Período do gráfico"
+
+msgid "days"
+msgstr "dias"
+
+msgid "All observations"
+msgstr "Todo o histórico"
+
+msgid "Catalog and Portuguese content over time"
+msgstr "Evolução do acervo e do conteúdo em português"
+
+msgid "The same observations are available in the table below."
+msgstr "As mesmas medições estão disponíveis na tabela abaixo."
+
+msgid ""
+"History begins with the first saved observation. Unrecorded dates are not "
+"estimated."
+msgstr ""
+"O histórico começa na primeira medição registrada. Datas sem registro não "
+"são estimadas."
+
+msgid "See dates and exact numbers"
+msgstr "Ver datas e números exatos"
+
+msgid "No historical observations saved yet."
+msgstr "Ainda não há medições históricas registradas."
+
+msgid "Use the table to consult the saved observations."
+msgstr "Consulte as medições registradas na tabela."
+
+msgid "Inside the collection"
+msgstr "Por dentro do acervo"
+
+msgid "Portuguese by category"
+msgstr "Tradução por categoria"
+
+msgid "Colored bars show entries with Portuguese content."
+msgstr "As barras mostram os registros que já têm conteúdo em português."
+
+msgid "Spells & techniques"
+msgstr "Magias e técnicas"
+
+msgid "Know the source"
+msgstr "Encontre a fonte"
+
+msgid ""
+"Entries identify books and editions so you can consult the right version of "
+"a rule."
+msgstr ""
+"Os registros identificam livros e edições para você consultar a versão certa"
+" de cada regra."
+
+msgid "Translate with consistency"
+msgstr "Tradução com consistência"
+
+msgid ""
+"Our editorial work compares the original PDFs and uses the project’s "
+"terminology decisions."
+msgstr ""
+"Nossa revisão consulta os PDFs originais e segue o glossário e as decisões "
+"de tradução do projeto."
+
+msgid "Read with context"
+msgstr "Entenda o contexto"
+
+msgid ""
+"When available, Expert Notes explain variants, errata and documented "
+"editorial corrections."
+msgstr ""
+"Quando disponíveis, as Notas dos Especialistas explicam variantes, erratas e"
+" correções editoriais documentadas."
+
+msgid ""
+"Counts cover these seven categories. Portuguese content may be partial; "
+"availability does not certify completed editorial review. Spells & "
+"techniques includes maneuvers and infusions. Drafts are not counted."
+msgstr ""
+"Contagem das sete categorias acima. O conteúdo em português pode ser "
+"parcial: sua presença não significa revisão editorial concluída. Magias e "
+"técnicas inclui manobras e infusões. Rascunhos não entram nos números."
+
+msgid "Date"
+msgstr "Data"
+
+#~ msgid "Rulebooks in"
+#~ msgstr "Livros em"

@@ -927,8 +927,7 @@ class EditorialFlowTests(TestCase):
     def test_portuguese_route_switch_translation_and_bilingual_search(self):
         self.assertEqual(self.client.get('/', HTTP_ACCEPT_LANGUAGE='pt-BR,pt;q=0.9')['Location'], '/pt-br/')
         home = self.client.get('/pt-br/')
-        self.assertEqual(home.content.decode().count(
-            'Explore magias, talentos, classes e livros em um catálogo pesquisável para aventureiros de mesa.'), 1)
+        self.assertEqual(home.content.decode().count('Regras, livros e descobertas.'), 1)
         self.assertEqual(home.content.decode().count(
             'Uma referência mantida pela comunidade para aventureiros de RPG de mesa.'), 1)
         self.assertContains(home, 'Explore os mundos da 3.5')

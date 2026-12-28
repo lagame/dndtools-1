@@ -114,24 +114,40 @@ def prepare(entries, locking=False):
         validate(fields, entry['payload'])
         from dnd.utilities import remove_special_chars
         cleaned_input = dict(entry['payload'])
-        for key in cleaned_input:
-            if hasattr(obj, key + '_html') and not (resource == 'SupplementalEntry' and obj.kind == 'psionics'):
-                cleaned_input[key] = remove_special_chars(cleaned_input[key], strict=True)
-        form = translation_form(obj)(cleaned_input)
+        # Reviewed workflow candidates are immutable. Legacy typography cleanup
+        # belongs to the response-local HTML projection, not their stored payload.
+        preserve_reviewed_payload = resource == 'Spell' and bool(entry.get('work_claim'))
+        if not preserve_reviewed_payload:
+            for key in cleaned_input:
+                if hasattr(obj, key + '_html') and not (resource == 'SupplementalEntry' and obj.kind == 'psionics'):
+                    cleaned_input[key] = remove_special_chars(cleaned_input[key], strict=True)
+        form = translation_form(obj, preserve_whitespace=preserve_reviewed_payload)(cleaned_input)
         if not form.is_valid():
             raise ValueError('Tradução inválida: %s:%s %s' % (resource, pk, form.errors.as_json()))
         cleaned = serialize_form(form)
+        if preserve_reviewed_payload:
+            from spell_workflow.service import reviewed_form_payload
+            cleaned = reviewed_form_payload(obj, entry['work_claim'], cleaned)
+        if preserve_reviewed_payload and cleaned != entry['payload']:
+            raise ValueError('Formulário alterou o candidato revisado: %s:%s' % (resource, pk))
         prior_qs = PublishedTranslation.objects.select_for_update() if locking else PublishedTranslation.objects
         prior = prior_qs.filter(resource=resource, target_pk=pk, locale='pt-br').first()
         state = translation_state(prior)
         expected = dict(cleaned)
         if prior and 'page' in prior.payload:
             expected['page'] = prior.payload['page']
+        amendment = resource == 'Spell' and (entry.get('work_claim') or {}).get('lane') == 'magias-emenda'
+        if prior and amendment:
+            expected.update({key: value for key, value in prior.payload.items() if key not in fields})
         unchanged = bool(prior and prior.source_digest == entry['source_digest'] and prior.payload == expected)
+        if unchanged and amendment:
+            from spell_workflow.service import guard_amendment_replay
+            guard_amendment_replay(pk, entry['work_claim'], cleaned)
         if not unchanged and fingerprint(state) != entry['target_fingerprint']:
             raise ValueError('Tradução alterada por outra instância: %s:%s' % (resource, pk))
         results.append({'entry': entry, 'object': obj, 'payload': cleaned,
-                        'expected': expected, 'before': state, 'unchanged': unchanged})
+                        'expected': expected, 'before': state, 'unchanged': unchanged,
+                        'preserve_reviewed_payload': preserve_reviewed_payload})
     return results
 
 
@@ -149,23 +165,41 @@ def publish(data):
     for item in prepared:
         entry = item['entry']
         if not item['unchanged']:
+            review_prefix = ('[Codex] Frente de Magias. Lote ' if entry.get('work_claim')
+                             else 'Rotina autorizada pelo proprietário em 14/12/2026. Lote ')
             proposal = EditorialProposal.objects.create(resource=entry['resource'], action='translate',
                 target_pk=entry['id'], locale='pt-br', payload=item['payload'],
                 source_digest=entry['source_digest'], author=actor,
-                source_reference=entry['resource'] + ' #' + str(entry['id']) + ' original cadastrado',
-                review_note='Rotina autorizada pelo proprietário em 14/12/2026. Lote ' + data['batch_id'] +
-                '. Revisão automatizada: ' + entry['review_note'][:1500])
-            approve(proposal, actor)
-            if 'page' in item['expected']:
+                source_reference=entry.get('source_reference') or entry['resource'] + ' #' + str(entry['id']) + ' original cadastrado',
+                review_note=review_prefix + data['batch_id'] + '. Revisão: ' + entry['review_note'][:1500])
+            if entry.get('work_claim'):
+                approve(proposal, actor, work_claim=entry['work_claim'])
+            else:
+                approve(proposal, actor)
+            if 'page' in item['expected'] and (entry.get('work_claim') or {}).get('lane') != 'magias-emenda':
                 row = PublishedTranslation.objects.get(resource=entry['resource'], target_pk=entry['id'], locale='pt-br')
                 row.payload = item['expected']
                 row.save(update_fields=['payload'])
+                if entry['resource'] == 'Spell' and entry.get('work_claim'):
+                    from spell_workflow.service import record_publication
+                    record_publication(proposal, entry.get('work_claim'))
         fresh = apps.get_model('dnd', entry['resource']).objects.get(pk=entry['id'])
         if source_digest(fresh, translation=True) != entry['source_digest']:
             raise ValueError('Fonte alterada durante publicação.')
         if localize_record(SimpleNamespace(LANGUAGE_CODE='pt-br'), fresh):
             raise ValueError('Tradução publicada não é aplicável.')
-        if translatable_fields(fresh) != item['payload']:
+        expected_text = {key: value for key, value in item['payload'].items() if key != 'page'}
+        if item['preserve_reviewed_payload']:
+            # localize_record normalizes only its in-memory HTML-backed fields.
+            # Verify both contracts: exact persisted candidate and usable projection.
+            row = PublishedTranslation.objects.get(resource=entry['resource'], target_pk=entry['id'], locale='pt-br')
+            if row.payload != item['expected']:
+                raise ValueError('Payload publicado difere do candidato revisado.')
+            from dnd.utilities import remove_special_chars
+            expected_text = {key: remove_special_chars(value, strict=True)
+                             if hasattr(fresh, key + '_html') else value
+                             for key, value in expected_text.items()}
+        if translatable_fields(fresh) != expected_text:
             raise ValueError('Projeção PT não corresponde ao lote.')
         row = PublishedTranslation.objects.get(resource=entry['resource'], target_pk=entry['id'], locale='pt-br')
         result.append({'resource': entry['resource'], 'id': entry['id'], 'path': entry.get('path'),
@@ -179,6 +213,15 @@ def restore(data):
     for receipt, previous in zip(data['receipt']['records'], data['before']['before'], strict=True):
         if (receipt['resource'], receipt['id']) != (previous['resource'], previous['id']):
             raise ValueError('Identidades de recuperação divergentes.')
+        spell_workflow_active = False
+        if receipt['resource'] == 'Spell' and apps.is_installed('spell_workflow'):
+            from spell_workflow.service import enabled, guard_restore
+            spell_workflow_active = enabled()
+            if spell_workflow_active:
+                actor = next(u for u in User.objects.filter(is_active=True, is_superuser=True) if owner(u))
+                if not guard_restore(receipt['id'], actor, data.get('work_claims', {}).get(str(receipt['id'])),
+                                     expected_previous=previous['translation']):
+                    continue
         row = PublishedTranslation.objects.select_for_update().get(resource=receipt['resource'], target_pk=receipt['id'], locale='pt-br')
         if fingerprint(translation_state(row)) != receipt['after_fingerprint']:
             raise ValueError('Tradução editada após a publicação; recuperação recusada.')
@@ -190,6 +233,9 @@ def restore(data):
             PublishedTranslation.objects.filter(pk=row.pk).update(payload=old['payload'],
                 source_digest=old['source_digest'], author_id=old['author_id'], reviewer_id=old['reviewer_id'],
                 approved_at=parse_datetime(old['approved_at']))
+        if spell_workflow_active:
+            from spell_workflow.service import record_restoration
+            record_restoration(receipt['id'], data.get('work_claims', {}).get(str(receipt['id'])))
     return {'restored': len(data['receipt']['records'])}
 
 

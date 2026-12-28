@@ -66,6 +66,72 @@ def normalize_legacy_class_tables(value):
     return ''.join(lines)
 
 
+def normalize_markdown_table_headers(value):
+    """Adapt pipe tables for display, retaining prose before native headers."""
+    lines = value.splitlines(keepends=True)
+    output = []
+    index = 0
+    code_block = None
+
+    def cells(line):
+        row = line.rstrip('\r\n')
+        if not row.startswith('|') or not row.endswith('|'):
+            return None
+        return [cell.strip() for cell in row[1:-1].split('|')]
+
+    def matching_rows(start, width):
+        for row_line in lines[start:]:
+            row = cells(row_line)
+            if row is None:
+                break
+            if len(row) != width:
+                return False
+        return True
+
+    while index < len(lines):
+        line = lines[index]
+        paragraph_start = index == 0 or not lines[index - 1].strip()
+        block = re.match(
+            r'^(bc|pre|p|h[1-6]|bq|notextile)'
+            r'(?:\([^\r\n)]*\)|\{[^\r\n}]*\}|\[[^\r\n\]]*\]|[<>=()])*'
+            r'(\.\.?)(?:\s|$)', line) if paragraph_start else None
+        if block:
+            code_block = (('extended' if block.group(2) == '..' else 'single')
+                          if block.group(1) in ('bc', 'pre', 'notextile') else None)
+        elif not line.strip() and code_block == 'single':
+            code_block = None
+        at_start = index == 0 or cells(lines[index - 1]) is None
+        # Textile can discard the preceding prose when a native header starts
+        # in the same paragraph. Insert a display-only block boundary for an
+        # unambiguous header and matching data row; leave code blocks intact.
+        if at_start and not code_block and index + 1 < len(lines):
+            header, first_row = cells(line), cells(lines[index + 1])
+            previous = lines[index - 1].strip() if index else ''
+            declaration = re.fullmatch(r'table(?:\([^)]*\)|\{[^}]*\}|\[[^]]*\]|[<>=()])*\.', previous)
+            if (header and first_row and len(header) >= 2
+                    and len(header) == len(first_row)
+                    and all(cell.startswith('_.') for cell in header)
+                    and matching_rows(index + 1, len(header))
+                    and previous and not declaration):
+                output.append('\r\n' if line.endswith('\r\n') else '\n')
+        if at_start and not code_block and index + 2 < len(lines):
+            header, separator, first_row = (cells(lines[index + offset]) for offset in range(3))
+            if (header and separator and first_row and len(header) >= 2
+                    and len(header) == len(separator) == len(first_row)
+                    and all(cell and not cell.startswith('_.') for cell in header)
+                    and all(re.fullmatch(r':?-{3,}:?', cell) for cell in separator)
+                    and matching_rows(index + 2, len(header))):
+                ending = '\r\n' if line.endswith('\r\n') else '\n'
+                if index and lines[index - 1].strip():
+                    output.append(ending)
+                output.append('|' + '|'.join('_. ' + cell for cell in header) + '|' + ending)
+                index += 2
+                continue
+        output.append(line)
+        index += 1
+    return ''.join(output)
+
+
 def update_html_cache_attributes(object, *args, normalize_source=True):
     for attr_name in args:
         if isinstance(attr_name, tuple):
@@ -82,6 +148,7 @@ def update_html_cache_attributes(object, *args, normalize_source=True):
         # Keep the persisted source intact; adapt only the rendering input.
         if attr_name in ('advancement', 'class_features'):
             value = normalize_legacy_class_tables(value)
+        value = normalize_markdown_table_headers(value)
 
         # apply textile
         value = escape(value)

@@ -185,6 +185,40 @@ class VariantTranslationTests(TestCase):
             self.assertEqual(catalog_weight_pounds(3), '3 lb.')
             self.assertEqual(catalog_weight_pounds(3.0), '3 lb.')
 
+    def test_monster_skill_sign_is_independent_of_translated_extra(self):
+        from dnd.models import MonsterHasSkill
+        monster = Monster.objects.create(
+            rulebook=self.book, size=RaceSize.objects.create(name='Medium', order=1),
+            type=MonsterType.objects.create(name='Outsider', slug='outsider'),
+            name='Guard', slug='guard', hit_dice='1d8', initiative=1, armor_class='12',
+            touch_armor_class=10, flat_footed_armor_class=11, base_attack=1, grapple=1,
+            attack='slam', full_attack='slam', space=5, reach=5, fort_save=1, reflex_save=2,
+            will_save=2, str=10, dex=12, con=10, int=10, wis=10, cha=10, challenge_rating=1)
+        for name, ranks, extra, translated in [('Tumble', -3, '', ''), ('Hide', -1, '', ''),
+                                               ('Survival', 3, '5 on other planes', '5 em outros planos'),
+                                               ('Use Rope', 7, '9 on bindings', '9 para amarrar'),
+                                               ('Craft', 0, 'alchemy', 'alquimia')]:
+            skill = Skill.objects.create(name=name, slug=name.lower(), base_skill='DEX',
+                                         trained_only=False, armor_check_penalty=False)
+            link = MonsterHasSkill.objects.create(monster=monster, skill=skill, ranks=ranks, extra=extra)
+            link.refresh_from_db()
+            self.assertEqual(link.ranks, ranks)
+            if extra:
+                self.translate(link, {'extra': translated})
+        from dnd.models import MonsterHasFeat
+        feat = Feat.objects.create(name='Alertness', slug='alertness', rulebook=self.book)
+        MonsterHasFeat.objects.create(monster=monster, feat=feat, extra='B')
+        for path in (monster.get_absolute_url(), monster.get_absolute_url_mobile()):
+            for prefix, note, rope, craft, label in [
+                    ('', 'on other planes', 'on bindings', 'alchemy', 'Bonus feat'),
+                    ('/pt-br', 'em outros planos', 'para amarrar', 'alquimia', 'Talento adicional')]:
+                response = self.client.get(prefix + path, follow=True)
+                for value in ('&minus;3', '&minus;1', '+3 (+5 ' + note + ')', '+7 (+9 ' + rope + ')',
+                              '(' + craft + ') +0', 'aria-label="' + label + '"'):
+                    self.assertContains(response, value)
+                for marker in ('(negative)', '(negativo)'):
+                    self.assertNotContains(response, marker)
+
     def test_monster_detail_localizes_size_type_saves_and_hides_bogus_level_adjustment(self):
         size = RaceSize.objects.create(name='Medium', order=1)
         monster_type = MonsterType.objects.create(name='Aberration', slug='aberration')
