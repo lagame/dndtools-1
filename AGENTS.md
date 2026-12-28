@@ -1,5 +1,11 @@
 # Trabalho neste repositório
 
+- O workspace canônico é `C:\Users\Cris\source\repos\dndtools`. Trabalhe
+  neste caminho e mantenha a continuidade em `docs/workspace-continuity.md`.
+  Não crie clones, worktrees ou cópias de projeto sem pedido explícito.
+  Use branches e commits no workspace atual; antes de trocar de branch,
+  preserve alterações locais e confira se outra frente está usando o checkout.
+  Backups são arquivos de recuperação, não outro ambiente de desenvolvimento.
 - Preserve alterações de outras frentes. Antes de trocar branches, integrar ou
   limpar Git, confira status, worktrees, refs e stashes. Um bundle não inclui os
   arquivos de trabalho ainda não commitados; preserve-os separadamente.

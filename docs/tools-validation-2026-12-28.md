@@ -11,7 +11,9 @@ o tradutor diário.
 
 ## Integração e preservação
 
-Trabalho realizado no worktree existente `dndtools-tools`, branch `feat/game-tools`.
+Registro histórico: trabalho realizado em `dndtools-tools`, branch `feat/game-tools`.
+Depois desta avaliação, código e artefatos foram consolidados no workspace
+canônico `dndtools`; a continuidade atual está em `workspace-continuity.md`.
 Snapshot inicial: `4c8e93aa1de059accbfbffba08e88ef3d7f0f69f`; master incorporado:
 `c9da532d0381ede28468f4bfd2156aa0be79cd34`. Bundle conferido em
 `C:\Users\Cris\source\backups\dndtools\tools-pr73-20261228\before-integration.bundle`.

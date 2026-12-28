@@ -1,7 +1,9 @@
 # Forja: motor e equipamentos
 
-Implementação local no worktree `dndtools-tools`. Nenhuma escrita em produção,
-commit ou implantação foi feita pelo autor deste motor.
+Implementação consolidada no workspace canônico `dndtools` em 28/12/2026.
+O histórico da implementação original em `dndtools-tools` foi preservado em
+commits locais. Nenhuma publicação em produção faz parte dessa consolidação;
+veja `workspace-continuity.md`.
 
 ## Arquivos e contrato
 

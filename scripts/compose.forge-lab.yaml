@@ -1,0 +1,67 @@
+# Reuses the existing disposable databases and networks; never creates a checkout.
+# Run from the canonical workspace with -p dnd-forge-visual-qa.
+services:
+  browser:
+    image: dndtools-app:latest
+    container_name: dnd-tools-pr73-browser
+    user: "10001:10001"
+    entrypoint: ["python", "-B", "/workspace/dndtools/manage.py"]
+    command: ["runserver", "0.0.0.0:8873", "--noreload"]
+    working_dir: /workspace/dndtools
+    environment:
+      DND_SPELL_QA: "1"
+      DND_DEBUG: "1"
+      DND_DB_HOST: spell-db
+      DND_DB_NAME: spell_workflow_qa
+      DND_DB_USER: root
+      DND_DB_PASSWORD: fictional-qa-password
+      DND_SECRET_KEY: fictional-qa-secret
+      DND_ALLOWED_HOSTS: 127.0.0.1,localhost,testserver
+      DJANGO_SETTINGS_MODULE: spell_translation_qa_settings
+      PYTHONPATH: /workspace/scripts:/workspace/dndtools
+      PYTHONDONTWRITEBYTECODE: "1"
+    volumes:
+      - ../:/workspace:ro
+    ports:
+      - "127.0.0.1:8873:8873"
+    networks:
+      - qa_database
+      - browser_outbound
+  forum:
+    image: dndtools-forum_lab:latest
+    container_name: dnd-forge-visual-forum
+    environment:
+      DND_FORUM_LAB: "1"
+    volumes:
+      - ../forum-lab/ext/dndtools/discussions:/var/www/html/ext/dndtools/discussions:ro
+      - ../forum-lab/tests:/qa:ro
+      - forum_data:/var/lib/phpbb
+    networks:
+      - forum_lab
+  gateway:
+    image: caddy:2
+    container_name: dnd-forge-visual-gateway
+    volumes:
+      - ../forum-lab/tests/Caddyfile.forge-qa:/etc/caddy/Caddyfile:ro
+    ports:
+      - "127.0.0.1:18776:80"
+    networks:
+      - forum_lab
+      - browser_outbound
+    depends_on:
+      - browser
+      - forum
+networks:
+  qa_database:
+    external: true
+    name: dnd-tools-pr73-qa_default
+  browser_outbound:
+    external: true
+    name: dnd-tools-pr73-browser-net
+  forum_lab:
+    external: true
+    name: dnd-forge-visual-qa
+volumes:
+  forum_data:
+    external: true
+    name: dnd-forge-visual-qa-data
