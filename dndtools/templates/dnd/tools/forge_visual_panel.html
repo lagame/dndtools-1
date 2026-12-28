@@ -6,11 +6,11 @@
   <p id="forge-visual-caption" class="forge-visual-caption"></p><p id="forge-visual-unmatched" class="forge-warning" hidden>{% translate 'The selected equipment has no matching artwork here. This is a representative illustration you can choose independently.' %}</p>
   <p class="forge-illustration-notice">{% translate 'Illustration, not an exact model of your equipment. Appearance never grants abilities, damage or bonuses.' %}</p>
   {% for warning in visual.warnings %}<p class="forge-warning">{{ warning }}</p>{% endfor %}
+  <div id="forge-effect-controls" hidden></div>
   <details id="forge-visual-controls" open><summary>{% translate 'Art and visual effects' %}</summary>
     <label for="forge-visual-model">{% translate 'Illustration' %}</label><select id="forge-visual-model">{% for key,label in visual.models %}<option value="{{ key }}"{% if visual.state.model == key %} selected{% endif %}>{{ label }}</option>{% endfor %}</select>
     <label for="forge-visual-art-tier">{% translate 'Artwork tier' %}</label><select id="forge-visual-art-tier"><option value="base">{% translate 'Base' %}</option><option value="enhanced">{% translate 'Enhanced' %}</option><option value="greater">{% translate 'Grand' %}</option></select>
     <fieldset class="forge-effect-fieldset"><legend>{% translate 'Visual families' %}</legend><div id="forge-visual-effects" class="forge-effect-options"></div></fieldset>
-    <div id="forge-effect-controls"></div>
     <div class="forge-visual-actions"><button id="forge-visual-clear" type="button" class="forge-button-light">{% translate 'Original artwork' %}</button><span id="forge-visual-limit" role="status"></span></div>
     <p class="forge-hint">{% translate 'Adjust each selected effect separately. Zero hides only that effect. The other effects keep their settings.' %}</p>
     <p class="forge-hint">{% translate 'Combine up to three visual effects. This limit belongs to the animation, not to the game rules.' %}</p>
@@ -26,7 +26,6 @@
 </section>
 <div hidden id="forge-visual-labels"
  data-intensity="{% translate 'Intensity' %}" data-subtle="{% translate 'Subtle' %}" data-normal="{% translate 'Normal' %}" data-strong="{% translate 'Intense' %}"
- data-select-effect="{% translate 'Select a visual effect above to show its controls.' %}"
  data-hint-negative="{% translate 'Changes smoke volume, turbulence and violet filaments.' %}"
  data-hint-acid="{% translate 'Changes the number of streams, drop size and dripping distance.' %}"
  data-hint-poison="{% translate 'Changes the number of viscous streams, drop size and stretching.' %}"

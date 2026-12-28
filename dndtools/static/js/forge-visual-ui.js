@@ -69,7 +69,8 @@
   function selectedEffects() { return Array.from(effectBox.querySelectorAll('input:checked'), input => input.value); }
   function effectControls() {
     const host = root.querySelector('#forge-effect-controls'); host.replaceChildren();
-    if (!visual.effects.length) { host.append(make('p', labels.selectEffect, 'forge-hint')); return; }
+    host.hidden = !visual.effects.length;
+    if (host.hidden) return;
     for (const id of visual.effects) {
       const row = (visualCatalog.families || []).find(f => f.id === id) || registry.effects[id];
       const card = make('fieldset', undefined, 'forge-effect-control'); card.dataset.effect = id;

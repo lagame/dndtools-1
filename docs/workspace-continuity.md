@@ -239,3 +239,11 @@ emissão passa a comportar um halo mais amplo; núcleo e reflexos ficam mais
 luminosos, preservando parte da textura mesmo no máximo. Evidências em
 `_artefatos-agentes/forge-light-strength/`, incluindo comparação dos três níveis
 em espada/escudo, PNG com/sem worker e GIF/WebP. Mudança local apenas na luz.
+
+### Posição final dos controles de intensidade
+
+Por indicação explícita do usuário, o bloco dos efeitos selecionados agora fica
+imediatamente acima de “Arte e efeitos visuais”, fora da seção recolhível.
+Permanece acessível quando essa seção está fechada. Sem efeitos selecionados,
+o bloco não aparece. Esta disposição substitui a posição anterior abaixo das
+famílias; os valores, a renderização e a persistência não foram alterados.
