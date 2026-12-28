@@ -1,0 +1,13 @@
+{% extends "dnd/layout.html" %}
+{% load i18n versioned_static %}
+{% block extra_link %}<link rel="stylesheet" href="{% versioned_static 'css/tools.css' %}"><script defer src="{% versioned_static 'js/tools.js' %}"></script>{% endblock %}
+{% block sidebar %}
+<div class="sidebar-card tool-sidebar">
+  <span class="eyebrow">{% translate 'Tools' %}</span>
+  <ul>
+    <li><a href="{% url 'tools_item_creation' %}">{% translate 'Magic item creation' %}</a></li>
+    <li><a href="{% url 'tools_ability_scores' %}">{% translate 'Ability scores' %}</a></li>
+  </ul>
+  <p>{% translate 'Rules from the D&D 3.5 Dungeon Master’s Guide. Results are a guide: your DM has the final word.' %}</p>
+</div>
+{% endblock %}

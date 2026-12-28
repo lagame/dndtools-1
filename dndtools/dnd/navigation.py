@@ -44,6 +44,8 @@ LABELS = {
     'Items': _('Items'), 'Magical items': _('Magical items'),
     'Items by rulebook': _('Items by rulebook'),
     'Mundane / alchemical': _('Mundane / alchemical'),
+    'Tools': _('Tools'), 'Magic item creation': _('Magic item creation'),
+    'Ability scores': _('Ability scores'), 'Weapon and armor forge': _('Weapon and armor forge'),
     'Contacts': _('Contacts'), 'News': _('News'), 'Search': _('Search'),
     'Contact us': _('Contact us'),
     'Help': _('Help'),
@@ -156,6 +158,11 @@ def catalog_navigation(request):
             item_link(MAGIC, [item_link(key) for key, (_, parent, _) in CATEGORIES.items() if parent == MAGIC]),
             item_link(BY_BOOK),
             item_link(MUNDANE),
+        ]),
+        _link('Tools', 'tools_index', children=[
+            _link('Magic item creation', 'tools_item_creation'),
+            _link('Ability scores', 'tools_ability_scores'),
+            _link('Weapon and armor forge', planned=True),
         ]),
         # News is site updates (home), not a contact — keep it a top-level entry.
         _link('News', 'index'),

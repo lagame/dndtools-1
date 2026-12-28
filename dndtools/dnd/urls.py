@@ -68,6 +68,9 @@ urlpatterns = patterns(
     # Rules
     (r'^rules/', include('dnd.rules.urls')),
 
+    # Game tools
+    (r'^tools/', include('dnd.tools.urls')),
+
     # deities
     (r'^deities/', include('dnd.deities.urls')),
 

@@ -1,0 +1,21 @@
+{% load i18n %}
+<label class="tool-label" for="tool-search-{{ search_type }}">{{ label }}</label>
+<div class="tool-search">
+  <input id="tool-search-{{ search_type }}" type="search" name="q" value="{{ query }}" placeholder="{{ placeholder }}" maxlength="80" autocomplete="off"
+         role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="tool-options-{{ search_type }}"
+         data-tool-search data-endpoint="{% url 'tools_search' %}?type={{ search_type }}" data-target="{{ target }}"
+         data-msg-empty="{% translate 'Nothing found.' %}">
+  <button type="submit" class="tool-search-button">{% translate 'Search' %}</button>
+  <ul id="tool-options-{{ search_type }}" class="tool-options" role="listbox" hidden></ul>
+</div>
+<input type="hidden" name="{{ target }}" value="">
+{% if candidates %}
+  <ul class="tool-candidates">
+    {% for candidate in candidates %}
+      <li><a href="?{% if search_type == 'item' %}mode=item&amp;{% endif %}{{ target }}={{ candidate.pk }}" rel="nofollow">{{ candidate.display_name }}</a>
+        <small>{% if candidate.english_name %}{{ candidate.english_name }} · {% endif %}{{ candidate.rulebook.name }}</small></li>
+    {% endfor %}
+  </ul>
+{% elif query|length > 1 %}
+  <p class="tool-hint tool-hint-warn">{% translate 'Nothing found.' %}</p>
+{% endif %}

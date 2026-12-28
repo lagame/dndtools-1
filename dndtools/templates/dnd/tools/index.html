@@ -1,0 +1,38 @@
+{% extends "dnd/tools/tool_layout.html" %}
+{% load i18n %}
+{% block title %}{% translate 'Tools' %}{% endblock %}
+{% block meta_description %}{% translate 'D&D 3.5 calculators: scroll, potion, wand and magic item creation costs, and point-buy ability scores with racial adjustments.' %}{% endblock %}
+{% block breadcrumbs %}&raquo; {% translate 'Tools' %}{% endblock %}
+{% block content %}
+<header class="page-heading tool-heading">
+  <span class="eyebrow">{% translate 'Game tools' %}</span>
+  <h1>{% translate 'Tools' %}</h1>
+  <p>{% translate 'Calculators that follow the D&D 3.5 rules and link every choice to the catalog. They work on phones, tablets and computers.' %}</p>
+</header>
+
+<ul class="tool-cards">
+  <li class="tool-card">
+    <a href="{% url 'tools_item_creation' %}">
+      <span class="tool-card-icon" aria-hidden="true">{% include "dnd/tools/icon.html" with icon="scroll" %}</span>
+      <span class="tool-card-title">{% translate 'Magic item creation' %}</span>
+      <span class="tool-card-text">{% translate 'Pick a spell and the caster class to see the price, gold, XP and days to scribe a scroll, brew a potion or craft a wand. Also works for any magic item by price.' %}</span>
+      <span class="tool-card-action">{% translate 'Open calculator' %} <span aria-hidden="true">→</span></span>
+    </a>
+  </li>
+  <li class="tool-card">
+    <a href="{% url 'tools_ability_scores' %}">
+      <span class="tool-card-icon" aria-hidden="true">{% include "dnd/tools/icon.html" with icon="dice" %}</span>
+      <span class="tool-card-title">{% translate 'Ability scores' %}</span>
+      <span class="tool-card-text">{% translate 'Point buy with the DMG table, standard arrays and racial adjustments for every race in the catalog, with the resulting modifiers.' %}</span>
+      <span class="tool-card-action">{% translate 'Open calculator' %} <span aria-hidden="true">→</span></span>
+    </a>
+  </li>
+  <li class="tool-card is-planned">
+    <div>
+      <span class="tool-card-icon" aria-hidden="true">{% include "dnd/tools/icon.html" with icon="anvil" %}</span>
+      <span class="tool-card-title">{% translate 'Weapon and armor forge' %} <span class="tool-badge">{% translate 'Coming soon' %}</span></span>
+      <span class="tool-card-text">{% translate 'Base item, special material, size, enhancement bonus and special abilities, with the final price. We are first completing the weapon, armor and material tables.' %}</span>
+    </div>
+  </li>
+</ul>
+{% endblock %}

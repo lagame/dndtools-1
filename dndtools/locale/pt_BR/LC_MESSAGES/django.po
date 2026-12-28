@@ -5246,3 +5246,370 @@ msgstr "Bom"
 msgctxt "Skill filter type"
 msgid "Class skills"
 msgstr "De classe (possui)"
+
+msgid "Ability scores"
+msgstr "Atributos"
+
+msgid "Tools"
+msgstr "Ferramentas"
+
+msgid "D&D 3.5 point-buy calculator with the DMG cost table, standard arrays and racial ability adjustments for every race in the catalog."
+msgstr "Calculadora de compra de pontos do D&D 3.5 com a tabela do Guia do Mestre, conjuntos padrão e ajustes raciais de todas as raças do catálogo."
+
+msgid "Buy your scores with points, apply the racial adjustments and see the modifiers."
+msgstr "Compre seus atributos com pontos, aplique os ajustes raciais e veja os modificadores."
+
+msgid "Calculate"
+msgstr "Calcular"
+
+msgid "Points spent"
+msgstr "Pontos gastos"
+
+msgid "Campaign budget"
+msgstr "Pontos da campanha"
+
+msgid "DMG budgets"
+msgstr "Pontos sugeridos pelo Guia do Mestre"
+
+msgid "Low-powered"
+msgstr "Baixo poder"
+
+msgid "Challenging"
+msgstr "Desafiadora"
+
+msgid "Standard"
+msgstr "Padrão"
+
+msgid "Tougher"
+msgstr "Mais difícil"
+
+msgid "High-powered"
+msgstr "Alto poder"
+
+msgid "Other budget"
+msgstr "Outro valor"
+
+msgid "No racial adjustment"
+msgstr "Sem ajuste racial"
+
+msgid "Apply race"
+msgstr "Aplicar raça"
+
+msgid "Scores"
+msgstr "Valores"
+
+msgid "Quick start"
+msgstr "Início rápido"
+
+msgid "Elite array"
+msgstr "Valores de elite"
+
+msgid "Nonelite array"
+msgstr "Valores comuns"
+
+msgid "Reset"
+msgstr "Recomeçar"
+
+msgid "all at 8"
+msgstr "todos em 8"
+
+msgid "Swap with the score above"
+msgstr "Trocar com o valor de cima"
+
+msgid "Cost of the next point"
+msgstr "Custo do próximo ponto"
+
+msgid "Modifier"
+msgstr "Modificador"
+
+msgid "Summary"
+msgstr "Resumo"
+
+msgid "Copied!"
+msgstr "Copiado!"
+
+msgid "Copy summary"
+msgstr "Copiar resumo"
+
+msgid "Point cost table (DMG)"
+msgstr "Tabela de custo (Guia do Mestre)"
+
+msgid "Score"
+msgstr "Valor"
+
+msgid "Points"
+msgstr "Pontos"
+
+msgid "Every score starts at 8 for free. Racial adjustments apply after buying."
+msgstr "Todo atributo começa em 8 sem custo. Os ajustes raciais entram depois da compra."
+
+msgid "%(spent)s of %(budget)s spent"
+msgstr "%(spent)s de %(budget)s gastos"
+
+msgid "Over budget (%(over)s). Lower a score or raise the budget."
+msgstr "Acima do limite (%(over)s). Diminua um valor ou aumente os pontos da campanha."
+
+msgid "Swap %(name)s with the score above"
+msgstr "Trocar %(name)s com o valor de cima"
+
+msgid "Lower %(name)s"
+msgstr "Diminuir %(name)s"
+
+msgid "%(name)s bought"
+msgstr "%(name)s comprada"
+
+msgid "Raise %(name)s"
+msgstr "Aumentar %(name)s"
+
+msgid "D&D 3.5 calculators: scroll, potion, wand and magic item creation costs, and point-buy ability scores with racial adjustments."
+msgstr "Calculadoras de D&D 3.5: custo de criação de pergaminhos, poções, varinhas e itens mágicos, e compra de pontos de atributos com ajustes raciais."
+
+msgid "Game tools"
+msgstr "Ferramentas de jogo"
+
+msgid "Calculators that follow the D&D 3.5 rules and link every choice to the catalog. They work on phones, tablets and computers."
+msgstr "Calculadoras que seguem as regras do D&D 3.5 e ligam cada escolha ao catálogo. Funcionam no celular, no tablet e no computador."
+
+msgid "Magic item creation"
+msgstr "Criação de itens mágicos"
+
+msgid "Pick a spell and the caster class to see the price, gold, XP and days to scribe a scroll, brew a potion or craft a wand. Also works for any magic item by price."
+msgstr "Escolha a magia e a classe do conjurador para ver o preço, o ouro, o XP e os dias para escrever um pergaminho, preparar uma poção ou criar uma varinha. Também calcula qualquer item mágico pelo preço."
+
+msgid "Open calculator"
+msgstr "Abrir calculadora"
+
+msgid "Point buy with the DMG table, standard arrays and racial adjustments for every race in the catalog, with the resulting modifiers."
+msgstr "Compra de pontos com a tabela do Guia do Mestre, conjuntos padrão e ajustes raciais de todas as raças do catálogo, com os modificadores resultantes."
+
+msgid "Weapon and armor forge"
+msgstr "Forja de armas e armaduras"
+
+msgid "Coming soon"
+msgstr "Em breve"
+
+msgid "Base item, special material, size, enhancement bonus and special abilities, with the final price. We are first completing the weapon, armor and material tables."
+msgstr "Item base, material especial, tamanho, bônus de melhoria e habilidades especiais, com o preço final. Antes, estamos completando as tabelas de armas, armaduras e materiais."
+
+msgid "D&D 3.5 calculator for scroll, potion, wand and magic item prices and creation costs in gold, XP and days."
+msgstr "Calculadora de D&D 3.5 para preço e custo de criação de pergaminhos, poções, varinhas e itens mágicos em ouro, XP e dias."
+
+msgid "Price and creation cost of scrolls, potions, wands and other magic items."
+msgstr "Preço e custo de criação de pergaminhos, poções, varinhas e outros itens mágicos."
+
+msgid "Calculator type"
+msgstr "Tipo de cálculo"
+
+msgid "Scroll, potion or wand"
+msgstr "Pergaminho, poção ou varinha"
+
+msgid "Magic item by price"
+msgstr "Item mágico pelo preço"
+
+msgid "Magic item"
+msgstr "Item mágico"
+
+msgid "(optional)"
+msgstr "(opcional)"
+
+msgid "Change"
+msgstr "Trocar"
+
+msgid "Search a magic item in Portuguese or English"
+msgstr "Busque um item mágico em português ou inglês"
+
+msgid "e.g. ring of protection, Bag of Holding"
+msgstr "ex.: anel de proteção, Bag of Holding"
+
+msgid "Price"
+msgstr "Preço"
+
+msgid "Market price of the magic part (gp)"
+msgstr "Preço de mercado da parte mágica (po)"
+
+msgid "Part paid in full (gp)"
+msgstr "Parte paga integralmente (po)"
+
+msgid "Masterwork item, special material or costly components: the creator pays the full price."
+msgstr "Item obra-prima, material especial ou componentes caros: o criador paga o preço inteiro."
+
+msgid "Common values"
+msgstr "Valores comuns"
+
+msgid "Masterwork weapon"
+msgstr "Arma obra-prima"
+
+msgid "Masterwork armor"
+msgstr "Armadura obra-prima"
+
+msgid "None"
+msgstr "Nenhuma"
+
+msgid "Search a spell in Portuguese or English"
+msgstr "Busque uma magia em português ou inglês"
+
+msgid "e.g. fireball, Cure Light Wounds"
+msgstr "ex.: bola de fogo, Cure Light Wounds"
+
+msgid "Creator"
+msgstr "Criador"
+
+msgid "Spell level"
+msgstr "Nível da magia"
+
+msgid "Lower caster level"
+msgstr "Diminuir nível de conjurador"
+
+msgid "Raise caster level"
+msgstr "Aumentar nível de conjurador"
+
+msgid "Use minimum"
+msgstr "Usar o mínimo"
+
+msgid "Costly components"
+msgstr "Componentes caros"
+
+msgid "Material component (gp per casting)"
+msgstr "Componente material (po por conjuração)"
+
+msgid "XP component (per casting)"
+msgstr "Componente de XP (por conjuração)"
+
+msgid "The description mentions a material component priced in gp. Check the value and enter it above."
+msgstr "A descrição menciona um componente material com preço em po. Confira o valor e informe acima."
+
+msgid "This spell has an XP component. Check the cost in the description and enter it above."
+msgstr "Esta magia tem componente de XP. Confira o custo na descrição e informe acima."
+
+msgid "Result"
+msgstr "Resultado"
+
+msgid "Market price"
+msgstr "Preço de mercado"
+
+msgid "Gold to create"
+msgstr "Ouro para criar"
+
+msgid "XP to create"
+msgstr "XP para criar"
+
+msgid "Enter a price or pick an item to see the creation cost."
+msgstr "Informe um preço ou escolha um item para ver o custo de criação."
+
+msgid "Example: +1 flaming longsword (8,000 gp of magic plus a 315 gp masterwork longsword)"
+msgstr "Exemplo: espada longa flamejante +1 (8.000 po de magia mais uma espada longa obra-prima de 315 po)"
+
+msgid "Arcane"
+msgstr "Arcana"
+
+msgid "Divine"
+msgstr "Divina"
+
+msgid "Charges"
+msgstr "Cargas"
+
+msgid "in components"
+msgstr "em componentes"
+
+msgid "Spells with a range of Personal cannot be potions."
+msgstr "Magias com alcance Pessoal não podem virar poção."
+
+msgid "Potions hold spells of up to 3rd level that target one or more creatures. Wands hold spells of up to 4th level."
+msgstr "Poções aceitam magias de até 3º nível que tenham uma ou mais criaturas como alvo. Varinhas aceitam magias de até 4º nível."
+
+msgid "The minimum caster level of this class is estimated with the wizard progression. Check the class table."
+msgstr "O nível de conjurador mínimo desta classe foi estimado pela progressão do mago. Confira a tabela da classe."
+
+msgid "Gold to create: half the base price plus costly components. XP: 1/25 of the base price plus XP components. Rules from the Dungeon Master’s Guide, chapter 7."
+msgstr "Ouro para criar: metade do preço base mais os componentes caros. XP: 1/25 do preço base mais os componentes de XP. Regras do Guia do Mestre, capítulo 7."
+
+msgid "Catalog price: %(price)s gp."
+msgstr "Preço no catálogo: %(price)s po."
+
+msgid "This ability is priced as a +%(bonus)s bonus: add it to the enhancement bonus of the weapon or armor and price the total."
+msgstr "Esta habilidade custa como um bônus de +%(bonus)s: some ao bônus de melhoria da arma ou armadura e calcule o total."
+
+msgid "level %(level)s"
+msgstr "nível %(level)s"
+
+msgid "Minimum for level %(level)s: %(minimum)s."
+msgstr "Mínimo para magia de nível %(level)s: %(minimum)s."
+
+msgid "Gold: half of %(price)s = %(half)s gp, plus %(full)s gp paid in full. XP: 1/25 of the magic part. Time: 1 day per 1,000 gp of the magic part."
+msgstr "Ouro: metade de %(price)s = %(half)s po, mais %(full)s po pagos integralmente. XP: 1/25 da parte mágica. Tempo: 1 dia a cada 1.000 po da parte mágica."
+
+msgid "Cost given by the book: %(book_cost)s."
+msgstr "Custo informado pelo livro: %(book_cost)s."
+
+msgid "Spell level %(level)s"
+msgstr "Magia de nível %(level)s"
+
+msgid "Only spells up to level %(level)s."
+msgstr "Só aceita magias até o nível %(level)s."
+
+msgid "Caster level below the minimum for this class (%(level)s)."
+msgstr "Nível de conjurador abaixo do mínimo desta classe (%(level)s)."
+
+msgid "Nothing found."
+msgstr "Nada encontrado."
+
+msgid "Calculate scroll, potion or wand"
+msgstr "Calcular pergaminho, poção ou varinha"
+
+msgid "Rules from the D&D 3.5 Dungeon Master’s Guide. Results are a guide: your DM has the final word."
+msgstr "Regras do Guia do Mestre do D&D 3.5. Os resultados são uma referência: a palavra final é do seu Mestre."
+
+msgid "Scroll"
+msgstr "Pergaminho"
+
+msgid "Potion"
+msgstr "Poção"
+
+msgid "Wand"
+msgstr "Varinha"
+
+msgctxt "ability"
+msgid "STR"
+msgstr "FOR"
+
+msgctxt "ability"
+msgid "DEX"
+msgstr "DES"
+
+msgctxt "ability"
+msgid "CON"
+msgstr "CON"
+
+msgctxt "ability"
+msgid "INT"
+msgstr "INT"
+
+msgctxt "ability"
+msgid "WIS"
+msgstr "SAB"
+
+msgctxt "ability"
+msgid "CHA"
+msgstr "CAR"
+
+msgid "point left"
+msgid_plural "points left"
+msgstr[0] "ponto restante"
+msgstr[1] "pontos restantes"
+
+msgid "costs %(points)s point"
+msgid_plural "costs %(points)s points"
+msgstr[0] "custa %(points)s ponto"
+msgstr[1] "custa %(points)s pontos"
+
+msgid "free"
+msgstr "grátis"
+
+msgid "next: %(points)s"
+msgstr "próximo: %(points)s"
+
+msgid "Final"
+msgstr "Final"
+
+msgid "All points spent"
+msgstr "Todos os pontos usados"

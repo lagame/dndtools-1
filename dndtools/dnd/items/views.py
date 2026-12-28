@@ -12,6 +12,7 @@ from dnd.item_requirements import active_row, presentation
 from dnd.items.categories import BY_BOOK, TITLES, category_items, category_path, classified_items
 from dnd.localization import localize_record
 from dnd.models import Feat, Rulebook, Item, Spell
+from dnd.tools.pricing import item_creation_cost
 from dnd.views import is_3e_edition, permanent_redirect_view, permanent_redirect_object
 
 
@@ -112,8 +113,7 @@ def item_detail(request, rulebook_slug, rulebook_id, item_slug, item_id):
     calculated_cost = None
     if not cost_to_create and item.type != Item.ItemType.MUNDANE:
         if item.price_gp and not item.price_bonus:
-            calculated_cost = {'gp': (item.price_gp + 1) // 2, 'xp': (item.price_gp + 24) // 25,
-                               'days': (item.price_gp + 999) // 1000}
+            calculated_cost = item_creation_cost(item.price_gp)
         elif item.price_bonus and not item.price_gp:
             cost_to_create = "Varies"
     if cost_to_create:

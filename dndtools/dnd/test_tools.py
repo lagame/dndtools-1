@@ -1,0 +1,233 @@
+from fractions import Fraction
+
+from django.contrib.auth.models import User
+from django.test import SimpleTestCase, TestCase
+from django.urls import reverse
+from django.utils import translation
+
+from dnd.models import (
+    CharacterClass, DndEdition, Item, PublishedTranslation, Race, RaceSize, Rulebook, Spell,
+    SpellClassLevel, SpellSchool,
+)
+from dnd.templatetags.tool_format import tool_number, tool_signed
+from dnd.tools import abilities, pricing
+
+
+class PricingRulesTest(SimpleTestCase):
+    def test_reference_spell_items(self):
+        fireball = pricing.quote_spell_item('scroll', 3, 5, min_caster_level=5)
+        self.assertEqual(fireball.market_price, 375)
+        self.assertEqual(pricing.quote_spell_item('potion', 1, 1).market_price, 50)
+        wand = pricing.quote_spell_item('wand', 1, 1)
+        self.assertEqual((wand.market_price, wand.create_gp, wand.create_xp, wand.days, wand.charges),
+                         (750, 375, 30, 1, 50))
+        self.assertTrue(fireball.eligible)
+
+    def test_level_zero_spells_count_as_half(self):
+        scroll = pricing.quote_spell_item('scroll', 0, 1)
+        self.assertEqual(scroll.market_price, Fraction(25, 2))
+        self.assertEqual(scroll.create_gp, Fraction(25, 4))
+
+    def test_components_are_paid_per_charge(self):
+        wand = pricing.quote_spell_item('wand', 2, 3, material_gp=10, xp_component=1)
+        self.assertEqual(wand.base_price, 4500)
+        self.assertEqual(wand.component_price, 10 * 50 + 1 * 5 * 50)
+        self.assertEqual(wand.create_gp, 2250 + 500)
+        self.assertEqual(wand.create_xp, 180 + 50)
+        self.assertEqual(wand.days, 5)
+        scroll = pricing.quote_spell_item('scroll', 8, 15, xp_component=500)
+        self.assertEqual(scroll.market_price, 3000 + 2500)
+        self.assertEqual(scroll.create_xp, 120 + 500)
+
+    def test_potion_takes_one_day(self):
+        self.assertEqual(pricing.quote_spell_item('potion', 3, 5).days, 1)
+        self.assertEqual(pricing.quote_spell_item('scroll', 9, 17).days, 4)
+
+    def test_eligibility(self):
+        problems = pricing.quote_spell_item('potion', 4, 7).problems
+        self.assertIn(('spell_level_too_high', 3), problems)
+        self.assertIn(('spell_level_too_high', 4), pricing.quote_spell_item('wand', 5, 9).problems)
+        self.assertEqual(pricing.quote_spell_item('scroll', 9, 17).problems, [])
+        self.assertIn(('caster_level_too_low', 5), pricing.quote_spell_item('scroll', 3, 4, min_caster_level=5).problems)
+        self.assertIn(('personal_range', None), pricing.quote_spell_item('potion', 1, 1, personal_range=True).problems)
+        self.assertEqual(pricing.quote_spell_item('scroll', 1, 1, personal_range=True).problems, [])
+        with self.assertRaises(ValueError):
+            pricing.quote_spell_item('scroll', 10, 20)
+        with self.assertRaises(ValueError):
+            pricing.quote_spell_item('scroll', 1, 0)
+
+    def test_minimum_caster_levels(self):
+        self.assertEqual(pricing.minimum_caster_level('wizard', 3), (5, True))
+        self.assertEqual(pricing.minimum_caster_level('sorcerer', 3), (6, True))
+        self.assertEqual(pricing.minimum_caster_level('bard', 6), (16, True))
+        self.assertEqual(pricing.minimum_caster_level('paladin', 4), (7, True))
+        self.assertEqual(pricing.minimum_caster_level('ranger', 1), (2, True))
+        self.assertEqual(pricing.minimum_caster_level('cleric', 9), (17, True))
+        self.assertEqual(pricing.minimum_caster_level('death-master', 2), (3, False))
+        self.assertEqual(pricing.minimum_caster_level('bard', 8), (15, False))
+
+    def test_item_creation_cost_matches_reference_sword(self):
+        sword = pricing.item_creation_cost(8000, full_cost=315)
+        self.assertEqual((sword['gp'], sword['xp'], sword['days']), (4315, 320, 8))
+        self.assertEqual(pricing.item_creation_cost(1001), {'gp': 501, 'xp': 41, 'days': 2, 'magic_gp': 501,
+                                                            'full_cost': 0})
+        self.assertEqual(pricing.item_creation_cost(1)['days'], 1)
+        with self.assertRaises(ValueError):
+            pricing.item_creation_cost(-1)
+
+
+class AbilityRulesTest(SimpleTestCase):
+    def test_point_buy(self):
+        elite = dict(zip(abilities.ABILITIES, abilities.STANDARD_ARRAYS['elite']))
+        nonelite = dict(zip(abilities.ABILITIES, abilities.STANDARD_ARRAYS['nonelite']))
+        self.assertEqual(abilities.point_buy_total(elite), 25)
+        self.assertEqual(abilities.point_buy_total(nonelite), 15)
+        self.assertEqual(abilities.point_buy_cost(18), 16)
+        with self.assertRaises(ValueError):
+            abilities.point_buy_cost(19)
+        self.assertEqual(abilities.step_cost(14, 1), 2)
+        self.assertEqual(abilities.step_cost(17, 1), 3)
+        self.assertIsNone(abilities.step_cost(18, 1))
+        self.assertIsNone(abilities.step_cost(8, -1))
+
+    def test_modifiers_and_racial_adjustments(self):
+        self.assertEqual([abilities.ability_modifier(score) for score in (1, 7, 8, 9, 10, 11, 18)],
+                         [-5, -2, -1, -1, 0, 0, 4])
+        scores = dict.fromkeys(abilities.ABILITIES, 10)
+        final = abilities.final_scores(scores, {'con': 2, 'cha': -2, 'int': None})
+        self.assertEqual((final['con'], final['cha'], final['int'], final['str']), (12, 8, None, 10))
+
+
+class ToolFormatTest(SimpleTestCase):
+    def test_numbers_follow_language(self):
+        with translation.override('en-us'):
+            self.assertEqual(tool_number(4315), '4,315')
+            self.assertEqual(tool_number(Fraction(25, 2)), '12.5')
+            self.assertEqual(tool_number(Fraction(25, 4)), '6.25')
+        with translation.override('pt-br'):
+            self.assertEqual(tool_number(4315), '4.315')
+            self.assertEqual(tool_number(Fraction(25, 2)), '12,5')
+        self.assertEqual((tool_signed(2), tool_signed(0), tool_signed(-1)), ('+2', '+0', '−1'))
+
+
+class ToolPagesTest(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        edition = DndEdition.objects.create(name='3.5 Core', system='DnD 3.5', slug='core-35', core=True)
+        cls.book = Rulebook.objects.create(dnd_edition=edition, name='Test Handbook', abbr='TH', slug='test-handbook')
+        school = SpellSchool.objects.create(name='Evocation', slug='evocation')
+        flags = dict(verbal_component=True, somatic_component=True, material_component=False,
+                     arcane_focus_component=False, divine_focus_component=False, xp_component=False,
+                     meta_breath_component=False, true_name_component=False)
+        cls.fireball = Spell.objects.create(rulebook=cls.book, school=school, name='Fireball', slug='fireball',
+                                            range='Long (400 ft. + 40 ft./level)', description='Boom.', **flags)
+        cls.shield = Spell.objects.create(rulebook=cls.book, school=school, name='Shield', slug='shield',
+                                          range='Personal', description='A disk of force.', **flags)
+        cls.wizard = CharacterClass.objects.create(name='Wizard', slug='wizard', prestige=False)
+        cls.sorcerer = CharacterClass.objects.create(name='Sorcerer', slug='sorcerer', prestige=False)
+        swordsage = CharacterClass.objects.create(name='Swordsage', slug='swordsage', prestige=False)
+        for spell, level in ((cls.fireball, 3), (cls.shield, 1)):
+            SpellClassLevel.objects.create(spell=spell, character_class=cls.wizard, level=level)
+            SpellClassLevel.objects.create(spell=spell, character_class=cls.sorcerer, level=level)
+        SpellClassLevel.objects.create(spell=cls.fireball, character_class=swordsage, level=3)
+        reviewer = User.objects.create_user('tools-reviewer')
+        PublishedTranslation.objects.create(resource='Spell', target_pk=cls.fireball.pk, locale='pt-br',
+                                            payload={'name': 'Bola de Fogo'}, source_digest='stale',
+                                            author=reviewer, reviewer=reviewer)
+        size = RaceSize.objects.create(name='Medium', order=1)
+        cls.dwarf = Race.objects.create(rulebook=cls.book, size=size, name='Dwarf', slug='dwarf', space=5, reach=5,
+                                        con=2, cha=-2)
+        cls.sword = Item.objects.create(rulebook=cls.book, name='Ring of Testing', slug='ring-of-testing',
+                                        type=Item.ItemType.MAGIC, caster_level=5, price_gp=2000,
+                                        description='A ring.')
+
+    def test_index_menu_and_indexing_policy(self):
+        page = self.client.get(reverse('tools_index'))
+        self.assertContains(page, reverse('tools_item_creation'))
+        self.assertContains(page, reverse('tools_ability_scores'))
+        self.assertNotContains(page, 'noindex')
+        self.assertContains(page, 'hreflang="pt-BR"')
+        self.assertContains(self.client.get('/pt-br/tools/'), 'Ferramentas')
+        result = self.client.get(reverse('tools_item_creation'), {'spell': self.fireball.pk})
+        self.assertContains(result, '<meta name="robots" content="noindex, follow">', html=True)
+        self.assertContains(result, 'rel="canonical" href="https://')
+        self.assertContains(self.client.get('/robots.txt'), 'Disallow: /tools/search/')
+
+    def test_spell_quotes_use_class_level_and_minimum_caster_level(self):
+        page = self.client.get(reverse('tools_item_creation'), {'spell': self.fireball.pk})
+        self.assertEqual(page.context['caster_level'], 5)
+        self.assertEqual([quote.market_price for quote in page.context['quotes']], [375, 750, 11250])
+        self.assertEqual([quote.eligible for quote in page.context['quotes']], [True, True, True])
+        self.assertNotIn('swordsage', [option['slug'] for option in page.context['class_options']])
+        self.assertContains(page, self.fireball.get_absolute_url())
+        sorcerer = self.client.get(reverse('tools_item_creation'), {
+            'spell': self.fireball.pk, 'cls': 'sorcerer', 'cl': 5, 'base': '%s:wizard:3' % self.fireball.pk})
+        self.assertEqual(sorcerer.context['caster_level'], 6)
+        raised = self.client.get(reverse('tools_item_creation'), {
+            'spell': self.fireball.pk, 'cls': 'wizard', 'cl': 9, 'cl_step': '1',
+            'base': '%s:wizard:3' % self.fireball.pk})
+        self.assertEqual(raised.context['caster_level'], 10)
+        self.assertEqual(raised.context['quotes'][0].market_price, 750)
+
+    def test_personal_spells_cannot_be_potions(self):
+        page = self.client.get(reverse('tools_item_creation'), {'spell': self.shield.pk})
+        potion = page.context['quotes'][1]
+        self.assertFalse(potion.eligible)
+        self.assertContains(page, 'Spells with a range of Personal cannot be potions.')
+
+    def test_manual_level_without_spell_and_search_fallback(self):
+        page = self.client.get(reverse('tools_item_creation'), {'level': 0, 'cls': 'wizard'})
+        self.assertEqual(page.context['quotes'][0].market_price, Fraction(25, 2))
+        self.assertContains(page, '12.5')
+        search = self.client.get(reverse('tools_item_creation'), {'q': 'fire'})
+        self.assertContains(search, '?spell=%d' % self.fireball.pk)
+        portuguese = self.client.get('/pt-br/tools/item-creation/', {'q': 'bola de'})
+        self.assertContains(portuguese, 'Bola de Fogo')
+
+    def test_partial_and_json_responses(self):
+        partial = self.client.get(reverse('tools_item_creation'), {'spell': self.fireball.pk, 'partial': '1'})
+        self.assertNotContains(partial, '<html')
+        self.assertContains(partial, 'data-tool-form')
+        self.assertEqual(partial['X-Robots-Tag'], 'noindex')
+        data = self.client.get(reverse('tools_search'), {'type': 'spell', 'q': 'Fire'}).json()
+        self.assertEqual(data['results'][0]['id'], self.fireball.pk)
+        data = self.client.get('/pt-br/tools/search/', {'type': 'spell', 'q': 'bola'}).json()
+        self.assertEqual(data['results'][0], {'id': self.fireball.pk, 'name': 'Bola de Fogo',
+                                              'original': 'Fireball', 'book': 'Test Handbook'})
+        items = self.client.get(reverse('tools_search'), {'type': 'item', 'q': 'ring'}).json()
+        self.assertEqual(items['results'][0]['id'], self.sword.pk)
+
+    def test_item_mode(self):
+        page = self.client.get(reverse('tools_item_creation'), {'mode': 'item', 'price': 8000, 'full': 315})
+        self.assertEqual(page.context['market_price'], 8315)
+        self.assertEqual(page.context['cost']['gp'], 4315)
+        self.assertContains(page, '8,315')
+        picked = self.client.get(reverse('tools_item_creation'), {'mode': 'item', 'item': self.sword.pk})
+        self.assertEqual(picked.context['price'], 2000)
+        self.assertEqual(picked.context['cost'], {'gp': 1000, 'xp': 80, 'days': 2, 'magic_gp': 1000, 'full_cost': 0})
+        preset = self.client.get(reverse('tools_item_creation'), {'mode': 'item', 'price': 8000, 'full': 0,
+                                                                   'full_preset': 300})
+        self.assertEqual(preset.context['full'], 300)
+        self.assertEqual(self.client.get(self.sword.get_absolute_url()).context['calculated_cost']['gp'], 1000)
+
+    def test_ability_scores(self):
+        page = self.client.get(reverse('tools_ability_scores'))
+        self.assertEqual((page.context['spent'], page.context['remaining']), (0, 25))
+        elite = self.client.get(reverse('tools_ability_scores'), {'preset': 'elite', 'race': self.dwarf.pk})
+        rows = {row['key']: row for row in elite.context['rows']}
+        self.assertEqual(elite.context['spent'], 25)
+        self.assertEqual((rows['con']['final'], rows['con']['modifier']), (15, 2))
+        self.assertEqual((rows['cha']['final'], rows['cha']['modifier']), (6, -2))
+        self.assertFalse(rows['str']['can_raise'])
+        self.assertContains(elite, self.dwarf.get_absolute_url())
+        raised = self.client.get(reverse('tools_ability_scores'), {'str': 8, 'budget': 32, 'op': 'str:up'})
+        self.assertEqual(raised.context['scores']['str'], 9)
+        swapped = self.client.get(reverse('tools_ability_scores'), {'str': 15, 'dex': 8, 'op': 'dex:swap'})
+        self.assertEqual((swapped.context['scores']['str'], swapped.context['scores']['dex']), (8, 15))
+        clamped = self.client.get(reverse('tools_ability_scores'), {'str': 40, 'budget_preset': 32})
+        self.assertEqual((clamped.context['scores']['str'], clamped.context['budget']), (18, 32))
+        self.assertContains(self.client.get('/pt-br/tools/ability-scores/'), 'Força')
+
+    def test_spell_page_links_to_calculator(self):
+        page = self.client.get(self.fireball.get_absolute_url())
+        self.assertContains(page, '%s?spell=%d' % (reverse('tools_item_creation'), self.fireball.pk))
