@@ -67,12 +67,15 @@ def normalize_legacy_bullet_lists(value):
         line = lines[index]
         paragraph_start = index == 0 or not lines[index - 1].strip()
         block = re.match(
-            r'^(bc|pre|p|h[1-6]|bq|notextile)'
+            r'^(bc|pre|p|h[1-6]|bq|notextile|fn\d+|###)'
             r'(?:\([^\r\n)]*\)|\{[^\r\n}]*\}|\[[^\r\n\]]*\]|[<>=()])*'
             r'(\.\.?)(?:\s|$)', line) if paragraph_start else None
         if block:
-            code_block = (('extended' if block.group(2) == '..' else 'single')
-                          if block.group(1) in ('bc', 'pre', 'notextile') else None)
+            # Textile does not parse lists inside extended blocks, quotes or footnotes.
+            code_block = ('extended' if block.group(2) == '..' else
+                          None if block.group(1) == 'p' or block.group(1).startswith('h') else 'single')
+        elif paragraph_start and re.match(r'- .*:=', line):
+            code_block = 'single'
         elif not line.strip() and code_block == 'single':
             code_block = None
         if not line.strip():
@@ -87,15 +90,21 @@ def normalize_legacy_bullet_lists(value):
             output.append(line)
             index += 1
             continue
-        if output and output[-1].strip():
+        if output and output[-1].strip() and not re.match(r'\*+ ', output[-1]):
             output.append('\r\n' if output[-1].endswith('\r\n') else '\n')
         margin = len(bullet.match(line).group(1))
-        while index < len(lines) and bullet.match(lines[index]):
+        while index < len(lines):
             item = bullet.match(lines[index])
-            marker = '** ' if len(item.group(1)) > margin else '* '
-            output.append(marker + lines[index][item.end():])
+            if item:
+                marker = '** ' if len(item.group(1)) > margin else '* '
+                output.append(marker + lines[index][item.end():])
+            elif not (lines[index][:1] in ' \t' and lines[index].strip()):
+                break
+            else:
+                # Textile keeps an indented line inside the previous list item.
+                output.append(lines[index])
             index += 1
-        if index < len(lines) and lines[index].strip():
+        if index < len(lines) and lines[index].strip() and not re.match(r'\*+ ', lines[index]):
             output.append('\r\n' if output[-1].endswith('\r\n') else '\n')
     return ''.join(output)
 

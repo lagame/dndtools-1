@@ -1,8 +1,10 @@
 from html.parser import HTMLParser
+from io import StringIO
 from types import SimpleNamespace
 from unittest import mock
 
 from django.contrib.auth.models import AnonymousUser, User
+from django.core.management import call_command
 from django.test import RequestFactory, SimpleTestCase, TestCase
 
 from dnd.editorial import source_digest
@@ -171,6 +173,36 @@ class LegacyBulletTableTests(SimpleTestCase):
                 self.assertEqual(getattr(obj, field), source)
 
 
+class LegacyBulletBlockTests(SimpleTestCase):
+    def test_blocks_without_list_support_render_as_before(self):
+        for source in ('bq.. Quote\n\n\u2022 a\n\u2022 b\n\np. End',
+                       'p(cls).. Intro\n\n\u2022 a\n\u2022 b\n\nMore',
+                       'bq. Quote\n\u2022 a',
+                       '- term := def\n\u2022 a\n\u2022 b =:'):
+            with self.subTest(source=source):
+                self.assertEqual(render(source)[1], render_without_bullet_lists(source))
+
+    def test_indented_continuation_stays_in_the_item(self):
+        parsed = structure(render('Intro:\n\u2022 First wraps\n  onto two lines\n\u2022 Second')[1])
+        self.assertEqual(parsed.lists, 1)
+        self.assertEqual(parsed.items, [(1, 'First wraps onto two lines'), (1, 'Second')])
+        self.assertEqual(parsed.paragraphs, ['Intro:'])
+
+    def test_bullets_join_an_adjacent_native_list(self):
+        parsed = structure(render('* native\n\u2022 legacy\n* native2')[1])
+        self.assertEqual(parsed.lists, 1)
+        self.assertEqual([text for _, text in parsed.items], ['native', 'legacy', 'native2'])
+
+    def test_bullets_next_to_tables_keep_both_blocks(self):
+        for source in ('Intro:\n\u2022 a\n|x|y|\n|1|2|',
+                       '|x|y|\n|1|2|\n\u2022 a',
+                       'Intro\n| A | B |\n|---|---|\n| \u2022 x | y |\n\n\u2022 z'):
+            with self.subTest(source=source):
+                html = render(source)[1]
+                self.assertEqual(html.count('<table>'), 1)
+                self.assertEqual(html.count('<li>'), 1)
+
+
 class LegacyBulletTranslationTests(TestCase):
     @classmethod
     def setUpTestData(cls):
@@ -201,6 +233,22 @@ class LegacyBulletTranslationTests(TestCase):
         self.ring.refresh_from_db()
         self.assertEqual(self.ring.description, RING_EN)
         self.assertEqual(self.items(self.ring.description_html), RING_EN_ITEMS)
+
+    def test_rerender_command_updates_only_stale_caches(self):
+        stale = '<p>' + RING_EN.replace('\n', '<br />') + '</p>'
+        Item.objects.filter(pk=self.ring.pk).update(description_html=stale)
+        out = StringIO()
+        call_command('rerender_bullet_caches', stdout=out)
+        self.assertIn('Item pk=%s description_html' % self.ring.pk, out.getvalue())
+        self.ring.refresh_from_db()
+        self.assertEqual(self.ring.description_html, stale)
+        call_command('rerender_bullet_caches', '--commit', stdout=StringIO())
+        self.ring.refresh_from_db()
+        self.assertEqual(self.ring.description, RING_EN)
+        self.assertEqual(self.items(self.ring.description_html), RING_EN_ITEMS)
+        out = StringIO()
+        call_command('rerender_bullet_caches', stdout=out)
+        self.assertIn('0 caches would change', out.getvalue())
 
     def test_localized_html_renders_published_translation_list(self):
         html = localized_html({'request': self.request('pt-br')}, self.ring, 'description')
