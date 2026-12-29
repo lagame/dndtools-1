@@ -343,3 +343,275 @@ PK ausente como inteiro. Nomes de arquivos de itens ainda não salvos agora usam
 UUID; itens existentes mantêm seus caminhos por ID. Seis testes de arte passaram,
 incluindo criação de dois itens com ambos os uploads, leitura dos bytes gravados,
 nomes distintos e preservação dos caminhos ao editar. Nenhuma migração adicional.
+
+
+## Amostra de recorte de equipamento - 28/12/2026
+
+Produzida somente uma amostra local: `output/ilustracoes-equipamentos/adaga.png`
+(Adaga / Dagger), do Player's Handbook (Premium Edition), página impressa 120,
+página 121 do PDF local. Extração nativa do xref 435 (976 x 696 pixels), com
+recorte [780, 40, 925, 94], limites finais exclusivos; PNG de 145 x 54 pixels.
+`manifest.json` na mesma pasta registra fonte, método, coordenadas e hash.
+PNG final aberto e conferido visualmente; pixels também comparados com o recorte
+da fonte decodificada em RGB. Equipamento inteiro, sem armas vizinhas ou legendas.
+Amostra aguardando avaliação do usuário. Parar antes de um segundo item; nenhum
+lote, importação, publicação, deploy ou commit integra esta tarefa.
+
+
+## Lote PHB e continuação DMG autorizados
+
+Concluída a extração local das oito pranchas do Livro do Jogador: 127 PNGs
+(69 armas/munições, 11 armaduras, 4 escudos, 41 objetos/acessórios e 2 detalhes
+ampliados na própria fonte). Todos os equipamentos padronizados usam 150 DPI
+e a mesma escala gráfica de página. Manifesto preserva a adaga histórica.
+Galeria local, pacote ZIP e relatório em `output/ilustracoes-equipamentos/`.
+Todos os PNGs finais foram conferidos visualmente, inclusive após correções
+de máscaras; hashes, dimensões, metadados DPI e ZIP relidos. Galeria verificada
+em Edge/Playwright: 127 imagens carregadas, zoom conjunto 100/200%, filtros,
+busca PT/EN, links e ausência de overflow da página a 390 px.
+
+Usuário autorizou cadastrar estas artes nos próprios equipamentos do catálogo
+ao terminar e prosseguir para o Livro do Mestre/Dungeon Master's Guide 3.5,
+comparando os PDFs PT-BR de Downloads e EN Premium da pasta da campanha.
+Cadastro/publicação ainda NÃO executados neste registro. Usar o comando
+versionado `import_item_original_art`, conferir identidade/estado atual,
+fontes, créditos e recibos, preservando regras e artes existentes.
+Não usar cópia de código em VPS/contêiner; deploy de código segue o workflow
+oficial. Fontes DMG confirmadas acessíveis: PT-BR 328 páginas e EN 322 páginas.
+
+
+### Cadastro PHB concluído nesta sessão
+
+Importadas 56 artes originais em produção pelo comando versionado
+`import_item_original_art`, após dry-run e backup MySQL validado por restauração
+(82 tabelas de conteúdo; 4.934 magias). Recibo local:
+`output/ilustracoes-equipamentos/catalogo/phb-import-commit.json`.
+Manifesto de importação SHA-256:
+`de17ea83a23e8464ba33bdf1414d4b92d52abf8ae545927c1ed08db965b25ac2`.
+Leitura posterior confirmou todos os hashes das imagens e preservação integral
+dos campos não artísticos, relações, pré-requisitos, traduções e notas publicadas.
+Mace genérica, Spear, Shield Spikes e Unarmed Strike ficaram sem associação
+por ausência de ilustração própria inequívoca. Vários recortes restantes não
+têm registro individual equivalente na base atual, ou são variantes/detalhes;
+o mapa completo está em `catalogo/phb-mapeamento-cobertura.json`.
+Nenhuma mudança de código em produção nem deploy nesta etapa.
+
+DMG: inspeção visual do capítulo mágico EN concluída. `get_image_info(xrefs=True)`
+é necessário no PDF PT-BR: `get_images(full=True)` omite imagens dentro de Forms.
+Identificados 21 recursos artísticos PT-BR e 15 EN na faixa do capítulo; fontes
+e provas temporárias estão em `tmp/pdfs/dmg-equipamentos-lote/`. Resolver a
+identidade visual e comparar resoluções reais antes de extrair/importar o DMG.
+
+
+### Escopo ampliado e correção urgente da exibição
+
+O usuário respondeu explicitamente: "Criar também os registros que faltam",
+com regras e nomes em inglês/PT-BR, além de cadastrar as artes. Ainda há
+curadoria/criação de registros e extração final do DMG a concluir.
+O caminho canônico de produção é https://dndtools.quest (confirmado em
+ALLOWED_HOSTS/CSRF_TRUSTED_ORIGINS). Foram verificadas 112 páginas PHB EN/PT
+com arte/fonte/crédito e 56 mídias públicas com hash exato; a requisição de
+mídia deve usar User-Agent e Referer de navegador. Relatório em
+`catalogo/phb-verificacao-http-publica-com-referer.json`.
+
+Usuário mostrou arco curto e adaga ampliados na página. Causa confirmada:
+`.item-original-image img { width: 100%; }`, no CSS de itens. O arco de
+65 x 292 px chegava a 512 x 2293 px. Correção local usa width/height auto,
+max-width 100%, max-height 24rem e object-fit contain. Passou 60 estados
+(3 itens, EN/PT, 390/1440 px, 5 temas), mais visualizador sem upscale.
+Provas: `catalogo/exibicao/candidato-validacao.json` e screenshots.
+
+Backup antes da troca de branch: pasta privada
+`%LOCALAPPDATA%/dndtools-backups/workspace/20261229-item-art-display`,
+bundle e ZIP de 586 arquivos conferidos por hash. Nenhum worktree/clones
+criado, nenhum stash alterado. Branch atual: `fix/item-art-native-size`.
+Commit CSS: `e4c8ae5e4eea8a9ec873c356c296f6921ba37840`. PR #79 em
+lagame/dndtools-1, CI run `52435574015` em andamento no último check.
+A correção ainda NÃO foi implantada neste registro. Priorizar concluir
+CI, revisão, integração master e deploy-vps.yml, depois verificar as páginas
+públicas SEM interceptar CSS e retomar os demais cadastros/DMG.
+
+Ponto estrutural para os novos utensílios: Item.price_gp ainda é inteiro;
+preços em pp/pc não podem ser arredondados/perdidos. Necessária evolução
+cuidadosa para Decimal, formulário, ordenação e exibição EN/PT, pelo fluxo
+oficial. `int_with_commas` rejeita Decimal; filtros usam esse helper.
+O filtro catalog_weight_pounds também remove zeros finais inteiros no EN
+(10 vira 1): conferir/corrigir ao validar as novas fichas. Nada disso foi
+implementado ainda; manter separado do hotfix CSS urgente.
+
+DMG: as 17 ilustrações únicas de equipamentos têm fonte melhor no PT-BR
+(21 recursos detectados, dos quais 4 são ornamentos/headers). Duas ilustrações
+de cajados estavam embutidas no fundo EN xref 720. Metadados, originais de
+inspeção e alinhamento em `tmp/pdfs/dmg-equipamentos-lote/`. Legendas EN
+confirmadas: Elven chain; Holy avenger; Flame tongue; Potions; Ring of three
+wishes; Using multiple immovable rods; Staff of earth and stone; Staff of
+frost; Cloak of arachnida; Crystal ball; Helm of brilliance; Ioun stones;
+Periapt of health; Robe of eyes; Scarab of protection; Book of vile darkness;
+Deck of many things. Não confundir pelos desenhos com outras identidades.
+PT: Manto da Aranha, Cajado de Frio, Cajado da Terra e Pedras, Pedras Iônicas,
+Elmo Brilhante, Baralho das Surpresas. A maior parte desses itens ainda não
+existe como registro no catálogo; não usar outro item de nome semelhante.
+O importador editorial canônico `dnd.editorial_import.validated_rows /
+preview_digest / publish_rows` aceita criação pelo proprietário autorizado,
+valida duplicatas e registra proposta aprovada de importação direta.
+Tradução usa proposta editorial e approve; investigar sem inventar revisão
+independente. Não disparar notificações manuais a terceiros.
+
+### Exibição publicada e comparação histórica concluídas (29/12)
+
+PR #79 revisado automaticamente sem pendências, CI 52435574015 aprovado,
+merge master fa5cfdd417a676b5cc054d4b43fd2f280c7fafd4. Workflow oficial
+52436633596 concluído com sucesso. Verificação pública sem interceptação
+confirmou CSS exato do commit e 60 estados em EN/PT, 5 temas e 2 larguras.
+Relatório: output/ilustracoes-equipamentos/catalogo/exibicao/producao-validacao.json.
+Arco curto preservado em 65 x 292 px; sem ampliação nem distorção.
+
+Backups reais de produção consultados em bancos temporários isolados:
+15/11/2026 tinha 2 registros PHB e nenhuma armadura; 22/12 tinha 59 e apenas
+Padded Armor. Nenhum desses IDs está ausente na base atual de 60 registros.
+Não há evidência de exclusão entre essas cópias; o catálogo estava incompleto.
+Relatório: catalogo/phb-historico-backups.json. Não confundir a cópia SQLite
+legada com backup integral da produção.
+
+DMG final: 17 PNGs a 150 DPI, conferidos visualmente e em manifesto/ZIP,
+em output/ilustracoes-equipamentos/dmg. Ainda falta criar registros ausentes,
+conferir regras EN/PT e cadastrar essas artes. Próxima alteração de código:
+preços decimais sem arredondamento, com migração e verificações de preservação.
+
+### Catálogo PHB criado e novas artes vinculadas (29/12, continuação)
+
+PR #80 (preços decimais) integrado em a4d735ac028d5d560c946bc13165bef128c32fb6;
+CI runs 52439472474 e 52439466062 aprovados. Deploy oficial 52440582763
+concluído com backup restaurado e verificado (82 tabelas, 4.934 magias).
+Prova privada: %LOCALAPPDATA%/dndtools-backups/item-art/catalog-backup-deploy-52440582763.json.
+
+74 registros novos PHB criados pelo importador editorial canônico, com traduções
+via propostas/approve do proprietário, conforme autorização expressa do usuário.
+Não houve revisão independente de conteúdo; não afirmar isso. Pacote final exato:
+output/ilustracoes-equipamentos/catalogo/novos-registros/phb-publicacao-v2.json,
+SHA c428b8755a044329516a958afd1629e095bd7a30858c0821c96a7c252f1d5eab.
+Recibo: phb-criacao-v2-commit.json. Os 60 registros anteriores tiveram o mesmo
+hash completo antes/depois, 22175d30ed7c3cfbf74756c9a6d81610137ee15a30c27f516976da3acb941ff1.
+Pacote anterior/primeiro commit rejeitado por diferença de normalização de
+pontuação EN (Item.save normaliza aspas/traços); transação revertida. Dry-run v2
+confirmou novamente os mesmos 60 e o hash anterior antes de publicar. Preservar
+recibos falhos; não reexecutar o importador sobre os 74 já criados.
+Novos IDs 2240 a 2313; exemplo full-plate--2266. Total PHB agora 134.
+
+69 novas artes importadas (68 dos novos + Shield Spikes existente 2132), pelo
+comando oficial já implantado. Manifesto import-manifest-phb-new-records.json,
+SHA 6a1fc6ac77029f5b59b9d08257138b01faf19fc6cb78c9b5866720d7471f41dd.
+Recibo phb-novas-artes-commit.json. Somadas às 56 anteriores: 125 registros PHB
+com arte original. Seis novos não têm ilustração individual no livro: Sai, Bolas,
+3 variantes de escudos de madeira/aço e cravos de armadura. Não atribuir arte
+inventada ou incompatível. Há duplicações gráficas legítimas (mesma arte de couro
+simples/batido, besta de repetição genérica); as variantes de shuriken e lança
+Pequena continuam nos arquivos sem criar registros fictícios por desenho.
+
+PR #81 em andamento, branch feat/equipment-catalog-completeness:
+- Incluir armas mundanas com propriedade weapon/melee/ranged na classificação,
+  pois manoplas (Mãos) e sabre (sem slot) existiam mas ficavam fora da lista.
+- Resolver novos vínculos com a Forja por nome EN exato + livro verificado,
+  rejeitando duplicatas e outras identidades, sem alterar motor puro.
+- Preservar sinal negativo em 'de penalidade' PT na renderização Textile.
+- EXCLUIR original_image_source/original_image_source_page/original_image_credit
+  de translatable_fields: adicionar arte invalidava traduções aprovadas. Os 68
+  novos com arte tiveram digest derivado stale; texto, relações e payloads
+  continuaram idênticos. A correção restaura automaticamente o digest anterior,
+  sem reescrever traduções. Teste importa arte e verifica PT público + invalidação
+  de edição real das regras. Export pós-artes registra o problema; não afirmar
+  que essa validação está concluída até o deploy #81 e novo export.
+Último commit local enviado: 7671d44. CI pendente. Suite completa 581 passou
+antes do último teste de tradução; 38 testes focados passaram com ele.
+Falha CI anterior era SimpleTestCase de integração fazendo nova consulta ORM;
+classe corrigida para TestCase com banco isolado.
+
+Scripts locais novos ainda não commitados: build_equipment_catalog_package.py,
+publish_equipment_catalog.py e extratores/transportador de arte. O publicador usa
+funções canônicas por manage.py shell, sem instalar código no contêiner/VPS,
+valida pacote/identidades/hash de backup e preservação de registros anteriores.
+Ainda concluir: deploy #81, verificação integral das 148 páginas PHB EN/PT e das
+69 novas mídias, revisão visual pública e galeria DMG; curadoria/criação das 17
+famílias/itens DMG, requisitos estruturados e importação das 17 artes.
+Fontes/seções DMG extraídas em catalogo/novos-registros/dmg-source-sections-en.json
+/pt.json. Texto PT do PDF tem OCR com números errados (0 em vez de 9, preço do
+anel, carta Estrela como perícia etc.). Conferir todo o conteúdo contra EN e
+imagem; não publicar OCR cru. Cota de malha élfica é MUN, não mágica.
+Referências reais de talentos estão em talentos-referencias.json; Craft Wondrous
+Item tem ID 483 com espaço final no nome. Magias PHB (605) e nomes PT em
+magias-referencias.json. Importações aceitam IDs para evitar ambiguidades.
+
+### Atualização de equipamentos — 29/12/2026, publicação e conferência
+
+PR #81 implantada pelo workflow 52443859119 (merge 502fedd). Os 74 novos
+registros PHB mantêm integralmente regras EN, relações e traduções PT após as
+artes; todos os digests de tradução estão atuais. Conferência pública integral:
+148 páginas, zero falhas; 69 novas mídias com bytes e créditos conferidos.
+Antes da última correção de filtros: PHB 134 registros, 73 armas, 20 armaduras e
+escudos; Shield Spikes 2132 ainda faltava na categoria, embora existisse.
+
+DMG: 17 novos registros publicados (2314–2330), com traduções completas e 14
+expressões estruturadas de criação (alternativas preservadas). Pacote exato
+dmg-publicacao.json SHA cde84a237ba3ca79124101a200ec9e6fef6e0d0aa51189f02600b12d6de3d379.
+Os 110 registros anteriores foram preservados integralmente (hash antes/depois
+61b8747bd2e9d181918813c1835cc08f57ea993362ed106f8238931fced78a46).
+17 artes importadas, conferidas publicamente por SHA e créditos, zero falhas.
+Não confundir a ilustração genérica de poções com itens de efeitos identificados.
+Poções: tabela 85 linhas; baralho: 22 cartas; pedras iônicas: 16 variantes.
+Arte em 150 dpi, sem aumento de resolução; todas as 17 recortadas e revisadas.
+
+PR #82 merge 020885c25c966c159a57ebea1d55cbe57af86654, CI 52446980785 e
+52446975775 aprovados. Deploy oficial 52448592920 em andamento. Inclui Shield
+Spikes nas armaduras, preserva quantidade do pacote de munição no caminho da
+Forja, estabiliza source_digest de preços inteiros após Decimal e permite página
+PT na primeira tradução. Revisão automática sem achados no primeiro commit;
+adição de página revisada localmente e coberta pela CI final.
+Após o deploy, publicar pacote paginas-pt-publicacao.json pelo serviço editorial
+canônico, SHA 3c041909dab5dfec33aedbe879fc2c1bdab93a3473ea27a5f9da03f62585c63c,
+91 registros. Preserva campos EN/relações/regras, acrescentando só payload.page
+PT. Ainda não executado nesta atualização. Depois reexportar e conferir as 182
+páginas EN/PT, cabeçalhos, notas pertinentes e layout público desktop/celular.
+Registrar ferramentas e documentação próprias sem adicionar scripts legados de
+outras frentes. Preservar os recibos imutáveis de cada publicação.
+
+
+### Fechamento da publicação e verificações — equipamentos PHB/DMG
+
+Deploy #82 concluído com sucesso: run 52448592920, SHA
+020885c25c966c159a57ebea1d55cbe57af86654, backup com restauração verificada.
+PHB: 73 armas, 21 armaduras/escudos/acessórios, 134 registros totais. Export e
+contagem final em phb-contagem-categorias-definitiva.json.
+91 páginas PT publicadas pelo serviço editorial canônico, pacote exato SHA
+3c041909dab5dfec33aedbe879fc2c1bdab93a3473ea27a5f9da03f62585c63c.
+Recibo paginas-pt-commit.json: hash completo de Item/relações/requisitos igual
+antes/depois (6dd00fcf676543d68df3639836884e5d4fc54535bdb8a54e783f9ba1d0d8d290).
+Reexport confirmou somente payload.page acrescentado e os 91 digests PT atuais.
+
+14 notas de contexto bibliográfico EN/PT publicadas em sete registros relevantes
+(manopla de segurança, frasco, lanterna coberta, algemas obra-prima, cota élfica,
+anel dos três desejos e baralho). Pacote notas-contexto-publicacao.json SHA
+e094b7f64079c3d34c7432cf4a87ce707d25be3de59e57661ae1b6f2d93a78ab;
+recibo notas-contexto-commit.json. Fonte vinculada por digest atual; nenhuma nota
+anterior alterada. Contexto da curadoria, sem atribuição de errata oficial ou
+revisão independente. Novos-export-definitivo.json contém regras, pré-requisitos,
+notas e páginas EN/PT completos. Verificação pública integral definitiva passou
+182 páginas, zero falhas, inclusive tabelas, links, notas e referência de página.
+
+Browser público Edge: 120 casos, seis registros, EN/PT, 1440/390, cinco temas;
+zero expansão de pixels, deformação ou overflow da página. Segunda rodada após
+páginas/notas também passou 120. Quatro consultas públicas da Forja confirmam
+pacote Bolts (5) com cinco unidades/1 PO e escolha explícita de duas/0,4 PO nos
+dois idiomas. ZIPs sem falhas CRC; os 144 PNGs padronizados têm 150 DPI, dimensões,
+SHA e revisão visual conferidos, iguais aos contidos nos ZIPs.
+
+Ferramentas/documentação finais em branch chore/equipment-curation-tooling,
+base 020885c. Backup privado curation-final-before-tooling-branch.zip,
+14 arquivos próprios conferidos.
+Quatro stashes e todos os worktrees preexistentes preservados. Não incluir outros
+scripts não rastreados, .vscode ou artefatos locais no commit. Guia reutilizável:
+docs/equipment-illustrations-curation.md. Ainda finalizar revisão/CI desse pacote
+de ferramentas e relatório local da entrega; não exige novo deploy da aplicação.
+Conferência HTTP final das 142 associações de arte passou sem falhas: arquivos
+públicos idênticos aos recortes revisados e créditos/fontes presentes. Relatório
+todas-artes-http-definitivo.json. ZIPs finais PHB/DMG: SHA c194612bdd8003e0723abfb003ba0eb599b979406d9ec20d5c96bfc1b9525eb1
+e a97cc66de7320f0bcefbaf17893362f9ecb079d1cebb090577f3afb30e22db57.

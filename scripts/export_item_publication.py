@@ -33,6 +33,7 @@ def export(ids):
             update_html_cache_attributes(rendered, 'description', normalize_source=locale == 'pt-br')
             locales[locale] = {
                 'name': payload.get('name', item.name),
+                'source_page': payload.get('page', item.page),
                 'description_html': str(safe_catalog_html(rendered.description_html)),
                 'text_fields': {} if requirements else {'required_extra': payload.get('required_extra', item.required_extra)},
                 'notes': [note_text(n['content'])
@@ -47,6 +48,7 @@ def export(ids):
         rows.append({
             'id': item.pk, 'url': item.get_absolute_url(), 'locales': locales,
             'state': {
+                'source_digest': source_digest(item),
                 'item': {f.attname: getattr(item, f.attname) for f in item._meta.concrete_fields},
                 'relations': {name: sorted(getattr(item, name).values_list('pk', flat=True))
                               for name in ('aura_schools', 'required_feats', 'required_spells')},
