@@ -21,7 +21,7 @@
                 {{ item.item_level|empty_as_dash|catalog_ordinal }}
             </td>
             <td class="align-right">
-                {% if item.price_gp %}
+                {% if item.price_gp is not None %}
                     {% if item.type == ItemType.ENHANCEMENT %}+{% endif %}{{ item.price_gp|catalog_thousands_separator }} {% translate 'gp' %}<br/>
                 {% endif %}
                 {% if item.price_bonus %}

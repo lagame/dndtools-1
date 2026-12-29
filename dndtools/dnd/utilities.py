@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 import re
+from decimal import Decimal
 from django.utils.html import escape
 import textile
 
@@ -231,6 +232,9 @@ def update_html_cache_attributes(object, *args, normalize_source=True):
 
 
 def int_with_commas(x):
+    if isinstance(x, Decimal):
+        result = format(x, ',f')
+        return result.rstrip('0').rstrip('.') if '.' in result else result
     if type(x) == (type(0.0)):
         x = int(x)
     if type(x) is not int:

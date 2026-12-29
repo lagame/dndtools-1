@@ -87,7 +87,7 @@ def _catalog_ordinal(value):
 
 def _catalog_thousands_separator(value):
     formatted = int_with_commas(value)
-    return formatted.replace(',', '.') if get_language() == 'pt-br' else formatted
+    return formatted.translate(str.maketrans(',.', '.,')) if get_language() == 'pt-br' else formatted
 
 
 @register.filter
@@ -109,7 +109,7 @@ def catalog_weight_pounds(value):
     if get_language() == 'pt-br':
         from dnd.unidades_pt_br import format_kilograms, pounds_to_kg
         return format_kilograms(pounds_to_kg(value))
-    text = format(Decimal(str(value)).normalize(), 'f').rstrip('0').rstrip('.')
+    text = format(Decimal(str(value)).normalize(), 'f')
     return '%s lb.' % text
 
 

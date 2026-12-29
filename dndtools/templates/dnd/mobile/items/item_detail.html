@@ -13,7 +13,7 @@
     <br/>
     <br/>
 
-    {% if item.price_gp %}
+    {% if item.price_gp is not None %}
             <strong>{% translate 'Price:' %}</strong> {% if item.type == ItemType.ENHANCEMENT %}+{% endif %}{{ item.price_gp|thousands_separator }} gp<br/>
     {% endif %}
     {% if item.price_bonus %}

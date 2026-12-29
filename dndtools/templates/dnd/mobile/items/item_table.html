@@ -14,7 +14,7 @@
         <tr>
             <td><a href="{{ item.get_absolute_url_mobile }}">{{ item.name }}</a></td>
             <td class="align-right">
-                {% if item.price_gp %}
+                {% if item.price_gp is not None %}
                     {% if item.type == ItemType.ENHANCEMENT %}+{% endif %}{{ item.price_gp|thousands_separator }} gp<br/>
                 {% endif %}
                 {% if item.price_bonus %}
