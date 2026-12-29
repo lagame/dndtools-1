@@ -615,3 +615,17 @@ Conferência HTTP final das 142 associações de arte passou sem falhas: arquivo
 públicos idênticos aos recortes revisados e créditos/fontes presentes. Relatório
 todas-artes-http-definitivo.json. ZIPs finais PHB/DMG: SHA c194612bdd8003e0723abfb003ba0eb599b979406d9ec20d5c96bfc1b9525eb1
 e a97cc66de7320f0bcefbaf17893362f9ecb079d1cebb090577f3afb30e22db57.
+
+PR #83 preserva as ferramentas e documentação. A revisão automática apontou dois
+problemas de reuso, corrigidos: timeout agora deixa recibo JSON não confirmado com
+identidade e saída parcial nos quatro transportadores; extração PHB em pasta vazia
+não exige a amostra adaga.png histórica. Seis testes de recuperação (inclusive os
+quatro CLIs em commit simulado) e nove de integridade passaram. Novo teste de
+recuperação incluído na CI. Extração real em pasta vazia produziu os mesmos 127
+hashes PNG da entrega, ZIP íntegro, sem amostra histórica fictícia. Nenhuma dessas
+correções alterou código da aplicação nem conteúdo já publicado.
+Relatório consolidado: output/ilustracoes-equipamentos/catalogo/novos-registros/RELATORIO-FINAL.md.
+Estado final de CI/merge das ferramentas será registrado no fechamento.json desse
+mesmo diretório. As quatro listagens públicas PHB EN/PT contêm todos os 73/21 links
+esperados; oito verificações da ampliação por clique preservam tamanho/proporção
+e fechamento por Escape. Prints finais de armadura élfica e arco foram abertos.

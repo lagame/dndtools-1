@@ -72,6 +72,10 @@ Os publicadores começam em dry-run. Escrita exige hash exato do pacote revisado
 prova de backup restaurado do mesmo destino e novo arquivo de recibo. Preservam
 campos, relações e traduções anteriores por comparação integral antes/depois.
 Recibos de falha são imutáveis. Não repetir criação dos 91 registros já publicados.
+`publication_transport_receipt.py` grava a identidade antes de iniciar SSH. Timeout,
+desconexão ou resposta inválida preservam saída parcial e estado não confirmado;
+reconciliar banco/recibo remoto antes de qualquer nova tentativa. A extração PHB
+também funciona em pasta vazia; a amostra histórica só entra no ZIP quando existe.
 As notas são contexto bibliográfico da curadoria, sem atribuir revisão humana
 independente ou errata oficial à editora.
 

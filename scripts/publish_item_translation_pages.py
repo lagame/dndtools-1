@@ -5,7 +5,7 @@ import hashlib
 import json
 from pathlib import Path
 import re
-import subprocess
+from publication_transport_receipt import json_after, recorded_run
 
 
 REMOTE = r'''
@@ -79,16 +79,14 @@ def main():
         if proof.get('ssh_target')!=args.ssh_target or proof.get('returncode')!=0 or not proof.get('restore_verified'):
             parser.error('Verified backup proof required')
     code=REMOTE.replace('__DATA__',base64.b64encode(raw).decode()).replace('__SHA__',sha).replace('__COMMIT__',str(args.commit))
-    with args.receipt.open('x',encoding='utf-8') as output:
-        run=subprocess.run(['ssh','-i',str(args.identity_file),'-o','BatchMode=yes','-o','StrictHostKeyChecking=yes',
+    receipt=recorded_run(['ssh','-i',str(args.identity_file),'-o','BatchMode=yes','-o','StrictHostKeyChecking=yes',
             '-o','ConnectTimeout=15',args.ssh_target,
             'cd /opt/dndtools && docker compose -f compose.yaml -f compose.tunnel.yaml -f compose.forum.prod.yaml exec -T app python manage.py shell'],
-            input=code.encode(),stdout=subprocess.PIPE,stderr=subprocess.PIPE,timeout=300)
-        text=run.stdout.decode('utf-8','replace');receipt=dict(returncode=run.returncode,package_sha256=sha,stdout=text,stderr=run.stderr.decode('utf-8','replace'))
-        if 'PAGE_RECEIPT_JSON_START' in text:receipt['result']=json.loads(text.split('PAGE_RECEIPT_JSON_START')[-1])
-        json.dump(receipt,output,ensure_ascii=False,indent=2)
+            input=code.encode(),receipt_path=args.receipt,timeout=300,
+            metadata={'package_sha256':sha,'mode':'commit' if args.commit else 'dry_run'},
+            decode_result=lambda text:{'result':json_after(text,'PAGE_RECEIPT_JSON_START')})
     print({key:value for key,value in receipt.get('result',receipt).items() if key not in ('entries','stdout','stderr')})
-    if run.returncode:raise SystemExit('Read the immutable failure receipt before retrying.')
+    if receipt['status']!='completed':raise SystemExit('Outcome unconfirmed; reconcile receipt/database before retrying.')
 
 
 if __name__=='__main__':

@@ -589,7 +589,8 @@ def main():
               "- `index.html`: galeria local, busca PT/EN e zoom conjunto, sem dependências de rede.",
               "- `manifest.json`: origem, xref, coordenadas, máscara, dimensões, DPI, hashes e estado da inspeção visual por arquivo.",
               "- `recortes.json`: plano exato de recortes.", "- `revisao/`: pranchas de conferência dos PNGs finais, todas com a mesma redução de 80%.",
-              "- `adaga.png` na raiz: amostra histórica nativa, preservada; a galeria usa `padronizados/adaga.png`.",
+              ("- `adaga.png` na raiz: amostra histórica nativa, preservada; a galeria usa `padronizados/adaga.png`."
+               if (output / "adaga.png").is_file() else "- A galeria usa `padronizados/adaga.png`; não há amostra histórica neste diretório."),
               "", "Reproduzir com `python -X utf8 scripts/extract_phb_equipment_illustrations.py`. A revisão visual é uma etapa humana/agente distinta; só registrar após abrir e conferir os resultados.",
               "", "O trabalho é exclusivamente local, sem importação no banco ou publicação no site.", ""]
     artifacts["cobertura.md"] = "\n".join(lines).encode("utf-8")
@@ -603,13 +604,14 @@ def main():
     for name, data in sheets.items():
         write_owned(output / name, data, expected.get(name))
     artifacts.update(sheets)
-    package_files = list(artifacts) + ["manifest.json", "adaga.png"]
+    historical_sample = (output / "adaga.png").is_file()
+    package_files = list(artifacts) + ["manifest.json"] + (["adaga.png"] if historical_sample else [])
     result = {**previous, "schema_version": 2, "current_collection_id": COLLECTION,
               "collection": {"id": COLLECTION, "output_dpi": DPI, "pixels_per_page_point": DPI / 72,
                              "plates_pdf_pages": list(PLATES), "counts": dict(counts), "png_count": len(entries),
                              "scope": "Todas as figuras de equipamentos das oito pranchas do capítulo 7, com detalhes ampliados identificados à parte.",
                              "visual_review": "pending" if any(not e["validation"]["final_png_opened_and_visually_reviewed"] for e in entries) else "all_final_pngs_reviewed",
-                             "original_sample_preserved": "adaga.png", "previous_single_item_stop_superseded_by_user_batch_request": True,
+                             "original_sample_preserved": "adaga.png" if historical_sample else None, "previous_single_item_stop_superseded_by_user_batch_request": True,
                              "artifact_sha256": {k: digest(v) for k, v in artifacts.items()}, "package_files": package_files},
               "entries": preserved + entries}
     write_owned(manifest_path, json_bytes(result), digest(previous_bytes) if previous_bytes else None)

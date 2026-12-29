@@ -14,7 +14,7 @@ import json
 from pathlib import Path, PurePosixPath
 import re
 import shlex
-import subprocess
+from publication_transport_receipt import json_after, recorded_run
 import tarfile
 from uuid import uuid4
 
@@ -97,27 +97,25 @@ fi
     shell += "cd /opt/dndtools\n" + command_text + " </dev/null\n"
     if args.commit:
         shell += "printf '\\nITEM_ART_RECEIPT_JSON_START\\n'\ncat " + shlex.quote(remote_receipt) + "\n"
-    args.receipt.parent.mkdir(parents=True, exist_ok=True)
-    with args.receipt.open("x", encoding="utf-8") as destination:
-        result = subprocess.run(["ssh", "-i", str(args.identity_file), "-o", "BatchMode=yes", "-o", "IdentitiesOnly=yes",
+    def decode_result(stdout):
+        if not args.commit:
+            return {"status":"dry_run_validated"}
+        receipt = json_after(stdout, "ITEM_ART_RECEIPT_JSON_START\n")
+        if receipt.get("manifest_sha256") != manifest_hash:
+            raise ValueError("Remote receipt is not bound to this manifest.")
+        return {"status":"committed", "import_receipt":receipt}
+
+    report = recorded_run(["ssh", "-i", str(args.identity_file), "-o", "BatchMode=yes", "-o", "IdentitiesOnly=yes",
                                  "-o", "StrictHostKeyChecking=yes", "-o", "ConnectTimeout=10", args.ssh_target, "bash", "-s"],
-                                input=shell.encode("utf-8"), stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=180)
-        stdout, stderr = result.stdout.decode("utf-8"), result.stderr.decode("utf-8")
-        report = {"mode": "commit" if args.commit else "dry_run", "manifest_sha256": manifest_hash,
-                  "returncode": result.returncode, "stdout": stdout, "stderr": stderr,
-                  "status": "unconfirmed" if result.returncode else "dry_run_validated"}
-        if args.commit and result.returncode == 0 and "ITEM_ART_RECEIPT_JSON_START\n" in stdout:
-            receipt = json.loads(stdout.split("ITEM_ART_RECEIPT_JSON_START\n", 1)[1])
-            if receipt.get("manifest_sha256") != manifest_hash:
-                raise RuntimeError("Remote receipt is not bound to this manifest.")
-            report.update({"status": "committed", "remote_receipt": remote_receipt, "import_receipt": receipt,
-                           "backup_proof": str(args.backup_proof.resolve())})
-        json.dump(report, destination, ensure_ascii=False, indent=2)
-        destination.write("\n")
+                         input=shell.encode("utf-8"),receipt_path=args.receipt,timeout=180,
+                         metadata={"mode":"commit" if args.commit else "dry_run", "manifest_sha256":manifest_hash,
+                                   "remote_receipt":remote_receipt if args.commit else None,
+                                   "backup_proof":str(args.backup_proof.resolve()) if args.commit else None},
+                         decode_result=decode_result)
     print(json.dumps({"status": report["status"], "manifest_sha256": manifest_hash,
                       "count": len(report.get("import_receipt", {}).get("items", [])),
-                      "local_receipt": str(args.receipt.resolve()), "stdout": stdout if not args.commit else None}, ensure_ascii=False, indent=2))
-    if result.returncode or (args.commit and report["status"] != "committed"):
+                      "local_receipt": str(args.receipt.resolve()), "stdout": report['stdout'] if not args.commit else None}, ensure_ascii=False, indent=2))
+    if report["status"] not in ("committed", "dry_run_validated"):
         raise SystemExit("Remote outcome is unconfirmed. Read the receipt/database before retrying.")
 
 
