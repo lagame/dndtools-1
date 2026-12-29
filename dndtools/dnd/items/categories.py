@@ -18,7 +18,7 @@ ARMOR = Q(body_slot__slug__in=('armor', 'armor-or-shield')) | Q(slug__in=(
 ))
 WEAPONS = Q(body_slot__slug__in=('weapon', 'ammunition')) | Q(slug__in=(
     'dagger', 'longbow', 'quarterstaff',
-))
+)) | Q(type=Item.ItemType.MUNDANE, property__slug__in=('weapon', 'melee-weapon', 'ranged-weapon'))
 ENHANCEMENT = Q(type=Item.ItemType.ENHANCEMENT)
 MAGIC_ITEM = Q(type=Item.ItemType.MAGIC)
 MAGIC_OR_ENHANCEMENT = MAGIC_ITEM | ENHANCEMENT

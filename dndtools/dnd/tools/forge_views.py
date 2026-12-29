@@ -135,13 +135,29 @@ def parse_forge_params(params):
 
 
 def _catalog(locale):
+    from dnd.models import Item
     from dnd.tools.forge_equipment import EQUIPMENT, MATERIALS
     from dnd.tools.forge_data import ABILITIES
     # Public data adapter is deliberately separate from the calculation engine.
     abilities = deepcopy([a for a in ABILITIES.values() if a.get('selectable', True)])
     equipment = []
+    missing = [row for row in EQUIPMENT.values() if not row.get('catalog_ids')]
+    identities = {}
+    for item in Item.objects.filter(
+        type=Item.ItemType.MUNDANE,
+        rulebook_id__in={source['book_id'] for row in missing for source in row.get('sources', []) if source.get('book_id')},
+        name__in={row['name'] for row in missing},
+    ).select_related('rulebook'):
+        identities.setdefault((item.rulebook_id, item.name), []).append(item)
     for key, row in EQUIPMENT.items():
         entry = deepcopy(dict(row, key=str(key), label=str(row.get('name_pt') or row.get('name', key)) if locale == 'pt-br' else str(row.get('name', key))))
+        if not entry.get('catalog_ids'):
+            candidates = {item.pk: item for source in row.get('sources', [])
+                          for item in identities.get((source.get('book_id'), row['name']), [])}
+            if len(candidates) == 1:
+                item = next(iter(candidates.values()))
+                entry['catalog_ids'] = [item.pk]
+                entry['catalog_url'] = item.get_absolute_url()
         equipment.append(entry)
     materials = [dict(row, key=str(key), label=str(row.get('name_pt') or row.get('name', key)) if locale == 'pt-br' else str(row.get('name', key))) for key, row in MATERIALS.items()]
     for row in abilities:
