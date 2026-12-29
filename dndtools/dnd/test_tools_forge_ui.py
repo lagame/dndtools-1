@@ -1,4 +1,4 @@
-"""Presentation/transport tests use the real pure engine and no database.
+"""Presentation/transport tests use the real pure engine.
 
 The single synthetic ability is test data, never shipped to the forge catalog.
 """
@@ -8,7 +8,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from django.http import QueryDict
-from django.test import RequestFactory, SimpleTestCase, override_settings
+from django.test import RequestFactory, SimpleTestCase, TestCase, override_settings
 from django.urls import path
 from django.utils.translation import override as language_override
 
@@ -259,8 +259,8 @@ class ForgeInterfaceTests(SimpleTestCase):
 
 @override_settings(ROOT_URLCONF=__name__, TEMPLATES=TEMPLATES, SECRET_KEY='forge-ui-test-only',
                    STATIC_DIR=str(Path(__file__).resolve().parents[1] / 'static'), STATIC_URL='/static/')
-class ForgeCatalogIntegrationTests(SimpleTestCase):
-    """Real published-catalog IDs and the shipped pure rules data, no fixtures."""
+class ForgeCatalogIntegrationTests(TestCase):
+    """Published identities and pure rules, with an isolated catalog for ORM resolution."""
     def quote(self, **params):
         request = RequestFactory().get('/tools/forge/', dict(format='json', **params))
         request.LANGUAGE_CODE = 'en'
