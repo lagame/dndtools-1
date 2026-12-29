@@ -190,6 +190,9 @@ UNTRANSLATED_FIELDS = {'slug', 'abbr', 'system', 'kind', 'type', 'year',
                        'bibliography_url', 'check_options_source',
                        'retry_status', 'take_10_status', 'take_20_status'}
 UNTRANSLATED_FIELDS.update({'check_options_notes', 'check_options_notes_pt_br', 'publication_key'})
+# Scan provenance is shared bibliographic metadata. Adding an illustration must
+# not invalidate an already approved translation of the item's rules.
+UNTRANSLATED_FIELDS.update({'original_image_source', 'original_image_source_page', 'original_image_credit'})
 
 
 def model_for(resource):
