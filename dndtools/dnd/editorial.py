@@ -292,6 +292,12 @@ def source_digest(obj, *, translation=False):
                 value = sorted(value.values_list('pk', flat=True))
             elif isinstance(value, models.Model):
                 value = value.pk
+            if obj._meta.object_name == 'Item' and name == 'price_gp' and value is not None:
+                # Keep legacy whole-gold editorial fingerprints across the
+                # integer-to-decimal migration; fractional prices remain exact.
+                amount = Decimal(str(value))
+                if amount.is_finite():
+                    value = int(amount) if amount == amount.to_integral_value() else format(amount.normalize(), 'f')
             values[name] = value
     if isinstance(obj, SupplementalEntry) and not translation:
         from dnd.supplemental.catalog import detail_for

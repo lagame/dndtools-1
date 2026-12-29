@@ -72,6 +72,20 @@ class ItemNavigationTests(TestCase):
                 detail = self.client.get(prefix + item.get_absolute_url())
                 self.assertEqual(detail.context['request'].item_category, 'weapons')
 
+    def test_shield_attachment_is_visible_without_reclassifying_special_materials(self):
+        shield = ItemProperty.objects.create(name='Shield', slug='shield')
+        both = ItemProperty.objects.create(name='Armor or shield', slug='armor-or-shield')
+        spikes = Item.objects.create(rulebook=self.book, name='Shield Spikes', slug='shield-spikes',
+                                     type='MUN', property=shield, description='Shield attachment rules.')
+        mithral = Item.objects.create(rulebook=self.book, name='Mithral', slug='mithral',
+                                      type='MUN', property=both, description='Special material rules.')
+        categories = dict(classified_items(Item.objects.filter(pk__in=[spikes.pk, mithral.pk]))
+                          .values_list('pk', 'catalog_category'))
+        self.assertEqual(categories, {spikes.pk: 'armor-and-shields', mithral.pk: 'special-materials'})
+        for prefix in ('', '/pt-br'):
+            response = self.client.get(prefix + '/equipment/armor/')
+            self.assertIn(spikes.pk, {item.pk for item in response.context['item_list']})
+
     def test_localized_breadcrumbs_menu_and_crafting_cost(self):
         for slug, leaf in [('padded-armor', 'armor-and-shields'), ('potion-bracer', 'by-rulebook'),
                            ('tactical-vest', 'by-rulebook'), ('mithral-heavy-shield', 'armor-and-shields'),

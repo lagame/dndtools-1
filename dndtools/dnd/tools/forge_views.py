@@ -158,6 +158,8 @@ def _catalog(locale):
                 item = next(iter(candidates.values()))
                 entry['catalog_ids'] = [item.pk]
                 entry['catalog_url'] = item.get_absolute_url()
+                if row.get('pack_quantity', 1) > 1:
+                    entry['catalog_quantity'] = row['pack_quantity']
         equipment.append(entry)
     materials = [dict(row, key=str(key), label=str(row.get('name_pt') or row.get('name', key)) if locale == 'pt-br' else str(row.get('name', key))) for key, row in MATERIALS.items()]
     for row in abilities:
@@ -464,7 +466,8 @@ def forge_view(request):
         if config.get('existing', {}).get('shield_weapon'):
             config['existing']['armor_spikes'] = config['existing'].pop('shield_weapon')
     if chosen and chosen.get('ammunition') and 'quantity' not in params:
-        config['quantity'] = 50
+        from_catalog = catalog_item in [str(pk) for pk in chosen.get('catalog_ids', [])]
+        config['quantity'] = chosen.get('catalog_quantity', 50) if from_catalog else 50
     ability_map = {a['key']: a for a in abilities}
     from dnd.tools.forge_equipment import CRAFT_TEMPLATES
     selected = []
