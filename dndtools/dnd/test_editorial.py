@@ -177,6 +177,7 @@ class EditorialFlowTests(TestCase):
         from dnd.editorial import translation_form
         fields = translation_form(entry)().fields
         data = {name: 'PT ' + str(getattr(entry, name)) for name in fields}
+        data['page'] = 42
         data['source_reference'] = 'Manual translation from Test Source p. 42'
         self.assertEqual(self.client.post(url, data).status_code, 302)
         self.assertFalse(PublishedTranslation.objects.exists())
@@ -185,6 +186,7 @@ class EditorialFlowTests(TestCase):
         self.assertEqual(self.client.post(reverse('editorial_decide', args=(proposal.pk,)),
                                           {'decision': 'approve'}).status_code, 302)
         self.assertEqual(PublishedTranslation.objects.get().payload['name'], 'PT Mystery')
+        self.assertEqual(PublishedTranslation.objects.get().payload['page'], 42)
 
         self.client.force_login(self.editor)
         self.client.post(url, data)

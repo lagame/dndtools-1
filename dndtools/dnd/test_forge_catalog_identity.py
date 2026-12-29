@@ -35,3 +35,23 @@ class ForgeCatalogIdentityTests(TestCase):
                                 type='MUN', description='Rules.')
         with patch('dnd.tools.forge_equipment.EQUIPMENT', self.data):
             self.assertEqual(_catalog('en')[0][0]['catalog_ids'], [])
+
+    def test_catalog_ammunition_pack_selects_pack_size_and_keeps_explicit_quantity(self):
+        from dnd.tools.forge_equipment import EQUIPMENT
+        data = {'bolts_5': deepcopy(EQUIPMENT['bolts_5'])}
+        data['bolts_5']['sources'][0]['book_id'] = self.book.pk
+        item = Item.objects.create(rulebook=self.book, name='Bolts (5)', slug='five-bolts',
+                                   type='MUN', price_gp=1, description='Five bolts in a case.')
+        with patch('dnd.tools.forge_equipment.EQUIPMENT', data):
+            for prefix in ('', '/pt-br'):
+                for quantity, expected, price in [(None, 5, '1'), (2, 2, '0.4')]:
+                    params = {'catalog_item': item.pk, 'enhancement': 0, 'format': 'json'}
+                    if quantity is not None:
+                        params['quantity'] = quantity
+                    result = self.client.get(prefix + '/tools/forge/', params).json()
+                    self.assertEqual(result['configuration']['quantity'], expected)
+                    self.assertTrue(result['valid'], result['result'].get('errors'))
+                    self.assertEqual(result['result']['prices']['market_gp'], price)
+                direct = self.client.get(prefix + '/tools/forge/',
+                                         {'equipment': 'bolts_5', 'enhancement': 0, 'format': 'json'}).json()
+                self.assertEqual(direct['configuration']['quantity'], 50)

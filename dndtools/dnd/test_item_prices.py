@@ -13,6 +13,7 @@ from django.utils.translation import override
 
 from dnd.catalog_ordering import order_catalog
 from dnd.editorial_import import preview_digest, publish_rows, validated_rows
+from dnd.editorial import source_digest
 from dnd.models import DndEdition, Item, ItemSlot, Rulebook
 from dnd.templatetags.custom_filters import _catalog_thousands_separator, catalog_weight_pounds
 
@@ -45,6 +46,19 @@ class ItemPriceTests(TestCase):
         with self.assertRaises(IntegrityError), transaction.atomic():
             Item.objects.create(rulebook=self.book, name='Invalid', slug='invalid-price',
                                 type='MUN', price_gp=Decimal('-0.01'), description='Rules.')
+
+    def test_editorial_digest_preserves_whole_gold_and_exact_fractional_values(self):
+        item = Item.objects.create(rulebook=self.book, name='Legacy price', slug='legacy-price-digest',
+                                   type='MUN', price_gp=1000, description='Unchanged rules.')
+        legacy = source_digest(item)  # The in-memory price is still the original integer.
+        item.refresh_from_db()
+        self.assertEqual(source_digest(item), legacy)
+        item.price_gp = Decimal('.10')
+        fraction = source_digest(item)
+        item.price_gp = Decimal('.1')
+        self.assertEqual(source_digest(item), fraction)
+        item.price_gp = Decimal('.11')
+        self.assertNotEqual(source_digest(item), fraction)
 
     def test_numeric_cost_ordering_and_fractional_range_filter(self):
         # Reverse insertion order catches integer truncation in the CASE expression.

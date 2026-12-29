@@ -292,6 +292,12 @@ def source_digest(obj, *, translation=False):
                 value = sorted(value.values_list('pk', flat=True))
             elif isinstance(value, models.Model):
                 value = value.pk
+            if obj._meta.object_name == 'Item' and name == 'price_gp' and value is not None:
+                # Keep legacy whole-gold editorial fingerprints across the
+                # integer-to-decimal migration; fractional prices remain exact.
+                amount = Decimal(str(value))
+                if amount.is_finite():
+                    value = int(amount) if amount == amount.to_integral_value() else format(amount.normalize(), 'f')
             values[name] = value
     if isinstance(obj, SupplementalEntry) and not translation:
         from dnd.supplemental.catalog import detail_for
@@ -329,6 +335,8 @@ class TranslationForm(forms.Form):
         for name, value in self.retained_fields.items():
             if name not in self.data:
                 cleaned[name] = value
+        if 'page' not in self.data and 'page' not in self.retained_fields:
+            cleaned.pop('page', None)
         return cleaned
 
 
@@ -343,12 +351,16 @@ def translation_form(obj, *, preserve_whitespace=False):
     # Text added in the translation may also have an empty English counterpart.
     for model_field in obj._meta.concrete_fields:
         name = model_field.name
-        if name not in published or name in originals:
-            continue
         if name == 'page' and isinstance(model_field, models.IntegerField):
             fields[name] = model_field.formfield(required=False)
             fields[name].label = str(FIELD_LABELS['page']) + ' (PT-BR)'
-        elif (isinstance(model_field, (models.CharField, models.TextField))
+            if name in published:
+                fields[name].initial = published[name]
+                retained[name] = published[name]
+            continue
+        if name not in published or name in originals:
+            continue
+        if (isinstance(model_field, (models.CharField, models.TextField))
               and name not in UNTRANSLATED_FIELDS and not name.endswith('_html')
               and published[name]):
             fields[name] = forms.CharField(

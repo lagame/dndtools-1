@@ -15,7 +15,7 @@ BY_BOOK = 'by-rulebook'
 # identify published equipment or material, independent of the displayed language.
 ARMOR = Q(body_slot__slug__in=('armor', 'armor-or-shield')) | Q(slug__in=(
     'padded-armor', 'thistledown-padded-armor', 'githcraft-armor-and-shields',
-))
+)) | Q(type=Item.ItemType.MUNDANE, property__slug='shield')
 WEAPONS = Q(body_slot__slug__in=('weapon', 'ammunition')) | Q(slug__in=(
     'dagger', 'longbow', 'quarterstaff',
 )) | Q(type=Item.ItemType.MUNDANE, property__slug__in=('weapon', 'melee-weapon', 'ranged-weapon'))
