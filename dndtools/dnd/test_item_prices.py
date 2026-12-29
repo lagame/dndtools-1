@@ -1,5 +1,6 @@
 import json
 from decimal import Decimal
+from fractions import Fraction
 
 from django import forms
 from django.conf import settings
@@ -12,7 +13,7 @@ from django.utils.translation import override
 
 from dnd.catalog_ordering import order_catalog
 from dnd.editorial_import import preview_digest, publish_rows, validated_rows
-from dnd.models import DndEdition, Item, Rulebook
+from dnd.models import DndEdition, Item, ItemSlot, Rulebook
 from dnd.templatetags.custom_filters import _catalog_thousands_separator, catalog_weight_pounds
 
 
@@ -77,6 +78,21 @@ class ItemPriceTests(TestCase):
             self.assertEqual(catalog_weight_pounds(100), '100 lb.')
             self.assertEqual(catalog_weight_pounds(0), '0 lb.')
             self.assertEqual(catalog_weight_pounds(1.25), '1.25 lb.')
+
+    def test_catalog_to_upgrade_tool_preserves_decimal_prices_and_accepts_common_effects(self):
+        ring = ItemSlot.objects.create(name='Ring', slug='ring')
+        item = Item.objects.create(rulebook=self.book, name='Priced ring', slug='priced-ring',
+                                   type='MAG', body_slot=ring, price_gp='1200.10', description='Ring rules.')
+        for prefix in ('', '/pt-br'):
+            common = self.client.get(prefix + '/tools/item-upgrades/',
+                                     {'item': item.pk, 'method': 'common', 'effect': 'deflection',
+                                      'old': 1, 'new': 2})
+            self.assertEqual(common.context['result']['final_price'], Fraction('7200.10'))
+            improve = self.client.get(prefix + '/tools/item-upgrades/',
+                                      {'item': item.pk, 'item_base': item.pk, 'method': 'improve',
+                                       'old_price': '1200.10', 'new_price': '1500.25', 'confirmed': 'yes'})
+            self.assertEqual(improve.context['result']['increase'], Fraction('300.15'))
+            self.assertContains(improve, 'value="1200.10"')
 
 
 class ItemPriceMigrationTests(TransactionTestCase):

@@ -42,7 +42,7 @@
         </select>
       </div>
       <div class="tool-field"><label for="upgrade-old-price">{% translate 'Current published price (gp)' %}{% if method == 'common' %} · {% translate '(optional)' %}{% endif %}</label>
-        <input id="upgrade-old-price" name="old_price" type="number" min="0" max="10000000" value="{{ old_price }}">
+        <input id="upgrade-old-price" name="old_price" type="number" min="0" max="10000000" step="0.01" value="{{ old_price|unlocalize }}">
         <p class="tool-hint">{% translate 'Used to show the final item value. You already own this item; its price is not paid again.' %}</p>
       </div>
     </div>
@@ -82,7 +82,7 @@
         <input type="hidden" name="new_price" value="{{ new_price|unlocalize }}">
         {% include 'dnd/tools/effect_list.html' %}
       {% else %}
-        <div class="tool-field"><label for="upgrade-new-price">{% translate 'Published price of the stronger version (gp)' %}</label><input id="upgrade-new-price" name="new_price" type="number" min="0" max="10000000" value="{{ new_price }}"></div>
+        <div class="tool-field"><label for="upgrade-new-price">{% translate 'Published price of the stronger version (gp)' %}</label><input id="upgrade-new-price" name="new_price" type="number" min="0" max="10000000" step="0.01" value="{{ new_price|unlocalize }}"></div>
         <p>{% translate 'Use two published versions of the same effect. Subtract the old price from the new price; do not pay for the old effect again. Unchanged masterwork parts cancel out.' %}</p>
         <label><input type="checkbox" name="confirmed" value="yes"{% if confirmed %} checked{% endif %}> {% translate 'The prices refer to versions of the same effect with unchanged mundane parts and no extra material or XP costs.' %}</label>
       {% endif %}

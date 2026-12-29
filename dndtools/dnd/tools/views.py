@@ -1,4 +1,5 @@
 from decimal import Decimal, InvalidOperation
+from fractions import Fraction
 from urllib.parse import urlencode
 
 from django.db.models import CharField, Q
@@ -339,8 +340,8 @@ def item_upgrades(request):
     physical_armor = 'yes' if item_kind == 'armor' else request.GET.get('physical_armor', '')
     catalog_price = item.price_gp if item and not item.price_bonus else None
     changed_item = bool(item and request.GET.get('item_base') != str(item.pk))
-    old_price = (catalog_price or 0) if changed_item else _int_param(request, 'old_price', catalog_price or 0, 0, 10_000_000)
-    new_price = _int_param(request, 'new_price', 0, 0, 10_000_000)
+    old_price = (catalog_price or 0) if changed_item else _money_param(request, 'old_price', catalog_price or 0)
+    new_price = _money_param(request, 'new_price')
     changed_added = bool(added_item and request.GET.get('added_base') != str(added_item.pk))
     if changed_added:
         new_price = added_item.price_gp or 0
@@ -362,7 +363,7 @@ def item_upgrades(request):
             errors.append(_('Confirm that the item does not already grant nonmagical armor or shield AC. This armor bonus cannot be added to such an item.'))
         if not errors:
             result = upgrades.common_effect_cost(effect_key, old, new, slot, nonmagical_armor=False)
-            result['final_price'] = old_price + result['increase'] if old_price else None
+            result['final_price'] = Fraction(old_price) + result['increase'] if old_price else None
     else:
         if method == 'combine' and (item_kind == 'armor' or raw_slot in ('weapon', 'ammunition', 'held', 'armor or shield')):
             errors.append(_('Weapon, armor and slotless-item combinations require their own pricing rules.'))
