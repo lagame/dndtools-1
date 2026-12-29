@@ -1,17 +1,19 @@
 import hashlib
 import json
-from io import BytesIO
+from io import BytesIO, StringIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 from PIL import Image
+from django.contrib.auth.models import User
 from django.core.management import call_command
 from django.core.management.base import CommandError
 from django.core.files.base import ContentFile
 from django.test import TestCase, override_settings
 
-from dnd.models import DndEdition, Item, Rulebook
+from dnd.editorial import source_digest
+from dnd.models import DndEdition, Item, PublishedTranslation, Rulebook
 from dndproject import settings as project_settings
 
 
@@ -103,6 +105,24 @@ class ItemOriginalArtTests(TestCase):
             self.assertEqual(self.item.description, original_description)
             data = json.loads(receipt.read_text(encoding='utf-8'))
             self.assertEqual(data['items'][0]['image_sha256'], json.loads(manifest.read_text())['entries'][0]['sha256'])
+
+    def test_art_import_preserves_approved_translation_and_rule_edits_still_invalidate_it(self):
+        reviewer = User.objects.create(username='art-translation-reviewer')
+        before = source_digest(self.item, translation=True)
+        PublishedTranslation.objects.create(resource='Item', target_pk=self.item.pk, locale='pt-br',
+            payload={'name': 'Espada longa', 'description': 'Uma espada de lâmina longa.'},
+            source_digest=before, author=reviewer, reviewer=reviewer)
+        with TemporaryDirectory() as work, TemporaryDirectory() as media, override_settings(MEDIA_ROOT=media):
+            manifest = self._manifest(work)
+            call_command('import_item_original_art', str(manifest), '--commit',
+                         '--receipt', str(Path(work) / 'receipt.json'), stdout=StringIO())
+            self.item.refresh_from_db()
+            self.assertEqual(source_digest(self.item, translation=True), before)
+            self.assertContains(self.client.get('/pt-br' + self.item.get_absolute_url()),
+                                'Uma espada de lâmina longa.')
+            self.item.description = 'A changed rule.'
+            self.item.save()
+            self.assertNotEqual(source_digest(self.item, translation=True), before)
 
     def test_import_refuses_existing_art_and_hash_mismatch(self):
         with TemporaryDirectory() as work:

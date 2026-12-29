@@ -195,7 +195,7 @@ def normalize_legacy_negative_penalties(value):
     Match only an isolated numeric penalty/size modifier. Never rewrite URL
     IDs, numeric ranges (01--80), or ordinary prose dashes. Source stays intact.
     """
-    return re.sub(r'(?<![\w/\-])--(?=\d+\s+(?:penalty|competence penalty|size|tamanho)\b)', '-', value)
+    return re.sub(r'(?<![\w/\-])--(?=\d+\s+(?:penalty|competence penalty|size|tamanho|de penalidade)\b)', '-', value)
 
 
 def update_html_cache_attributes(object, *args, normalize_source=True):

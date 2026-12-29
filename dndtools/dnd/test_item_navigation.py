@@ -9,7 +9,7 @@ from django.utils.translation import override
 
 from dnd.editorial import source_digest
 from dnd.items.categories import classified_items
-from dnd.models import DndEdition, Item, ItemSlot, PublishedTranslation, Rulebook
+from dnd.models import DndEdition, Item, ItemProperty, ItemSlot, PublishedTranslation, Rulebook
 
 
 class ItemNavigationTests(TestCase):
@@ -54,6 +54,23 @@ class ItemNavigationTests(TestCase):
                     self.assertEqual(response.status_code, 200)
                     self.assertEqual({item.slug for item in response.context['item_list']}, slugs)
             self.assertEqual(self.client.get('/items/categories/unknown/').status_code, 404)
+
+    def test_weapon_property_keeps_hand_worn_and_unslotted_mundane_weapons_in_list(self):
+        melee = ItemProperty.objects.create(name='Melee weapon', slug='melee-weapon')
+        hands = ItemSlot.objects.create(name='Hands', slug='hands')
+        weapons = [Item.objects.create(name=name, slug=slug, type='MUN', body_slot=slot,
+                                       property=melee, rulebook=self.book, description='Weapon rules.')
+                   for name, slug, slot in [('Gauntlet', 'gauntlet', hands),
+                                             ('Spiked gauntlet', 'gauntlet-spiked', hands),
+                                             ('Rapier', 'rapier', None)]]
+        Item.objects.create(name='Weapon property', slug='weapon-property', type='ENH',
+                            property=melee, rulebook=self.book, description='Enhancement rules.')
+        for prefix in ('', '/pt-br'):
+            page = self.client.get(prefix + '/items/categories/weapons/')
+            self.assertEqual({item.pk for item in page.context['item_list']}, {item.pk for item in weapons})
+            for item in weapons:
+                detail = self.client.get(prefix + item.get_absolute_url())
+                self.assertEqual(detail.context['request'].item_category, 'weapons')
 
     def test_localized_breadcrumbs_menu_and_crafting_cost(self):
         for slug, leaf in [('padded-armor', 'armor-and-shields'), ('potion-bracer', 'by-rulebook'),
