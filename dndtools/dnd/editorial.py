@@ -335,6 +335,8 @@ class TranslationForm(forms.Form):
         for name, value in self.retained_fields.items():
             if name not in self.data:
                 cleaned[name] = value
+        if 'page' not in self.data and 'page' not in self.retained_fields:
+            cleaned.pop('page', None)
         return cleaned
 
 
@@ -349,12 +351,16 @@ def translation_form(obj, *, preserve_whitespace=False):
     # Text added in the translation may also have an empty English counterpart.
     for model_field in obj._meta.concrete_fields:
         name = model_field.name
-        if name not in published or name in originals:
-            continue
         if name == 'page' and isinstance(model_field, models.IntegerField):
             fields[name] = model_field.formfield(required=False)
             fields[name].label = str(FIELD_LABELS['page']) + ' (PT-BR)'
-        elif (isinstance(model_field, (models.CharField, models.TextField))
+            if name in published:
+                fields[name].initial = published[name]
+                retained[name] = published[name]
+            continue
+        if name not in published or name in originals:
+            continue
+        if (isinstance(model_field, (models.CharField, models.TextField))
               and name not in UNTRANSLATED_FIELDS and not name.endswith('_html')
               and published[name]):
             fields[name] = forms.CharField(
