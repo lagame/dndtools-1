@@ -1,7 +1,9 @@
 # -*- coding: utf-8 -*-
 
 from datetime import date
+from decimal import Decimal
 from django.contrib.auth.models import User
+from django.core.validators import MinValueValidator
 from django.db import models
 from django.urls import reverse
 from django.utils.translation import gettext_lazy as _
@@ -2243,7 +2245,10 @@ class Item(models.Model):
         null=True,
     )
 
-    price_gp = models.PositiveIntegerField(
+    price_gp = models.DecimalField(
+        max_digits=12,
+        decimal_places=2,
+        validators=[MinValueValidator(Decimal('0'))],
         blank=True,
         null=True,
         help_text='Price in gold pieces.',
@@ -2352,6 +2357,9 @@ class Item(models.Model):
 
     class Meta:
         ordering = ['name', ]
+        constraints = [
+            models.CheckConstraint(condition=models.Q(price_gp__gte=0), name='item_price_gp_nonnegative'),
+        ]
 
     def __str__(self):
         return self.name

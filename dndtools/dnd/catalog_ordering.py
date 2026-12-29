@@ -1,6 +1,6 @@
 """Whitelisted ordering for public catalog lists, applied before pagination."""
 
-from django.db.models import Case, CharField, F, IntegerField, Q, Value, When
+from django.db.models import Case, CharField, DecimalField, F, IntegerField, Q, Value, When
 from django.db.models.fields.json import KeyTextTransform
 from django.db.models.functions import Cast, Collate, Concat, NullIf
 
@@ -101,7 +101,7 @@ def order_catalog(queryset, request):
                              default=Value(2), output_field=IntegerField()),
             _cost_value=Case(When(price_gp__isnull=False, then=F('price_gp')),
                              When(price_bonus__isnull=False, then=F('price_bonus')),
-                             default=Value(0), output_field=IntegerField()))
+                             default=Value(0), output_field=DecimalField(max_digits=12, decimal_places=2)))
         return queryset.order_by('_cost_group', '-_cost_value' if descending else '_cost_value', 'pk'), key
     if path == 'slot':
         slot = (_display_name(queryset, 'body_slot__name') if getattr(request, 'LANGUAGE_CODE', '') == 'pt-br'

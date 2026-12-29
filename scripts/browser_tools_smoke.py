@@ -1,5 +1,6 @@
 """Exercise real GET/AJAX calculator flows against the disposable ToolPagesTest fixtures."""
 import os
+import re
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
@@ -50,7 +51,7 @@ def main():
                     search = page.locator('#tool-search-item')
                     search.fill('Ring of Testing')
                     page.locator('#tool-options-item [role=option]').first.click()
-                    expect(page.locator('#tool-price')).to_have_value('2000')
+                    expect(page.locator('#tool-price')).to_have_value(re.compile(r'^2000(?:\.00)?$'))
                     expect(page.locator('#tool-full')).to_have_value('0')
                     expect(page.locator('.tool-price-value')).to_have_text('2.000' if language else '2,000')
                     page.locator('#tool-price').fill('3000')
@@ -121,7 +122,7 @@ def main():
                 expect(page.locator('[data-kind=potion] .tool-status')).to_contain_text('Não permitido' if language else 'Not allowed')
                 page.goto(BASE + language + '/tools/item-creation/?mode=item&q=Ring', wait_until='networkidle')
                 page.locator('.tool-candidates a').first.press('Enter')
-                expect(page.locator('#tool-price')).to_have_value('2000')
+                expect(page.locator('#tool-price')).to_have_value(re.compile(r'^2000(?:\.00)?$'))
                 page.locator('#tool-price').fill('3000')
                 page.locator('.tool-submit').press('Enter')
                 expect(page.locator('#tool-price')).to_have_value('3000')

@@ -1,6 +1,4 @@
 # -*- coding: utf-8 -*-
-from math import ceil
-
 from django.shortcuts import get_object_or_404, render_to_response
 from django.template import RequestContext
 from dnd.menu import menu_item, submenu_item
@@ -9,6 +7,7 @@ from dnd.utilities import int_with_commas
 from dnd.mobile.dnd_paginator import DndMobilePaginator
 from dnd.filters import ItemFilter
 from dnd.models import Rulebook, Item
+from dnd.tools.pricing import item_creation_cost
 from dnd.views import is_3e_edition, permanent_redirect_view
 
 
@@ -91,11 +90,12 @@ def item_detail_mobile(request, rulebook_slug, rulebook_id, item_slug, item_id):
 
     cost_to_create = item.cost_to_create
     # calculate CTC
-    if not cost_to_create:
+    if not cost_to_create and item.type != Item.ItemType.MUNDANE:
         if item.price_gp and not item.price_bonus:
+            calculated_cost = item_creation_cost(item.price_gp)
             cost_to_create = "%s gp, %s XP, %d day(s)" % (
-                int_with_commas(ceil(item.price_gp / 2.0)), int_with_commas(ceil(item.price_gp / 25.0)),
-                ceil(item.price_gp / 1000.0))
+                int_with_commas(calculated_cost['gp']), int_with_commas(calculated_cost['xp']),
+                calculated_cost['days'])
         elif not item.price_gp and item.price_bonus:
             cost_to_create = "Varies"
 
