@@ -22,6 +22,14 @@ class PublicationVerificationTests(unittest.TestCase):
     def test_note_body_is_checked_not_only_title(self):
         self.assertIn('note:body', compare(self.page(note='Outro texto.'), self.expected))
 
+    def test_print_page_must_match_source_header(self):
+        expected = {**self.expected, 'source_page': 42}
+        page = '<p class="item-source">Livro, p. 42</p>' + self.page()
+        self.assertEqual(compare(page, expected), [])
+        wrong = page.replace('Livro, p. 42', 'Livro, p. 43') + '<p>Outra referência: p. 42</p>'
+        self.assertIn('source_page', compare(wrong, expected))
+        self.assertIn('source_page', compare(page.replace('p. 42', 'p. 420'), expected))
+
     def test_links_and_table_cells_are_checked(self):
         expected = {'name': 'Anel', 'description_html': '<table><tr><td><a href="/items/a--1/">A</a></td><td>B</td></tr></table>'}
         changed = '<table><tr><td><a href="/items/b--2/">A</a> B</td></tr></table>'

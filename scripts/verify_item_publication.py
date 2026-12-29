@@ -86,6 +86,11 @@ def compare(page, expected):
         failures.append('links')
     if text_key(expected['name']) not in whole.text:
         failures.append('name')
+    if expected.get('source_page'):
+        header = re.search(r'<p\b[^>]*class="item-source"[^>]*>(.*?)</p>', page, re.S)
+        source_text = parse(header.group(1)).text if header else ''
+        if not re.search(r'\bp\.\s*' + str(expected['source_page']) + r'\b', source_text):
+            failures.append('source_page')
     for key, value in expected.get('text_fields', {}).items():
         if value and text_key(value) not in whole.text:
             failures.append('field:' + key)
