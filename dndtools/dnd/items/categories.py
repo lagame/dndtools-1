@@ -24,16 +24,18 @@ MAGIC_ITEM = Q(type=Item.ItemType.MAGIC)
 MAGIC_OR_ENHANCEMENT = MAGIC_ITEM | ENHANCEMENT
 RODS = Q(name__istartswith='Rod of ') | Q(slug__in=(
     'immovable-rod', 'python-rod', 'viper-rod', 'metamagic-rod',
-)) | Q(name__istartswith='Metamagic Rod,')
+)) | Q(name__istartswith='Metamagic Rod,') | Q(
+    rulebook__slug='complete-arcane', name__iexact="Warlock's Scepter",
+) | Q(rulebook__slug='complete-divine', name__iexact='Chromatic Rod')
 
 # Each leaf has a title, a parent menu, and a database predicate. Order resolves
 # overlaps such as a shield with an armor property versus an enhancement alone.
 CATEGORIES = {
     'armor-and-shields': (_('Armor and shields'), None, ~ENHANCEMENT & ARMOR),
     'weapons': (_('Weapons'), None, ~ENHANCEMENT & WEAPONS),
-    'special-materials': (_('Special materials'), None, Q(type=Item.ItemType.MUNDANE, slug__in=(
+    'special-materials': (_('Special materials'), None, Q(type=Item.ItemType.MUNDANE) & (Q(slug__in=(
         'adamantine', 'darkwood', 'dragonhide', 'iron-cold', 'cold-iron', 'mithral', 'silver-alchemical',
-    ))),
+    )) | Q(rulebook__slug='complete-arcane', name__iexact='Starmetal'))),
     'rods': (_('Rods'), MAGIC, MAGIC_ITEM & RODS),
     'rings': (_('Rings'), MAGIC, MAGIC_ITEM & Q(body_slot__slug='ring')),
     'psionic-items': (_('Psionic items'), MAGIC, MAGIC_ITEM & Q(
