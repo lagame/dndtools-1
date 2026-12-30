@@ -89,6 +89,9 @@ class WarriorAdventurerTests(unittest.TestCase):
         darts=weapon_statistics('warrior_darts','en')
         self.assertIn('ten darts',darts);self.assertIn('not zero values',darts)
         self.assertIn('0.5 lb.',darts)
+        self.assertIn('uses greater blowgun proficiency',darts)
+        self.assertNotIn('|Proficiency|Exotic',darts)
+        self.assertIn('|Proficiency|Exotic;',weapon_statistics('adventurer_longstaff','en'))
         self.assertIn('nonlethal',weapon_statistics('warrior_boomerang','en'))
         self.assertIn('não letal',weapon_statistics('warrior_mancatcher','pt'))
 

@@ -77,6 +77,9 @@ def weapon_statistics(key, lang):
     wield={'light':'leve','one-handed':'uma mão','two-handed':'duas mãos','ranged':'à distância','ammunition':'munição'}[hand] if pt else hand
     dist=(str(Decimal(distance)*Decimal('.3')).replace('.',',')+' m' if pt else str(distance)+' ft.') if distance else '—'
     rows=[('Preço' if pt else 'Cost',f'{price} '+('PO' if pt else 'gp')),
+          ('Proficiência' if pt else 'Proficiency',
+           ('Munição; segue a proficiência da zarabatana grande' if pt else 'Ammunition; uses greater blowgun proficiency') if key=='warrior_darts' else
+           ('Exótica; consulte as exceções de empunhadura na descrição' if pt else 'Exotic; see specific handling exceptions in the description')),
           ('Dano (Pequena)' if pt else 'Damage (Small)',small),('Dano (Média)' if pt else 'Damage (Medium)',medium),
           ('Decisivo' if pt else 'Critical',critical),('Incremento de distância' if pt else 'Range increment',dist),
           ('Peso (Média)' if pt else 'Weight (Medium)',f'{weight} lb.'),('Tipo de dano' if pt else 'Damage type',kind),

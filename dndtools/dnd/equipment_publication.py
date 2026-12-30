@@ -1,7 +1,17 @@
-"""Validate the explicit source identities used by trusted equipment publishers."""
+"""Source checks shared by trusted equipment publishers."""
+from types import SimpleNamespace
+
 from django.core.exceptions import ValidationError
 
 from dnd.models import Rulebook
+from dnd.utilities import update_html_cache_attributes
+
+
+def validate_item_description_source(description):
+    preview = SimpleNamespace(description=description)
+    update_html_cache_attributes(preview, 'description')
+    if preview.description != description:
+        raise ValidationError('Normalize the English source typography before reviewing the final package.')
 
 
 def validate_book_scope(package, defaults):

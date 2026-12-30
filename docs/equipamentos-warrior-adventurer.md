@@ -17,8 +17,9 @@ das tabelas. Instrumentos são as versões obras-primas descritas pelo capítulo
 As sete entradas de apoio já foram publicadas pelos serviços canônicos:
 regras61–64, propriedade11 e ativações18–19. As páginas de 70 magias também foram
 conferidas e preenchidas, conservando textos, relações e traduções existentes.
-Os equipamentos e artes desta rodada permanecem em preparação nesta revisão.
-Não confundir validação local com publicação ou QA público.
+Os243 equipamentos novos e os dois complementos já foram publicados. As48
+associações de artes também foram publicadas. Notas e QA público final continuam
+em execução nesta revisão; validação local não substitui a conferência pública.
 
 ## Critérios de curadoria
 
@@ -44,7 +45,9 @@ reservado aos talentos de criação; Combat Casting permanece na expressão comp
 ## Artes
 
 49 recortes originais separados, em escala comum de72dpi, sendo47 identificados
-para associação ao catálogo. Dois formatos genéricos de cápsula para arma não
+para associação ao catálogo. São48 vínculos: a figura das ferramentas de longo
+alcance serve às variantes normal e obra-prima do mesmo objeto, sem inferir
+qualidade pela imagem. Dois formatos genéricos de cápsula para arma não
 identificam o reagente e permanecem sem associação a uma cápsula específica.
 Figuras de comparação não substituem artes existentes de outros livros.
 
@@ -74,3 +77,39 @@ fora das duas correções planejadas tem SHA-256
 A revisão de fonte e do pacote foi realizada nesta sessão sob autorização direta
 do proprietário. Isso não representa um parecer independente. Recibos de produção
 são imutáveis; divergência de estado exige nova leitura/revisão antes de repetir.
+
+## Conferências adicionais encontradas durante a publicação
+
+O filtro público de armas do Guerreiro retornou20 resultados, embora22 registros
+satisfaçam a definição de arma. Os IDs2524 (Buckler-Axe) e2536 (Tortoise Blade)
+também são escudos e ficaram fora por causa da prioridade da categoria usada
+no breadcrumb. A correção permite que armas/escudos apareçam nas duas listas,
+mantendo uma categoria principal no detalhe. A comparação em todo o catálogo
+confirmou que apenas esses dois registros eram afetados. Mudança ainda depende
+do CI/master/deploy oficial na revisão atual.
+
+Os complementos de Maul/Scourge foram inicialmente rejeitados pela trava após
+o salvamento canônico normalizar travessões novos para a representação Textile.
+A transação foi revertida; leitura nova confirmou os registros integrais intactos
+e zero propostas persistidas. Os pacotes v2 normalizam somente a nova tabela;
+o parágrafo inglês anterior permanece idêntico. Ambos passaram por salvamento
+local integral com rollback e foram publicados pelos serviços canônicos. O
+publicador agora confere a normalização antes de qualquer proposta, inclusive
+no dry-run, para impedir a repetição dessa falsa prontidão.
+
+Um pacote final de29 complementos foi preparado e passou por publicação canônica
+local com rollback. Ele inclui a proficiência do cabeçalho das tabelas em cada
+um dos24 registros de armas/munição (dardos seguem a zarabatana, sem inventar
+uma proficiência separada). Também corrige duas qualificações PT: Derrubada
+permite armas de ataque à distância, sem a restrição adicional a disparo;
+Explosiva pode afetar o usuário conforme a área/distância, sem atingi-lo
+automaticamente em todo golpe corpo a corpo. As duas variantes mantêm seus preços.
+
+Os broches Badge of Valor e Medal of Gallantry ocupam o
+pescoço pela regra explícita do DMG214; o título PT de Scourge passa a
+“Flagelo (açoite)”, mantendo o termo do PDF e o alias anterior pesquisáveis.
+Textos completos, valores, mídia, relações e árvores de criação permanecem
+preservados. O publicador recusa alterações EN de descrição com árvore de criação:
+nesses casos é necessário o publicador completo que revincula a expressão revisada.
+Este pacote substitui o rascunho anterior de três metadados e ainda aguarda
+publicação nesta revisão. As notas finais agora são72, em36 registros EN/PT.

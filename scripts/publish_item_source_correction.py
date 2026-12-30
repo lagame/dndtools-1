@@ -14,6 +14,7 @@ from django.contrib.auth.models import User
 from django.db import transaction
 from dnd.models import Item,PublishedTranslation,EditorialProposal
 from dnd.editorial import owner,editable_form,translation_form,serialize_form,source_digest,restore_unchanged_text,approve
+from dnd.equipment_publication import validate_item_description_source
 from dnd.item_requirements import validate_submission,active_row
 from dnd.item_requirement_editorial import _snapshot_digest
 from expert_notes.models import ExpertNote
@@ -40,6 +41,7 @@ with transaction.atomic():
  assert (obj.name,obj.rulebook_id)==(packet['expected_name'],packet['rulebook_id'])
  before=state(obj);assert before==packet['expected_before'],'Item changed after review'
  assert source_digest(obj)==packet['expected_source_digest']
+ validate_item_description_source(packet['description_en'])
  payload=dict(before['fields'],description=packet['description_en'])
  form=editable_form('Item')(payload,instance=obj);assert form.is_valid(),form.errors.as_json()
  restore_unchanged_text(form);assert fields(obj)==payload,('Unexpected form normalization',[(k,payload[k],v) for k,v in fields(obj).items() if v!=payload[k]])
@@ -64,7 +66,7 @@ with transaction.atomic():
    payload=payload,source_digest=packet['expected_source_digest'],source_reference=packet['source_reference'],
    review_note='Owner-authorized source divergence correction; exact reviewed packet __SHA__.')
   approve(proposal,actor);obj.refresh_from_db()
-  assert fields(obj)==payload
+  assert fields(obj)==payload,'Canonical save changed the reviewed fields'
   pt=EditorialProposal.objects.create(resource='Item',action='translate',target_pk=obj.pk,author=actor,
    payload=translated,source_digest=source_digest(obj,translation=True),source_reference=packet['source_reference'],
    review_note='Owner-authorized aligned translation; packet __SHA__.')

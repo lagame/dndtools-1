@@ -1,4 +1,4 @@
-"""Use the same catalog classification in lists, navigation and detail breadcrumbs."""
+"""Share category rules; dual-role equipment can have one breadcrumb and two lists."""
 
 from django.db.models import Case, CharField, Q, Value, When
 from django.urls import reverse
@@ -71,6 +71,8 @@ def category_items(queryset, category):
         return queryset.filter(MAGIC_OR_ENHANCEMENT)
     if category == MUNDANE:
         return queryset.filter(type=Item.ItemType.MUNDANE)
+    if category in ('weapons', 'armor-and-shields'):
+        return queryset.filter(CATEGORIES[category][2])
     return queryset.filter(catalog_category=category)
 
 
