@@ -921,3 +921,49 @@ seguintes devem concluir legendas e então publicar o pacote do tapete; depois
 exportação nova e QA das páginas afetadas, preservação dos outros 162 novos e dos
 1414 anteriores. Não tratar os pacotes originais/recibos como se já contivessem a
 correção posterior do usuário. O fechamento final ainda deve registrar essa etapa.
+
+### Fechamento confirmado — CA/CD, legendas e tapete
+
+As pendências acima foram concluídas. PR #87 integrado em
+aa211b1685c2505fb370431c480a2a81b6e5e7be; CI 52675005827/52675036206 verdes.
+Deploy oficial 52675859943 concluído com restauração de 82 tabelas e 4.934 magias e integridade
+de checkout/contêiner conferida. As quatro mensagens de legenda/alt de arte estão
+traduzidas em PT-BR. Aplicação publicada permanece nesse SHA; documentação posterior
+não requer novo deploy de aplicação.
+
+Item 2417 foi corrigido em transação canônica: 9 m / 30 pés nos dois idiomas, mesmos
+requisitos religados ao digest novo, mesmas duas notas com revisão 2. Propostas
+49974(correção),49975(tradução),49976(requisitos). Pacote exato posterior
+tapete-correcao-aprovada-v2.json SHA
+c24ede216801ff80d15fde0eee811bfb10fa9a13569a3c9e48e78fe29f55069e;
+recibo tapete-correcao-commit.json. O zero da cópia EN e os 9m da PT foram conferidos
+visualmente; a escolha editorial segue o pedido do usuário e não é chamada de
+errata oficial. O v1 preparado ficou histórico sem publicação. Não repetir commits.
+
+Leitura nova após correção: equipamentos-verificacao-final-v2.json. Os outros 162
+novos registros foram comparados integralmente ao estado anterior e permaneceram
+idênticos. Os 1.414 anteriores também conservaram todos os campos/relações/traduções/
+requisitos/notas, mesmo hash 142113ce2f7d8d5ab258e715d73a069924dc2a4e281316d405c5394b608f072a.
+Todos os 1.577 IDs/nomes/preços/classificações usados nos filtros permaneceram iguais.
+163 traduções frescas, 162 conjuntos de requisitos ativos, 50 notas e 32 artes. Quantidade de
+notas não cresceu com a revisão do tapete.
+
+QA final v2:326 páginas integrais EN/PT, 10 regras, 64 imagens e 134 filtros HTTP: zero falhas.
+Edge inicial:184 casos e 640 medições de imagem/tema; Edge após correção:20 casos e 80
+medições adicionais: zero falhas, 1440/390px, EN/PT e 5 temas. Capturas finais usam prefixo
+final-item-. Os 134 filtros incluem PHB 3.5: 73 armas e 21 armaduras/escudos/acessórios.
+Relatório completo: output/curadoria-equipamentos-complete-arcane-divine/RELATORIO-FINAL.md;
+fechamento.json registra status published_and_verified, pacotes, fontes e provas.
+CONFERENCIA-EDITORIAL.md foi atualizada para a decisão final; a anterior foi guardada
+em CONFERENCIA-EDITORIAL-v1.md. Pacotes e recibos de criação anteriores são imutáveis.
+
+Entrega de artes separada em output/ilustracoes-equipamentos/complete-arcane/ (3) e
+complete-divine/ (29), com galerias, manifestos e dois ZIPs complete-*-equipamentos-72dpi.zip.
+Arquivos PHB/DMG anteriores preservados. As artes utilizadas dos PDFs EN têm resolução efetiva de cerca de
+72 dpi: sem ampliação artificial, proporções preservadas; três ilustrações CA mostram
+uso em personagem, conforme manifesto. Sem reconstruir artes ausentes dos demais itens.
+
+Ver docs/equipamentos-complete-arcane-divine.md para resumo permanente. Continuam
+explicitamente abertas apenas as ambiguidades das fontes (Incarnation, 6 DV do aroma,
+exemplo geral de Dawnstar) e oportunidades de ferramentas fora deste lote. Não
+reativar a automação diária; quatro stashes e worktrees anteriores preservados.
