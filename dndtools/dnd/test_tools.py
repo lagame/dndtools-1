@@ -307,6 +307,39 @@ class ToolPagesTest(TestCase):
                                        'price': 8000, 'full': 315})
         self.assertEqual((changed.context['price'], changed.context['full']), (6000, 0))
 
+    def test_named_scroll_uses_reviewed_component_before_localization(self):
+        from dnd.item_requirements import item_source_digest
+        from dnd.models import EditorialProposal, ItemCreationRequirements
+
+        item = self.sword
+        item.price_gp = 4825
+        item.save(update_fields=['price_gp'])
+        reviewer = User.objects.get(username='tools-reviewer')
+        proposal = EditorialProposal.objects.create(resource='ItemCreationRequirements', action='item_reqs',
+            status='approved', author=reviewer, reviewer=reviewer, payload={})
+        row = ItemCreationRequirements.objects.create(
+            item=item, proposal=proposal, source={'rulebook_id': self.book.pk, 'pages': [131]},
+            source_digest=item_source_digest(item), requirements={
+                'kind': 'component', 'en': 'Diamond: 1,000 gp, consumed when scribing.',
+                'pt_br': 'Diamante: 1.000 PO, consumido ao escrever.', 'cost_gp': '1000'})
+        PublishedTranslation.objects.create(
+            resource='Item', target_pk=item.pk, locale='pt-br', payload={'name': 'Pergaminho de teste'},
+            source_digest=source_digest(item, translation=True), author=reviewer, reviewer=reviewer)
+        for url in (reverse('tools_item_creation'), '/pt-br/tools/item-creation/'):
+            response = self.client.get(url, {'mode': 'item', 'item': item.pk})
+            self.assertEqual((response.context['price'], response.context['full'], response.context['market_price']),
+                             (3825, 1000, 4825))
+            self.assertEqual(response.context['cost']['gp'], Fraction(5825, 2))
+            self.assertEqual((response.context['cost']['xp'], response.context['cost']['days']), (153, 4))
+            override = self.client.get(url, {'mode': 'item', 'item': item.pk, 'item_base': item.pk,
+                                            'price': 1125, 'full': 300})
+            self.assertEqual(override.context['cost']['gp'], Fraction(1725, 2))
+        item.description += ' Source changed.'
+        item.save(update_fields=['description'])
+        self.assertNotEqual(item_source_digest(item), row.source_digest)
+        response = self.client.get(reverse('tools_item_creation'), {'mode': 'item', 'item': item.pk})
+        self.assertEqual(response.context['full'], 0)
+
     def test_specific_item_cost_is_preserved_and_fresh_translation_used(self):
         self.sword.cost_to_create = '1,200 gp, 80 XP, 2 days.'
         self.sword.save()

@@ -10,6 +10,7 @@ from django.conf import settings
 from django.contrib.auth.models import User
 from django.db import transaction
 from dnd.models import Spell,EditorialProposal,PublishedTranslation
+from dnd.equipment_publication import validate_book_scope
 from dnd.editorial import approve,owner,editable_form,restore_unchanged_text,source_digest
 from spell_workflow.service import guard_approval
 raw=base64.b64decode('__PACKAGE_B64__');assert hashlib.sha256(raw).hexdigest()=='__PACKAGE_SHA__'
@@ -23,12 +24,13 @@ def fields(obj):
   result[name]=[v.pk for v in value] if field.many_to_many else value
  return json.loads(json.dumps(result,default=str))
 rows=package['entries'];assert 1<=len(rows)<=100 and len({r['id'] for r in rows})==len(rows)
+book_ids=validate_book_scope(package,[56])
 receipt=dict(status='validated',package_sha256='__PACKAGE_SHA__',entries=[])
 with transaction.atomic():
  objects=Spell.objects.select_for_update().in_bulk([r['id'] for r in rows])
  for row in rows:
   obj=objects[row['id']]
-  assert obj.rulebook_id==56 and obj.page is None and row['page']>0
+  assert obj.rulebook_id in book_ids and obj.page is None and row['page']>0
   assert source_digest(obj)==row['expected_digest'] and fields(obj)==row['expected_fields']
   before_translation=source_digest(obj,translation=True)
   translations=list(PublishedTranslation.objects.filter(resource='Spell',target_pk=obj.pk).order_by('pk').values())

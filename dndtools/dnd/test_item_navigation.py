@@ -108,6 +108,19 @@ class ItemNavigationTests(TestCase):
                 self.assertEqual({item.pk for item in page.context['item_list']},
                                  {pk for pk, assigned in expected.items() if assigned == category and Item.objects.get(pk=pk).rulebook_id == arcane.pk})
 
+    def test_verified_materials_from_other_books_are_filterable_without_reclassifying_magic(self):
+        material=ItemProperty.objects.create(name='Special material',slug='special-material')
+        item=Item.objects.create(rulebook=self.book,name='Reviewed alloy',slug='reviewed-alloy',
+                                 type='MUN',property=material,description='Material rules.')
+        Item.objects.create(rulebook=self.book,name='Unrelated metal tool',slug='unrelated-metal-tool',
+                            type='MUN',description='Ordinary tool rules.')
+        Item.objects.create(rulebook=self.book,name='Enchanted object',slug='enchanted-object',
+                            type='MAG',property=material,description='Magic rules.')
+        for prefix in ('','/pt-br'):
+            response=self.client.get(prefix+'/items/categories/special-materials/',{'rulebook__slug':self.book.slug})
+            self.assertEqual({obj.pk for obj in response.context['item_list']},{item.pk})
+            self.assertEqual(self.client.get(prefix+item.get_absolute_url()).context['request'].item_category,'special-materials')
+
     def test_wondrous_property_extends_other_items_without_absorbing_worn_items(self):
         wondrous = ItemProperty.objects.create(name='Wondrous item', slug='wondrous-item')
         held = ItemSlot.objects.create(name='Held', slug='held')

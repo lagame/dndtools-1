@@ -57,3 +57,18 @@ ler o banco e as propostas antes de repetir.
 
 Os recibos históricos permanecem imutáveis. Uma revisão atual não deve ser
 apresentada como prova de aprovação anterior à publicação original.
+
+## Componentes consumidos na criação
+
+Na expressão revisada de pré-requisitos, a folha `component` contém `en`,
+`pt_br` e `cost_gp` (string decimal positiva em PO, até duas casas). O valor é
+o custo total dos componentes consumidos na criação de uma unidade do item,
+**já incluído no preço de mercado**. Não cadastrar focos reutilizáveis como
+componentes consumidos. Citar a magia, quantidade e páginas no texto da folha.
+
+O formulário visual preserva esse tipo. A calculadora separa automaticamente
+o componente integral da parte mágica antes de calcular PO, XP e dias; alterações
+manuais posteriores continuam possíveis. Receitas alternativas com custos
+diferentes são recusadas: precisam de variantes distintas ou curadoria adicional,
+não de uma escolha silenciosa pela ferramenta. O total não pode exceder o preço
+fixo conhecido. A expressão só é utilizada enquanto a revisão de fonte está atual.

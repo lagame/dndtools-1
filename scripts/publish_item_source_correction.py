@@ -29,10 +29,11 @@ def fields(obj):
   result[name]=[v.pk for v in value] if field.many_to_many else value
  return json.loads(json.dumps(result,default=str))
 def state(obj):
+ requirements=getattr(obj,'creation_requirements',None)
  return json.loads(json.dumps(dict(fields=fields(obj),
-  item={f.attname:getattr(obj,f.attname) for f in obj._meta.concrete_fields},
+  item=Item.objects.filter(pk=obj.pk).values().get(),
   translation=PublishedTranslation.objects.filter(resource='Item',target_pk=obj.pk,locale='pt-br').values().get(),
-  requirements={f.attname:getattr(obj.creation_requirements,f.attname) for f in obj.creation_requirements._meta.concrete_fields},
+  requirements=({f.attname:getattr(requirements,f.attname) for f in requirements._meta.concrete_fields} if requirements else None),
   notes=list(ExpertNote.objects.filter(resource='Item',target_pk=obj.pk).order_by('pk').values())),default=str))
 with transaction.atomic():
  obj=Item.objects.select_for_update().get(pk=packet['item_id'])
@@ -45,9 +46,11 @@ with transaction.atomic():
  translated=dict(before['translation']['payload'],description=packet['description_pt_br'])
  ptform=translation_form(obj)(translated);assert ptform.is_valid(),ptform.errors.as_json()
  assert serialize_form(ptform)==translated
- requirements=before['requirements']['requirements'];source=before['requirements']['source']
- reqrow=dict(item_id=obj.pk,original_name=obj.name,rulebook_id=obj.rulebook_id,page=obj.page,source=source,requirements=requirements)
- validate_submission(dict(resource='ItemCreationRequirements',version=1,items=[reqrow]))
+ requirements=before['requirements']['requirements'] if before['requirements'] else None
+ if requirements is not None:
+  source=before['requirements']['source']
+  reqrow=dict(item_id=obj.pk,original_name=obj.name,rulebook_id=obj.rulebook_id,page=obj.page,source=source,requirements=requirements)
+  validate_submission(dict(resource='ItemCreationRequirements',version=1,items=[reqrow]))
  assert len(packet['notes'])==len(before['notes'])
  old_notes={n['id']:n for n in before['notes']}
  assert {n['id'] for n in packet['notes']}==set(old_notes)
@@ -66,12 +69,16 @@ with transaction.atomic():
    payload=translated,source_digest=source_digest(obj,translation=True),source_reference=packet['source_reference'],
    review_note='Owner-authorized aligned translation; packet __SHA__.')
   approve(pt,actor)
-  envelope,snapshots=validate_submission(dict(resource='ItemCreationRequirements',version=1,items=[reqrow]))
-  req=EditorialProposal.objects.create(resource='Item',action='item_reqs',author=actor,payload=envelope,
-   source_digest=_snapshot_digest(snapshots),source_reference=packet['source_reference'],
-   review_note='Rebind the unchanged requirement expression after the source correction; packet __SHA__.')
-  approve(req,actor);obj.refresh_from_db()
-  assert active_row(obj) is not None and obj.creation_requirements.requirements==requirements
+  req=None
+  if requirements is not None:
+   envelope,snapshots=validate_submission(dict(resource='ItemCreationRequirements',version=1,items=[reqrow]))
+   req=EditorialProposal.objects.create(resource='Item',action='item_reqs',author=actor,payload=envelope,
+    source_digest=_snapshot_digest(snapshots),source_reference=packet['source_reference'],
+    review_note='Rebind the unchanged requirement expression after the source correction; packet __SHA__.')
+   approve(req,actor);obj.refresh_from_db()
+   assert active_row(obj) is not None and obj.creation_requirements.requirements==requirements
+  else:
+   obj.refresh_from_db();assert active_row(obj) is None
   for plan in packet['notes']:
    request=dict(plan,actor='Codex: owner-requested source correction',resource='Item',target_pk=obj.pk,
      status='published',source_digest=source_digest(obj))
@@ -87,7 +94,7 @@ with transaction.atomic():
    assert saved['content']==plan['content'] and saved['revision']==plan['expected_revision']+1
    assert saved['source_digest']==source_digest(obj)
   result.update(status='committed',correction_proposal_id=proposal.pk,translation_proposal_id=pt.pk,
-   requirements_proposal_id=req.pk,source_digest=source_digest(obj),requirements_preserved=True)
+   requirements_proposal_id=req.pk if req else None,source_digest=source_digest(obj),requirements_preserved=True)
 print('CORRECTION_JSON_START'+json.dumps(result,ensure_ascii=True,default=str))
 '''
 

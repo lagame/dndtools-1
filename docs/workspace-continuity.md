@@ -967,3 +967,98 @@ Ver docs/equipamentos-complete-arcane-divine.md para resumo permanente. Continua
 explicitamente abertas apenas as ambiguidades das fontes (Incarnation, 6 DV do aroma,
 exemplo geral de Dawnstar) e oportunidades de ferramentas fora deste lote. Não
 reativar a automação diária; quatro stashes e worktrees anteriores preservados.
+
+### Continuação ativa — notas e próximos livros (não encerrar em inventário)
+
+O usuário pediu a divergência do tapete nas Notas dos Especialistas e mandou
+prosseguir sem parar de novo, seguindo o método acordado. A explicação saiu do
+corpo de regras do Item 2417 e ficou nas mesmas notas 783/784, revisão 3, EN/PT.
+Deslocamento 9 m / 30 pés mantido; mesmos requisitos ativos. Pacote
+output/curadoria-equipamentos-proxima-etapa-20261230/nota-tapete/pacote-revisado.json,
+SHA 0d9a854d7cba4014c3a24a9aaa6290f2f7faea08f3f8c6dfe19ffbaa98e9280d.
+Recibo commit.json: propostas 49977/49978/49979; digest final
+9881c31d913f9da3b7ebb3b9c160f8f214cd5aa44f2b23632b1509dd2e0c859d.
+Exportação nova, comparação completa EN/PT e quatro casos de navegador reais
+passaram: nota única por idioma, detalhes/fontes acessíveis, nenhum aviso de digest
+obsoleto, sem explicação editorial duplicada em item-rules. Essa publicação usou o
+publicador canônico já revisado/integrado no PR87 e a prova de backup restaurado do
+deploy87; nenhuma troca de código de aplicação ou deploy por cópia.
+
+Próximo lote anunciado e em execução: Complete Adventurer (Rulebook54, zero Items)
+e Complete Warrior (Rulebook61, apenas Maul2118 e Scourge2130). Branch canônica
+feat/adventurer-warrior-equipment sobre 1e205f3; nenhum novo projeto/worktree.
+Quatro stashes e worktrees antigos preservados; backup privado da nova rodada em
+LOCALAPPDATA/dndtools-backups/workspace/adventurer-warrior-curation: bundle --all
+verificado e ZIP dos 420 arquivos pendentes, com hashes/CRC verificados.
+
+Fontes EN/PT encontradas na biblioteca local, hash em
+output/curadoria-equipamentos-proxima-etapa-20261230/fontes.json. EN impressa=PDF-1;
+PT=PDF-4, mas o conteúdo PT se redistribui e reordena alfabeticamente: não casar
+entradas só pela página/posição. Guerreiro: magia/materiais EN133–137, exóticas
+EN154–158; PT magia começa134 e materiais137. Estender leitura PT até160 para fim
+das armas/regras improvisadas. Aventureiro: capítulo de equipamento115–136.
+Linhas limpas por colunas e capítulos EN/PT já extraídos. CW magia EN/PT e armas EN
+foram lidos; CAdv EN118–124 foi lido com pequena truncagem em p120, que deve ser
+conferida antes do fechamento. Não declarar os demais trechos revisados ainda.
+
+Erratas oficiais locais extraídas do 3ECollectedErrata.ZIP: Warrior08012005 sem
+correção de equipamento; Adventurer08022005 exige bônus de esquiva +1 (não +2) na
+Broadblade Short Sword p117. Aplicar como official_erratum com antes/depois e fonte.
+Há 19 entradas na tabela de armas CW (inclui dardos em lote10) e 26 descrições-base
+de magia/material; Explosive precisa variantes corpo a corpo +2 e distância +3.
+Confirmar todos os totais antes de publicar. Tabelas de material precisam ir no
+corpo dos respectivos registros; preço de acréscimo não é preço de peça inteira.
+
+Referências atuais estão em referencias-producao-iniciais.json e recibo v2; a
+primeira leitura falhou somente por supor slug em RuleCondition (não tem esse
+campo), sem qualquer escrita. Referências incluem 78 magias originais dos dois
+livros, 1577 identidades, duas traduções/estados existentes, condições e taxonomias.
+Maul/Scourge EN estão corretos e sem arte; PT usa traduções curtas. Preservar IDs,
+preços, pesos e vínculos. Se acrescentar tabela de estatísticas/tradução conforme
+livro, revisar os estados completos e corrigir pelos serviços canônicos.
+
+Pendências concretas: inventário completo CAdv (inclui 8 poções/óleos, 52 pergaminhos
+arcanos, 32 divinos e 13 varinhas, além das descrições individuais). Catalogar esses
+itens exige conferir as magias originais e componentes antes de derivar NC/preços.
+O catálogo aponta componente de 1000PO para Hindsight e poção de cat's grace para
+Nightstalker's Transformation; tabela131 lista só3825 e1125. Conferir nos PDFs e
+nas regras de criação do DMG antes de decidir preços finais/notas. Tabela CW136 de
+prata do Pandemônio imprime furacão75–154mph e tornado175–300: conferir DMG95 antes
+de resolver a lacuna. Não inventar errata oficial. Cowering existe como condição7,
+PT “Encolhido de medo”, diferente de frightened; aplicar na prata com nota de fonte.
+
+Tooling a generalizar: Requirements.make ainda escolhe55/56 pelo nome do livro;
+usar rulebook_id explícito para54/61, mantendo compatibilidade. Publicador de apoios
+e de páginas de magia têm escopos55/56 e56 fixos: precisam pacote com escopo explícito
+e conferido contra as identidades dos livros, testes e CI. Materiais novos CW não
+entram na categoria atual por slug; criar propriedade Material especial e ampliar
+o predicado tipado sem mudar os registros antigos, com teste de navegação e deploy
+oficial. Publish_item_source_correction pressupõe requisitos existentes; para os
+dois MUN antigos, suportar ausência de requisitos/notas explicitamente e validar
+o fluxo local completo com rollback. Não criar requisitos de criação a partir de
+talentos de uso/proficiência de arma.
+
+Continuar até curadoria, revisão, CI/master/deploy necessário, registros completos
+EN/PT, artes nativas separadas, notas, exportação nova e QA público. Intercalar
+novos rascunhos e fechamento das pendências anteriores; não parar em plano/contagem.
+
+Avanço 30/12: tooling generalizado para escopo explícito54/61, materiais tipados,
+ativações por conclusão/gatilho e correção de MUN sem requisitos/notas. Teste real
+com rollback revelou NULL de FileField sendo convertido em string vazia pelo
+salvamento canônico: corrigido preservando campos de mídia excluídos do formulário.
+609 testes Django e8 de extração/requisitos passaram. Componente consumido agora
+tem folha `component` com custo integral validado; calculadora separa a base antes
+de XP/dias. Conferido no DMG238/287: componente fornecido ao criar o pergaminho,
+não novamente ao usá-lo. Hindsight custa4825 (base3825+1000) e Nightstalker1425
+(base1125+poção300). Fontes nativas confirmadas; publicar com nota de cálculo,
+sem afirmar errata oficial específica. Código ainda precisa CI/master/deploy.
+
+135 bases EN/PT identificadas nos dois livros,270 seções extraídas em
+secoes-extraidas.json. Inventário ainda em curadoria, não publicado. Leitura
+CAdv EN/PT115–136 concluída; tabelas e correções individuais em preparação.
+PHBPT161PDF confirma que Imobilização é o nome oficial da manobra trip: preservar,
+não confundir com pinned. CAdvPT incorpora+1 do Gládio, mas omite tipo esquiva;
+adaga dentada omite condição ataque furtivo, dente troca ingerido por ferimento,
+Pele da Fera troca penalidade de armadura por falha arcana, Amigo dos Gatunos
+converte1oz em0,5kg, e Musa troca15 graduações de uso por10 (criação continua10).
+Registrar correções nas notas, não duplicar discussão editorial no corpo das regras.

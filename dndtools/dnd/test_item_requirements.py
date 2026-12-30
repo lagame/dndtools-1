@@ -118,3 +118,23 @@ class ItemRequirementsTests(TestCase):
         raw['items'][0]['requirements'] = {'op': 'none'}
         self.publish(raw)
         self.assertContains(self.client.get(path), 'The reviewed source specifies no creation prerequisites.')
+
+    def test_consumed_component_cost_and_alternative_recipes_are_validated(self):
+        self.item.price_gp = 4825
+        self.item.save(update_fields=['price_gp'])
+        raw = self.envelope()
+        component = {'kind': 'component', 'en': 'Diamond consumed during creation: 1,000 gp.',
+                     'pt_br': 'Diamante consumido na criação: 1.000 PO.', 'cost_gp': '1000'}
+        raw['items'][0]['requirements']['children'].append(component)
+        self.publish(raw)
+        self.assertContains(self.client.get(self.item.get_absolute_url()), component['en'])
+        self.assertContains(self.client.get('/pt-br' + self.item.get_absolute_url()), component['pt_br'])
+        for value in ('NaN', 'Infinity', '-1', '0', '0.001', '1000001', '5000', 1000, True):
+            bad = deepcopy(raw)
+            bad['items'][0]['requirements']['children'][-1]['cost_gp'] = value
+            with self.subTest(value=value), self.assertRaises(ValidationError):
+                validate_submission(bad)
+        raw['items'][0]['requirements']['children'][-1] = {
+            'op': 'any', 'children': [component, {'kind': 'condition', 'en': 'Another method', 'pt_br': 'Outro método'}]}
+        with self.assertRaisesMessage(ValidationError, 'same component cost'):
+            validate_submission(raw)

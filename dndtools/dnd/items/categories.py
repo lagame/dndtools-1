@@ -33,7 +33,7 @@ RODS = Q(name__istartswith='Rod of ') | Q(slug__in=(
 CATEGORIES = {
     'armor-and-shields': (_('Armor and shields'), None, ~ENHANCEMENT & ARMOR),
     'weapons': (_('Weapons'), None, ~ENHANCEMENT & WEAPONS),
-    'special-materials': (_('Special materials'), None, Q(type=Item.ItemType.MUNDANE) & (Q(slug__in=(
+    'special-materials': (_('Special materials'), None, Q(type=Item.ItemType.MUNDANE) & (Q(property__slug='special-material') | Q(slug__in=(
         'adamantine', 'darkwood', 'dragonhide', 'iron-cold', 'cold-iron', 'mithral', 'silver-alchemical',
     )) | Q(rulebook__slug='complete-arcane', name__iexact='Starmetal'))),
     'rods': (_('Rods'), MAGIC, MAGIC_ITEM & RODS),

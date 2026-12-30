@@ -11,6 +11,7 @@ from django.utils.translation import gettext_lazy as _, pgettext_lazy
 
 from dnd.models import CharacterClass, Feat, Item, PublishedTranslation, Race, Rulebook, Spell, SpellClassLevel
 from dnd.localization import localize_record
+from dnd.item_requirements import active_row, component_cost
 from dnd.tools import abilities, pricing, upgrades
 
 COLLATION = 'utf8mb4_0900_ai_ci'
@@ -215,25 +216,30 @@ def _spell_context(request):
 
 def _item_context(request):
     item = None
+    reviewed_full = Decimal(0)
     item_id = _pk_param(request, 'item')
     if item_id:
         item = Item.objects.select_related('rulebook').exclude(type=Item.ItemType.MUNDANE).filter(pk=item_id).first()
         if item:
+            requirements = active_row(item)
+            if requirements:
+                reviewed_full = component_cost(requirements['requirements'])
             _named(request, [item])
             # Use the same fresh translated cost/page as the item's own detail view.
             localize_record(request, item)
     query = request.GET.get('q', '').strip()[:80]
     candidates = [] if item else _search(request, Item, query, Item.objects.exclude(type=Item.ItemType.MUNDANE))
     catalog_price = item.price_gp if item and item.price_gp and not item.price_bonus else None
+    base_price = max(Decimal(0), (catalog_price or 0) - reviewed_full)
     item_signature = str(item.pk) if item else ''
     changed_item = bool(item and request.GET.get('item_base') != item_signature)
-    price = (catalog_price or 0) if changed_item else _money_param(request, 'price', catalog_price or 0)
+    price = base_price if changed_item else _money_param(request, 'price', base_price)
     if changed_item:
-        full = 0
+        full = reviewed_full
     elif 'full_preset' in request.GET:
         full = _int_param(request, 'full_preset', 0, 0, 1_000_000)
     else:
-        full = _money_param(request, 'full', high=1_000_000)
+        full = _money_param(request, 'full', reviewed_full, high=1_000_000)
     cost = pricing.item_creation_cost(price, full, round_gold=False) if price else None
     return {
         'item': item, 'query': query, 'candidates': candidates, 'price': price, 'full': full,

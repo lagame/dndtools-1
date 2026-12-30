@@ -68,5 +68,14 @@ class RequirementsTests(unittest.TestCase):
             self.assertEqual(node['kind'],'condition')
             self.assertIn('DM ruling',node['en']);self.assertIn('decisão do Mestre',node['pt_br'])
 
+    def test_explicit_source_book_selects_its_spell_version(self):
+        self.refs['spells'] += [dict(id=20,name='Reviewed Spell',rulebook_id=54,page=140),
+                                dict(id=21,name='Reviewed Spell',rulebook_id=56,page=141)]
+        root,feats,spells,extra=Requirements(self.refs).make(
+            dict(key='adventurer_item',book='adventurer',rulebook_id=54,kind='wondrous'),
+            dict(requirements='Craft Wondrous Item, Reviewed Spell'),{})
+        self.assertEqual(root['children'][1]['target_id'],20)
+        self.assertEqual(spells,['20'])
+
 
 if __name__=='__main__':unittest.main()

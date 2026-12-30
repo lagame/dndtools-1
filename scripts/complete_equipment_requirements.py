@@ -48,7 +48,9 @@ class Requirements:
         return leaf
 
     def make(self,base,meta,sources,variant=None):
-        key=base['key'];book=55 if base['book']=='arcane' else 56
+        key=base['key']
+        book=base.get('rulebook_id')
+        if book is None:book={'arcane':55,'divine':56}[base['book']]
         feats=[];spells=[];extras=[];children=[]
         if base['kind'] in ('potion_form','scroll_form'):
             for name in [('Brew Potion' if base['kind']=='potion_form' else 'Scribe Scroll'),'Craft Wondrous Item']:
