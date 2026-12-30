@@ -1,4 +1,4 @@
-"""Publish reviewed body-slot or translated-name corrections without rewriting rules."""
+"""Publish small reviewed field corrections while preserving complete rules and relations."""
 import argparse,base64,hashlib,json,re
 from pathlib import Path
 from publication_transport_receipt import recorded_run,json_after
@@ -8,7 +8,7 @@ import base64,hashlib,json
 from django.conf import settings
 from django.contrib.auth.models import User
 from django.db import transaction
-from dnd.models import Item,ItemSlot,PublishedTranslation,EditorialProposal
+from dnd.models import Item,ItemSlot,PublishedTranslation,EditorialProposal,ItemCreationRequirements
 from dnd.editorial import owner,editable_form,translation_form,serialize_form,source_digest,restore_unchanged_text,approve
 from dnd.equipment_publication import validate_book_scope,validate_item_description_source
 from dnd.item_requirements import active_row
@@ -18,7 +18,7 @@ packet=json.loads(raw);assert packet['schema']=='dndtools.equipment-metadata.v1'
 assert packet['review']['decision']=='approved' and packet['review']['evidence']
 book_ids=validate_book_scope(packet,[])
 actor=User.objects.get(username=settings.ADMINS[0][0]);assert owner(actor)
-rows=packet['entries'];assert 1<=len(rows)<=10 and len({r['id'] for r in rows})==len(rows)
+rows=packet['entries'];assert 1<=len(rows)<=40 and len({r['id'] for r in rows})==len(rows)
 assert ItemSlot.objects.filter(pk=packet['slot']['id'],slug=packet['slot']['slug']).exists()
 def fields(obj):
  result={}
@@ -29,7 +29,8 @@ def fields(obj):
 def state(obj):
  result=dict(item=Item.objects.filter(pk=obj.pk).values().get(),fields=fields(obj),
    translation=PublishedTranslation.objects.filter(resource='Item',target_pk=obj.pk,locale='pt-br').values().get(),
-   requirements=active_row(obj),notes=list(ExpertNote.objects.filter(resource='Item',target_pk=obj.pk).order_by('pk').values()))
+   requirements=active_row(obj),requirements_raw=ItemCreationRequirements.objects.filter(item_id=obj.pk).values().first(),
+   notes=list(ExpertNote.objects.filter(resource='Item',target_pk=obj.pk).order_by('pk').values()))
  for f in Item._meta.many_to_many:result[f.name]=list(getattr(Item,f.name).through.objects.filter(item_id=obj.pk).order_by('pk').values())
  return json.loads(json.dumps(result,default=str))
 result=dict(status='validated',package_sha256='__SHA__',entries=[])
@@ -39,9 +40,11 @@ with transaction.atomic():
   obj=objects[row['id']];assert obj.rulebook_id in book_ids and obj.name==row['expected_name']
   before=state(obj);assert before==row['expected_state'] and source_digest(obj)==row['expected_digest']
   assert not before['notes'],'Existing notes need a separate source review before changing metadata'
-  assert set(row['en_updates'])<={'body_slot'} and set(row['pt_updates'])<={'name'}
+  assert set(row['en_updates'])<={'body_slot','description'} and set(row['pt_updates'])<={'name','description'}
   assert row['en_updates'] or row['pt_updates']
-  if row['en_updates']:assert row['en_updates']['body_slot']==str(packet['slot']['id'])
+  if 'body_slot' in row['en_updates']:assert row['en_updates']['body_slot']==str(packet['slot']['id'])
+  if 'description' in row['en_updates']:
+   assert before['requirements_raw'] is None,'English rule edits with creation trees require the full source-correction publisher'
   payload=dict(before['fields'],**row['en_updates'])
   if 'body_slot' in row['en_updates']:payload['body_slot']=int(row['en_updates']['body_slot'])
   form=editable_form('Item')(payload,instance=obj)
@@ -65,9 +68,10 @@ with transaction.atomic():
    after=state(obj)
    assert after['fields']==payload and after['translation']['payload']==translated
    assert after['translation']['source_digest']==source_digest(obj,translation=True)
-   assert after['requirements']==before['requirements'] and after['notes']==before['notes']
+   assert after['requirements']==before['requirements'] and after['requirements_raw']==before['requirements_raw'] and after['notes']==before['notes']
+   allowed=({'body_slot_id'} if 'body_slot' in row['en_updates'] else set())|({'description','description_html'} if 'description' in row['en_updates'] else set())
    for key,value in before['item'].items():
-    if key!='body_slot_id':assert after['item'][key]==value,(obj.pk,key)
+    if key not in allowed:assert after['item'][key]==value,(obj.pk,key)
    for f in Item._meta.many_to_many:assert after[f.name]==before[f.name],(obj.pk,f.name)
    result['entries'].append(dict(id=obj.pk,name=obj.name,proposals=proposals,en_updates=row['en_updates'],pt_updates=row['pt_updates']))
  if __COMMIT__:result['status']='committed'

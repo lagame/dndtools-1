@@ -1122,3 +1122,21 @@ throat por DMG214. Local real3 passou com rollback; NÃO publicar antes do códi
 ser integrado/implantado. As66 notas EN/PT estão em notas-conteudo-revisado.json,
 ainda precisam bind ao export novo e publicação. Seguir até exportação/QA completo,
 filtros22CW12CAv73PHB e21armadurasPHB; arquivos49PNG72dpi e2ZIP já no OUT.
+
+Acabamentos de fonte: pacote acabamentos-revisados.json29 registros substitui o
+rascunho metadados-revisados.json3. Acrescenta Proficiência por registro nas24
+armas/munições (cabeçalho da tabela original; dardos seguem a zarabatana), corrige
+PTDerrubada “disparo”→“ataque à distância” e duas variantes Explosiva “será”→“possa”
+afetar usuário conforme área/distância, mais slots dos2 broches e nomePTFlagelo.
+Produtores/normalização não regeneraram os pacotes históricos já publicados.
+Local29 REAL passou, com rollback, regras completas, mídia, relações e rawAST
+preservados. Publicador agora permite description controlado, só ENsemAST; sehá
+AST exige publicador completo de correção/revinculação. Fonte coletiva pública
+continua intacta; nada desses29 foi publicado neste ponto. O primeiro teste local
+falhou apenas por fixture sem propriedade10; o segundo pegou coerção FKstr→int,
+corrigida antes de qualquer escrita em produção. Teste final29 passou.
+
+Notas agora72/36registros: notas-conteudo-revisado-v3.json é o texto final, incluindo
+Derrubada/Explosiva. Não usar os rascunhos66/v1 ou72/v2 anteriores. Fazer bind SÓ
+APÓS acabamentos29 ao export novo para os digests corretos. Tudo ainda pendente
+do CI/master/deploy91 e da publicação/QA; continuar sem encerrar em status parcial.

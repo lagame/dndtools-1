@@ -97,9 +97,19 @@ local integral com rollback e foram publicados pelos serviços canônicos. O
 publicador agora confere a normalização antes de qualquer proposta, inclusive
 no dry-run, para impedir a repetição dessa falsa prontidão.
 
-Três ajustes de metadados foram preparados e passaram por publicação canônica
-local com rollback: os broches Badge of Valor e Medal of Gallantry ocupam o
+Um pacote final de29 complementos foi preparado e passou por publicação canônica
+local com rollback. Ele inclui a proficiência do cabeçalho das tabelas em cada
+um dos24 registros de armas/munição (dardos seguem a zarabatana, sem inventar
+uma proficiência separada). Também corrige duas qualificações PT: Derrubada
+permite armas de ataque à distância, sem a restrição adicional a disparo;
+Explosiva pode afetar o usuário conforme a área/distância, sem atingi-lo
+automaticamente em todo golpe corpo a corpo. As duas variantes mantêm seus preços.
+
+Os broches Badge of Valor e Medal of Gallantry ocupam o
 pescoço pela regra explícita do DMG214; o título PT de Scourge passa a
 “Flagelo (açoite)”, mantendo o termo do PDF e o alias anterior pesquisáveis.
 Textos completos, valores, mídia, relações e árvores de criação permanecem
-preservados. Esses três ajustes ainda aguardam publicação nesta revisão.
+preservados. O publicador recusa alterações EN de descrição com árvore de criação:
+nesses casos é necessário o publicador completo que revincula a expressão revisada.
+Este pacote substitui o rascunho anterior de três metadados e ainda aguarda
+publicação nesta revisão. As notas finais agora são72, em36 registros EN/PT.

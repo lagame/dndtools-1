@@ -66,6 +66,8 @@ FIXES = {
  ('warrior_exit_wound','pt'): [
   ('Quando a munição ou arma perfurante atinge um objeto, ela é destruída.','Quando a munição ou arma perfurante atinge um objeto, ela para.','EN p.134 says it stops, not that it is destroyed.'),
   ('(mas não as armas corporais arremessadas, como espadas e machados)','', 'EN says any ranged weapon; the PT exclusion of thrown melee weapons is absent from the original.')],
+ ('warrior_knockback','pt'): [('Somente as armas de disparo podem adquirir essa habilidade','Somente as armas de ataque à distância podem adquirir essa habilidade','EN permits ranged weapons; it does not add the PT projectile-only restriction.')],
+ ('warrior_explosive','pt'): [('mas o usuário será afetado pelo dano adicional','embora o usuário possa ser afetado pelo dano adicional','EN says the wielder may be affected, not always. The blast is centered on the target, so actual distance matters.')],
  ('warrior_sacred','pt'): [('mesmo para algumas armas duplas','inclusive para armas duplas desses tipos','EN allows double weapons among the specified dagger, sword and axe families.')],
  ('warrior_silver','pt'): [('ficará assustada','ficará encolhida de medo','EN cower is the cowering condition, not frightened.'),
   ('plano abissal do Pandemônio','plano do Pandemônio','Pandemonium is a plane separate from the Abyss.'),
