@@ -8747,3 +8747,20 @@ msgstr "MP4 pronto com faixa de áudio usando os ajustes atuais do som."
 
 msgid "This browser cannot export MP4 with sound. MP4 downloads here will be silent."
 msgstr "Este navegador não consegue exportar MP4 com som. Os MP4 baixados aqui ficarão sem áudio."
+
+#: templates/dnd/items/item_detail.html
+msgid "Original book image"
+msgstr "Ilustração original do livro"
+
+#: templates/dnd/items/item_detail.html
+msgid "Art credit"
+msgstr "Crédito da arte"
+
+#: templates/dnd/items/item_detail.html
+msgid "page"
+msgstr "página"
+
+#: templates/dnd/items/item_detail.html
+#, python-format
+msgid "Original book image of %(name)s"
+msgstr "Ilustração original do livro de %(name)s"

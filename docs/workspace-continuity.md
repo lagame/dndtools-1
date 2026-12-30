@@ -886,3 +886,38 @@ Depois de publicar páginas e suportes, coletar referencias-producao-v3.json nov
 assemble_complete_equipment.py aceita --references para não sobrescrever o v2.
 Revisar/congelar o pacote com IDs reais e 18 links confirmados; então Items, artes,
 notas, exportações novas e QA público. Não substituir o objetivo por apenas relatório.
+
+### Publicação CA/CD e correção solicitada do tapete — 30/12/2026
+
+PR86 integrado em 177f65460073ae539b9d6cfbaa51352491ca8abe; CI da revisão final
+52669824495/52669832287 verdes. Deploy oficial 52671505802: sucesso, restauração
+82 tabelas/4934 magias e integridade dos 682 arquivos. Foram publicados 5 Rules,
+2 ItemProperties, 18 páginas de Spell, 163 Items EN/PT (94 CA + 69 CD), 162 conjuntos
+de requisitos, 32 artes originais e 50 notas. Recibos em
+output/curadoria-equipamentos-complete-arcane-divine/. Todos os 1414 Items anteriores
+permaneceram idênticos ao baseline; total atual 1577. Pacote de criação exato
+equipamentos-aprovados-v1.json SHA d7d5ef173f2c5947003c3a97face770d3ef93d2c621b020c4a437b75e4bafbf2.
+QA publicado: 326 páginas integrais, 10 regras, 64 verificações de arte e 134 filtros
+HTTP sem falhas. Edge real: 184 casos, 640 medições de imagens nos cinco temas,
+EN/PT, 1440/390px, sem falhas. ZIPs e galerias separados por livro em
+output/ilustracoes-equipamentos/complete-arcane e complete-divine, com escala
+nativa comum de 72 dpi, sem ampliar pixels. As 3 artes CA mostram os itens em uso.
+
+Após essa verificação, o usuário contestou a troca de 9m para 0m no Tapete de
+Boas-Vindas (Item2417), afirmando que o zero é erro do arquivo original. A imagem
+EN p150 de fato imprime Spd0ft e a PT p150 imprime Desl9m. Decisão editorial
+solicitada: adotar 9m/30ft, documentar a divergência e não alegar errata oficial.
+Pacote tapete-correcao-aprovada.json preparado; ainda não publicado nesta entrada.
+Inclui EN/PT, mesmas expressões de requisitos religadas ao novo digest e revisão
+das mesmas duas notas existentes. Publicador canônico novo validado localmente
+com aprovação real em transação externa e rollback confirmado. Nenhum outro campo
+é autorizado por esse pacote. Leitura inicial e provas visuais foram preservadas.
+
+Branch fix/item-art-portuguese-labels contém também 4 mensagens gettext ausentes
+nas legendas de arte em PT. Catálogo compilado localmente, 7 testes de arte e 7 de
+extração/requisitos passaram. A base local tinha migration0032 pendente; foi aplicada
+para ficar em paridade com produção, sem outras migrations pendentes. PR/deploy
+seguintes devem concluir legendas e então publicar o pacote do tapete; depois
+exportação nova e QA das páginas afetadas, preservação dos outros 162 novos e dos
+1414 anteriores. Não tratar os pacotes originais/recibos como se já contivessem a
+correção posterior do usuário. O fechamento final ainda deve registrar essa etapa.

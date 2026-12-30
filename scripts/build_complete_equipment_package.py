@@ -44,8 +44,7 @@ SOURCE_FIXES={
  'arcane_dyrr':[('uma parede de lâminas giratórias','uma parede circular de lâminas giratórias','EN allows only the ringed wall form.')],
  'arcane_phoenix':[('asas encolhidas','asas abertas','EN describes wings unfurled.'),
                     ('as patas protegendo a testa','as patas protegendo as têmporas','EN places the legs at the temples, not the brow.')],
- 'arcane_rug':[('Desl. 9 m','Desl. 0 m','EN animated rug has speed 0 ft.'),
-               ('o adversário ficará imobilizado','o tapete manterá o adversário agarrado','EN establishes a grapple hold, not the pinned condition.')],
+ 'arcane_rug':[('o adversário ficará imobilizado','o tapete manterá o adversário agarrado','EN establishes a grapple hold, not the pinned condition.')],
  'arcane_stones':[('nâo é enviada','não é enviada','Portuguese spelling.'),
                   ('ciente de isso ocorreu','ciente de que isso ocorreu','Portuguese grammar.')],
  'arcane_mastery':[('cajado axiomático da repulsão +4','cajado axiomático repelente +4','Clouting is the Repelente weapon property, not the repulsion spell.'),
@@ -277,6 +276,11 @@ def reviewed_sources():
             text=re.sub(r'\s+',' ',text).replace('good/ law','good/law')
             if row['language']=='pt':text=text.replace(' Abjuração (forte);','\n\nAbjuração (forte);')
         if row['language']=='en':
+            if row['key']=='arcane_rug':
+                before='Spd 0 ft.';after='Spd 30 ft.'
+                assert before in text
+                text=text.replace(before,after)
+                changes.append(dict(before=before,after=after,reason='Owner-requested editorial choice on 2026-12-30: preserve the Portuguese edition speed of 9 m. The English PDF prints 0 ft.; this divergence is documented, not presented as a confirmed official erratum.'))
             if row['key']=='divine_dawnstar':
                 before='Cost 31,108 + 2,464 XP';after='Cost 31,108 gp + 2,464 XP'
                 assert before in text
