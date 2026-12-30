@@ -1,4 +1,4 @@
-"""Publish source-bound bibliographic context through the canonical note service."""
+"""Publish source-bound context and applied official errata through the note service."""
 import argparse
 import base64
 import hashlib
@@ -37,7 +37,8 @@ with transaction.atomic():
  for row in rows:
   item=items[row['target_pk']];assert item.name==row['expected_name']
   assert row['source_digest']==source_digest(item)
-  assert row['content']['kind']=='context' and row['resource']=='Item' and row['status']=='published'
+  assert row['content']['kind'] in ('context','official_erratum') and row['resource']=='Item' and row['status']=='published'
+  if row['content']['kind']=='official_erratum':assert row['content']['applied'] is True
   assert row['locale'] in ('en','pt-br') and row['expected_revision']==0 and 'id' not in row
   validate_content(row['content'])
   plans.append({k:v for k,v in row.items() if k!='expected_name'})
