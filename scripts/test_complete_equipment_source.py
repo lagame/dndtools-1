@@ -1,9 +1,11 @@
 """Regression checks for source damage and alternative creation prerequisites."""
 import unittest
+from unittest.mock import patch
 
 from complete_equipment_source import clean_line,joined
 from build_complete_equipment_package import metadata
 from complete_equipment_requirements import Requirements
+from assemble_warrior_adventurer_equipment import consumable_entries, variants, weapon_statistics
 
 
 class SourceTests(unittest.TestCase):
@@ -76,6 +78,35 @@ class RequirementsTests(unittest.TestCase):
             dict(requirements='Craft Wondrous Item, Reviewed Spell'),{})
         self.assertEqual(root['children'][1]['target_id'],20)
         self.assertEqual(spells,['20'])
+
+
+class WarriorAdventurerTests(unittest.TestCase):
+    def test_explosive_melee_and_ranged_are_distinct_prices(self):
+        rows=variants(dict(key='warrior_explosive',en_heading='Explosive',pt_heading='Explosiva',kind='weapon_enhancement'),{})
+        self.assertEqual([(r['suffix'],r['bonus']) for r in rows],[('melee',2),('ranged',3)])
+
+    def test_dart_bundle_and_nonlethal_weapons_keep_table_meaning(self):
+        darts=weapon_statistics('warrior_darts','en')
+        self.assertIn('ten darts',darts);self.assertIn('not zero values',darts)
+        self.assertIn('0.5 lb.',darts)
+        self.assertIn('nonlethal',weapon_statistics('warrior_boomerang','en'))
+        self.assertIn('não letal',weapon_statistics('warrior_mancatcher','pt'))
+
+    def test_costly_scrolls_include_components_once_without_inflating_xp_or_days(self):
+        refs=dict(feats=[dict(id=1,name='Scribe Scroll',rulebook_id=6,page=99)],
+                  spells=[dict(id=2,name='Hindsight',rulebook_id=54,page=151,slug='hindsight'),
+                          dict(id=3,name="Nightstalker's Transformation",rulebook_id=54,page=155,slug='nightstalkers-transformation')],
+                  support_rules_existing=[])
+        rows=[dict(kind='scroll',tradition='arcane',level=9,base_price=3825,source_page=131,
+                   spell=dict(name='Hindsight',pt_name='Pós-Cognição',en_page=151,pt_page=152)),
+              dict(kind='scroll',tradition='arcane',level=5,base_price=1125,source_page=131,
+                   spell=dict(name='Nightstalker’s Transformation',pt_name='Transformação Noturna',en_page=155,pt_page=157))]
+        with patch('assemble_warrior_adventurer_equipment.consumables',return_value=rows):
+            result=consumable_entries(refs,Requirements(refs),{'scroll':{'id':18}})
+        self.assertEqual([r['en']['price_gp'] for r in result],['4825','1425'])
+        self.assertEqual([r['en']['cost_to_create'] for r in result],['2,912.50 gp + 153 XP; 4 days','862.50 gp + 45 XP; 2 days'])
+        self.assertEqual([r['creation_requirements']['children'][-1]['cost_gp'] for r in result],['1000','300'])
+        self.assertIn('Diamante em formato de ampulheta',result[0]['creation_requirements']['children'][-1]['pt_br'])
 
 
 if __name__=='__main__':unittest.main()

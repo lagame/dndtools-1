@@ -1062,3 +1062,35 @@ adaga dentada omite condição ataque furtivo, dente troca ingerido por feriment
 Pele da Fera troca penalidade de armadura por falha arcana, Amigo dos Gatunos
 converte1oz em0,5kg, e Musa troca15 graduações de uso por10 (criação continua10).
 Registrar correções nas notas, não duplicar discussão editorial no corpo das regras.
+
+Rodada Guerreiro/Aventureiro: PR89 integrado f45c8f245c2eb044ccbe2ee88e7a88a2ef616109,
+CI52692064613/52692070608 e master52692934618 aprovados; deploy52693850479 concluído,
+backup restaurado82 tabelas/4934 magias. Prova privada em
+LOCALAPPDATA/dndtools-backups/workspace/adventurer-warrior-curation/backup-proof-pr89.json.
+Publicados apoios7: Rules61–64, ItemProperty11, ItemActivationType18–19. Páginas70
+magias do livro54 preenchidas sem mudar textos, relações/traduções. Recibos
+suportes-commit.json e paginas-commit.json no OUT canônico desta rodada.
+
+Branch atual feat/warrior-adventurer-catalog-curation sobre f45c8f2. Os quatro
+stashes/worktrees antigos foram reconferidos e preservados. Backup adicional206
+arquivos próprios antes da troca em curation-draft-before-content-branch.zip,
+SHA3b174495b1910a329d13d63332a55e2664ddae2f61460e32e89848217e4f6871.
+Builders versionáveis preparados:135 bases EN/PT,245 variantes,243 novas44CW+199CAv,
+2 complementos para IDs2118/2130. Canonical local243 passou com rollback; Combat
+Casting fica na AST, não no campo legado filtrado required_feats. Onze testes fonte
+passaram. Equipamentos novos ainda NÃO publicados neste ponto.
+
+Artes:49 PNG separados72dpi,47 associações identificadas e2 cápsulas genéricas
+sem reagente confirmado. Não vincular as genéricas a tipos específicos. Vial/Frasco
+usa raster PT400×662 reduzido à escala EN, conferido visualmente; o raster inglês
+174×288 é inferior e sua extração crua inverte a aparência por Decode do PDF.
+Recortes incluem polígonos para excluir vizinhos, sem reconstrução. Revisão das
+49 prévias concluída; arte de Beastskin é a ilustração de uso completo da p128.
+Manifesto/ZIP por livro no OUT/artes, ainda sem associação em produção.
+
+Continuar execução: revisão congelada dos pacotes, CI/integração dos builders,
+publicar243 itens pelos serviços canônicos, complementar2 antigos preservando IDs,
+associar47 artes, publicar notas EN/PT (inclui errata do Gládio e custos calculados),
+exportação nova e QA integral HTTP/filtros/browser desktop/mobile/temas. Não encerrar
+em inventário. Baseline1575 itens fora de2118/2130 no catalogo-preservacao-inicial.json:
+de5e5157a4866f00dc827ad8659ce67edf3459a0a8ecfa3004345fc96174bee9.
