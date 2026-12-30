@@ -86,6 +86,28 @@ class ItemNavigationTests(TestCase):
             response = self.client.get(prefix + '/equipment/armor/')
             self.assertIn(spikes.pk, {item.pk for item in response.context['item_list']})
 
+    def test_complete_book_equipment_uses_verified_categories_without_global_name_matching(self):
+        arcane = Rulebook.objects.create(name='Complete Arcane', slug='complete-arcane', dnd_edition=self.book.dnd_edition)
+        divine = Rulebook.objects.create(name='Complete Divine', slug='complete-divine', dnd_edition=self.book.dnd_edition)
+        expected = {}
+        for book, name, typ, category in (
+            (arcane, "Warlock's Scepter", 'MAG', 'rods'),
+            (divine, 'Chromatic Rod', 'MAG', 'rods'),
+            (arcane, 'Starmetal', 'MUN', 'special-materials'),
+            (self.book, "Warlock's Scepter", 'MAG', 'magical'),
+            (self.book, 'Chromatic Rod', 'MAG', 'magical'),
+            (self.book, 'Starmetal', 'MUN', 'by-rulebook'),
+        ):
+            item = Item.objects.create(name=name, slug='verified-equipment-'+str(len(expected)),
+                                       rulebook=book, type=typ, description='Source rules.')
+            expected[item.pk] = category
+        self.assertEqual(dict(classified_items(Item.objects.filter(pk__in=expected)).values_list('pk', 'catalog_category')), expected)
+        for prefix in ('', '/pt-br'):
+            for category in ('rods', 'special-materials'):
+                page = self.client.get(prefix + '/items/categories/' + category + '/', {'rulebook__slug': arcane.slug})
+                self.assertEqual({item.pk for item in page.context['item_list']},
+                                 {pk for pk, assigned in expected.items() if assigned == category and Item.objects.get(pk=pk).rulebook_id == arcane.pk})
+
     def test_localized_breadcrumbs_menu_and_crafting_cost(self):
         for slug, leaf in [('padded-armor', 'armor-and-shields'), ('potion-bracer', 'by-rulebook'),
                            ('tactical-vest', 'by-rulebook'), ('mithral-heavy-shield', 'armor-and-shields'),
