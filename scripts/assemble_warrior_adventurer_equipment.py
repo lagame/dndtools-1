@@ -11,7 +11,7 @@ from build_warrior_adventurer_equipment import BASES, OUT
 from warrior_adventurer_source_review import reviewed
 from warrior_adventurer_spells import consumables, verify_headings
 from build_complete_equipment_package import metadata
-from build_dmg_catalog_package import canonical_english
+from complete_equipment_source import canonical_english
 from complete_equipment_requirements import Requirements, condition, group, normalized
 
 # Cost, Small damage, Medium damage, critical, range increment in ft,

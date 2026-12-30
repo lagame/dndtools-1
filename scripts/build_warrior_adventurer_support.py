@@ -2,7 +2,7 @@
 import json
 from build_warrior_adventurer_equipment import OUT
 from complete_equipment_source import joined
-from build_dmg_catalog_package import canonical_english
+from complete_equipment_source import canonical_english
 from warrior_adventurer_source_review import reviewed
 
 
