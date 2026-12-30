@@ -279,7 +279,7 @@ class ItemFilter(django_filters2.FilterSet):
         label=_('Price bonus')
     )
     price_gp = django_filters2.RangeFilter(
-        label=_('Price in GP (range)'),
+        label=_('Price in GP (range)'), localize=True,
     )
     property__slug = django_filters2.MultipleChoiceFilter(
         label=_('Property'), choices=property_choices

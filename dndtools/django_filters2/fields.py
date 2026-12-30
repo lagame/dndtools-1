@@ -1,4 +1,5 @@
 from django import forms
+from django.utils.translation import gettext_lazy as _
 
 from django_filters2.widgets import RangeWidget, LookupTypeWidget
 
@@ -7,13 +8,17 @@ class RangeField(forms.MultiValueField):
 
     def __init__(self, *args, **kwargs):
         fields = (
-            forms.DecimalField(),
-            forms.DecimalField(),
+            forms.DecimalField(localize=kwargs.get('localize', False)),
+            forms.DecimalField(localize=kwargs.get('localize', False)),
         )
         super(RangeField, self).__init__(fields, *args, **kwargs)
 
     def compress(self, data_list):
         if data_list:
+            lower, upper = data_list
+            if lower is not None and upper is not None and lower > upper:
+                raise forms.ValidationError(
+                    _('The maximum must be greater than or equal to the minimum.'), code='invalid_range')
             return slice(*data_list)
         return None
 

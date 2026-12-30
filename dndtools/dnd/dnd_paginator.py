@@ -61,7 +61,7 @@ class DndPaginator():
             self.get_vars = ''
         if 'page_size' in get_vars:
             del get_vars['page_size']
-        self.hidden_inputs = get_vars.items()
+        self.hidden_inputs = [(key, value) for key, values in get_vars.lists() for value in values]
 
     def print_navigation(self):
         template = get_template('dnd/dndpaginator_navigation.html')

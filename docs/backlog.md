@@ -43,3 +43,17 @@ O **Assassino Luminoso (ND 3)** ilustra duas notas para o mesmo registro.
   O cadastro manteve 1d6, com crítico ×3. O bônus de obra-prima afeta apenas
   a jogada de ataque. A nota pode apontar para o complemento editorial de
   Ronassic, v1.0, nota 001, e para as [regras de armas](https://www.d20srd.org/srd/equipment/weapons.htm).
+
+## Cobertura de equipamentos por livro — 29/12/2026
+
+1. **Prioridade alta: informar cobertura no seletor de livros.** Na auditoria de
+   produção, 25 dos 154 livros tinham algum registro de equipamento; o seletor
+   oferecia todos. Benefício: explicar resultados vazios e distinguir livro/edição
+   sem cadastro de filtro quebrado. Exibir nomes localizados, edição e quantidade
+   aplicável à categoria. Preservar a visibilidade das lacunas do catálogo.
+2. **Prioridade seguinte: curadoria dos livros ainda sem equipamentos.** Preparar
+   inventário por fonte e página para um lote próprio; quantidade zero no banco
+   não prova que a obra não contenha equipamentos. Exemplo confirmado: filtro do
+   Player's Handbook 3.0 sem registros, enquanto o PHB 3.5 tem 134.
+
+Evidências locais em `output/qa-filtro-equipamentos-20261229/ampliacao/`.

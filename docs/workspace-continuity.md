@@ -629,3 +629,45 @@ Estado final de CI/merge das ferramentas será registrado no fechamento.json des
 mesmo diretório. As quatro listagens públicas PHB EN/PT contêm todos os 73/21 links
 esperados; oito verificações da ampliação por clique preservam tamanho/proporção
 e fechamento por Escape. Prints finais de armadura élfica e arco foram abertos.
+
+
+### Rechecagem solicitada do filtro em produção — 29/12/2026
+
+Usuário relatou zero armas ao filtrar Livro do Jogador. Rechecagem real do
+formulário Edge em produção retornou 73 armas e 21 armaduras/escudos/acessórios
+em EN/PT. Celular 390 px também passou. Paginação para página 2 e alteração para
+5000 itens preservam o filtro; os 73/21 links pertencem ao PHB 3.5, livro ID 6.
+URL completa com campos opcionais vazios gerada pelo formulário também passou.
+A opção Player's Handbook 3.0 retorna zero; não presumir que foi a escolhida pelo
+usuário. Link exato do caso que zerou solicitado por pergunta assíncrona, ainda
+sem resposta nesta checagem. Não declarar a falha do usuário corrigida ou sua
+causa identificada: não reproduzida com PHB 3.5. Nenhuma alteração no código ou
+conteúdo da produção foi feita nesta rechecagem.
+Evidências: output/qa-filtro-equipamentos-20261229/RELATORIO-FILTROS-PRODUCAO.md,
+JSONs e screenshots no mesmo diretório. Apenas este registro local de continuidade
+foi acrescentado. PR #83 anterior já integrado: 887538fb70de6c9584335ee792bf29bd4560c1a5,
+CI 52450995506 e 52450990590 aprovadas; detalhe no fechamento.json anterior.
+
+### Ampliação da auditoria de filtros — 29/12/2026
+
+Usuário pediu investigar outros casos. Snapshot somente de leitura: 1414 itens,
+154 livros no seletor, 25 com equipamentos cadastrados. Conferência de IDs por
+livro/categoria/nome/preço/tipo/edição/propriedade, em EN/PT, sem editar catálogo.
+Fontes e evidências em output/qa-filtro-equipamentos-20261229/ampliacao/.
+Falhas reais reproduzidas:
+- Seleções múltiplas de edição e propriedade se perdiam ao mudar itens por página:
+  146 resultados viraram 9. QueryDict.items() retinha só o último valor por nome.
+- Preço PT com vírgula invalidava o formulário e mostrava os 1414 itens sem os
+  filtros. Intervalo 0,01–0,10 PO no PHB deveria mostrar oito registros.
+- Intervalo invertido (10 até 1) mostrava zero sem explicar o erro de intervalo.
+- Filtro explícito de bônus zero era ignorado e retornava todos os 1414 itens.
+
+Correção na branch fix/catalog-filter-interactions: preservar todos os valores
+dos campos múltiplos; localizar os limites decimais do filtro de preço; validar
+ordem dos limites; distinguir zero de valor vazio nos filtros numéricos. Seis
+testes novos de interação e 22 existentes focados passaram (28 no total).
+Sem migração ou mudança em regras/nomes/artes/traduções dos equipamentos.
+Prosseguir por PR, revisão, CI e deploy-vps.yml; depois repetir matriz pública e
+interações desktop/celular. Resultado final deve ficar no relatório desse diretório.
+Lacunas dos livros sem dados registradas por prioridade em docs/backlog.md, sem
+atribuir a elas a falha específica do usuário nem inferir conteúdo inexistente.
