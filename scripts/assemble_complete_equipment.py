@@ -64,9 +64,6 @@ SLOTS={
  **{f'arcane_{key}':4 for key in ['fochluchan','mac_fuirmidh','doss','canaith','cli','anstruth','ollamh']}}
 
 SOURCE_NOTES={
- 'arcane_rug':(
-     'The English PDF prints Spd 0 ft.; the supplied Portuguese edition prints Desl. 9 m. This catalog adopts 9 m (30 ft.) as an explicit editorial choice requested by the owner. No official erratum confirming that speed was found in the supplied errata. The separate command range remains 30 ft. (9 m).',
-     'O PDF inglês imprime Spd 0 ft.; a edição portuguesa fornecida imprime Desl. 9 m. O catálogo adota 9 m (30 pés) como decisão editorial expressamente solicitada pelo proprietário. Não foi encontrada confirmação desse deslocamento na errata oficial fornecida. A distância para dar comandos continua sendo, separadamente, 9 m (30 pés).'),
  'arcane_curdled_death':(
      'The English original includes 6 HD in both the “4 to 6” and “6 or more” groups, while the Portuguese edition places only creatures with more than 6 HD in the last group. This overlap is unresolved in the supplied errata; the DM must decide the effect on a creature with exactly 6 HD.',
      'O original inglês inclui 6 DV tanto no grupo “4 a 6” quanto no grupo “6 ou mais”, enquanto a edição portuguesa reserva o último grupo para criaturas com mais de 6 DV. Essa sobreposição não é resolvida pela errata fornecida; o Mestre deve decidir o efeito sobre uma criatura com exatamente 6 DV.'),

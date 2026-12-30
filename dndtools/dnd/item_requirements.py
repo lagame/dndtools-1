@@ -1,6 +1,7 @@
 """Validate and present reviewed creation requirements without rewriting the source."""
 
 from collections import defaultdict
+from decimal import Decimal, InvalidOperation
 from hashlib import sha256
 import json
 from unicodedata import normalize
@@ -70,6 +71,17 @@ def _node(value, *, depth=0, budget):
             raise ValidationError(_('Each group must contain at least two requirements.'))
         return {'op': value['op'], 'children': [_node(child, depth=depth + 1, budget=budget) for child in children]}
     kind = value.get('kind')
+    if kind == 'component':
+        _fields(value, ('kind', 'en', 'pt_br', 'cost_gp'))
+        raw = value['cost_gp']
+        try:
+            cost = Decimal(raw) if isinstance(raw, str) and len(raw) <= 24 else Decimal('NaN')
+        except InvalidOperation:
+            cost = Decimal('NaN')
+        if not cost.is_finite() or not 0 < cost <= 1_000_000 or cost != cost.quantize(Decimal('.01')):
+            raise ValidationError(_('Use a positive component cost with at most two decimal places.'))
+        return {'kind': kind, 'en': _text(value['en'], 2000), 'pt_br': _text(value['pt_br'], 2000),
+                'cost_gp': format(cost, 'f')}
     if kind == 'condition':
         _fields(value, ('kind', 'en', 'pt_br'))
         return {'kind': kind, 'en': _text(value['en'], 2000), 'pt_br': _text(value['pt_br'], 2000)}
@@ -108,6 +120,18 @@ def _leaves(node):
         yield node
     for child in node.get('children', ()):
         yield from _leaves(child)
+
+
+def component_cost(node):
+    """Consumed materials already included in market price; no invented choice of recipe."""
+    if node.get('kind') == 'component':
+        return Decimal(node['cost_gp'])
+    costs = [component_cost(child) for child in node.get('children', ())]
+    if node.get('op') == 'any':
+        if any(cost != costs[0] for cost in costs):
+            raise ValidationError(_('Alternative recipes must have the same component cost.'))
+        return costs[0]
+    return sum(costs, Decimal(0))
 
 
 def _related(rows):
@@ -191,6 +215,12 @@ def validate_submission(raw, *, lock=False):
             errors.append(_('Row %(row)s · Item name, book or page does not match item #%(item)s.') % {'row': line, 'item': pk})
             continue
         source_book = books.get(source['rulebook_id'])
+        try:
+            full_cost = component_cost(row['requirements'])
+            if full_cost and (item.price_gp is None or item.price_bonus or full_cost > item.price_gp):
+                raise ValidationError(_('Component cost must be included in the item’s fixed market price.'))
+        except ValidationError as error:
+            errors.extend(error.messages)
         item_system = books[item.rulebook_id].dnd_edition.system
         if source_book is None:
             errors.append(_('Row %(row)s · The reviewed source book does not exist.') % {'row': line})

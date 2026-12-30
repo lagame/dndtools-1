@@ -536,7 +536,18 @@ def save_catalog_entry(resource, form, reviewer, *, creating):
         entry.verified_author = reviewer
         entry.verified_time = timezone.now()
     entry.full_clean()
-    entry.save()
+    if not creating:
+        # Catalog forms cannot upload these files. Saving an untouched FieldFile
+        # would turn a legacy NULL into an empty filename during a text edit.
+        excluded_files = {field.name for field in entry._meta.concrete_fields
+                          if isinstance(field, models.FileField) and field.name not in form.fields}
+    else:
+        excluded_files = set()
+    if excluded_files:
+        entry.save(update_fields=[field.name for field in entry._meta.concrete_fields
+                                  if not field.primary_key and field.name not in excluded_files])
+    else:
+        entry.save()
     form.save_m2m()
     if hasattr(form, 'save_details'):
         form.save_details(entry)

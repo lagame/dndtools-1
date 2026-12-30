@@ -8764,3 +8764,18 @@ msgstr "página"
 #, python-format
 msgid "Original book image of %(name)s"
 msgstr "Ilustração original do livro de %(name)s"
+
+msgid "Consumed material component"
+msgstr "Componente material consumido"
+
+msgid "Component cost included in market price (gp)"
+msgstr "Custo do componente incluído no preço de mercado (PO)"
+
+msgid "Use a positive component cost with at most two decimal places."
+msgstr "Informe um custo de componente positivo com no máximo duas casas decimais."
+
+msgid "Alternative recipes must have the same component cost."
+msgstr "Receitas alternativas devem ter o mesmo custo de componentes."
+
+msgid "Component cost must be included in the item’s fixed market price."
+msgstr "O custo do componente deve estar incluído no preço de mercado fixo do item."

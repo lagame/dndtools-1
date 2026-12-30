@@ -42,7 +42,7 @@
       type: find('type'), group: find('group'), children: find('children'),
       named: find('named'), condition: find('condition'), name: find('original_name'),
       book: find('reference_book'), page: find('reference_page'), target: find('target_id'),
-      en: find('en'), pt: find('pt_br'),
+      en: find('en'), pt: find('pt_br'), component: find('component'), cost: find('cost_gp'),
       up: find('up'), down: find('down'), remove: find('remove'), add: find('add'),
     };
     controls.set(node, state);
@@ -62,6 +62,7 @@
     state.target.value = value?.target_id ?? '';
     state.en.value = value?.en ?? '';
     state.pt.value = value?.pt_br ?? '';
+    state.cost.value = value?.cost_gp ?? '';
     if (Array.isArray(value?.children)) {
       state.children.append(...value.children.map((child) => createNode(child)));
     }
@@ -75,9 +76,11 @@
     function applyType() {
       const type = state.type.value;
       const grouped = isGroup(type);
-      const isCondition = type === 'condition';
+      const isCondition = type === 'condition' || type === 'component';
       state.group.hidden = !grouped;
       setPanel(state.condition, isCondition);
+      setPanel(state.component, type === 'component');
+      state.cost.required = type === 'component';
       setPanel(state.named, !grouped && !isCondition && type !== 'none');
       state.en.required = state.pt.required = isCondition;
       state.name.required = !state.named.hidden;
@@ -129,7 +132,11 @@
     const type = state.type.value;
     if (isGroup(type)) return { op: type, children: [...state.children.children].map(serialize) };
     if (type === 'none') return { op: 'none' };
-    if (type === 'condition') return { kind: type, en: state.en.value.trim(), pt_br: state.pt.value.trim() };
+    if (type === 'condition' || type === 'component') {
+      const result = { kind: type, en: state.en.value.trim(), pt_br: state.pt.value.trim() };
+      if (type === 'component') result.cost_gp = state.cost.value.trim();
+      return result;
+    }
     const result = { kind: type, original_name: state.name.value.trim() };
     if (state.book.value && state.page.value) {
       result.reference = { rulebook_id: Number(state.book.value), page: Number(state.page.value) };

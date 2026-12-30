@@ -1,13 +1,14 @@
 from django.conf import settings
 from django.contrib.auth.models import User
 from datetime import timedelta
+import json
 
 from django.core.exceptions import ValidationError
 from django.test import TestCase,override_settings
 from django.utils import timezone
 
 from dnd.editorial import approve,editable_form,source_digest
-from dnd.models import DndEdition,EditorialProposal,PublishedTranslation,Rulebook,Spell,SpellDescriptor,SpellSchool
+from dnd.models import DndEdition,EditorialProposal,Item,PublishedTranslation,Rulebook,Spell,SpellDescriptor,SpellSchool
 
 
 class EditorialSourcePreservationTests(TestCase):
@@ -60,6 +61,27 @@ class EditorialSourcePreservationTests(TestCase):
         self.spell.effect='A gust of wind';self.spell.save()
         self.publish(dict(self.snapshot(),effect=''))
         self.assertIsNone(self.spell.effect)
+
+    def test_item_rule_edit_preserves_legacy_null_files_and_existing_file_references(self):
+        item=Item.objects.create(name='Existing equipment',slug='existing-equipment',
+            rulebook=self.spell.rulebook,type='MUN',price_gp=15,weight=20,description='Original rule.')
+        for filename in (None,'existing-art.png'):
+            with self.subTest(filename=filename):
+                Item.objects.filter(pk=item.pk).update(image=filename,image_original=filename)
+                item.refresh_from_db();before=Item.objects.filter(pk=item.pk).values().get()
+                payload={}
+                for name in editable_form('Item').base_fields:
+                    field=Item._meta.get_field(name);value=field.value_from_object(item)
+                    payload[name]=[obj.pk for obj in value] if field.many_to_many else value
+                payload=json.loads(json.dumps(payload,default=str))
+                payload['description']='Corrected equipment rule '+str(filename)
+                proposal=EditorialProposal.objects.create(resource='Item',action='correct',target_pk=item.pk,
+                    payload=payload,source_digest=source_digest(item),author=self.owner,source_reference='Source p.154')
+                approve(proposal,self.owner)
+                after=Item.objects.filter(pk=item.pk).values().get()
+                self.assertEqual(after['description'],payload['description'])
+                for field,value in before.items():
+                    if field not in ('description','description_html'):self.assertEqual(after[field],value,field)
 
     @override_settings(SPELL_TRANSLATION_WORKFLOW_ENABLED=True,
                        SPELL_TRANSLATION_COORDINATION_ACK=('magias','catalogo'))

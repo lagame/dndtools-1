@@ -7,7 +7,7 @@
             <li>{% include 'dnd/items/item_requirement_node.html' with node=child only %}</li>
         {% endfor %}
     </ul>
-{% elif node.kind == 'condition' %}
+{% elif node.kind == 'condition' or node.kind == 'component' %}
     <span>{% if language == 'pt-br' %}{{ node.pt_br }}{% else %}{{ node.en }}{% endif %}</span>
 {% else %}
     <strong>{% if node.kind == 'feat' %}{% translate 'Feat' %}{% elif node.kind == 'spell' %}{% translate 'Spell' %}{% else %}{% translate 'Psionic power' %}{% endif %}</strong> ·

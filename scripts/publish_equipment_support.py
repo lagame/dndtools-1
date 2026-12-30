@@ -1,4 +1,4 @@
-"""Create reviewed Rule/ItemProperty support records through owner proposals.
+"""Create reviewed rules and equipment taxonomy through owner proposals.
 
 Only a frozen data package is passed to the existing deployed editorial service.
 Dry-run is read-only. Commit requires a restored backup and an exact package hash.
@@ -20,7 +20,8 @@ from django.conf import settings
 from django.contrib.auth.models import User
 from django.db import transaction
 from dnd.editorial import approve,editable_form,serialize_form,translation_form,source_digest,owner
-from dnd.models import Rule,ItemProperty,EditorialProposal,PublishedTranslation
+from dnd.models import Rule,ItemProperty,ItemActivationType,EditorialProposal,PublishedTranslation
+from dnd.equipment_publication import validate_book_scope
 raw=base64.b64decode('__PACKAGE_B64__')
 assert hashlib.sha256(raw).hexdigest()=='__PACKAGE_SHA__'
 package=json.loads(raw)
@@ -30,16 +31,24 @@ assert package['review'].get('evidence') and package['review'].get('mode')=='own
 actor=User.objects.get(username=settings.ADMINS[0][0]);assert owner(actor)
 entries=package['entries'];assert 1<=len(entries)<=20
 assert len({r['key'] for r in entries})==len(entries)
-assert all(r['resource'] in ('Rule','ItemProperty') for r in entries)
-models={'Rule':Rule,'ItemProperty':ItemProperty}
+assert all(r['resource'] in ('Rule','ItemProperty','ItemActivationType') for r in entries)
+models={'Rule':Rule,'ItemProperty':ItemProperty,'ItemActivationType':ItemActivationType}
+includes_activations=any(entry['resource']=='ItemActivationType' for entry in entries)
+book_ids=validate_book_scope(package,[55,56])
+assert all(entry['en']['rulebook'] in book_ids for entry in entries if entry['resource']=='Rule')
 def state():
-    return dict(Rule=list(Rule.objects.filter(rulebook_id__in=[55,56]).order_by('pk').values('id','name','slug','body','rulebook_id','page_from','page_to')),
+    result=dict(Rule=list(Rule.objects.filter(rulebook_id__in=book_ids).order_by('pk').values('id','name','slug','body','rulebook_id','page_from','page_to')),
                 ItemProperty=list(ItemProperty.objects.order_by('pk').values('id','name','slug')))
+    if includes_activations:
+        result['ItemActivationType']=list(ItemActivationType.objects.order_by('pk').values('id','name','slug'))
+    return result
 with transaction.atomic():
     # Lock existing taxonomy rows as well as the creation scope for these books.
     list(ItemProperty.objects.select_for_update().order_by('pk').values_list('pk',flat=True))
+    if includes_activations:
+        list(ItemActivationType.objects.select_for_update().order_by('pk').values_list('pk',flat=True))
     from dnd.editorial import lock_creation_books
-    lock_creation_books([55,56])
+    lock_creation_books(book_ids)
     before=state()
     assert before==package['expected_existing'],'Support records changed; refresh and review the exact package'
     for entry in entries:
