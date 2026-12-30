@@ -72,6 +72,24 @@ class ItemNavigationTests(TestCase):
                 detail = self.client.get(prefix + item.get_absolute_url())
                 self.assertEqual(detail.context['request'].item_category, 'weapons')
 
+    def test_weapons_that_also_act_as_shields_are_found_in_both_filtered_lists(self):
+        weapon=ItemSlot.objects.create(name='Weapon',slug='weapon')
+        shield=ItemProperty.objects.create(name='Shield',slug='shield')
+        items=[Item.objects.create(rulebook=self.book,name=name,slug=slug,type='MUN',body_slot=weapon,
+                                   property=shield,description='A weapon that also grants a shield bonus.')
+               for name,slug in [('Dwarven Buckler-Axe','dwarven-buckler-axe'),('Gnome Tortoise Blade','gnome-tortoise-blade')]]
+        excluded=Item.objects.create(rulebook=self.book,name='Shield enhancement',slug='shield-enhancement',
+                                     type='ENH',body_slot=weapon,property=shield,description='An enhancement, not a weapon.')
+        for prefix in ('','/pt-br'):
+            for route in ('/items/categories/weapons/','/equipment/armor/'):
+                page=self.client.get(prefix+route,{'rulebook__slug':self.book.slug,'_filter':'1'})
+                ids={item.pk for item in page.context['item_list']}
+                self.assertTrue({item.pk for item in items}<=ids)
+                self.assertNotIn(excluded.pk,ids)
+            for item in items:
+                detail=self.client.get(prefix+item.get_absolute_url())
+                self.assertEqual(detail.context['request'].item_category,'armor-and-shields')
+
     def test_shield_attachment_is_visible_without_reclassifying_special_materials(self):
         shield = ItemProperty.objects.create(name='Shield', slug='shield')
         both = ItemProperty.objects.create(name='Armor or shield', slug='armor-or-shield')

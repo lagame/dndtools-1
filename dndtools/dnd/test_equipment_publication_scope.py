@@ -1,7 +1,7 @@
 from django.core.exceptions import ValidationError
 from django.test import TestCase
 
-from dnd.equipment_publication import validate_book_scope
+from dnd.equipment_publication import validate_book_scope, validate_item_description_source
 from dnd.models import DndEdition, Rulebook
 
 
@@ -34,3 +34,9 @@ class EquipmentPublicationScopeTests(TestCase):
 
     def test_legacy_packages_keep_their_existing_scope(self):
         self.assertEqual(validate_book_scope({},[55,56]),[55,56])
+
+    def test_source_typography_is_checked_before_a_correction_can_be_committed(self):
+        original='<p>A reviewed source paragraph.</p>'
+        with self.assertRaisesMessage(ValidationError,'Normalize the English source typography'):
+            validate_item_description_source(original+'\n\nRange: —. Table 4–6.')
+        validate_item_description_source(original+'\n\nRange: --. Table 4--6.')

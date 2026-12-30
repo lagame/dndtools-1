@@ -1094,3 +1094,31 @@ associar47 artes, publicar notas EN/PT (inclui errata do Gládio e custos calcul
 exportação nova e QA integral HTTP/filtros/browser desktop/mobile/temas. Não encerrar
 em inventário. Baseline1575 itens fora de2118/2130 no catalogo-preservacao-inicial.json:
 de5e5157a4866f00dc827ad8659ce67edf3459a0a8ecfa3004345fc96174bee9.
+
+Avanço posterior: PR90 integrado e0c192c (CI52697433940/52697439097 verdes;
+head5e88eca41ba808904c0c1297a133dceed4a905ae). Sem mudança na árvore app frente a
+f45c8f2, então sem deploy desnecessário dessa rodada de scripts/docs. Itens44CW e
+199CAv publicados (recibos equipamentos-*-commit.json), requisitos172 ativos.
+Maul2118/Scourge2130 complementados por pacotes v2, propostas50554–50557. Tentativas
+v1 falharam na assertiva após a normalização canônica dos travessões: leitura nova
+complementos-reconciliacao.json provou rollback integral e0 propostas persistidas.
+Pacotes v2 e revisão próprios, sem sobrescrever recibos antigos. Não repetir v1.
+48 vínculos de47 artes identificadas publicados;2 cápsulas genéricas continuam
+somente na entrega, sem identidade de reagente. Manifesto/hash
+bdcca69dbbd1f136588b7b9a98bb0f931bc713d0e858e159bb8ffb0994c72772.
+
+Falha nova reproduzida em produção: filtro armas/CW20, correto22. Só IDs2524/2536
+faltam: armas que também são escudos, excluídas pela categoria principal. Alteração
+category_items para predicates diretos apenas armas/armaduras, preservando breadcrumb.
+14 testes Django focados e11 fonte passaram. Branch atual fix/hybrid-equipment-filters
+sobre e0c192c; bundle --all refs-before-hybrid-filter-fix.bundle privado verificado,
+4 stashes/worktrees antigos preservados. CI/master/deploy ainda a executar.
+
+Publicador de complementos ganhou preflight da normalização, para dry-run pegar a
+divergência antes de propor/salvar. Novo publish_equipment_metadata.py permite só
+body_slot EN e name PT, guarda estado integral, relações/requisitos e traduções.
+Pacote metadados-revisados.json3 entradas:2130 nomePTFlagelo(açoite);2604/2616 slot14
+throat por DMG214. Local real3 passou com rollback; NÃO publicar antes do código
+ser integrado/implantado. As66 notas EN/PT estão em notas-conteudo-revisado.json,
+ainda precisam bind ao export novo e publicação. Seguir até exportação/QA completo,
+filtros22CW12CAv73PHB e21armadurasPHB; arquivos49PNG72dpi e2ZIP já no OUT.
