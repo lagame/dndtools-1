@@ -76,6 +76,21 @@ class EquipmentFilterInteractionTests(TestCase):
                 self.assertTrue(f.form.is_valid(), f.form.errors)
                 self.assertEqual(f.qs.count(), expected)
 
+    def test_grouped_price_bounds_follow_locale_and_reject_malformed_groups(self):
+        item = Item.objects.create(name='Expensive piece', slug='filter-expensive-piece',
+            type='MUN', rulebook=self.book, price_gp='1200.50', description='Equipment rules.')
+        for prefix, lower, upper in [('/pt-br','1.000,00','1.500,00'),
+                                    ('','1,000.00','1,500.00'), ('/pt-br','1000.00','1500.00')]:
+            with self.subTest(prefix=prefix, lower=lower):
+                page = self.client.get(prefix + '/items/', {'rulebook__slug':self.book.slug,
+                    'price_gp_0':lower,'price_gp_1':upper})
+                self.assertFalse(page.context['filter'].form.errors)
+                self.assertEqual([row.pk for row in page.context['item_list']], [item.pk])
+        for prefix, lower in [('/pt-br','1.00,00'), ('','1,00.00')]:
+            page = self.client.get(prefix + '/items/', {'price_gp_0':lower})
+            self.assertIn('price_gp', page.context['filter'].form.errors)
+            self.assertContains(page, 'class="query-error"')
+
     def test_inverted_range_has_visible_validation_instead_of_silent_empty_results(self):
         for prefix in ['', '/pt-br']:
             page = self.client.get(prefix + '/items/', {'price_gp_0':'10','price_gp_1':'1','_filter':1})

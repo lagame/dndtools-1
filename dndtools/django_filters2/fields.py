@@ -1,15 +1,32 @@
+import re
 from django import forms
+from django.utils import formats
 from django.utils.translation import gettext_lazy as _
 
 from django_filters2.widgets import RangeWidget, LookupTypeWidget
+
+
+class RangeDecimalField(forms.DecimalField):
+    def to_python(self, value):
+        if self.localize and isinstance(value, str):
+            value = value.strip()
+            decimal = formats.get_format('DECIMAL_SEPARATOR')
+            thousands = formats.get_format('THOUSAND_SEPARATOR')
+            whole, separator, fraction = value.partition(decimal)
+            # Accept correctly grouped numbers copied from localized catalog prices.
+            if thousands and thousands != decimal and re.fullmatch(
+                    r'[+-]?\d{1,3}(?:' + re.escape(thousands) + r'\d{3})+', whole):
+                value = whole.replace(thousands, '') + separator + fraction
+        return super().to_python(value)
+
 
 class RangeField(forms.MultiValueField):
     widget = RangeWidget(attrs={"class":"range"})
 
     def __init__(self, *args, **kwargs):
         fields = (
-            forms.DecimalField(localize=kwargs.get('localize', False)),
-            forms.DecimalField(localize=kwargs.get('localize', False)),
+            RangeDecimalField(localize=kwargs.get('localize', False)),
+            RangeDecimalField(localize=kwargs.get('localize', False)),
         )
         super(RangeField, self).__init__(fields, *args, **kwargs)
 

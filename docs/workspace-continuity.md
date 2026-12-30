@@ -671,3 +671,13 @@ Prosseguir por PR, revisão, CI e deploy-vps.yml; depois repetir matriz pública
 interações desktop/celular. Resultado final deve ficar no relatório desse diretório.
 Lacunas dos livros sem dados registradas por prioridade em docs/backlog.md, sem
 atribuir a elas a falha específica do usuário nem inferir conteúdo inexistente.
+
+
+Atualização da correção: valores agrupados como 1.000,00 PT e 1,000.00 EN também
+são aceitos, mantendo rejeição de agrupamentos malformados e suporte ao ponto
+nas URLs numéricas. Sete testes novos + 22 existentes passaram (29 focados).
+CI inicial detectou mensagem gettext duplicada adicionada nesta frente; removida
+para reutilizar a tradução já existente, validada por msgfmt. PR #84, revisão
+automática sem achados no primeiro commit. Aguardar CI do commit final, implantar
+pelo workflow oficial e executar testar_matriz.py e testar_interacoes.py no
+subdiretório ampliacao das evidências. Nenhum dado editorial deve ser alterado.
