@@ -57,10 +57,12 @@ def build():
             relic=relic.replace('por um clérigo que acredita','por um personagem que acredita')
             relic=relic.replace('sacrificar temporariamente uma magia especificada','sacrificar temporariamente um espaço de magia do nível especificado')
             relic=relic.replace('não poderá mais usar essa magia','não poderá mais usar esse espaço de magia')
+            relic=relic.replace('Por exemplo, Jozan','O exemplo impresso a seguir diverge da ficha da estrela d’alva: a ficha específica exige um espaço de 7º nível, ou Fé Verdadeira com 13 DV. O catálogo segue essa ficha específica; o exemplo é preservado para documentar a divergência.\n\nPor exemplo, Jozan')
             relic=relic.replace('As relíquias geralmente não podem ser compradas','Se Jozan possuísse Fé Verdadeira, poderia igualmente usar a estrela d’alva a partir do 7º nível sem sacrificar um espaço de magia, segundo o exemplo original; veja a divergência com a ficha específica abaixo.\n\nAs relíquias geralmente não podem ser compradas')
             relic=relic.replace('As descrições a seguir indicam','O exemplo original usa um espaço de 4º nível para a estrela d’alva, mas a ficha específica da relíquia exige 7º nível ou Fé Verdadeira com 13 DV. Os registros deste catálogo seguem a exigência da ficha específica.\n\nAs descrições a seguir indicam')
             relic+='\n\nA recompensa sugerida no original para devolver uma relíquia perdida é metade de seu preço de mercado, sujeita à interpretação e à relação dos personagens com a igreja.'
         else:
+            relic=relic.replace('For example, Jozan','The following original example conflicts with dawnstar’s specific entry, which requires a seventh-level slot or True Believer with at least 13 HD. The catalog follows that specific entry; the original example is retained to document the discrepancy.\n\nFor example, Jozan')
             relic+='\n\nThe original example uses a fourth-level slot for dawnstar, but the specific relic entry requires a seventh-level slot or True Believer with at least 13 HD. This catalog follows the specific entry.'
         bodies[('relics',lang)]=tidy(relic)
         staff=next(r['following_context'] for r in sections.values() if r['book']=='divine' and r['language']==lang and r['following_context'])
