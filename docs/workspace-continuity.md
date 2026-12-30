@@ -681,3 +681,208 @@ para reutilizar a tradução já existente, validada por msgfmt. PR #84, revisã
 automática sem achados no primeiro commit. Aguardar CI do commit final, implantar
 pelo workflow oficial e executar testar_matriz.py e testar_interacoes.py no
 subdiretório ampliacao das evidências. Nenhum dado editorial deve ser alterado.
+
+
+### Fechamento da auditoria ampliada de filtros — 29/12/2026
+
+PR #84 integrada, SHA 5a78f812a4481722329cd2a9ea7b3a43d98b6bc1. CI final
+52647809935 e 52647804068 aprovadas; 594 testes da aplicação. Deploy oficial
+52648766254 concluído com sucesso, com backup restaurado e integridade de código
+verificados. Repetição em produção: 120 casos de filtros e 16 interações reais
+Edge EN/PT, 1440/390, zero falhas. Busca com duas edições e duas propriedades
+mantém 146 ao trocar quantidade por página; faixa 0,01–0,10 PO PHB retorna oito.
+Preço agrupado por idioma, intervalo invertido e bônus zero confirmados.
+
+Identidades, nomes publicados e campos usados nos filtros dos 1414 itens ficaram
+idênticos no snapshot antes/depois; nenhum registro editorial foi publicado ou
+editado nesta correção. Todos os 25 livros com algum equipamento foram incluídos
+na matriz, além do PHB 3.0 vazio. Livros sem dados continuam como lacunas de
+curadoria registradas no backlog; não afirmar que a fonte não contém equipamentos.
+Relatório: output/qa-filtro-equipamentos-20261229/ampliacao/RELATORIO-FINAL.md.
+Provas estruturadas e versões no fechamento.json desse diretório. Capturas reais
+após deploy abertas e conferidas. Somente este fechamento de continuidade local
+permanece sem commit; código da aplicação coincide com o master implantado.
+
+
+### Curadoria autorizada de Complete Arcane / Complete Divine — em andamento
+
+Usuário disse “prossiga” após o relatório de lacunas. Iniciada curadoria dos dois
+livros, com criação dos registros faltantes EN/PT e aproveitamento das artes
+originais quando identificadas. Branch feat/complete-arcane-divine-equipment,
+base master 5a78f81. Backup privado continuity-before-curation.zip e bundle de
+todas as refs em dndtools-backups/workspace/complete-arcane-divine-curation.
+Quatro stashes e worktrees preexistentes preservados. Nenhum dado publicado ainda.
+
+Fontes locais encontradas EN/PT para ambos. IDs de livro 55 (Complete Arcane) e
+56 (Complete Divine), ambos DnD 3.5; leitura atual confirmou zero Items e Rules.
+Artefatos em output/curadoria-equipamentos-complete-arcane-divine/: fontes.json
+registra caminhos, SHA e páginas; textos completos, capítulos, linhas e capturas.
+CA EN 207 páginas SHA 416d5035b842f2c2beb9f96482f4ed3b713e84b0cfd201eb69890c3f5223a033;
+CD EN 208 páginas SHA 181dae61c4caf5d0ca2a27814f4fb8dab93eb693a338ad339da0c554350e0267;
+CA PT 198 páginas SHA 6d0360d2f82d3bdc1ecc8582d636416d57f28127aabb522f683cc8bd237e22cf;
+CD PT 198 páginas SHA e3aa1f0f5344dc9887ab38077b6423fe0fbb4586791dc8e23cabfcdee2e393ee.
+Páginas impressas EN = PDF-1; PT = PDF-4. Capítulos de equipamento:
+CA 137–150; CD 91–106. A edição PT de CD reordena alfabeticamente os registros;
+nunca cruzar por posição ou presumir a mesma página da edição EN.
+
+Erratas locais encontradas dentro de 3ECollectedErrata.ZIP e extraídas para os
+artefatos: CompArcaneErrata03162005.pdf (1 p., SHA 14aa2bbc2dc65f9e3adb326305f8bcbae628fcc17e3b0578215f1a63181f4eac)
+e CompDiv_Errata09102004.pdf (2 p., SHA 25ec087f369a645250ad9b860210024343f4cd87281a0aee7cf6725d660c85b4).
+A CD corrige staff of hunting spirits: spirit bear/wolf -> phantom bear/wolf.
+Não foi encontrada alteração de equipamento na errata CA lida. Ler integralmente.
+
+Novos scripts próprios ainda sem commit: complete_equipment_source.py e
+build_complete_equipment_package.py. O primeiro remove espaços falsos após
+ligaturas somente quando comprovados pela sobreposição das caixas de glifos;
+separa colunas com os mesmos limites de página enfrentada verificados. O segundo
+mapeia 137 descrições-base EN/PT (68 CA + 69 CD), 274 seções encontradas. JSON
+secoes-rascunho.json ainda é rascunho: exige leitura integral, correções e expansão
+de variantes. Tabela 5-2 EN tem rótulos Celestia: áreas superiores PDF143 y<360 e
+PDF144 y<300 são excluídas do corpo e devem ser curadas separadamente. Contextos
+gerais após cada item ficam preservados em following_context, para reutilizar.
+
+Planejamento ainda não publicado: aproximadamente 163 registros Item após
+variantes (94 CA, contando 7 formas alternativas e 12 bastões de substituição de
+energia: 4 tipos x 3 graus; 69 CD = 46 relíquias + 23 cajados). Conferir contagem
+na versão final, sem inventar registros por ilustração. Bow of the wintermoon é
+descrito em CD p.93 (preço 36.300), mas não aparece na Tabela 4-1 p.92; incluir.
+As relíquias precisam preservar uso por divindade + slot divino OU True Believer,
+incluindo regra geral de nível equivalente a clérigo, e os custos explícitos que
+não são sempre metade do preço de mercado. Não inferir mínimo do criador do CL
+impresso. Bônus +1..+5 e graus de bastões devem ter preço inequívoco por variante.
+
+Avaliar registros de regras auxiliares (formas alternativas, magias contingentes,
+grimórios com Tabela 5-1, relíquias e cajados) e propriedade Spellbook pelo serviço
+editorial canônico. Não criar magia contingente como objeto físico. Publicar
+suportes primeiro somente após revisão; congelar/revalidar pacote Item depois de
+resolver links para os IDs reais. Modelos existentes suportam Rule e ItemProperty
+via propostas/approve; importador CSV genérico pressupõe rulebook e não serve
+para ItemProperty. Reutilizar recorded_run nos transportes e recibos imutáveis.
+Referências atuais de produção em referencias-producao-inicial.json; refs de Feat
+/Spell precisam incluir page para pré-requisitos estruturados (a primeira coleta
+traz só ID/nome/livro). Item cost_to_create tem 128 caracteres e required_extra 255;
+regras completas ficam em description + árvores de criação, sem abreviar dados.
+
+Ainda fazer: conferir integralmente as fontes e metadados dos 137 textos-base,
+requisitos/variantes, tabelas e errata; revisar/cortar artes em 150 DPI comum;
+criar suportes/itens/traduções pelo fluxo canônico, verificar páginas completas
+EN/PT, bytes/créditos, categorias, filtros e layout real. Se houver mudança de
+código de aplicação, PR/CI/master/deploy-vps.yml obrigatórios. Não alegar revisão
+editorial independente: curadoria e aprovação direta autorizadas pelo proprietário.
+
+### Curadoria CA/CD — conferência concluída e publicação preparada
+
+Lidos os 137 textos-base EN/PT, tabelas funcionais e erratas. Scripts próprios
+separam 163 Items (94 CA, 69 CD), com nomes/valores por variante, requisitos ALL/ANY,
+7 proteções de grimório, 46 relíquias e 33 cajados de cargas. A magia contingente
+é Rule, não Item físico. Correções pontuais e seu antes/depois estão em
+build_complete_equipment_package.py e conferencia-integral-rascunho.md (nome do
+artefato ainda é rascunho; a leitura integral já ocorreu). As árvores preservam
+rajada mística OU martelo do caos, desejo restrito OU milagre e requisitos de nível
+por bônus; não inferem um mínimo do criador a partir do NC impresso.
+
+Seis suportes bilíngues preparados: cinco Rules e ItemProperty Spellbook/Grimório.
+Dry-run de produção validado, SHA 6eda667c999fcf58dce3a49b6c3c34ce7f95fb925351d55edb6b7f86f5a00635.
+Dezoito magias do CD sem página possuem metadado confirmado pelos títulos e
+níveis no PDF, sem mudar regras/traduções; pacote e dry-run em magias-paginas-*.json,
+SHA 5772bca8933265e2af3c4026faf879ee71edc8f3b59135876ac1784d2fdbc3ae.
+Nada disso foi publicado até este checkpoint. Transportes usam propostas/approve
+do serviço existente, transação, conferência do estado, SHA, backup restaurado e
+recibos imutáveis. Os primeiros erros de leitura das magias ficaram nos recibos
+consulta-paginas-magias*.json; foram operações somente de leitura. A segunda
+coleta foi concluída e exportou 18 snapshots completos.
+
+Validação canônica local dos 6 suportes e 163 Items passou com rollback confirmado;
+três referências CA tinham página apenas em produção, sendo preenchidas como
+fixtures temporárias locais dentro do rollback. Não eram referências inválidas em
+produção. Seis testes unitários novos de ligaturas, frações e alternativas passaram.
+
+Arte: a hipótese inicial de 150 DPI foi descartada após medir as imagens internas.
+Os PDFs EN têm arte nativa de aproximadamente 72 DPI; as versões PT variam e não
+oferecem resolução uniforme maior para o conjunto. Há 32 recortes identificados
+(3 CA em uso por personagem, 29 CD), todos na escala original comum de 72 DPI,
+sem ampliação. extract_complete_item_art.py recompõe apenas os tiles originais,
+preserva a proporção e separa trechos de ilustrações vizinhas. Não desenha partes
+ausentes. Provas e ZIPs separados estão no diretório de artefatos. Conferência
+visual final dos últimos retoques de Pain/espada ainda pendente neste checkpoint.
+
+PR #85 integrado e implantado: b41db9e307c19a5388685d078f6d357f51bd7902,
+CI 52662792355 e 52662816787 verdes, revisão automática sem achados, workflow
+deploy-vps.yml 52664092956 concluído. Backup restaurado: 82 tabelas e 4934 magias;
+log privado SHA 62c52f9be4904a56cfdfd72782a7c4eaff3de2143d8557389cc4ef0a545b3f85.
+Classificação distingue Starmetal, Warlock's Scepter e Chromatic Rod pelos livros
+verificados. O repositório usado para PR/CI/deploy é lagame/dndtools-1 (remote fork),
+nunca o upstream dndtools/dndtools. Um push ao upstream falhou sem alterar nada.
+
+Checkout segue feat/complete-arcane-divine-equipment, agora em b41db9e, com esta
+continuidade modificada e os novos scripts próprios ainda a versionar. ZIP privado
+pending-before-pr85-merge.zip confere 432 arquivos pendentes por SHA; bundle
+pr85-reviewed.bundle preserva todas as refs. Stashes/worktrees antigos intactos.
+Próximas etapas executáveis: versionar/revisar os transportes de suporte/páginas,
+publicar os dois pacotes após prova de backup; resolver IDs reais de Rule/propriedade,
+reler referências de magias após atualizar páginas, congelar pacote Item final e
+publicar pelo importador canônico. Depois artes, notas/errata vinculadas ao digest
+final, exportação nova, conferência integral EN/PT, filtros, bytes e layout real.
+Incarnation conserva os três nomes de magia não definidos no original, com dúvida
+explícita; não associar a Visage of the Deity por suposição. Aroma of Curdled Death
+explica a sobreposição de 6 DV do original; não inventar uma errata oficial.
+
+### PR #86 — preservação editorial necessária antes dos dados
+
+PR de tooling aberto sobre 1f5d1c8, CI inicial verde. A revisão automática encontrou
+action='edit' no publicador de páginas; o correto é 'correct', que respeita claims
+de tradução. Corrigido, com guard_approval também no dry-run e teste de claim ativa.
+Nenhum commit de dados foi executado com a ação incorreta.
+
+O dry-run estrito v2 mostrou que ModelForm converteria campos vazios '' em NULL e
+removeria espaços/quebras externos de description em Stormrage. Não aceitar essas
+mudanças como efeito lateral da página. A correção em dnd/editorial.py restaura
+campos de texto cujo valor submetido é equivalente ao original pela conversão do
+próprio campo; edições reais e remoções intencionais continuam funcionando. O
+publicador passa o payload original e confere o estado completo após aprovação.
+Quatro regressões específicas passaram, incluindo preservação de texto/vazios/
+relações/digest PT, alteração real, limpeza real e proteção de claim. Essa mudança
+de aplicação requer novo CI/revisão/master/deploy-vps.yml antes de usar o publicador.
+
+Baseline adicional de TODOS os 1414 Items/traduções/relações/requisitos/notas foi
+capturado privadamente em catalog-guard-before.json. Digest
+142113ce2f7d8d5ab258e715d73a069924dc2a4e281316d405c5394b608f072a,
+IDs e hash em preservacao-inicial.json. Conferir os mesmos IDs depois da publicação.
+Prova de backup pr85 já salva privadamente, mas o deploy desta correção terá prova
+nova. PR86 ainda deve ser atualizado/integrado/implantado. Fontes e pacotes seguem
+os mesmos; nenhum Item/Rule/ItemProperty nem metadado das 18 magias foi publicado.
+
+### Pacote final antes da publicação — sete suportes
+
+A lista Outros itens maravilhosos reconhecia apenas as páginas do DMG. Foi
+acrescentada classificação por ItemProperty wondrous-item, com regressão que
+preserva prioridade de itens vestidos e não absorve cajados de outra origem. O
+pacote de suporte agora tem 5 Rules + 2 propriedades (Spellbook, Wondrous item),
+total 7, e o conjunto local tem 170 novos registros com os 163 Items. O validador
+local desse conjunto passou e confirmou rollback. Navegação: seis testes verdes;
+editorial/preservação: 68 testes verdes. Sete testes de extração/requisitos verdes.
+
+Na revisão expandida dos 163 nomes corrigiram-se artigos de anéis/cajados e Cítara.
+Pesos explícitos preservam libras do EN e usam 0,45 kg/lb no PT, em concordância
+com o cabeçalho do catálogo. Dawnstar recupera a unidade gp omitida no custo EN,
+confirmada como PO no PT. Os três pré-requisitos não definidos de Incarnation
+viraram condições bilíngues explícitas que exigem decisão do Mestre, sem referências
+a magias fabricadas. Armas de Haste foi preservado no Casaco Escarlate: confirmado
+no LdJ PT PDF114 que é o termo oficial para reach weapons, inclusive corrente e
+chicote; a mudança especulativa para armas de alcance foi retirada antes de publicar.
+
+O publicador de notas aceita contexto e errata oficial já aplicada, validada pelo
+serviço canônico; usar official_erratum no Cajado dos Espíritos Caçadores depois
+das artes, sempre com o digest final. As fontes podem ter URL vazia quando são
+PDFs locais fornecidos, evitando inventar um link público para a errata.
+
+ATENÇÃO: suportes-final.json / SHA6eda e o dry-run de 6 suportes são históricos e
+ficaram obsoletos. Congelar novamente o pacote atual de 7 entradas, revisar e rodar
+dry-run antes de commit. O pacote de 18 páginas permanece magias-paginas-final.json,
+SHA5772bca8933265e2af3c4026faf879ee71edc8f3b59135876ac1784d2fdbc3ae, sem aceitar
+normalização de texto/vazios como efeito lateral. Exige a função restore_unchanged_text
+implantada oficialmente. Nenhuma nova escrita editorial em produção até aqui.
+Depois de publicar páginas e suportes, coletar referencias-producao-v3.json novo;
+assemble_complete_equipment.py aceita --references para não sobrescrever o v2.
+Revisar/congelar o pacote com IDs reais e 18 links confirmados; então Items, artes,
+notas, exportações novas e QA público. Não substituir o objetivo por apenas relatório.

@@ -46,8 +46,9 @@ CATEGORIES = {
     'worn-magic-items': (_('Worn magic items'), MAGIC, MAGIC_ITEM & Q(body_slot__slug__in=(
         'body', 'arms', 'face', 'feet', 'hands', 'head', 'shoulders', 'throat', 'torso', 'waist',
     ))),
-    'wondrous-items': (_('Other wondrous items'), MAGIC, MAGIC_ITEM & Q(
-        rulebook__slug='dungeon-masters-guide-v35', page__range=(246, 268))),
+    'wondrous-items': (_('Other wondrous items'), MAGIC, MAGIC_ITEM & (
+        Q(property__slug='wondrous-item') | Q(
+            rulebook__slug='dungeon-masters-guide-v35', page__range=(246, 268)))),
     'armor-enhancements': (_('Armor and shield enhancements'), MAGIC, ENHANCEMENT & Q(
         property__slug__in=('armor', 'armor-or-shield', 'shield', 'metal-armor', 'light-armor'))),
     'weapon-enhancements': (_('Weapon enhancements'), MAGIC, ENHANCEMENT & Q(

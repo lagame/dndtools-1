@@ -489,12 +489,31 @@ def lock_creation_books(book_ids, *, wait=True):
             'Another batch is publishing records in this rulebook. Try again when it finishes.')) from error
 
 
+def restore_unchanged_text(form):
+    """Keep existing text byte-for-byte when a form only edits other fields.
+
+    ModelForm cleaning trims text and maps nullable empty strings to None even
+    when their submitted value is unchanged. Such normalization must not silently
+    rewrite an approved rule or invalidate its translation during a page edit.
+    """
+    entry = form.instance
+    for field in entry._meta.concrete_fields:
+        if (isinstance(field, (models.CharField, models.TextField))
+                and field.name in form.fields and field.name in form.initial
+                and field.name in form.cleaned_data
+                and form.fields[field.name].to_python(form.initial[field.name]) == form.cleaned_data[field.name]):
+            setattr(entry, field.attname, form.initial[field.name])
+    return entry
+
+
 def save_catalog_entry(resource, form, reviewer, *, creating):
     """Save a validated catalog form, including its related and typed fields."""
     if creating:
         validate_new_edition(resource, form)
         detect_duplicate(resource, form)
     entry = form.save(commit=False)
+    if not creating:
+        restore_unchanged_text(form)
     # Optional JSON list fields must retain their non-null model defaults.
     for field in entry._meta.concrete_fields:
         if (isinstance(field, models.JSONField) and not field.null and field.has_default()
