@@ -2,7 +2,7 @@
 
 Diretriz: [produto](diretrizes-produto.md). Prioridade pelo benefício para jogar e
 preparar sessões, com fidelidade às fontes. Este documento não substitui evidências
-de funcionamento ou de publicação. Atualizado em 28/12/2026.
+de funcionamento ou de publicação. Atualizado em 30/12/2026.
 
 ## P0 — entrega atual, antes da publicação
 
@@ -32,6 +32,17 @@ de funcionamento ou de publicação. Atualizado em 28/12/2026.
    fonte antes de habilitar, com custos e responsável pelo XP explícitos.
 5. **Preparação de encontros e tesouros conectada ao bestiário:** orçamento e livros
    da campanha, equipamento adequado e tesouros reutilizáveis nas ferramentas.
+6. **P1 — levar os equipamentos recém-curados à Forja com regras próprias:** CA/CD
+   já têm 163 registros publicados, 162 expressões de requisitos e fontes EN/PT.
+   Ampliar perfis de compatibilidade por registro, sem associar uma peça desconhecida
+   a uma arma genérica. Aceite: orçamento e requisitos reproduzíveis, exceções e
+   dúvidas explícitas, retorno ao catálogo, desktop/celular e ambos os idiomas.
+7. **P2 — encontrar cajados diretamente no catálogo:** os capítulos CA/CD oferecem
+   33 cajados, além da relíquia Staff of the Unyielding Oak. Estruturar uma taxonomia
+   dedicada com fontes para todos os livros, sem classificá-los automaticamente
+   como armas ou itens maravilhosos. Aceite: IDs e contagens por livro conferidos,
+   filtros persistentes e nomes bilíngues. Complementa a ferramenta de cajados do
+   primeiro item sem misturar navegação com fórmulas de criação personalizadas.
 
 ## Referências de produto pesquisadas
 
