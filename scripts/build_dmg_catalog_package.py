@@ -4,13 +4,13 @@ The Portuguese OCR is not authoritative for numbers. Explicit translations and
 tables below are checked against the English passages; illustrations never imply
 an extra ability, a potion identity, a market price or a crafting prerequisite.
 """
-import ast
 import hashlib
 import json
 import re
 from pathlib import Path
 
 import fitz
+from complete_equipment_source import canonical_english
 
 from build_equipment_catalog_package import (ROOT, OUT, DMG_EN, DMG_PT, normalized_text,
                                             source_lines, write_json)
@@ -141,16 +141,6 @@ def en_text(section):
     text = text.split('Helm of Comprehend Languages and Read')[0].rstrip()
     text = re.sub(r'\s*•\s*', '\n\n* ', text)
     return text
-
-
-def canonical_english(text):
-    # A negative sign is numeric data, not a Textile em dash. Preserve ranges.
-    text = re.sub(r'(?<![\w/])[–−](?=\d)', '-', text)
-    module = ast.parse((ROOT/'dndtools/dnd/utilities.py').read_text(encoding='utf-8'))
-    function = next(n for n in module.body if isinstance(n, ast.FunctionDef) and n.name == 'remove_special_chars')
-    scope = {'re': re}
-    exec(compile(ast.Module(body=[function], type_ignores=[]), 'canonical-source-normalization', 'exec'), scope)
-    return scope['remove_special_chars'](text, strict=True)
 
 
 def textile_table(headers, rows):

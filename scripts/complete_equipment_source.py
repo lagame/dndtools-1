@@ -1,9 +1,22 @@
 """Read the supplied Complete books without merging facing-page columns."""
 import re
 import unicodedata
+import ast
+from pathlib import Path
 
 
 LIGATURES = {'ﬁ':'fi','ﬂ':'fl','ﬀ':'ff','ﬃ':'ffi','ﬄ':'ffl'}
+
+
+def canonical_english(text):
+    """Match the catalog normalizer without importing PDF tools or Django."""
+    text = re.sub(r'(?<![\w/])[–−](?=\d)', '-', text)
+    root = Path(__file__).resolve().parents[1]
+    module = ast.parse((root/'dndtools/dnd/utilities.py').read_text(encoding='utf-8'))
+    function = next(n for n in module.body if isinstance(n, ast.FunctionDef) and n.name == 'remove_special_chars')
+    scope = {'re': re}
+    exec(compile(ast.Module(body=[function], type_ignores=[]), 'canonical-source-normalization', 'exec'), scope)
+    return scope['remove_special_chars'](text, strict=True)
 
 
 def clean_line(spans):
