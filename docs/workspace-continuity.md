@@ -826,3 +826,28 @@ final, exportação nova, conferência integral EN/PT, filtros, bytes e layout r
 Incarnation conserva os três nomes de magia não definidos no original, com dúvida
 explícita; não associar a Visage of the Deity por suposição. Aroma of Curdled Death
 explica a sobreposição de 6 DV do original; não inventar uma errata oficial.
+
+### PR #86 — preservação editorial necessária antes dos dados
+
+PR de tooling aberto sobre 1f5d1c8, CI inicial verde. A revisão automática encontrou
+action='edit' no publicador de páginas; o correto é 'correct', que respeita claims
+de tradução. Corrigido, com guard_approval também no dry-run e teste de claim ativa.
+Nenhum commit de dados foi executado com a ação incorreta.
+
+O dry-run estrito v2 mostrou que ModelForm converteria campos vazios '' em NULL e
+removeria espaços/quebras externos de description em Stormrage. Não aceitar essas
+mudanças como efeito lateral da página. A correção em dnd/editorial.py restaura
+campos de texto cujo valor submetido é equivalente ao original pela conversão do
+próprio campo; edições reais e remoções intencionais continuam funcionando. O
+publicador passa o payload original e confere o estado completo após aprovação.
+Quatro regressões específicas passaram, incluindo preservação de texto/vazios/
+relações/digest PT, alteração real, limpeza real e proteção de claim. Essa mudança
+de aplicação requer novo CI/revisão/master/deploy-vps.yml antes de usar o publicador.
+
+Baseline adicional de TODOS os 1414 Items/traduções/relações/requisitos/notas foi
+capturado privadamente em catalog-guard-before.json. Digest
+142113ce2f7d8d5ab258e715d73a069924dc2a4e281316d405c5394b608f072a,
+IDs e hash em preservacao-inicial.json. Conferir os mesmos IDs depois da publicação.
+Prova de backup pr85 já salva privadamente, mas o deploy desta correção terá prova
+nova. PR86 ainda deve ser atualizado/integrado/implantado. Fontes e pacotes seguem
+os mesmos; nenhum Item/Rule/ItemProperty nem metadado das 18 magias foi publicado.

@@ -10,7 +10,8 @@ from django.conf import settings
 from django.contrib.auth.models import User
 from django.db import transaction
 from dnd.models import Spell,EditorialProposal,PublishedTranslation
-from dnd.editorial import approve,owner,editable_form,serialize_form,source_digest
+from dnd.editorial import approve,owner,editable_form,restore_unchanged_text,source_digest
+from spell_workflow.service import guard_approval
 raw=base64.b64decode('__PACKAGE_B64__');assert hashlib.sha256(raw).hexdigest()=='__PACKAGE_SHA__'
 package=json.loads(raw);assert package['schema']=='dndtools.spell-source-pages.v1'
 assert package.get('review',{}).get('decision')=='approved' and package['review'].get('evidence')
@@ -32,12 +33,15 @@ with transaction.atomic():
   before_translation=source_digest(obj,translation=True)
   translations=list(PublishedTranslation.objects.filter(resource='Spell',target_pk=obj.pk).order_by('pk').values())
   payload=dict(row['expected_fields'],page=row['page'])
+  draft=EditorialProposal(resource='Spell',action='correct',target_pk=obj.pk,author=actor,
+      payload=payload,source_digest=row['expected_digest'],source_reference=row['source_reference'])
+  guard_approval(draft,obj,actor)
   form=editable_form('Spell')(payload,instance=obj);assert form.is_valid(),form.errors.as_json()
-  normalized=json.loads(json.dumps(serialize_form(form),default=str))
-  assert normalized==payload,(obj.pk,'Form normalization would change another spell field')
+  restore_unchanged_text(form)
+  assert fields(obj)==payload,(obj.pk,'Form normalization would change another spell field')
   if __COMMIT__:
-   proposal=EditorialProposal.objects.create(resource='Spell',action='edit',target_pk=obj.pk,author=actor,
-       payload=serialize_form(form),source_digest=row['expected_digest'],source_reference=row['source_reference'],
+   proposal=EditorialProposal.objects.create(resource='Spell',action='correct',target_pk=obj.pk,author=actor,
+       payload=payload,source_digest=row['expected_digest'],source_reference=row['source_reference'],
        review_note='Owner-authorized equipment curation: confirmed missing printed page only, package __PACKAGE_SHA__.')
    approve(proposal,actor);obj.refresh_from_db()
    assert fields(obj)==payload,(obj.pk,'Unexpected change outside the printed page')
