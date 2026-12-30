@@ -1,6 +1,7 @@
 from datetime import datetime, timedelta
 
 from django import forms
+from django.core.validators import EMPTY_VALUES
 from django.db.models import Q
 from django.utils.translation import gettext_lazy as _
 
@@ -63,8 +64,7 @@ class Filter(object):
             value = value[0]
         else:
             lookup = self.lookup_type
-        if value:
-            #
+        if value not in EMPTY_VALUES:
             return qs.filter(**{'%s__%s' % (self.name, lookup): value})
         return qs
 
@@ -76,7 +76,7 @@ class Filter(object):
             value = value[0]
         else:
             lookup = self.lookup_type
-        if value:
+        if value not in EMPTY_VALUES:
             return {'%s__%s' % (self.name, lookup): value}
         return {}
 
