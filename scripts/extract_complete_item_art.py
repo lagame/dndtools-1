@@ -6,11 +6,14 @@ Reassemble only the original image tiles; preserve scale and source pixels.
 """
 import hashlib,json
 from pathlib import Path
+import re
+import unicodedata
 import zipfile
 
 import fitz
 
-from build_complete_equipment_package import OUT
+from build_complete_equipment_package import OUT,BASES
+from assemble_complete_equipment import variants
 
 
 # Printed source page and the exact artist credit printed on that page.
@@ -133,13 +136,21 @@ def extract():
                         clip.y1=min(clip.y1,758)
                     clip=(clip+(-2,-2,2,2))&page.rect
                     pix=page.get_pixmap(matrix=fitz.Matrix(1,1),clip=clip,alpha=False)
-                pix.set_dpi(72,72);image=target/(key+'.png');pix.save(image)
+                names=variants(next(b for b in BASES if b['key']==key),{})
+                assert len(names)==1,(key,'Illustrated variant needs an explicit identity')
+                name_en,name_pt=names[0]['en'],names[0]['pt']
+                filename=re.sub(r'[^a-z0-9]+','-',unicodedata.normalize('NFKD',name_pt).encode('ascii','ignore').decode().lower()).strip('-')+'.png'
+                pix.set_dpi(72,72);image=target/filename;pix.save(image)
                 results.append(dict(key=key,book=book,printed_page=printed,pdf_page=printed+1,
+                    name_en=name_en,name_pt_br=name_pt,source_pdf_file=path.name,source_pdf_path=str(path),
+                    method='Original embedded raster tiles reassembled at their page positions and rendered without enlargement',
+                    coordinate_system='PDF page points (1/72 inch), top-left origin',scale=1,
                     rect=list(clip),width=pix.width,height=pix.height,dpi=72,native_min_dpi=round(native_min,2),image_file=image.relative_to(OUT/'artes').as_posix(),
                     sha256=hashlib.sha256(image.read_bytes()).hexdigest(),source_sha256=source['sha256'],
                     source_book='Complete Arcane' if book=='arcane' else 'Complete Divine',credit=credit+' / Wizards of the Coast',
                     treatment='Original image tiles only, preserved page scale, common native 72 dpi; no upscaling',
                     source_image_xrefs=TILES[key],
+                    native_images=[dict(xref=i['xref'],width=i['width'],height=i['height'],page_bbox=list(i['bbox'])) for i in selected],
                     context='Illustration depicts the item in use' if book=='arcane' else 'Original equipment illustration'))
     (OUT/'artes'/'recortes.json').write_text(json.dumps(dict(dpi=72,entries=results),ensure_ascii=False,indent=2),encoding='utf-8')
     for book in ['arcane','divine']:
