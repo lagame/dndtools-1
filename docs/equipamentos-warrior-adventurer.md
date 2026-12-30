@@ -17,9 +17,9 @@ das tabelas. Instrumentos são as versões obras-primas descritas pelo capítulo
 As sete entradas de apoio já foram publicadas pelos serviços canônicos:
 regras61–64, propriedade11 e ativações18–19. As páginas de 70 magias também foram
 conferidas e preenchidas, conservando textos, relações e traduções existentes.
-Os243 equipamentos novos e os dois complementos já foram publicados. As48
-associações de artes também foram publicadas. Notas e QA público final continuam
-em execução nesta revisão; validação local não substitui a conferência pública.
+Os 243 equipamentos novos e os dois complementos já foram publicados. As 48
+associações de artes também foram publicadas. As 72 notas finais foram publicadas em 36 registros, com digests atuais EN/PT.
+A conferência pública usa uma nova exportação, não somente os testes locais.
 
 ## Critérios de curadoria
 
@@ -44,15 +44,15 @@ reservado aos talentos de criação; Combat Casting permanece na expressão comp
 
 ## Artes
 
-49 recortes originais separados, em escala comum de72dpi, sendo47 identificados
-para associação ao catálogo. São48 vínculos: a figura das ferramentas de longo
+49 recortes originais separados, em escala comum de 72 dpi, sendo 47 identificados
+para associação ao catálogo. São 48 vínculos: a figura das ferramentas de longo
 alcance serve às variantes normal e obra-prima do mesmo objeto, sem inferir
 qualidade pela imagem. Dois formatos genéricos de cápsula para arma não
 identificam o reagente e permanecem sem associação a uma cápsula específica.
 Figuras de comparação não substituem artes existentes de outros livros.
 
 Os recortes preservam proporções e a escala da página inglesa. A cópia PT do
-Frasco do Último Suspiro oferece raster400×662, mais nítido que o inglês174×288;
+Frasco do Último Suspiro oferece raster 400×662, mais nítido que o inglês 174×288;
 ela é reduzida aos limites equivalentes da figura EN, sem ampliar pixels. Recortes
 poligonais excluem objetos vizinhos; não reconstituem partes encobertas.
 Fontes, coordenadas, créditos, dimensões, hashes e DPI estão em `artes/recortes.json`.
@@ -60,9 +60,9 @@ Crédito individual desconhecido não é atribuído por suposição.
 
 ## Evidências técnicas
 
-PR89, commit integrado `f45c8f245c2eb044ccbe2ee88e7a88a2ef616109`, CI aprovado
-e deploy oficial52693850479 concluído. Backup verificado por restauração de82
-tabelas de conteúdo e4.934 magias. A correção de texto preserva NULL/nomes de
+PR #89, commit integrado `f45c8f245c2eb044ccbe2ee88e7a88a2ef616109`, CI aprovado
+e deploy oficial 52693850479 concluído. Backup verificado por restauração de 82
+tabelas de conteúdo e 4.934 magias. A correção de texto preserva NULL/nomes de
 arquivo de mídia. Componentes consumidos são estruturados e separados do preço
 base pela calculadora antes dos custos de PO/XP/dias.
 
@@ -85,8 +85,9 @@ satisfaçam a definição de arma. Os IDs2524 (Buckler-Axe) e2536 (Tortoise Blad
 também são escudos e ficaram fora por causa da prioridade da categoria usada
 no breadcrumb. A correção permite que armas/escudos apareçam nas duas listas,
 mantendo uma categoria principal no detalhe. A comparação em todo o catálogo
-confirmou que apenas esses dois registros eram afetados. Mudança ainda depende
-do CI/master/deploy oficial na revisão atual.
+confirmou que apenas esses dois registros eram afetados. Correção integrada na PR #91 como 1ceda086d17c9a12b031c77ccd0a6d45acb2029e,
+com CI 52706214568 aprovado e deploy oficial 52707048983 concluído. O backup
+foi verificado por restauração de 82 tabelas de conteúdo e 4.934 magias.
 
 Os complementos de Maul/Scourge foram inicialmente rejeitados pela trava após
 o salvamento canônico normalizar travessões novos para a representação Textile.
@@ -97,9 +98,9 @@ local integral com rollback e foram publicados pelos serviços canônicos. O
 publicador agora confere a normalização antes de qualquer proposta, inclusive
 no dry-run, para impedir a repetição dessa falsa prontidão.
 
-Um pacote final de29 complementos foi preparado e passou por publicação canônica
+Um pacote final de 29 complementos foi preparado e passou por publicação canônica
 local com rollback. Ele inclui a proficiência do cabeçalho das tabelas em cada
-um dos24 registros de armas/munição (dardos seguem a zarabatana, sem inventar
+um dos 24 registros de armas/munição (dardos seguem a zarabatana, sem inventar
 uma proficiência separada). Também corrige duas qualificações PT: Derrubada
 permite armas de ataque à distância, sem a restrição adicional a disparo;
 Explosiva pode afetar o usuário conforme a área/distância, sem atingi-lo
@@ -111,5 +112,39 @@ pescoço pela regra explícita do DMG214; o título PT de Scourge passa a
 Textos completos, valores, mídia, relações e árvores de criação permanecem
 preservados. O publicador recusa alterações EN de descrição com árvore de criação:
 nesses casos é necessário o publicador completo que revincula a expressão revisada.
-Este pacote substitui o rascunho anterior de três metadados e ainda aguarda
-publicação nesta revisão. As notas finais agora são72, em36 registros EN/PT.
+Este pacote substitui o rascunho anterior de três metadados e foi publicado
+no recibo acabamentos-commit.json. As 72 notas finais, em 36 registros EN/PT,
+foram vinculadas somente depois dessas 29 correções e publicadas no recibo
+notas-commit-v3.json. Textos, hashes e fontes finais estão nas revisões v4 e
+revisao-notas-v3-vinculadas.json; os pareceres anteriores permanecem históricos.
+
+
+## Entrega e conferência final
+
+A comparação integral de 490 páginas, 200 cenários de filtros, 96 verificações de
+bytes de imagem e oito páginas de regras auxiliares passou sem falhas. A calculadora
+passou nos oito cenários dos dois pergaminhos com componentes caros, nos dois
+idiomas e tamanhos de tela, preservando as alterações manuais de preço.
+
+Os resultados de navegador estão em `qa-browser.json` e `qa-notas-expandidas.json`
+no diretório desta rodada. Incluem os cinco temas, abertura real das notas e a
+adaga 312/arco curto 2133 dos prints. As amostras visuais confirmaram 145×54px e
+65×292px, respectivamente, iguais às dimensões nativas dos arquivos. O relatório
+consolidado fica em `RELATORIO-FINAL.md`, junto dos recibos e exportações finais.
+
+Os filtros HTTP compararam os IDs completos: Livro do Jogador 3.5 com 73 armas e
+21 armaduras/escudos/acessórios; Guerreiro com 22 armas e 3 armaduras/escudos;
+Aventureiro com 12 armas. A página pública de armas do Guerreiro já retorna 22.
+
+Entrega em `output/ilustracoes-equipamentos/complete-warrior/` e
+`complete-adventurer/`, com manifestos completos e CSV de fontes/créditos. Os ZIPs
+`complete-warrior-equipamentos-72dpi.zip` e `complete-adventurer-equipamentos-72dpi.zip`
+contêm 20 e 29 PNG, respectivamente. Todos os 49 hashes, dimensões, 72 dpi e CRC dos
+ZIPs foram conferidos. Dois diagramas genéricos permanecem sem associação.
+
+Preservação final: 1.575 registros anteriores integralmente idênticos, 243 criações
+comparadas aos pacotes exatos, 29 atualizações revisadas, 72 notas atuais, 70 alterações
+somente de página, 172 árvores de criação ativas e 4.934 magias. `validacao-estado-final.json`
+e `qa-metadados-finais.json` registram a comparação completa de dados e relações.
+Uma oportunidade de leitura das tabelas no celular foi registrada no backlog;
+ela não altera os filtros nem a resolução das imagens.

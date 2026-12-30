@@ -1121,7 +1121,7 @@ Pacote metadados-revisados.json3 entradas:2130 nomePTFlagelo(açoite);2604/2616 
 throat por DMG214. Local real3 passou com rollback; NÃO publicar antes do código
 ser integrado/implantado. As66 notas EN/PT estão em notas-conteudo-revisado.json,
 ainda precisam bind ao export novo e publicação. Seguir até exportação/QA completo,
-filtros22CW12CAv73PHB e21armadurasPHB; arquivos49PNG72dpi e2ZIP já no OUT.
+filtros22CW12CAv73PHB e21armadurasPHB; arquivos 49PNG72dpi e2ZIP já no OUT.
 
 Acabamentos de fonte: pacote acabamentos-revisados.json29 registros substitui o
 rascunho metadados-revisados.json3. Acrescenta Proficiência por registro nas24
@@ -1140,3 +1140,35 @@ Notas agora72/36registros: notas-conteudo-revisado-v3.json é o texto final, inc
 Derrubada/Explosiva. Não usar os rascunhos66/v1 ou72/v2 anteriores. Fazer bind SÓ
 APÓS acabamentos29 ao export novo para os digests corretos. Tudo ainda pendente
 do CI/master/deploy91 e da publicação/QA; continuar sem encerrar em status parcial.
+
+
+### Publicação final Guerreiro/Aventureiro — 30/12/2026
+
+PR91 integrada em1ceda086d17c9a12b031c77ccd0a6d45acb2029e. CI52706214568
+verde,611 testes Django e navegador; deploy oficial52707048983 concluído.
+Integridade de código e backup restaurado de82 tabelas/4934 magias verificados;
+prova privada backup-proof-pr91.json e log preservados.
+
+Acabamentos29 publicados com preservação integral (acabamentos-commit.json).
+O hash pré-transporte detectou somente LF→CRLF após checkout do master; código
+normalizado idêntico ao blob revisado0166d60, sem pedido de commit enviado.
+Revisão v4 congela os bytes atuais. O export pos-acabamentos foi lido antes
+dessa publicação; usar pos-acabamentos-v2 ou final. As72 notas finais v3 foram
+vinculadas ao export posterior correto e publicadas em36 registros, recibo
+notas-commit-v3.json. Não reaplicar pacotes antigos66/v1/72v2/metadados3.
+
+Export final:245 registros do lote,245 traduções atuais,172 árvores ativas,72
+notas,4 regras auxiliares e catálogo1820. Verificação exata das243 criações com
+os pacotes +29 atualizações passou;72 notas e70 alterações somente de página
+das magias conferidas. Preservação integral dos1575 registros anteriores fora
+das duas armas planejadas passou, com o mesmo SHAde5e5157a4866f00dc827ad8659ce67edf3459a0a8ecfa3004345fc96174bee9.
+
+Entrega em output/ilustracoes-equipamentos/complete-warrior e complete-adventurer,
+com49 PNG72dpi, manifestos, CSV de fontes/créditos e ZIPs por livro. Dois diagramas
+genéricos continuam sem vínculo de substância. Artes públicas:96 verificações
+EN/PT de bytes/proveniência passaram. Regras:8 páginas completas passaram.
+Calculadora:8 cenários reais EN/PT desktop/mobile e ajustes manuais passaram.
+QA HTTP integral 490 páginas e 200 filtros passou sem falhas. Relatórios de Edge
+em qa-browser.json e qa-notas-expandidas.json, com os cinco temas, notas abertas
+e os dois exemplos originais do usuário. Consolidação em RELATORIO-FINAL.md no OUT.
+Preservar essa rodada e consultar os arquivos finais, em vez de reabrir rascunhos.

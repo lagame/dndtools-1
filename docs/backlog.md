@@ -57,3 +57,13 @@ O **Assassino Luminoso (ND 3)** ilustra duas notas para o mesmo registro.
    Player's Handbook 3.0 sem registros, enquanto o PHB 3.5 tem 134.
 
 Evidências locais em `output/qa-filtro-equipamentos-20261229/ampliacao/`.
+
+
+## Leitura das listas de equipamentos no celular — 30/12/2026
+
+**Prioridade média: reduzir a altura das linhas com nomes repetidos de livro e
+edição.** A tabela mantém rolagem interna e os filtros funcionam, mas as fontes
+bilíngues extensas tornam a leitura vertical lenta em 390 px. Compactar a apresentação
+sem abreviar os dados guardados nem perder acesso à fonte completa, preservando
+ordenação, teclado, filtros e os cinco temas. Benefício: comparar e percorrer mais
+equipamentos durante o jogo. Evidência: `output/curadoria-equipamentos-proxima-etapa-20261230/filtro-guerreiro-390.png`.
