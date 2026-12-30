@@ -2,6 +2,7 @@
 import hashlib
 import json
 import re
+from decimal import Decimal
 
 from build_complete_equipment_package import OUT,BASES,reviewed_sources,metadata
 from build_dmg_catalog_package import canonical_english
@@ -29,11 +30,22 @@ def variants(base,meta):
         return result
     if base['kind']=='spellbook_enhancement':
         en='Spellbook, '+en;pt='Grimório: '+pt.replace('d›Água',"d’Água")
-    elif base['kind']=='ring':en='Ring of '+en;pt='Anel '+('do ' if key in ('arcane_arcane_might','arcane_lore') else 'da ')+pt
+    elif base['kind']=='ring':en='Ring of '+en;pt='Anel '+('da ' if key=='arcane_theurgy' else 'do ')+pt
     elif base['kind']=='staff':
-        if en.startswith('The '):en=en[4:]
+        if en.startswith('The '):en='the '+en[4:]
         en='Staff of '+en
-        pt='Cajado '+({'arcane_entrapment':'do ','arcane_ethereal_action':'da ','arcane_eyes':'dos ','arcane_fiendish_darkness':'da ','arcane_mastery':'da ','arcane_night':'da ','arcane_opening':'da ','arcane_skulls_staff':'dos ','arcane_transportation':'do ','arcane_vision':'da '}.get(key,'de '))+pt
+        adjective=key.startswith(('divine_beatific_','divine_diabolical_','divine_saintly_','divine_wanton_'))
+        prefix={'arcane_entrapment':'do ','arcane_ethereal_action':'da ','arcane_eyes':'dos ',
+                'arcane_fiendish_darkness':'da ','arcane_mastery':'da ','arcane_night':'da ',
+                'arcane_opening':'da ','arcane_skulls_staff':'dos ','arcane_transportation':'do ',
+                'arcane_vision':'da ','divine_building':'da ','divine_fauna':'da ',
+                'divine_gaol':'do ','divine_homeland':'da ','divine_hunting':'dos ',
+                'divine_incarnation':'da ','divine_jetstream':'do ','divine_oaken':'do ',
+                'divine_pain':'da ','divine_planar':'da ','divine_soul':'da ',
+                'divine_storms':'das ','divine_true_belief':'da ','divine_vaporous':'da ',
+                'divine_winds':'dos '}
+        pt='Cajado '+('' if adjective else prefix[key])+pt
+    if key=='arcane_mac_fuirmidh':pt=pt.replace('Citara','Cítara')
     return [dict(suffix='',en=en,pt=pt,price=meta.get('price_gp'))]
 
 
@@ -101,6 +113,17 @@ def build(support_receipt=None):
             english=integrate(key,'en',en['text']);portuguese=integrate(key,'pt',pt['text'])
             english=english.replace(en['heading']+':',variant['en']+':',1)
             portuguese=portuguese.replace(pt['heading']+':',variant['pt']+':',1)
+            weight_note=None
+            if meta.get('weight'):
+                kg=(Decimal(meta['weight'])*Decimal('0.45')).quantize(Decimal('0.01'))
+                kg_pt=format(kg,'f').rstrip('0').rstrip('.').replace('.',',')
+                # Retain the exact English pounds and use the site's established
+                # PT convention, rather than contradicting the header's weight.
+                replacement=f"Peso {meta['weight'].replace('.',',')} lb. ({kg_pt} kg pela conversão do catálogo a partir do original inglês)"
+                match=re.search(r'\bPeso:?\s*[\d.,]+\s*kg\.?',portuguese)
+                assert match,(key,'Printed Portuguese weight missing')
+                weight_note=dict(before=match.group(0),after=replacement,reason='Preserve original English pounds and the catalog convention of 0.45 kg/lb consistently in the PT body and header.')
+                portuguese=portuguese[:match.start()]+replacement+portuguese[match.end():]
             if variant['suffix']:
                 spec=(f"This record is the {variant.get('degree',variant['suffix'])} variant"+(f" for {variant['energy_en']}" if variant.get('energy_en') else '')+f". Market price: {int(variant['price']):,} gp.")
                 spec_pt=(f"Este registro corresponde à variante {variant.get('degree_pt','+'+variant['suffix'])}"+(f" de {variant['energy_pt']}" if variant.get('energy_pt') else '')+f". Preço de mercado: {int(variant['price']):,} PO.").replace(',','.')
@@ -147,6 +170,7 @@ def build(support_receipt=None):
                        source_reference=f"{'Complete Arcane' if base['book']=='arcane' else 'Complete Divine'} p.{en['source_page']} (EN), p.{pt['source_page']} (PT-BR); supplied local editions",
                        source_review_pages=sorted({r['pdf_page']-1 for r in en['rows']}),source_pages=dict(en=en['source_page'],pt_br=pt['source_page']))
             if root:entry['creation_requirements']=root
+            if weight_note:entry['weight_normalization']=weight_note
             if key=='divine_hunting':entry['source_reference']+='; official Complete Divine errata 2004-09-10, p.105 correction (spirit bear/wolf to phantom bear/wolf)'
             entries.append(entry)
     assert len(entries)==163,len(entries)

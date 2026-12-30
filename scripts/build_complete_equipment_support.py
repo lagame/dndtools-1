@@ -39,6 +39,8 @@ def build():
         if lang=='pt':
             spellbooks=spellbooks.replace('protegidas contra togo','protegidas contra fogo').replace('dureza 8,13 pontos','dureza 8, 13 pontos')
             spellbooks=spellbooks.replace('sintonizar-se ao grimório embora seja','sintonizar-se ao grimório (embora seja')
+            spellbooks=spellbooks.replace('pesa 12,5 kg','pesa 25 lb. (11,25 kg pela conversão do catálogo a partir do original inglês)')
+            spellbooks=spellbooks.replace('um grimório comum é a soma','um grimório de construção incomum é a soma')
         headers=['Cover','Weight (lb.)','Hardness','Hit points','Cost (gp)'] if lang=='en' else ['Capa','Peso (lb.)','Dureza','Pontos de vida','Custo (PO)']
         cover=[['Leather',1,2,'+0',5],['Wood, thin',1,3,'+1',20],['Metal, soft',5,5,'+4',100],['Metal, hard',5,7,'+5',200],['Dragonhide',2,4,'+2',200],['Slipcase','+1','+1','+1','+20']]
         pages=[['Parchment',2,'+0',1,10],['Paper, linen',2,'+0',2,20],['Vellum',2,'+0',3,50],['Bone or ivory',4,'+0',4,100],['Metal foil',20,'+1',8,500]]
