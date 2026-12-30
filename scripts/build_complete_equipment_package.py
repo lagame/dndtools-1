@@ -37,7 +37,6 @@ SOURCE_FIXES={
  'arcane_book_energy_major':[('Preço +1.000 PO','Preço +3.000 PO','EN description and Table 5-2 give the major protection surcharge as +3,000 gp.'),
                              ('fogo ou sônicos','fogo e sônicos','EN protection applies to all five energy types, not a choice of one.')],
  'arcane_book_energy_minor':[('fogo ou sônicos','fogo e sônicos','EN protection applies to all five energy types, not a choice of one.')],
- 'arcane_crimson_coat':[('exceto armas de haste','exceto armas de alcance','EN excludes reach weapons, which are not identical to polearms.')],
  'arcane_sculpting':[('24.300 PO (maior)','48.600 PO (maior)','EN greater rod costs 48,600 gp; PT repeats the substitution price.')],
  'arcane_eyes':[('Criar Bastão','Criar Cajado','EN requires Craft Staff, not Craft Rod.')],
  'arcane_mac_fuirmidh':[('Criar Armaduras e Armas Mágicas','Criar Item Maravilhoso','EN requires Craft Wondrous Item for this instrument.')],
@@ -274,7 +273,15 @@ def reviewed_sources():
     result={}
     for row in rows:
         text=row['text'];changes=[]
+        if row['key']=='arcane_fury':
+            text=re.sub(r'\s+',' ',text).replace('good/ law','good/law')
+            if row['language']=='pt':text=text.replace(' Abjuração (forte);','\n\nAbjuração (forte);')
         if row['language']=='en':
+            if row['key']=='divine_dawnstar':
+                before='Cost 31,108 + 2,464 XP';after='Cost 31,108 gp + 2,464 XP'
+                assert before in text
+                text=text.replace(before,after)
+                changes.append(dict(before=before,after=after,reason='Restore the omitted currency unit, explicitly confirmed as PO in the Portuguese creation-cost line.'))
             if row['key']=='divine_hunting':
                 for before,after in [('Spirit bear','Phantom bear'),('Spirit wolf','Phantom wolf'),('spirit bear','phantom bear'),('spirit wolf','phantom wolf')]:
                     assert before in text

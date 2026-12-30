@@ -108,6 +108,22 @@ class ItemNavigationTests(TestCase):
                 self.assertEqual({item.pk for item in page.context['item_list']},
                                  {pk for pk, assigned in expected.items() if assigned == category and Item.objects.get(pk=pk).rulebook_id == arcane.pk})
 
+    def test_wondrous_property_extends_other_items_without_absorbing_worn_items(self):
+        wondrous = ItemProperty.objects.create(name='Wondrous item', slug='wondrous-item')
+        held = ItemSlot.objects.create(name='Held', slug='held')
+        item = Item.objects.create(rulebook=self.book, name='Curated vessel', slug='curated-vessel',
+                                   type='MAG', body_slot=held, property=wondrous, description='Source rules.')
+        worn = Item.objects.create(rulebook=self.book, name='Curated garment', slug='curated-garment',
+                                   type='MAG', body_slot=ItemSlot.objects.get(slug='body'),
+                                   property=wondrous, description='Source rules.')
+        staff = Item.objects.create(rulebook=self.book, name='Staff of an unrelated source', slug='unrelated-staff',
+                                    type='MAG', body_slot=held, description='Source rules.')
+        expected = {item.pk: 'wondrous-items', worn.pk: 'worn-magic-items', staff.pk: 'magical'}
+        self.assertEqual(dict(classified_items(Item.objects.filter(pk__in=expected)).values_list('pk', 'catalog_category')), expected)
+        for prefix in ('', '/pt-br'):
+            response = self.client.get(prefix + '/items/categories/wondrous-items/', {'rulebook__slug': self.book.slug})
+            self.assertEqual({row.pk for row in response.context['item_list']}, {item.pk})
+
     def test_localized_breadcrumbs_menu_and_crafting_cost(self):
         for slug, leaf in [('padded-armor', 'armor-and-shields'), ('potion-bracer', 'by-rulebook'),
                            ('tactical-vest', 'by-rulebook'), ('mithral-heavy-shield', 'armor-and-shields'),

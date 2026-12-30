@@ -23,9 +23,9 @@ with transaction.atomic():
  template=SUPPORT_TEMPLATE
  exec(template.replace('__PACKAGE_B64__',base64.b64encode(raw).decode()).replace('__PACKAGE_SHA__',sha).replace('__COMMIT__','True'))
  package=json.loads(base64.b64decode('ITEM_DATA'))
- prop=ItemProperty.objects.get(slug='spellbook')
+ props={'DRAFT':ItemProperty.objects.get(slug='spellbook').pk,'DRAFT_WONDROUS':ItemProperty.objects.get(slug='wondrous-item').pk}
  for entry in package['entries']:
-  if entry['en'].get('property')=='DRAFT':entry['en']['property']=str(prop.pk)
+  if entry['en'].get('property') in props:entry['en']['property']=str(props[entry['en']['property']])
  # Production references were read separately. Local-only page fixtures live
  # inside the rollback; the canonical validator remains unchanged.
  remapped={}

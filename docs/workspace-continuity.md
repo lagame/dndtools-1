@@ -851,3 +851,38 @@ IDs e hash em preservacao-inicial.json. Conferir os mesmos IDs depois da publica
 Prova de backup pr85 já salva privadamente, mas o deploy desta correção terá prova
 nova. PR86 ainda deve ser atualizado/integrado/implantado. Fontes e pacotes seguem
 os mesmos; nenhum Item/Rule/ItemProperty nem metadado das 18 magias foi publicado.
+
+### Pacote final antes da publicação — sete suportes
+
+A lista Outros itens maravilhosos reconhecia apenas as páginas do DMG. Foi
+acrescentada classificação por ItemProperty wondrous-item, com regressão que
+preserva prioridade de itens vestidos e não absorve cajados de outra origem. O
+pacote de suporte agora tem 5 Rules + 2 propriedades (Spellbook, Wondrous item),
+total 7, e o conjunto local tem 170 novos registros com os 163 Items. O validador
+local desse conjunto passou e confirmou rollback. Navegação: seis testes verdes;
+editorial/preservação: 68 testes verdes. Sete testes de extração/requisitos verdes.
+
+Na revisão expandida dos 163 nomes corrigiram-se artigos de anéis/cajados e Cítara.
+Pesos explícitos preservam libras do EN e usam 0,45 kg/lb no PT, em concordância
+com o cabeçalho do catálogo. Dawnstar recupera a unidade gp omitida no custo EN,
+confirmada como PO no PT. Os três pré-requisitos não definidos de Incarnation
+viraram condições bilíngues explícitas que exigem decisão do Mestre, sem referências
+a magias fabricadas. Armas de Haste foi preservado no Casaco Escarlate: confirmado
+no LdJ PT PDF114 que é o termo oficial para reach weapons, inclusive corrente e
+chicote; a mudança especulativa para armas de alcance foi retirada antes de publicar.
+
+O publicador de notas aceita contexto e errata oficial já aplicada, validada pelo
+serviço canônico; usar official_erratum no Cajado dos Espíritos Caçadores depois
+das artes, sempre com o digest final. As fontes podem ter URL vazia quando são
+PDFs locais fornecidos, evitando inventar um link público para a errata.
+
+ATENÇÃO: suportes-final.json / SHA6eda e o dry-run de 6 suportes são históricos e
+ficaram obsoletos. Congelar novamente o pacote atual de 7 entradas, revisar e rodar
+dry-run antes de commit. O pacote de 18 páginas permanece magias-paginas-final.json,
+SHA5772bca8933265e2af3c4026faf879ee71edc8f3b59135876ac1784d2fdbc3ae, sem aceitar
+normalização de texto/vazios como efeito lateral. Exige a função restore_unchanged_text
+implantada oficialmente. Nenhuma nova escrita editorial em produção até aqui.
+Depois de publicar páginas e suportes, coletar referencias-producao-v3.json novo;
+assemble_complete_equipment.py aceita --references para não sobrescrever o v2.
+Revisar/congelar o pacote com IDs reais e 18 links confirmados; então Items, artes,
+notas, exportações novas e QA público. Não substituir o objetivo por apenas relatório.

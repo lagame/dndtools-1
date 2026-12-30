@@ -58,5 +58,15 @@ class RequirementsTests(unittest.TestCase):
         self.assertEqual(parser.reference('spell','Unconfirmed Spell',56),dict(kind='spell',original_name='Unconfirmed Spell'))
         self.assertEqual(len(parser.unresolved),1)
 
+    def test_undefined_staff_spells_require_a_ruling_in_both_languages(self):
+        self.refs['feats'].append(dict(id=8,name='Craft Staff',rulebook_id=6,page=92))
+        parser=Requirements(self.refs)
+        root,feats,spells,extra=parser.make(dict(key='divine_incarnation',book='divine',kind='staff'),
+            dict(requirements='Craft Staff, greater incarnation, incarnation, lesser incarnation'),{})
+        self.assertEqual(feats,['8']);self.assertEqual(spells,[])
+        for node in root['children'][1:]:
+            self.assertEqual(node['kind'],'condition')
+            self.assertIn('DM ruling',node['en']);self.assertIn('decisão do Mestre',node['pt_br'])
+
 
 if __name__=='__main__':unittest.main()

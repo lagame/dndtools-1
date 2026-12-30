@@ -62,6 +62,12 @@ class Requirements:
         else:
             req=' '.join(meta['requirements'].split())
             for token in req.split(', '):
+                if key=='divine_incarnation' and token in ('greater incarnation','incarnation','lesser incarnation'):
+                    pt={'greater incarnation':'encarnação maior','incarnation':'encarnação','lesser incarnation':'encarnação menor'}[token]
+                    children.append(condition("Printed spell prerequisite: '"+token+"'. Its definition is not confirmed in the supplied sources; a DM ruling is required.",
+                                              "Pré-requisito de magia impresso: '"+pt+"'. Sua definição não foi confirmada nas fontes fornecidas; é necessária uma decisão do Mestre."))
+                    self.unresolved.append(dict(kind='spell',name=token,book=book,reason='Undefined source spell name retained as an explicit bilingual condition'))
+                    continue
                 if token.startswith(('creator','character must')):
                     if 'worship' in token:
                         pt='O criador deve venerar '+token.split('worship ')[1]+'.'

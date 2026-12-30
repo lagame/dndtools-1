@@ -97,8 +97,8 @@ def general(base,lang,rules):
     return '\n\n'.join(paragraphs)
 
 
-def build(support_receipt=None):
-    refs=json.loads((OUT/'referencias-producao-v2.json').read_text(encoding='utf-8'));sources=reviewed_sources()
+def build(support_receipt=None,references_path=None):
+    refs=json.loads((references_path or OUT/'referencias-producao-v2.json').read_text(encoding='utf-8'));sources=reviewed_sources()
     if support_receipt:
         receipt=json.loads(support_receipt.read_text(encoding='utf-8'))
         rules={r['key']:r for r in receipt.get('result',receipt)['entries']}
@@ -106,6 +106,7 @@ def build(support_receipt=None):
     else:
         rules={key:dict(url='/rules/DRAFT-'+key+'/',draft=True) for key in ['alternate','spellbooks','staffs','relics']}
         rules['spellbook_property']=dict(id='DRAFT')
+        rules['wondrous_property']=dict(id='DRAFT_WONDROUS')
     requirements=Requirements(refs);entries=[]
     for base in BASES:
         key=base['key'];en=sources[key,'en'];pt=sources[key,'pt'];meta=metadata(en['text'])
@@ -149,6 +150,8 @@ def build(support_receipt=None):
             elif kind=='spellbook_enhancement':data['property']=str(rules['spellbook_property']['id'])
             elif kind=='ring':data['body_slot']='5'
             elif key in SLOTS:data['body_slot']=str(SLOTS[key])
+            if kind=='wondrous' or (kind=='relic' and any(feat in meta['requirements'] for feat in ('Craft Wondrous Item','Create Wondrous Item'))):
+                data['property']=str(rules['wondrous_property']['id'])
             if 'price_bonus' in meta and meta['price_bonus'] is not None:data['price_bonus']=meta['price_bonus']
             if meta:
                 data.update(aura={'Faint':'4','Moderate':'2','Strong':'1'}[meta['aura']],caster_level=variant.get('caster_level',meta['caster_level']))
@@ -188,5 +191,6 @@ def build(support_receipt=None):
 if __name__=='__main__':
     import argparse
     from pathlib import Path
-    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--support-receipt',type=Path);args=parser.parse_args()
-    build(args.support_receipt)
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--support-receipt',type=Path)
+    parser.add_argument('--references',type=Path);args=parser.parse_args()
+    build(args.support_receipt,args.references)
