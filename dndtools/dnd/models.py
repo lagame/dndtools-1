@@ -2233,6 +2233,11 @@ class Item(models.Model):
         upload_to=item_original_image_filename, blank=True, null=True,
         help_text='Original image from a printed source; preserve its source, page and credit below.',
     )
+    image_provenance = models.CharField(
+        max_length=16, blank=True, default='', editable=False,
+        choices=(('generated', 'AI-generated'), ('commissioned', 'Commissioned'), ('other', 'Other')),
+    )
+    image_credit = models.CharField(max_length=255, blank=True, default='', editable=False)
     original_image_source = models.CharField(max_length=255, blank=True)
     original_image_source_page = models.CharField(max_length=32, blank=True)
     original_image_credit = models.CharField(max_length=255, blank=True)
