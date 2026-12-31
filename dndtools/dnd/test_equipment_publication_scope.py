@@ -40,3 +40,8 @@ class EquipmentPublicationScopeTests(TestCase):
         with self.assertRaisesMessage(ValidationError,'Normalize the English source typography'):
             validate_item_description_source(original+'\n\nRange: —. Table 4–6.')
         validate_item_description_source(original+'\n\nRange: --. Table 4--6.')
+
+    def test_derived_cache_is_returned_for_source_preserving_relation_corrections(self):
+        html=validate_item_description_source('The shield deals *2d6* damage.')
+        self.assertIn('<strong>2d6</strong>',html)
+        self.assertIn('The shield deals',html)

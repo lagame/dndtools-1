@@ -1496,3 +1496,79 @@ Trajeexplorador:PT131'camisa' versusEN131'clothskirt' sobsobretúnicadecouro.
 Ferramentasartesão:EN129excetoalquimia omitidoPT; Ferramentaobra-prima:PTacrescenta
 'obra-prima' a kits na lista de exemplos. Cadastros novos seguemENcomparado,
 notas devem sercontexto editorial,semalegarerrataoficial. Fontes brutas preservadas.
+
+
+Atualização de 31/12, conclusão do Livro do Jogador nesta frente:
+99 novos registros físicos e 99 artes individuais publicados (lotes de dados 01–18,
+geração 01–33). Livro do Jogador: 233 registros, todos com tradução PT-BR atual;
+catálogo geral: 1.919 itens. Incluídos alimentos/bebidas físicos, 12 trajes,
+selas comuns e exóticas, veículos/navios, dois símbolos profanos e duas armaduras
+de montaria. Serviços e criaturas não foram tratados como objetos da loja.
+Manifesto final: output/curadoria-equipamentos-complementos-20261230/
+manifesto-loja-phb-concluida.json. Todas as 99 artes novas são PNG RGB nativo
+1254×1254, sem redimensionamento, com identificação de geração complementar.
+Os recortes originais anteriores conservaram suas dimensões nativas.
+
+PR96 integrado em a2869f1f1d40d9062ee2c7776236a5ce1f1ee0e3; CI52916018729,
+52916090679 e master52917075575 aprovados. Deploy oficial52918056063 concluído;
+restauração de82 tabelas e4934 magias e integridade posterior verificadas.
+Correção da melhoria/combinação da Tocha testada em20 casos reais de navegador,
+100 medições de temas, zero falhas; criação4 casos/20 temas também passou.
+Notas dos Especialistas:16 novas notas contextuais EN/PT sobre oito registros
+(ferramentas de artesão, ferramenta obra-prima, tocha, traje de explorador,
+galera, veleiro e navio de guerra). Diferenças das fontes, sem alegar errata oficial.
+Notas em navegador:20 casos/100 temas +12 casos/60 temas, zero falhas; texto
+completo expandido e comparado. Rug2417 e a decisão do proprietário9m preservados.
+
+Preservação global:1820→1919;1807 antigos sem alteração;13 alterações antigas
+exatamente autorizadas (12 MIC e Spear2139);99 novos;nenhum desaparecido.
+qa-preservacao-pos-phb.json e capturas imutáveis guardados na pasta da frente.
+Filtros em produção:186 consultas HTTP com limites Decimal independentes e
+8 fluxos reais de formulário/paginação desktop/celular EN/PT,40 medições de temas,
+zero falhas. PHB3.5:73 registros de armas,23 de armaduras/escudos (inclui2montarias).
+Barding: importação real local com rollback e velocidade completa conferida na
+página, preço/peso variáveis preservados como ausentes, nunca zero.
+
+Continuação autorizada: Livro do Mestre, também registros/traduções e artes
+faltantes, mantendo preferência por arte original e geração complementar explícita.
+Inventário inicial atual em dmg-inventario-continuacao.json:127 registros,
+30 propriedades ENH,92 MAG,5 MUN,127 traduções,18 requisitos estruturados,
+17 imagens originais. Os526 títulos extraídos EN e531 PT incluem subtítulos,
+tabelas e propriedades; não representam automaticamente objetos distintos.
+Ainda falta confronto completo com tabelas/passagens e criação dos ausentes.
+Não declarar MIC931 integralmente auditado. Sem ZIP de entrega, sem reativar
+tradutor diário, sem novos clones/worktrees. Checkout atual fix/spellcasting-upgrade-calculation;
+9worktrees e4stashes preservados. Novos artefatos após backup PR96 ainda exigem
+preservação incremental antes de futura troca/merge de branch.
+
+
+Continuação DMG31/12:11 armaduras específicas ausentes PUBLICADAS, lotes01(3MUN)
+e02(7MAG+1MUN). Book4 agora138 registros; geral1930 nesta fase. Todas11 com
+artes complementares1254×1254 individuais, semresampling; ElvenChain2314 original
+conservada. QAHTTP6+16páginas e Edge12+32casos/60+160temas,zero falhas.
+Importação local8armaduras/7árvores/16páginas comrollback passou. FontesV2 EN577
+/PT573 títulos extraídos cobrem216–288, mas misturam subtítulos/tabelas e ainda
+não constituem inventário físico completo. GeraçãoDMG01–04:12artes salvas/vistas;
+11armaduras publicadas,AbsorbingShield ainda local. Prompts05(3escudos) preparados,
+ainda NÃO gerados. Demais equipamentos, variantes, propriedades e tabelas do DMG
+continuam pendentes; não declarar fechamento do livro.
+
+Escudos96–103: leitura completa mostrou três relações erradas com talento épico457
+em vez de CraftMagicArmsAndArmor462 e Disintegrate ausente no96. WingedShield103
+sem slot/propriedade. Textos e12notas antigas completos, a preservar integralmente.
+Pacote dmg-escudos-relacoes-pacote.json:8registros,5árvores mágicas,12notas
+inalteradas a revincular;3mundanos semárvore. NÃO publicado ainda. Novo publicador
+aceita plano explícito de todas as notas, mesmo conteúdo/autoria/fontes/estado/revisão,
+regrava pelo serviço canônico, incrementa revisão e atualiza digest atomicamente.
+Somente HTML derivado pode atualizar sem mudar o texto, conferido contra render
+canônico exato. Árvores existentes exigem revisão explícita; mundanos podemomitir.
+Código em fix/equipment-source-note-bindings, basea2869f1.29testes Django e10testes
+publicação passaram; teste local real8escudos/5árvores/notas emMAGeMUN e rollback
+integral passou (dmg-escudos-validacao-local.json). Primeiras tentativas locais
+preservadas; faltavam traduções na base local e cache antigo era renovado no save.
+Snapshotsestado antes de mudar dados: dmg-estados-completos-escudos.json(138),
+catalogo-base-dmg.json(1919baseline inicial). Nenhuma nota antiga apagada.
+Backup privado refs-before-dmg-note-bindings.bundle e delta281arquivos,manifesto
+1232arquivos,ambos verificados,baseincrementalPR96 referenciada.9worktrees/4stashes
+mantidos. Próximo:PR/CI/master/deploy oficial dohelper,então dry-run/commit pacote
+escudos exato,notas armaduras divergências,geração e vínculo artesescudos,seguirdemaisDMG.

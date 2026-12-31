@@ -62,7 +62,17 @@ expressamente listados podem mudar; identidade, URLs, imagens e créditos são
 preservados. Publica texto EN, tradução e expressão de criação pelos serviços
 editoriais canônicos em uma transação. O dry-run percorre as mesmas aprovações
 e desfaz a transação inteira. Um erro no último item desfaz os anteriores.
-Notas existentes exigem revisão e atualização próprias antes desse fluxo.
+Notas existentes exigem revisão explícita no pacote final. `note_rebindings`
+deve listar todas, com ID, idioma, estado, conteúdo integral, revisão esperada e
+UUID de operação exclusivo. Esse fluxo conserva texto, autoria, fontes e estado;
+só renova a vinculação à fonte e incrementa a revisão pelo serviço canônico de
+notas, na mesma transação. Texto ou revisão divergentes, nota ausente, duplicada
+ou nova bloqueiam a publicação. Mudanças no conteúdo da nota continuam no
+publicador próprio. Registros sem pré-requisitos de criação, como equipamentos
+mundanos, podem omitir a árvore; uma árvore existente exige revisão explícita.
+O HTML derivado pode ser renovado pelo salvamento canônico mesmo quando somente
+relações mudam; deve corresponder exatamente à renderização do texto revisado.
+Isso não autoriza modificar o texto-fonte.
 
 A exportação inclui a aparência, o custo explícito e o cartão completo de
 estatísticas renderizado em cada idioma. A verificação compara o cartão dentro

@@ -20,7 +20,8 @@ from django.contrib.auth.models import User
 from django.db import transaction
 from dnd.models import Item,PublishedTranslation,EditorialProposal,ItemCreationRequirements
 from dnd.editorial import owner,editable_form,translation_form,serialize_form,source_digest,restore_unchanged_text,approve
-from dnd.equipment_publication import validate_book_scope,validate_item_description_source
+from dnd.equipment_publication import (validate_book_scope,validate_item_description_source,
+ validate_note_rebindings,rebind_reviewed_notes)
 from dnd.item_requirements import validate_submission,active_row
 from dnd.item_requirement_editorial import _snapshot_digest
 from expert_notes.models import ExpertNote
@@ -61,10 +62,14 @@ with transaction.atomic():
  for row in rows:
   obj=objects[row['id']];assert obj.rulebook_id in books and obj.name==row['expected_name']
   before=state(obj);assert before==row['expected_state'],(obj.pk,'State changed after review')
-  assert not before['notes'],'Review and rebind existing notes with the dedicated note publisher first'
+  note_plans=row.get('note_rebindings',[])
+  validate_note_rebindings(before['notes'],note_plans)
+  has_requirements='creation_requirements' in row
+  assert has_requirements or before['requirements_raw'] is None,'Explicitly review the existing creation tree'
+  assert has_requirements or 'requirement_source' not in row,'Source without a creation expression'
   assert set(row['en_updates'])<=allowed and set(row['pt_updates'])<=translated_fields
   payload=dict(before['fields'],**row['en_updates'])
-  validate_item_description_source(payload['description'])
+  expected_description_html=validate_item_description_source(payload['description'])
   form=editable_form('Item')(payload,instance=obj);assert form.is_valid(),(obj.pk,form.errors.as_json())
   restore_unchanged_text(form)
   # ModelForm validation populates scalar values but saves M2M only on approval.
@@ -81,18 +86,29 @@ with transaction.atomic():
    payload=translated,source_digest=source_digest(obj,translation=True),source_reference=row['source_reference'],
    review_note='Aligned complete translation; exact packet __SHA__.')
   approve(pt,actor)
-  reqrow=dict(item_id=obj.pk,original_name=obj.name,rulebook_id=obj.rulebook_id,page=obj.page,
-   source=row['requirement_source'],requirements=row['creation_requirements'])
-  envelope,snapshots=validate_submission(dict(resource='ItemCreationRequirements',version=1,items=[reqrow]))
-  req=EditorialProposal.objects.create(resource='Item',action='item_reqs',author=actor,payload=envelope,
-   source_digest=_snapshot_digest(snapshots),source_reference=row['source_reference'],
-   review_note='Full source-reviewed creation expression; exact packet __SHA__.')
-  approve(req,actor);obj.refresh_from_db();after=state(obj)
+  req=None
+  if has_requirements:
+   reqrow=dict(item_id=obj.pk,original_name=obj.name,rulebook_id=obj.rulebook_id,page=obj.page,
+    source=row['requirement_source'],requirements=row['creation_requirements'])
+   envelope,snapshots=validate_submission(dict(resource='ItemCreationRequirements',version=1,items=[reqrow]))
+   req=EditorialProposal.objects.create(resource='Item',action='item_reqs',author=actor,payload=envelope,
+    source_digest=_snapshot_digest(snapshots),source_reference=row['source_reference'],
+    review_note='Full source-reviewed creation expression; exact packet __SHA__.')
+   approve(req,actor);obj.refresh_from_db()
+  rebound=rebind_reviewed_notes(actor,obj,note_plans)
+  after=state(obj)
   assert fields(obj)==payload and after['translation']['payload']==translated
+  assert after['item']['description_html']==expected_description_html,'Cache must derive from the exact reviewed source'
   assert after['translation']['source_digest']==source_digest(obj,translation=True)
-  assert active_row(obj) is not None and obj.creation_requirements.requirements==envelope['items'][0]['requirements']
-  assert after['notes']==before['notes']
-  raw_allowed=set()
+  if has_requirements:
+   assert active_row(obj) is not None and obj.creation_requirements.requirements==envelope['items'][0]['requirements']
+  else:assert after['requirements_raw']==before['requirements_raw']
+  assert len(after['notes'])==len(before['notes'])
+  for old,new in zip(before['notes'],after['notes']):
+   for key,value in old.items():
+    if key not in ('source_digest','revision','updated_at'):assert new[key]==value,(obj.pk,'Note changed',key)
+   assert new['revision']==old['revision']+1 and new['source_digest']==source_digest(obj)
+  raw_allowed={'description_html'}
   for key in row['en_updates']:
    field=Item._meta.get_field(key)
    if not field.many_to_many:raw_allowed.add(field.attname)
@@ -102,8 +118,8 @@ with transaction.atomic():
   for field in Item._meta.many_to_many:
    if field.name not in row['en_updates']:assert after[field.name]==before[field.name],(obj.pk,field.name)
   result['entries'].append(dict(id=obj.pk,name=obj.name,url=obj.get_absolute_url(),source_digest=source_digest(obj),
-   correction_proposal_id=proposal.pk,translation_proposal_id=pt.pk,requirements_proposal_id=req.pk,
-   changed_fields=sorted(row['en_updates']),requirements_active=True))
+   correction_proposal_id=proposal.pk,translation_proposal_id=pt.pk,requirements_proposal_id=req.pk if req else None,
+   changed_fields=sorted(row['en_updates']),requirements_active=has_requirements,rebound_notes=len(rebound)))
  if __COMMIT__:result['status']='committed'
  else:transaction.set_rollback(True)
 print('SOURCE_CORRECTIONS_JSON_START'+json.dumps(result,ensure_ascii=True,default=str))
