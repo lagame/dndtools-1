@@ -340,6 +340,28 @@ class ToolPagesTest(TestCase):
         response = self.client.get(reverse('tools_item_creation'), {'mode': 'item', 'item': item.pk})
         self.assertEqual(response.context['full'], 0)
 
+    def test_reviewed_masterwork_parts_are_paid_in_full_for_named_items(self):
+        from dnd.item_requirements import item_source_digest
+        from dnd.models import EditorialProposal, ItemCreationRequirements
+
+        item = self.sword
+        reviewer = User.objects.get(username='tools-reviewer')
+        proposal = EditorialProposal.objects.create(resource='ItemCreationRequirements', action='item_reqs',
+            status='approved', author=reviewer, reviewer=reviewer, payload={})
+        for market, base, expected_gp, xp, days in ((26320, 320, 13320, 1040, 26), (6610, 610, 3610, 240, 6)):
+            item.price_gp = market
+            item.save(update_fields=['price_gp'])
+            ItemCreationRequirements.objects.update_or_create(item=item, defaults={
+                'proposal': proposal, 'source': {'rulebook_id': self.book.pk, 'pages': [59]},
+                'source_digest': item_source_digest(item), 'requirements': {
+                    'kind': 'component', 'en': 'Masterwork base equipment incorporated in the final item.',
+                    'pt_br': 'Equipamento-base obra-prima incorporado ao item final.', 'cost_gp': str(base)}})
+            for prefix in ('', '/pt-br'):
+                response = self.client.get(prefix + '/tools/item-creation/', {'mode': 'item', 'item': item.pk})
+                self.assertEqual((response.context['price'], response.context['full']), (market - base, base))
+                self.assertEqual((response.context['cost']['gp'], response.context['cost']['xp'],
+                                  response.context['cost']['days']), (expected_gp, xp, days))
+
     def test_specific_item_cost_is_preserved_and_fresh_translation_used(self):
         self.sword.cost_to_create = '1,200 gp, 80 XP, 2 days.'
         self.sword.save()

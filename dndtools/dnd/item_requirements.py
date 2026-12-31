@@ -123,7 +123,7 @@ def _leaves(node):
 
 
 def component_cost(node):
-    """Consumed materials already included in market price; no invented choice of recipe."""
+    """Reviewed materials/base parts included in market price and paid in full."""
     if node.get('kind') == 'component':
         return Decimal(node['cost_gp'])
     costs = [component_cost(child) for child in node.get('children', ())]

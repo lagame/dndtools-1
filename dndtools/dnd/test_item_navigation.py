@@ -55,6 +55,53 @@ class ItemNavigationTests(TestCase):
                     self.assertEqual({item.slug for item in response.context['item_list']}, slugs)
             self.assertEqual(self.client.get('/items/categories/unknown/').status_code, 404)
 
+    def test_mic_source_sections_classify_specific_equipment_without_changing_body_slots(self):
+        mic = Rulebook.objects.create(name='Magic Item Compendium', slug='magic-item-compendium',
+            abbr='MIC', dnd_edition=self.book.dnd_edition)
+        held = ItemSlot.objects.create(name='Held', slug='held')
+        body = ItemSlot.objects.get(slug='body')
+        melee = ItemProperty.objects.create(name='Melee weapon', slug='melee-weapon')
+        expected = {}
+        for slug, page, slot, kind, prop, category in (
+            ('bearskin-armor', 16, body, 'MAG', None, 'armor-and-shields'),
+            ('wrapped-tower', 24, held, 'MAG', None, 'armor-and-shields'),
+            ('zombie-hide-armor', 24, body, 'MAG', None, 'armor-and-shields'),
+            ('clasp-of-energy-protection', 24, held, 'MAG', None, 'augment-crystals'),
+            ('arrow-biting', 46, held, 'MAG', None, 'weapons'),
+            ('scourge-of-pain', 59, None, 'MAG', None, 'weapons'),
+            ('weakening', 47, None, 'ENH', melee, 'weapon-enhancements'),
+        ):
+            item = Item.objects.create(rulebook=mic, name=slug, slug=slug, page=page,
+                body_slot=slot, type=kind, property=prop, description='Source rules.')
+            expected[item.pk] = category
+        self.assertEqual(dict(classified_items(Item.objects.filter(rulebook=mic)).values_list(
+            'pk', 'catalog_category')), expected)
+        for prefix in ('', '/pt-br'):
+            for category in ('armor-and-shields', 'weapons', 'augment-crystals'):
+                page = self.client.get(prefix + '/items/categories/' + category + '/',
+                    {'rulebook__slug': mic.slug})
+                self.assertEqual({row.pk for row in page.context['item_list']},
+                    {pk for pk, value in expected.items() if value == category})
+        self.assertEqual(Item.objects.get(slug='bearskin-armor').body_slot, body)
+        other = Item.objects.create(rulebook=self.book, name='Other held object', slug='other-held',
+            page=59, body_slot=held, type='MAG', description='Another book.')
+        self.assertNotEqual(classified_items(Item.objects.filter(pk=other.pk)).get().catalog_category, 'weapons')
+
+    def test_mic_gauntlets_remain_visible_as_both_worn_equipment_and_weapons(self):
+        mic = Rulebook.objects.create(name='Magic Item Compendium', slug='magic-item-compendium',
+            abbr='MIC', dnd_edition=self.book.dnd_edition)
+        hands = ItemSlot.objects.create(name='Hands', slug='hands')
+        item = Item.objects.create(rulebook=mic, name='Gauntlets of Destruction',
+            slug='gauntlets-of-destruction', page=192, body_slot=hands,
+            type='MAG', description='Masterwork spiked gauntlets.')
+        for prefix in ('', '/pt-br'):
+            for category in ('weapons', 'worn-magic-items'):
+                page = self.client.get(prefix + '/items/categories/' + category + '/',
+                    {'rulebook__slug': mic.slug})
+                self.assertEqual({row.pk for row in page.context['item_list']}, {item.pk})
+            self.assertEqual(self.client.get(prefix + item.get_absolute_url()).context[
+                'request'].item_category, 'weapons')
+
     def test_weapon_property_keeps_hand_worn_and_unslotted_mundane_weapons_in_list(self):
         melee = ItemProperty.objects.create(name='Melee weapon', slug='melee-weapon')
         hands = ItemSlot.objects.create(name='Hands', slug='hands')
