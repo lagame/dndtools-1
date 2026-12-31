@@ -115,6 +115,7 @@ class ItemPriceMigrationTests(TransactionTestCase):
 
     def test_migration_preserves_existing_prices_and_blocks_lossy_reverse(self):
         executor = MigrationExecutor(connection)
+        latest = executor.loader.graph.leaf_nodes()
         executor.migrate(self.old)
         try:
             apps = executor.loader.project_state(self.old).apps
@@ -128,12 +129,14 @@ class ItemPriceMigrationTests(TransactionTestCase):
                                         rulebook=book, type='MUN', price_gp=price, description='Full rules preserved.',
                                         description_html='<p>Full rules preserved.</p>', required_extra='No loss.')
             before = list(old_item.objects.order_by('pk').values())
-            MigrationExecutor(connection).migrate(self.new)
-            after = list(Item.objects.order_by('pk').values())
+            executor = MigrationExecutor(connection)
+            executor.migrate(self.new)
+            new_item = executor.loader.project_state(self.new).apps.get_model('dnd', 'Item')
+            after = list(new_item.objects.order_by('pk').values())
             self.assertEqual(before, after)  # int and Decimal compare numerically; all other fields exact.
-            Item.objects.filter(pk=after[0]['id']).update(price_gp=Decimal('.01'))
+            new_item.objects.filter(pk=after[0]['id']).update(price_gp=Decimal('.01'))
             with self.assertRaises(IrreversibleError):
                 MigrationExecutor(connection).migrate(self.old)
-            self.assertEqual(Item.objects.get(pk=after[0]['id']).price_gp, Decimal('.01'))
+            self.assertEqual(new_item.objects.get(pk=after[0]['id']).price_gp, Decimal('.01'))
         finally:
-            MigrationExecutor(connection).migrate(self.new)
+            MigrationExecutor(connection).migrate(latest)
