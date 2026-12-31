@@ -74,6 +74,12 @@ O HTML derivado pode ser renovado pelo salvamento canônico mesmo quando somente
 relações mudam; deve corresponder exatamente à renderização do texto revisado.
 Isso não autoriza modificar o texto-fonte.
 
+A página da edição traduzida pode ser corrigida explicitamente em `pt_updates.page`.
+Ela passa pelo formulário de tradução e pela mesma comparação integral do pacote.
+A página do registro inglês continua protegida, e campos traduzidos não listados
+permanecem inalterados. Conferir as páginas nativas das duas edições; a paginação
+inglesa não deve ser usada como substituta da brasileira.
+
 A exportação inclui a aparência, o custo explícito e o cartão completo de
 estatísticas renderizado em cada idioma. A verificação compara o cartão dentro
 do seu próprio elemento: um preço correto mencionado em outra parte da página
