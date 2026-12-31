@@ -1710,3 +1710,150 @@ formulário; relação/tabela/dados existentes preservados.18testes focados pass
 makemigrations--check sem mudanças. Importação local real lote05v2 passou:
 12registros/12árvores/24páginas, rollbackintegral. Logv1falhou antes dacorreção e
 foipreservado; não houve importação emprodução do lote05.
+
+PR98 integrado/publicado: head1ec2fa0f7cebcb28c38b9cc935616c0e4b9084d8,
+merge d3a63b00dfa69068e1ffce9e2b1f6ed1714a65ca, CI52941385124/52941393405
+eCI master52942513134 todos verdes. Workflow oficial52943257309 concluído.
+backup-proof-pr98.json e deploy-pr98.log privados: restauração82tabelas/4934magias;
+integridadeantes56d5406/688arquivos,depoisd3a63b0/690arquivos,semalterados/faltantes/
+inesperadoscheckoutoucontêiner. operacoes.py agora prefere provaPR98.
+Backupsprivadosincrementais verificados:before-general-feat-prerequisites(170arquivos,
+manifest1424),before-merge-pr98(6,1428),before-merge-pr98-final(21,1447);bundlesallrefs.
+Não criar ZIPsentrega nem novosclones/worktrees, nem limparuntracked/stashes.
+
+Lote05V2 PUBLICADO:12registros2857–2868,12árvores; SHA
+cf78c6dcb02e9a7151bf1822a1d1be1386150a0b925e7efdd0005d35a1cb1178.
+2857–2860LuckBlade0–3Wishes,2861MaceSmiting,2862MaceTerror,2863NineLives,
+2864Oathbow,2865RapierPuncturing,2866ScreamingBolt,2867Shatterspike,2868ShifterSorrow.
+V1dryrun falhou antes da correção do formulário; reconciliação confirmou0novositens/
+0propostascriação,148DMG. V1pacote/recibo preservados. V2apenas limpa exceçõesx4
+da linha de estatísticaBASE,conservadas na regra específica. TestelocalV3doV2:
+12registros/12árvores/24páginas,rollbackintegral.6artes publicadas:
+manifestoa9e653b0356929925cf5ef6c1b020042abd57f62f1fcfc5f06c8cb356009d67d.
+22notasEN/PT em11registros, SHA14bf81c2903efa893c38dc4062c1ba46ab1e685f2b9a056a28c00a7deddc21d7.
+Snapshotdmg-lote05-final.json; QA24páginas integrais/12conferênciasbytes,
+48cenáriosEdge/240temas,0falhas. Prints2864desktop/2868celular abertos/vistos,
+objetoscompletos,proporções preservadas/semupscale;contextobibliográfico visível.
+
+Lote06 PUBLICADO:10registros2869–2878,10árvores,SHA
+6fb0d55d0295a5d1cf559a5a40d9774d58b886871aa43165f0e1abba2e30f452.
+2869SlayingArrow,2870GreaterSlayingArrow,2871SleepArrow,2872SunBlade,
+2873SwordLifeStealing,2874SwordPlanes,2875SwordSubtlety,2876SylvanScimitar,
+2877TridentFishCommand,2878TridentWarning. Tabela31tipos/subtipos1–100 completa,
+verificadasemlacunas/duplicações; normal/maiorseparadas,magiaelevadasemnívelinventado.
+Sunpesoespadacurta2lb/danoespadaBastarda;SylvanCraftAND(DivinePowerORdruid7),
+Warning680ft204m conversãodojogo(PT200méarredondamento,nãodeclararerrata).
+9associaçõesarte/8desenhos:flechasnormal/maior compartilham mesmo desenhoexplicitamente,
+sem alegar duasartesdistintas. Manifesto66e9c9276a17d0d36878d13c41dce5c9df425916c32f7c73b65c0c7b910b318d.
+20notasEN/PT,SHA6da5327813d163c12bd7b64cbe56cbb3a2639cfb96f04a48ff0e8e012d2732ec.
+Teste local10registros/10árvores/20páginasrollbackintegral passou.
+Snapshotdmg-lote06-final.json;QA20páginas/18bytes e40cenáriosEdge/200temas,0falhas.
+
+OriginaisDMGHolyAvenger2315/FlameTongue2316 conferidos integralmenteEN226/PT228;
+regras,preços,créditos e árvores existentes corretos preservados. Holyativação22
+Standardaction preenchida via pacotes e325e2086d3f04e1bdb53340ca0e624c68d3de1c57050f3a2fe113783c12a2b8.
+Flame2notasnovas30ft/9mvsPT0m,SHA d66a665932a38a2faa1bb281eb369208eefb346b93ddc5175f9090d5c4b4aa3e.
+OriginalPNG255×715/164×905 preservados, foram padronizados150dpi no trabalhoantigo;
+não afirmar ausência histórica de resampling nesses2. QA4páginas/bytes e8cenários/
+40temas,0falhas. Snapshotdmg-armas-originais-final.json.
+
+Geracao12:NineLives/Oathbowaprovadas,ScreamingBoltbloqueada;13Shatter/Shifter/
+Slayingtodas3aprovadas;14Sleep/LifeStealingaprovadas,SunBladebloqueada;
+15Planes/Subtlety/Sylvantodas3;16TridentFish/Warningambas2. Nativas1254semresampling.
+Agora39desenhosgeradosdistintosDMG/40associaçõesnovas(inclui1reusoflechavariantes),
+mais1novareferênciaoriginalColdIron,17originaisantigas preservadas.
+8pedidosgeração bloqueados(ColdIron,Assassin,Venom,Frost,Luck,MaceTerror,ScreamingBolt,Sun).
+ColdIron resolvido com referênciaoriginal da arma-base identificada;10registrosainda
+SEM ARTE:2851,2852,2854,2857–2860,2862,2866,2872. Não repetir/reformular nem usar
+outroprover paraevadirbloqueios; nãoatribuirumdesenho de outraarma ao item.
+
+Fechamentoparcial:DMG170registros(127+43novos),catálogogeral1962,170traduçõesPT
+frescas(dmg-inventario-fase02.json). qa-preservacao-dmg-fase02.json1919→1962:
+43novosexatos2836–2878,0antigosfaltantes,antigosalteradossomente96–103,2314–2316.
+qa-filtros-dmg-fase02.json68GETpúblicosEN/PT,0falhas:20armaduras/escudos,
+34armasespecíficas+NetSnaring95=35armas;tipos,preçosDecimaisindependentes,nomes,
+variantesLuck0/Slayingnormal-maior;PHB73armas/23armaduras-escudosmantidos.
+dmg-cobertura-fase02.json:50FAMÍLIAS manualmenteconferidas=54registrosfísicos;
+restantedas402famíliaspreliminares AINDA NÃO auditado,não écontagemfinal deitens.
+Próximogrupo:Rings34famílias,32registrosnormaisexistentes(61–90,310,2317),
+RingClumsiness94éamaldiçoado(outrogrupo). Proteçãoexisteapenas+4(id310).
+ElementalCommand68–71quatroexistentes,EnergyResistance72–74trêsgraduaçõesexistentes,
+Ram84nomeRingofTHEram. Faltam14registrosnominais/compreçosdiferentes,seconfirmados
+nasfontes:Proteção+1/+2/+3/+5,Sustenance,Swimming,ImprovedSwimming,Telekinesis,
+WaterWalking,WizardryI–IV,XRay. Critério:variantesnominais/precificadas separadas;
+escolhas de energia/tipo de criatura descritascomo escolhasdefinidasna criação,
+não significam receber todos os tipos nem geram dezenasderegistros sem preço distinto.
+Ler íntegraEN/PT/tabelas antes de preparar lote07; validar todos os32antigos.
+
+Observaçãofora da mídia:capturas após troca de temas mostram fórum embutido ainda
+OLED enquanto página voltouaStandard. Códigotheme.js nãoescutaeventoStorage para
+atualizardocumentosirmãos;discussions.js sótrataaltura. Não éupscaledaarte.
+Capturaspreservadas,sem retocar/ocultar. Investigar sincronização de tema em frente
+pertinente; não alegar que o visual completo do fórum foi validado nos5temas.
+QAatualcobre integralmentedados,arte/proporções,notas eoverflow do catálogo.
+
+Início anéis: dmg-aneis-estados-referencias.json congelou32estados completos com66notas
+existentes,605referências PHBSpells e110Feats. ForjarAnel=1182p94,slotRing5,propertyNone.
+Todos61–90já têmForgeRing correto; nenhuma árvoreASTnesses30.310Protection+4e2317ThreeWishes
+játêmAST. Não refazer correções antigas nem duplicar66notas; ler conteúdo integral antes
+de revincular. Lidos íntegros ENdos34grupos ePTdos14faltantes,primeiros7antigos61–67;
+notasantigas593/594/678/679 lidasintegralmente;68Airtextoe3notas637/638/680 tambémlidos.
+NativoPT229/230/233 visto: WaterWalking constaTabela7-18p233, mas a descrição está
+ausente da sequência anéis229–233; nãoalegar transcrição oficialPT. EN233traduzidointegral.
+
+4rótulosativação publicados canonicamente:24Continuous/Contínua,
+25Automatic(noaction)/Automática(nenhumaação),26Variesbypower/Varia conformeopoder,
+27Storedspell(minimumstandard)/Magiaarmazenada(mínimo:padrão). PacoteV2
+79251bff230184b5ad6d3d6fe2de89e907f18c09ce4033ae3c416583538f19fc.
+V1dry rejeitoucampoENslug(nãoeditável);0gravações confirmadoemreconciliação23rótulos
+anterioresinalterados/0propostasnovas. V2usaapenasname eexpected_slug separado; rótulos
+completos preservados,semabreviar. Recibos imutáveis preservados.
+
+Lote07 PUBLICADO:6anéisnovos,IDs2879Sustenance,2880Swimming,2881ImprovedSwimming,
+2882Telekinesis,2883WaterWalking,2884XRayVision. Pacote
+faf490ca4ccf689332865c8cf3dde07bec41464dae72bf8447aacf30976a5ee4,
+6árvores;Natação5/10GRADUAÇÕES,sem feitiço inventado. Pesos sem valor, não0; sem
+receitas não impressas inferidas.8notasEN/PT(Sustenance8hrecentcasting,TelekinNC9vs0,
+WaterWalkingdescriçãoausentePT,XRay3ft90cmvsPT00cm/espessura) publicadas,
+SHA11d4ad14dbd2d6390026af1774b64cbaf51f13d7928970c0833b38b27e2ce45b.
+PHB178–179 lido: conjurações últimas8h contam limite diário mago/feiticeiro/bardo;
+nota não inventa concessão de novasmagias a cada2h nem alega errata oficial.
+Gerações17/18:6artes todas1254 nativas aprovadas/salvas/publicadas,sem falhas,
+manifesto3a8b95a58a6419f5bf4a8a9eb4d9275259631ac9e317fb92efb5489825e077d7.
+Snapshotdmg-lote07-final.json;QA12páginas/bytes e24cenáriosEdge/120temas,0falhas.
+Teste localV1dohelperfalhouapenasporpresumircost_to_create emtodasasentradas;
+valoresdecriação nãoforam inventados. Helpercorrigido.get(defaultblank),V2passou
+6registros/6árvores/12páginas,rollbackintegral(incluindo7rótulostemporários20,22–27).
+AgoraDMG176/catalogogeral1968,45desenhosgeradosdistintosDMG/46novasassociações;
+10registrossemarteanteriorescontinuam. Ainda faltam8anéisnovos:
+Protection+1/+2/+3/+5(lote08) eWizardryI–IV(lote09),além da revisão dos32antigos.
+
+Próxima correção estrutural identificada: publicadorSourceCorrections whitelistPT
+não aceita page, embora o formulário/modelo traduzido já o suportem. Vários anéis
+antigos não têm page noPTpayload e exibem páginaEN errada ao leitor doLivroMestre.
+Primeiros7:PTpages61=230,62=232,63=232,64=231,65=231,66=231,67=231(ENtodos230).
+Corrigir whitelistapenasPTpage,sem permitir alterarItem.pageEN; testar pacote real
+comsource/translation/notes preservados,versionar/CI/master/workflowoficial antesdeusar.
+Planejadoprimeirogrupo61–67:7árvoresnovas;ações63=26,64/65=24,66=10(esfregar,
+nãocomando),67=25(nãoaçãoimediata);61/62já1corretos. TextosEN/PTcorretos,aura/feats/
+spells/preçosdevemserpreservados.65játemvisual_descriptionENcordão,campoPTtambém,
+nãoé preciso preencher. 64/65ARTES devemserCORDÃODECOURO,sãoobjetosnãoaneismetálicos.
+
+68Airnotaantiga637/638dizGustofWindausente,masregistroGustofWind2618,p238EXISTE
+e já está naM2M. Não criar magia duplicada por ausência de buscaMySQLcase-sensitive.
+BodyaindasemlinkparaGust;vincularregistrocorreto eexplicar situaçãoatual emnova nota
+contextual, preservandohistórico/autoria/conteúdoantigo ou usarrevisãoversionada apropriada,
+sem fingir revisãoindependente nova. Esse grupo ainda não revisado/publicado nesta fase.
+Outra frentepertinente a avaliar: receitas específicas literais(Frost/Javelin/ThreeWishes)
+divergem do cálculo genérico; hoje literal exibido+estimativa identificada, nenhum
+creation_methodbook_recipe ou custoGP/XP estruturado especial implementado. Não inventar
+componentes paraforçar equivalência com fórmulageral; avaliar solução reutilizável ao avançar.
+
+Emfix/translated-item-source-pages:whitelistPTdoSourceCorrections passouaaceitarpage,
+semalterar ENpage. Pacotedmg-aneis-grupo01-pacote.json preparado61–67:
+7árvores,7pagesPT explícitas,4notaspreservadas/rebind,5açõescorrigidas. NÃO publicar
+antes deCI/master/workflowoficial. TestelocalrealV2passou7registros/7árvores/7pages
+renderizadasEN/PT,fonte/preços/vínculos/notasinalterados e rollbackcompletodeestado/
+operações. V1dohelperfalhouantesdegravarporcapturarstateexigindoPTrowlocalausente;
+preserved() trocadoparasnapshotbruto,sem ignorartraduçãoouperderdados.10testesde
+integridade depublicação passaram;nenhumamigração/appcodealterado.

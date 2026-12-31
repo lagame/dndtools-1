@@ -55,7 +55,7 @@ actor=User.objects.get(username=settings.ADMINS[0][0]);assert owner(actor)
 allowed={'price_gp','price_bonus','item_level','body_slot','property','caster_level','aura','aura_dc',
  'activation','weight','visual_description','description','cost_to_create','required_extra','synergy_prerequisite',
  'aura_schools','required_feats','required_spells'}
-translated_fields={'name','description','visual_description','cost_to_create','required_extra','aura_dc'}
+translated_fields={'name','description','visual_description','cost_to_create','required_extra','aura_dc','page'}
 result=dict(status='validated',package_sha256='__SHA__',entries=[])
 with transaction.atomic():
  objects=Item.objects.select_for_update().in_bulk(sorted(r['id'] for r in rows))
