@@ -85,6 +85,37 @@ class ItemRequirementsTests(TestCase):
         self.assertContains(response, 'p. 20')
         self.assertNotContains(response, f'href="{spell_path}"')
 
+    def test_creation_method_is_retained_when_older_json_omits_it(self):
+        legacy, _ = validate_submission(self.envelope())
+        self.assertEqual(legacy['items'][0]['source'], {'rulebook_id': self.book.pk, 'pages': [13, 14]})
+        self.item.type = Item.ItemType.MAGIC
+        self.item.save(update_fields=['type'])
+        raw = self.envelope()
+        raw['items'][0]['source']['creation_method'] = 'spellcasting'
+        self.publish(raw)
+        older_client = self.envelope()
+        normalized, _ = validate_submission(older_client)
+        self.assertEqual(normalized['items'][0]['source']['creation_method'], 'spellcasting')
+        older_client['items'][0]['source']['creation_method'] = 'craft'
+        normalized, _ = validate_submission(older_client)
+        self.assertEqual(normalized['items'][0]['source']['creation_method'], 'craft')
+
+    def test_rejects_invalid_or_incomplete_spellcasting_method(self):
+        for method in ('unknown', None, False, []):
+            raw = self.envelope()
+            raw['items'][0]['source']['creation_method'] = method
+            with self.subTest(method=method), self.assertRaises(ValidationError):
+                validate_submission(raw)
+        raw = self.envelope()
+        raw['items'][0]['source']['creation_method'] = 'spellcasting'
+        with self.assertRaises(ValidationError):
+            validate_submission(raw)  # Enhancement records do not describe a specific spell-created item.
+        self.item.type = Item.ItemType.MAGIC
+        self.item.save(update_fields=['type'])
+        raw['items'][0]['requirements'] = {'op': 'none'}
+        with self.assertRaises(ValidationError):
+            validate_submission(raw)
+
     def test_rejects_mismatched_links_and_invalid_groups(self):
         source = self.envelope()
         alternative = source['items'][0]['requirements']['children'][1]

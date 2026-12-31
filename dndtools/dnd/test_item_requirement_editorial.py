@@ -106,6 +106,40 @@ class ItemRequirementEditorialTests(TestCase):
         self.assertFalse(EditorialProposal.objects.exists())
         self.assertFalse(ItemCreationRequirements.objects.exists())
 
+    def test_form_and_old_upload_preserve_reviewed_creation_method(self):
+        from dnd.item_requirements import item_source_digest
+
+        self.first.type = Item.ItemType.MAGIC
+        self.first.save(update_fields=['type'])
+        tree = {'kind': 'spell', 'original_name': 'Reviewed spell',
+                'reference': {'rulebook_id': self.book.pk, 'page': 20}}
+        proposal = EditorialProposal.objects.create(resource='Item', action='item_reqs',
+            status='approved', author=self.owner, reviewer=self.owner, payload={})
+        ItemCreationRequirements.objects.create(item=self.first, proposal=proposal,
+            requirements=tree, source_digest=item_source_digest(self.first),
+            source={'rulebook_id': self.book.pk, 'pages': [12], 'creation_method': 'spellcasting'})
+        self.client.force_login(self.editor)
+        url = reverse('editorial_item_requirements', args=[self.first.pk])
+        response = self.client.get(url)
+        self.assertContains(response, '<option value="spellcasting" selected>')
+        # A cached older form does not send the new select field.
+        response = self.client.post(url, {'action': 'preview', 'source_book_id': self.book.pk,
+            'source_pages': '12', 'requirements': json.dumps(tree)})
+        self.assertFalse(response.context['errors'])
+        envelope = self.client.session[PREVIEW_SESSION_KEY]['envelope']
+        self.assertEqual(envelope['items'][0]['source']['creation_method'], 'spellcasting')
+        old_row = self._row(self.first)
+        old_row['requirements'] = tree
+        response = self._upload({'resource': 'ItemCreationRequirements', 'version': 1, 'items': [old_row]})
+        self.assertFalse(response.context['errors'])
+        self.assertEqual(self.client.session[PREVIEW_SESSION_KEY]['envelope']['items'][0]['source'][
+            'creation_method'], 'spellcasting')
+        response = self.client.post(url, {'action': 'preview', 'source_book_id': self.book.pk,
+            'source_pages': '12', 'creation_method': 'craft', 'requirements': json.dumps(tree)})
+        self.assertFalse(response.context['errors'])
+        self.assertEqual(self.client.session[PREVIEW_SESSION_KEY]['envelope']['items'][0]['source'][
+            'creation_method'], 'craft')
+
     def test_batch_is_atomic_on_stale_item(self):
         self.client.force_login(self.editor)
         url = reverse('editorial_item_requirements_import')

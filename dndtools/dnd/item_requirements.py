@@ -14,6 +14,7 @@ from dnd.models import Feat, Item, ItemCreationRequirements, PublishedTranslatio
 RESOURCE = 'ItemCreationRequirements'
 MAX_ROWS = 250
 MAX_BYTES = 1024 * 1024
+CREATION_METHODS = frozenset(('craft', 'spellcasting'))
 TARGETS = {'feat': Feat, 'spell': Spell, 'psionic_power': SupplementalEntry}
 
 
@@ -103,14 +104,21 @@ def _node(value, *, depth=0, budget):
 def _row(row):
     _fields(row, ('item_id', 'original_name', 'rulebook_id', 'page', 'source', 'requirements'))
     source = row['source']
-    _fields(source, ('rulebook_id', 'pages'))
+    _fields(source, ('rulebook_id', 'pages'), ('creation_method',))
     pages = source['pages']
     if not isinstance(pages, list) or not 1 <= len(pages) <= 20:
         raise ValidationError(_('List the printed pages that were reviewed.'))
+    clean_source = {'rulebook_id': _number(source['rulebook_id']),
+                    'pages': sorted({_number(page) for page in pages})}
+    if 'creation_method' in source:
+        method = source['creation_method']
+        if not isinstance(method, str) or method not in CREATION_METHODS:
+            raise ValidationError(_('Choose a supported item creation method.'))
+        clean_source['creation_method'] = method
     return {
         'item_id': _number(row['item_id']), 'original_name': _text(row['original_name'], 64),
         'rulebook_id': _number(row['rulebook_id']), 'page': None if row['page'] is None else _number(row['page']),
-        'source': {'rulebook_id': _number(source['rulebook_id']), 'pages': sorted({_number(page) for page in pages})},
+        'source': clean_source,
         'requirements': _node(row['requirements'], budget=[64]),
     }
 
@@ -204,7 +212,9 @@ def validate_submission(raw, *, lock=False):
     if len(ids) != len(rows):
         raise ValidationError(_('Each item may only appear once in the file.'))
     items = _items(ids, lock=lock)
-    revisions = dict(ItemCreationRequirements.objects.filter(item_id__in=ids).values_list('item_id', 'proposal_id'))
+    previous = {row['item_id']: row for row in ItemCreationRequirements.objects.filter(
+        item_id__in=ids).values('item_id', 'proposal_id', 'source')}
+    revisions = {pk: row['proposal_id'] for pk, row in previous.items()}
     books, targets = _related(rows)
     snapshots = {}
     for line, row in enumerate(rows, 1):
@@ -214,6 +224,17 @@ def validate_submission(raw, *, lock=False):
         if item is None or (item.name, item.rulebook_id, item.page) != (row['original_name'], row['rulebook_id'], row['page']):
             errors.append(_('Row %(row)s · Item name, book or page does not match item #%(item)s.') % {'row': line, 'item': pk})
             continue
+        # Older JSON clients must not silently turn a reviewed spell effect into
+        # a conventional crafting recipe by omitting this optional metadata.
+        previous_method = previous.get(pk, {}).get('source', {}).get('creation_method')
+        if 'creation_method' not in source and previous_method is not None:
+            source['creation_method'] = previous_method
+        method = source.get('creation_method', 'craft')
+        if not isinstance(method, str) or method not in CREATION_METHODS:
+            errors.append(_('Choose a supported item creation method.'))
+        if method == 'spellcasting' and (item.type != Item.ItemType.MAGIC or not any(
+                leaf.get('kind') == 'spell' for leaf in _leaves(row['requirements']))):
+            errors.append(_('Spellcasting creation needs a magic item and at least one spell prerequisite.'))
         source_book = books.get(source['rulebook_id'])
         try:
             full_cost = component_cost(row['requirements'])
@@ -314,8 +335,11 @@ def present_rows(rows, *, include_portuguese=True):
     presented = []
     for row in rows:
         book = books.get(row['source']['rulebook_id'])
-        presented.append({'source': {'book': book, 'pages': row['source']['pages']},
-                          'tree': present(row['requirements'], book.dnd_edition.system if book else None)})
+        shown = {'source': {'book': book, 'pages': row['source']['pages']},
+                 'tree': present(row['requirements'], book.dnd_edition.system if book else None)}
+        if 'creation_method' in row['source']:
+            shown['creation_method'] = row['source']['creation_method']
+        presented.append(shown)
     return presented
 
 

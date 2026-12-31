@@ -23,7 +23,7 @@ from django.db import transaction
 from dnd.editorial import approve, owner, serialize_form, source_digest, translation_form, lock_creation_books
 from dnd.editorial_import import validated_rows, preview_digest, publish_rows
 from dnd.models import Item, EditorialProposal, PublishedTranslation, ItemCreationRequirements
-from dnd.item_requirements import validate_submission, active_row
+from dnd.item_requirements import CREATION_METHODS, validate_submission, active_row
 from dnd.item_requirement_editorial import _snapshot_digest
 
 raw = base64.b64decode('__PACKAGE_B64__')
@@ -33,6 +33,11 @@ assert package['schema'] == 'dndtools.equipment-curation.v1'
 entries = package['entries']
 assert entries and len(entries) <= 500
 assert len({entry['key'] for entry in entries}) == len(entries)
+for entry in entries:
+    if 'creation_method' in entry:
+        method = entry['creation_method']
+        assert isinstance(method, str) and method in CREATION_METHODS, 'Unsupported creation method'
+        assert entry.get('creation_requirements'), 'A creation method needs reviewed prerequisites'
 actor = User.objects.get(username=settings.ADMINS[0][0])
 assert owner(actor), 'Only the configured owner can perform this direct editorial import'
 books = {entry['en']['rulebook'] for entry in entries}
@@ -98,9 +103,12 @@ with transaction.atomic():
         requirements = []
         for entry, result in zip(entries, receipt['entries']):
             if entry.get('creation_requirements'):
+                source = dict(rulebook_id=entry['en']['rulebook'],pages=entry.get('source_review_pages',[entry['en']['page']]))
+                if 'creation_method' in entry:
+                    source['creation_method'] = entry['creation_method']
                 requirements.append(dict(item_id=result['item_id'],original_name=result['name'],
                     rulebook_id=entry['en']['rulebook'],page=entry['en']['page'],
-                    source=dict(rulebook_id=entry['en']['rulebook'],pages=entry.get('source_review_pages',[entry['en']['page']])),
+                    source=source,
                     requirements=entry['creation_requirements']))
         if requirements:
             envelope,snapshots=validate_submission(dict(resource='ItemCreationRequirements',version=1,items=requirements))

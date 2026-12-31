@@ -1296,3 +1296,163 @@ condições de posse de peça do conjunto. Corpo visual/lore ainda precisa PTint
 Source slots/auras/activations em referencias-curadoria.json. Novo publicador
 canônico de correções de metadados/textos/AST ainda precisa ser preparado,
 validado localmente e versionado; não copiar código para contêiner de produção.
+
+
+### 31/12/2026 — MIC corrigido e primeiro complemento da loja publicado
+
+PR #94 integrado como 8ff51ed15cc193bf99879b03d3fecb758b316266 (commits
+7cbb546/cdedcfe). CI de ambos os eventos 52900077730/52900083797 e master
+52901043515 aprovados. Deploy OFICIAL 52901828977 concluído; integridade e
+backup restaurado 82 tabelas/4934 magias comprovados em backup-proof-pr94.json
+privado. Branch local agora master nesse SHA. Não limpar 9 worktrees, 4 stashes,
+.vscode ou scripts antigos. Antes da integração: bundle refs-before-merge-pr94 e
+workspace-before-merge-pr94.tar.gz privados com 520 arquivos/hashes conferidos.
+Não são arquivos de entrega; nenhum ZIP novo foi gerado para o usuário.
+
+Código publicado: categorias MIC por seções nativas verificadas, gauntlets também
+em vestíveis; rótulo de componentes pagos integralmente; extrator por 3 colunas;
+publicador canônico de correções completas com dry-run pela mesma aprovação e
+rollback; exportação/verificação pública inclui aparência, custo e cartão inteiro
+de estatísticas. Testes locais: 44 Django +14 fontes +10 verificador; o CI completo
+aprovou. Ensaio local REAL das 12 correções passou com rollback integral no estado
+obsoleto/referência errada do último item e aplicação integral, sem persistir
+fixtures. Recibos mic-doze-validacao-local-*.json. Falhas iniciais do laboratório
+foram somente falta de activation16 no banco local e aura_dc obrigatório na
+tradução; corrigidas antes da publicação, relatórios históricos preservados.
+
+Dados MIC12 JÁ PUBLICADOS: mic-doze-pacote-v4.json,
+SHA a9defe181d34ab72958b3f51e773202288fc18dfba0d76f3e72da7525b7212a8;
+mic-doze-commit.json. Fonte, aparência, lore, metadados, EN/PT e 12 árvores ativas.
+5 condições agora identificam o conjunto pelo nome. Scourge26320CL9, DragonEye
+55000, Titan14000CL9, Uldra3100CL5, Vest12000CL7/Torso; corrigidos custos/pesos/
+magias, cots, Reflex saves, regra smite, e descrições de itens vizinhos. Componentes
+base320/610 para Scourge/Gauntlets já entram na calculadora. V4 é o pacote final;
+v1/v2/v3 são históricos. Nenhum parecer independente foi alegado.
+Nota de contexto bilíngue sobre os dois nomes da fonte para Vest1348 publicada:
+mic-nota-nome-vest-commit.json2. Não é errata oficial; o texto do livro usa
+'Vest of Free Movement' no título e 'vest of freedom' no corpo. As notas antigas
+sobre o zero do tapete continuam preservadas.
+
+Loja PHB: 9 NOVOS registros bilíngues publicados com 9 artes nativas geradas
+1254×1254 separadas:2737Mochila,2738Barril,2739Cesto,2740Saco de dormir,2741Sino,
+2742Cobertor,2743Garrafa,2744Balde,2745Vela. phb-loja-lote01-commit.json e
+phb-loja-artes-lote01-commit.json. Pacote source5d196ea66eb396a7b53928699726c9da43a37150911afe271b18c9fd8b9be3b6;
+art manifest4e25d3ca094403b04c89ca24ec1d58dd18edb2b3e57f1a49d335263c5da7b185.
+Importação local REAL dos9 passou com rollback e preservação dos existentes.
+Preço/peso lidos também visualmente em referencias/phb-128-tabela.png; vela usa
+iluminação precária; mochila/cobertor/bedroll incluem peso1/4 para Pequenos,
+mochila também capacidade1/4. Pesos com travessão continuam None. Créditos IA
+explícitos; artes originais intactas. Publicador fica em scripts, dados enviados
+somente aos serviços canônicos, sem cópia de código para contêiner.
+
+QA confirmado:156 páginas de filtros EN/PT,13 categorias,3 livros, com/sem faixa
+1000–5000PO:0falhas. MIC Armor26/Weapons67/Worn384/Augments27, IDs exatos da
+revisão; PHB Weapons73/Armor21. qa-filtros-publicos-pr94.json. O primeiro recibo
+read-only retornou ARRAY válido rc0 e o decodificador espera objeto: recuperação
+explícita do stdout imutável em filtros-referencias-pr94-reconciliacao.json, sem
+repetir a operação; código novo envolve queries num objeto.
+42 páginas completas +9 arquivos de arte:0falhas (qa-mic-loja-integral.json).
+Exportação final fresca21, todas traduções atuais/12ASTs ativas em mic-loja-final.json.
+Preservação bruta:1820=>1829;1808 registros intactos, somente12 correções revisadas
+e9 criações; itens, todas traduções, árvores, notas e todas relações M2M. Prova
+qa-preservacao-apos-lote01.json. Edge/84páginas/5temas está em execução: sessão63437;
+coletar resultado antes de declarar concluído. Script qa_mic_loja_browser.py.
+
+AINDA NÃO TERMINOU O PEDIDO: seguir criando os equipamentos restantes e as artes,
+e completar DMG sem ilustração. Levantamento PHB da loja em
+preparar_inventario_loja_phb.py / phb-loja-inventario-rascunho-v2.json contém96linhas,
+inclui Tindertwig2163 já existente;9 acima também já existem agora. Acrescentados
+Block and tackle e Pick, miner's após revisão VISUAL da tabela; não constavam do
+primeiro rascunho94. Ainda faltam considerar2 variantes de barding (preço/peso
+por multiplicador, nunca zero inventado). Atualizar identidades antes do próximo
+pacote para não recriar os9 novos. Corrigidos aliases de transporte:Cart=Charrete,
+Wagon=Carroça,Keelboat=Barco de quilha,Longship=Navio longo,SailingShip=Veleiro.
+PTkeys com NBSP normalizadas. Chain não tem heading PT extraído: traduzir a fonte
+EN verificada. Warship EN absorve introdução dos serviços; Veleiro PT idem; cortar
+só esse parágrafo alheio no derivado, preservando fontes brutas. Sela exótica deve
+incluir as regras do estilo normal correspondente. Barding requer tabela de
+velocidades e regras gerais completas. Everburning Torch é magia aplicada por
+conjuração (Continual Flame), não receita de Craft Wondrous: resolver calculadora
+sem sugerir fórmula inadequada; não improvisar pré-requisito de talento.
+
+Artes loja totais15 geradas/salvas individualmente, mesma resolução nativa, sem
+resampling. Lotes01–03 (9) já publicados; lote04Lona/Giz/Baú e lote05Lenha/Anzol/
+Rede de pesca (6) só locais, ainda precisam CADASTROS e publicação. Todos15
+foram vistos individualmente e estão coerentes. Prompts completos públicos
+prompts-loja-loteNN.json, recibos geracao-loja-loteNN-recibo.json (lote01 só prompt
++manifest porque foi a primeira execução). PNGs artes-geradas-loja/. Helper
+salvar_artes_loja.py NN copia bytes nativos e recusa overwrite/dimensões distintas.
+Não usar CLI/modelos alternativos; geração built-in image_gen, um objeto por chamada.
+Não parar arbitrariamente nem encerrar só com plano; usuário pediu OS DOIS.
+
+
+Atualização posterior de31/12: Edge do conjunto MIC12+loja9 CONCLUÍDO:84páginas,
+420medições/5temas,0falhas; qa-mic-loja-browser.json. Screenshots reais abertos
+(mochila390 e Vest1348desktop): imagens proporcionais, dados/árvore/notas corretos.
+Spear2139 PT conhecido também foi corrigido e publicado pelo publicador canônico:
+firmar a lança com ação preparada contra investida, sem confundir com arremesso.
+EN/arte/ID/metadata intactos; spear-correcao-pt-commit.json,2páginas públicas0falhas.
+Propostas50701/50702. SHA27002bddf40ad0b5a98e9d70c638de0c37151e0f8a4b94a2d429d8ebfa55cb8f.
+O próximo guard global deve permitir13correções antigas (MIC12+Spear), não só12.
+
+Loja lote02 PUBLICADO+ARTES+QA:6novos2746Lona,2747Giz,2748Baú,2749Lenha,
+2750Anzol,2751Rede de pesca. Pacote809e1ef6f3217f4d3433308e9c6c4b4187eb9db8bc9f20e8569bbb8e51a37173;
+artmanifestc3bf321b277b18f8d36904c84a5b907e649e8368b31d333ff50f1cb27a9fe0aa.
+12páginas/12bytes+créditos e24Edge/120temas,0falhas.
+Lote03 PUBLICADO+ARTES+QA:3novos Corrente(3m),Pederneira e isqueiro,Martelo.
+Pacote470222407739831c203cbcf69b42eb9df8221892dd715da553a804246506af18;
+artmanifest209fe03b7b97acd8c002cc1852fb63260c0e92ab0958a48a61b6c4bee9e8d0c0.
+6páginas/6bytes+créditos e12Edge/60temas,0falhas.
+Lote04 PUBLICADO+ARTES+QA:4fechaduras(VerySimple/Average/Good/Amazing) com
+CD20/25/30/40 e20/40/80/150PO, caneca/2PC1lb ejarra/2PC5lb. Pacotebfe71ce887b983f19e68754cd96f5a261db2ba75308a1e01324f264bd2e4e46a;
+artmanifeste120c7415d52f6c71cf169f8130ccc63199760d83d58c3e4820e9a6d3832f21c.
+12páginas/12bytes+créditos e24Edge/120temas,0falhas. Todos os recibos têm loteNN.
+TOTAL de NOVOS CADASTROS/artes da loja já publicados nesta etapa:24 (lotes01–04).
+PHB atual158 registros (134+24); totalgeral esperado1844. Conferir em produção
+antes de dar como contagem final. Novas imagensLoja27geradas:24publicadas;
+lote09Óleo/Papel/Pergaminho só local, todos vistos/salvos nativos1254×1254.
+Lotes01–08geraçãojá vinculados; lote09ainda exige cadastros/publicação.
+
+Helpers reutilizáveis locais: montar_lote_loja.py lê JSONloja-loteNN-textos-revisados,
+fonte/identidades e cria pacote; publicar_lote_revisado.py EXIGE revisão prévia e
+dry-run exato, congela hashes, importa dados, exportaestado, montaartmanifest,
+dry-run/commitartes,exportafinal,QAHTTP+Edge. Recusa recibos existentes; não repetir
+se resultado desconhecido. exportar_lote_loja.py NN antes-artes --manifest ou
+NN final; verificar_lote_loja_publico.py NN; qa_mic_loja_browser.py --batch NN.
+O transporteArt faz tarstream só de dados, sem código instalado/copiasSCP.
+Novas regras de fonte em montar_lote_loja:None monetário preserva travessão (Holly),
+tabela.p128 ou129 conforme linha; estatísticas explícitas de variante; texto fonte
+EN completo e tradução revisada. Cuidado fallbackparaobjetoapenasTabela é generic
+'Listed in Table7-8', não deve classificar todo objeto comoAdventuringGear.
+Inventário V3:96linhas(umaTindertwigpréexistente) +2barding ainda a acrescentar.
+135objetos físicos da loja =40préexistentes+95a criar; com2barding,97novos no total.
+Jácriamos24; faltam71objetos+2barding no PHB se não surgir discrepância na fonte.
+Os serviços e as criaturas não são objetos físicos dessa tabela. InventárioV3
+mergeia recibos jápublicados para não tratar novascriações comoausentes, mas suas
+contagens refletem o instante da geração. montador SEMPRE concatena identidades
+atuais dos recibos; proteção do publicador também compara banco em transação.
+Ainda falta DMG sem ilustração e registros ausentes conforme escopo, sem declarar
+MIC931inteiramenteauditado. Continuar sem parar ou inventar conclusão completa.
+
+Atualização de31/12, posterior: loja lotes05 e06 também PUBLICADOS, com EN/PT,
+artes nativas1254×1254, verificação integral HTTP e Edge nos5temas/desktop/celular.
+Lote05:Óleo,Papel,Pergaminho,Panela de ferro,Corda de cânhamo,Corda de seda.
+Lote06:Rações,Saco,Cera de lacre,Agulha,Apito,Marreta. Recibos e QA individuais
+em output/curadoria-equipamentos-complementos-20261230. São36novos já publicados,
+59objetos e2barding ainda pendentes no PHB; Tindertwig2163 é preexistente.
+Total previsto1856/PHB170 nesta fase, conferir novamente antes da entrega final.
+
+Branch fix/item-creation-spellcasting-source, base8ff51ed15cc193bf99879b03d3fecb758b316266:
+método opcional source.creation_method=craft/spellcasting. Necessário para a Tocha
+da chama infinita: efeito de Continual Flame2598, PHB213,50PO em pó de rubi;
+não inventar CraftWondrous, CL fixo ou receita de55PO/XP/dias. Omissões em arquivos
+ou formulários antigos preservam o método publicado. Fonte vencida continua
+bloqueando cálculo convencional.47testes Django focados e6transporte passaram;
+catálogo PT-BR compilado. Código ainda exige revisão/CI/master/deploy oficial
+antes de usar o novo publicador em produção. Nenhum registro de tocha criado.
+Backups privados refs-before-spellcasting-method.bundle e
+workspace-before-spellcasting-method.tar.gz(747arquivos conferidos) preservados;
+9worktrees/4stashes e arquivos de outras frentes mantidos. Sem ZIP de entrega.
+
+Artes de geração lote13:Sabão,Pá,Cantil, vistas individualmente e aprovadas;
+salvar pelo helper e criar cadastros. Artes/lotes14+ ainda não gerados.
