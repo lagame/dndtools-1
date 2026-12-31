@@ -59,7 +59,7 @@ def _read_upload(upload):
     return decode_submission(upload.read(MAX_BYTES + 1))
 
 
-def _item_row(item, source_book_id, source_pages, requirements):
+def _item_row(item, source_book_id, source_pages, requirements, creation_method=None):
     page_parts = [page.strip() for page in source_pages.split(',', 20)]
     try:
         if source_book_id is None or any(not page.isascii() or not page.isdecimal() for page in page_parts):
@@ -67,9 +67,12 @@ def _item_row(item, source_book_id, source_pages, requirements):
         pages = [int(page) for page in page_parts]
     except ValueError as error:
         raise forms.ValidationError(_('Choose a source rulebook and enter the printed pages separated by commas.')) from error
+    source = {'rulebook_id': source_book_id, 'pages': pages}
+    if creation_method is not None:
+        source['creation_method'] = creation_method
     return {
         'item_id': item.pk, 'original_name': item.name, 'rulebook_id': item.rulebook_id, 'page': item.page,
-        'source': {'rulebook_id': source_book_id, 'pages': pages},
+        'source': source,
         'requirements': requirements,
     }
 
@@ -122,6 +125,7 @@ def item_requirements_editor(request, target_pk=None):
     initial = current.requirements if current else None
     source_book_id = current.source['rulebook_id'] if current else (item.rulebook_id if item else None)
     source_pages = ', '.join(map(str, current.source['pages'])) if current else (str(item.page or '') if item else '')
+    creation_method = current.source.get('creation_method') if current else None
     errors, preview, token = [], [], ''
     submitted_action = request.POST.get('action')
     if request.method == 'POST':
@@ -134,8 +138,12 @@ def item_requirements_editor(request, target_pk=None):
                                       if len(selection) <= 10 and selection.isascii() and selection.isdecimal()
                                       else None)
                     source_pages = request.POST.get('source_pages', '')
+                    selection = request.POST.get('creation_method', creation_method)
+                    # Keep legacy source objects byte-for-byte when the default
+                    # process was never explicitly selected in a prior review.
+                    creation_method = None if selection == 'craft' and creation_method is None else selection
                     initial = decode_submission(request.POST.get('requirements', ''))
-                    raw = _envelope([_item_row(item, source_book_id, source_pages, initial)])
+                    raw = _envelope([_item_row(item, source_book_id, source_pages, initial, creation_method)])
                 else:
                     raw = _read_upload(request.FILES.get('file'))
                 envelope, snapshots = validate_submission(raw)
@@ -174,6 +182,7 @@ def item_requirements_editor(request, target_pk=None):
         'title': _('Structure prerequisites') if item else _('Import creation prerequisites'),
         'item': item, 'rulebooks': Rulebook.objects.order_by('name') if item else [],
         'initial': initial, 'source_book_id': source_book_id, 'source_pages': source_pages,
+        'creation_method': creation_method or 'craft',
         'stale': current_state(item) == 'stale' if item else False,
         'errors': errors, 'preview': preview, 'token': token,
     })

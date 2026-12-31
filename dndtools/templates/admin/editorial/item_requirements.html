@@ -47,6 +47,12 @@
                 <label>{% translate "Printed pages, separated by commas" %}
                     <input type="text" name="source_pages" value="{{ source_pages }}" placeholder="13, 14" required>
                 </label>
+                <label>{% translate "Creation method" %}
+                    <select name="creation_method" required>
+                        <option value="craft"{% if creation_method == 'craft' %} selected{% endif %}>{% translate "Item crafting" %}</option>
+                        <option value="spellcasting"{% if creation_method == 'spellcasting' %} selected{% endif %}>{% translate "By casting a spell" %}</option>
+                    </select>
+                </label>
             </div>
             <p>{% translate "Use groups to show which conditions are required together and which may be alternatives. Check the printed source before submitting." %}</p>
             <div id="requirement-root"></div>

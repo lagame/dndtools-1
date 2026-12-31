@@ -28,7 +28,7 @@
     {% endif %}
   </fieldset>
 
-  <fieldset class="tool-step">
+  {% if not spellcasting_creation %}<fieldset class="tool-step">
     <legend><span class="tool-step-number" aria-hidden="true">2</span> {% translate 'Price' %}</legend>
     <div class="tool-fields">
       <div class="tool-field">
@@ -48,7 +48,7 @@
         </div>
       </div>
     </div>
-  </fieldset>
+  </fieldset>{% endif %}
 {% else %}
   <input type="hidden" name="base" value="{{ signature }}">
   <fieldset class="tool-step">
@@ -118,11 +118,24 @@
     </details>
   </fieldset>
 {% endif %}
-  <div class="tool-actions"><button type="submit" class="tool-submit">{% translate 'Calculate' %}</button></div>
+  {% if not spellcasting_creation %}<div class="tool-actions"><button type="submit" class="tool-submit">{% translate 'Calculate' %}</button></div>{% endif %}
 </form>
 
 <section class="tool-output" id="tool-output" data-tool-live aria-live="polite" aria-label="{% translate 'Result' %}">
 {% if mode == 'item' %}
+  {% if spellcasting_creation %}
+  <aside class="tool-result tool-result-wide" data-creation-method="spellcasting">
+    <h2>{% translate 'Created by casting a spell' %}</h2>
+    {% if creation_method_current %}
+      <p>{% translate 'Follow the listed spell, its components and its casting time to create this item.' %}</p>
+      {% if book_cost %}<p>{{ book_cost }}</p>{% endif %}
+    {% else %}
+      <p>{% translate 'The published spellcasting method needs a fresh source check. Consult the current item entry.' %}</p>
+    {% endif %}
+    <p>{% translate 'The standard magic item crafting formula for gold, XP and workdays does not apply to this process.' %}</p>
+    <a href="{{ item.get_absolute_url }}">{% translate 'View the spell and creation requirements' %}</a>
+  </aside>
+  {% else %}
   {% if book_cost %}
   <aside class="tool-result tool-result-wide">
     <h2>{% translate 'Published creation cost' %}</h2>
@@ -150,6 +163,7 @@
   </div>
   {% endif %}
   <p class="tool-hint">{% translate 'This is the cost of creating a new item from a known base price.' %} <a href="{% url 'tools_item_upgrades' %}">{% translate 'To improve or combine an existing item, use the improvement calculator.' %}</a></p>
+  {% endif %}
 {% else %}
   <p class="tool-summary">
     {% if spell %}<strong>{{ spell.display_name }}</strong> · {% endif %}

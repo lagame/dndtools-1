@@ -362,6 +362,35 @@ class ToolPagesTest(TestCase):
                 self.assertEqual((response.context['cost']['gp'], response.context['cost']['xp'],
                                   response.context['cost']['days']), (expected_gp, xp, days))
 
+    def test_spell_created_item_never_uses_crafting_estimate_even_with_stale_source_or_query_override(self):
+        from dnd.item_requirements import item_source_digest
+        from dnd.models import EditorialProposal, ItemCreationRequirements
+
+        item = self.sword
+        item.price_gp = 110
+        item.cost_to_create = '50 gp in material; supply the object and the spell casting'
+        item.save()
+        reviewer = User.objects.get(username='tools-reviewer')
+        proposal = EditorialProposal.objects.create(resource='Item', action='item_reqs',
+            status='approved', author=reviewer, reviewer=reviewer, payload={})
+        ItemCreationRequirements.objects.create(item=item, proposal=proposal,
+            source={'rulebook_id': self.book.pk, 'pages': [1], 'creation_method': 'spellcasting'},
+            source_digest=item_source_digest(item),
+            requirements={'kind': 'spell', 'original_name': self.fireball.name})
+        for stale in (False, True):
+            if stale:
+                item.description += ' Source changed.'
+                item.save(update_fields=['description'])
+            for prefix in ('', '/pt-br'):
+                response = self.client.get(prefix + '/tools/item-creation/', {
+                    'mode': 'item', 'item': item.pk, 'item_base': str(item.pk), 'price': 10000, 'full': 0})
+                self.assertIsNone(response.context['cost'])
+                self.assertEqual(response.context['creation_method_current'], not stale)
+                self.assertContains(response, 'data-creation-method="spellcasting"')
+                self.assertNotContains(response, 'id="tool-price"')
+                self.assertNotContains(response, 'tool-result tool-result-wide is-ok')
+                self.assertContains(response, item.get_absolute_url())
+
     def test_specific_item_cost_is_preserved_and_fresh_translation_used(self):
         self.sword.cost_to_create = '1,200 gp, 80 XP, 2 days.'
         self.sword.save()

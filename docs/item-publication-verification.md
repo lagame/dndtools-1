@@ -89,3 +89,22 @@ manuais posteriores continuam possíveis. Receitas alternativas com custos
 diferentes são recusadas: precisam de variantes distintas ou curadoria adicional,
 não de uma escolha silenciosa pela ferramenta. O total não pode exceder o preço
 fixo conhecido. A expressão só é utilizada enquanto a revisão de fonte está atual.
+
+## Itens criados por conjuração
+
+Em `ItemCreationRequirements.source`, `creation_method` é opcional:
+`craft` mantém a fabricação convencional; `spellcasting` identifica o resultado
+permanente de uma magia. A fonte deve comprovar esse processo, identificar pelo
+menos uma magia e registrar componentes e alvo necessários, sem inventar um
+talento de criação, nível de conjurador fixo, XP ou dias de fabricação.
+
+Formulários e arquivos antigos que omitem essa chave preservam o método já
+publicado. A volta para `craft` exige uma escolha explícita. Itens legados sem a
+chave mantêm o comportamento anterior e seus objetos JSON não são reescritos.
+
+Para `spellcasting`, a calculadora mostra a conjuração e o custo descrito no livro,
+sem aplicar as fórmulas convencionais de PO, XP e dias. Se a revisão de fonte
+ficar obsoleta, continua bloqueando essa fórmula e orienta a consultar o registro;
+uma alteração de texto não pode transformar uma exceção em receita convencional.
+Conferir o registro, os requisitos e a calculadora em EN/PT-BR, inclusive com
+parâmetros manuais de preço e componentes.

@@ -217,11 +217,17 @@ def _spell_context(request):
 def _item_context(request):
     item = None
     reviewed_full = Decimal(0)
+    spellcasting_creation = False
+    creation_method_current = False
     item_id = _pk_param(request, 'item')
     if item_id:
-        item = Item.objects.select_related('rulebook').exclude(type=Item.ItemType.MUNDANE).filter(pk=item_id).first()
+        item = Item.objects.select_related('rulebook', 'creation_requirements').exclude(
+            type=Item.ItemType.MUNDANE).filter(pk=item_id).first()
         if item:
             requirements = active_row(item)
+            published = getattr(item, 'creation_requirements', None)
+            spellcasting_creation = bool(published and published.source.get('creation_method') == 'spellcasting')
+            creation_method_current = requirements is not None
             if requirements:
                 reviewed_full = component_cost(requirements['requirements'])
             _named(request, [item])
@@ -240,11 +246,12 @@ def _item_context(request):
         full = _int_param(request, 'full_preset', 0, 0, 1_000_000)
     else:
         full = _money_param(request, 'full', reviewed_full, high=1_000_000)
-    cost = pricing.item_creation_cost(price, full, round_gold=False) if price else None
+    cost = pricing.item_creation_cost(price, full, round_gold=False) if price and not spellcasting_creation else None
     return {
         'item': item, 'query': query, 'candidates': candidates, 'price': price, 'full': full,
         'catalog_price': catalog_price, 'cost': cost, 'market_price': price + full,
         'item_signature': item_signature,
+        'spellcasting_creation': spellcasting_creation, 'creation_method_current': creation_method_current,
         'full_cost_presets': FULL_COST_PRESETS,
         'book_cost': (item.cost_to_create.removesuffix('.') if item and item.cost_to_create
                       and item.cost_to_create != '-' else ''),

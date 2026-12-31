@@ -1,5 +1,8 @@
 {% load i18n %}
 <div class="item-requirement-groups">
+    {% if structured_requirements.creation_method == 'spellcasting' %}
+        <p>{% translate 'This item is created by casting the listed spell. Use its casting time and component costs.' %}</p>
+    {% endif %}
     {% if structured_requirements.tree.op == 'none' %}
         <p>{% translate 'The reviewed source specifies no creation prerequisites.' %}</p>
     {% else %}

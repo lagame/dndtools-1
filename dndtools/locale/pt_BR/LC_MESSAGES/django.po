@@ -8793,3 +8793,36 @@ msgstr "Ilustração complementar de %(name)s"
 
 msgid "Component paid in full"
 msgstr "Componente pago integralmente"
+
+msgid "Creation method"
+msgstr "Método de criação"
+
+msgid "Item crafting"
+msgstr "Fabricação de item"
+
+msgid "By casting a spell"
+msgstr "Por conjuração de magia"
+
+msgid "Choose a supported item creation method."
+msgstr "Escolha um método de criação de item compatível."
+
+msgid "Spellcasting creation needs a magic item and at least one spell prerequisite."
+msgstr "A criação por conjuração exige um item mágico e pelo menos uma magia nos pré-requisitos."
+
+msgid "This item is created by casting the listed spell. Use its casting time and component costs."
+msgstr "Este item é criado pela conjuração da magia indicada. Use seu tempo de execução e os custos de seus componentes."
+
+msgid "Created by casting a spell"
+msgstr "Criado por conjuração de magia"
+
+msgid "Follow the listed spell, its components and its casting time to create this item."
+msgstr "Para criar este item, siga a magia indicada, seus componentes e seu tempo de execução."
+
+msgid "The published spellcasting method needs a fresh source check. Consult the current item entry."
+msgstr "O método de conjuração publicado precisa de uma nova conferência da fonte. Consulte o registro atual do item."
+
+msgid "The standard magic item crafting formula for gold, XP and workdays does not apply to this process."
+msgstr "A fórmula padrão de fabricação de itens mágicos, com custos em ouro, XP e dias de trabalho, não se aplica a este processo."
+
+msgid "View the spell and creation requirements"
+msgstr "Ver a magia e os pré-requisitos de criação"
