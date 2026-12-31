@@ -117,6 +117,45 @@ class UpgradePagesTest(TestCase):
         self.assertIsNone(page.context['result'])
         self.assertContains(page, 'Complete these choices')
 
+    def test_spell_created_source_or_added_effect_blocks_crafting_costs_even_when_stale(self):
+        from django.contrib.auth.models import User
+        from dnd.item_requirements import item_source_digest
+        from dnd.models import EditorialProposal, ItemCreationRequirements
+
+        feet = ItemSlot.objects.create(name='Feet', slug='feet')
+        torch = self.sword
+        torch.price_gp, torch.body_slot = 110, feet
+        torch.save()
+        other = Item.objects.create(rulebook=self.book, name='Ordinary crafted item', slug='ordinary-crafted',
+                                    type=Item.ItemType.MAGIC, price_gp=1000, body_slot=feet)
+        reviewer = User.objects.get(username='tools-reviewer')
+        proposal = EditorialProposal.objects.create(resource='Item', action='item_reqs',
+            status='approved', author=reviewer, reviewer=reviewer, payload={})
+        ItemCreationRequirements.objects.create(item=torch, proposal=proposal,
+            source={'rulebook_id': self.book.pk, 'pages': [1], 'creation_method': 'spellcasting'},
+            source_digest=item_source_digest(torch), requirements={'kind': 'spell', 'original_name': self.fireball.name})
+        for stale in (False, True):
+            if stale:
+                torch.description += ' Changed source.'
+                torch.save(update_fields=['description'])
+            for method in ('common', 'combine', 'improve'):
+                for is_added in (False, True):
+                    if method == 'common' and is_added:
+                        continue
+                    first, second = (other, torch) if is_added else (torch, other)
+                    params = dict(method=method, item=first.pk, item_base=str(first.pk),
+                        added_item=second.pk, added_base=str(second.pk), confirmed='yes', slot='feet',
+                        old_price=first.price_gp, new_price=2000, effect='dex', old=0, new=2,
+                        e0_source_affinity='matching', e0_affinity='matching',
+                        e1_source_affinity='matching', e1_affinity='matching')
+                    for prefix in ('', '/pt-br'):
+                        with self.subTest(stale=stale, method=method, is_added=is_added, locale=prefix):
+                            page = self.client.get(prefix+'/tools/item-upgrades/', params)
+                            self.assertIsNone(page.context['result'])
+                            self.assertEqual(page.context['spellcasting_item'].pk, torch.pk)
+                            self.assertContains(page, 'data-creation-method="spellcasting"')
+                            self.assertNotContains(page, 'class="tool-price-value"')
+
     def test_invalid_common_slots_and_nonmagical_armor_hide_result(self):
         for params in ({'effect': 'wis', 'slot': 'hands'},
                        {'effect': 'armor', 'slot': 'body', 'item_kind': 'armor'},

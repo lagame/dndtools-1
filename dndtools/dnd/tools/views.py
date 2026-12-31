@@ -214,6 +214,12 @@ def _spell_context(request):
     }
 
 
+def _created_by_spellcasting(item):
+    # Keep the reviewed exception even when the content needs a fresh review.
+    published = getattr(item, 'creation_requirements', None) if item else None
+    return bool(published and published.source.get('creation_method') == 'spellcasting')
+
+
 def _item_context(request):
     item = None
     reviewed_full = Decimal(0)
@@ -225,8 +231,7 @@ def _item_context(request):
             type=Item.ItemType.MUNDANE).filter(pk=item_id).first()
         if item:
             requirements = active_row(item)
-            published = getattr(item, 'creation_requirements', None)
-            spellcasting_creation = bool(published and published.source.get('creation_method') == 'spellcasting')
+            spellcasting_creation = _created_by_spellcasting(item)
             creation_method_current = requirements is not None
             if requirements:
                 reviewed_full = component_cost(requirements['requirements'])
@@ -322,14 +327,14 @@ def item_upgrades(request):
     method = request.GET.get('method', 'common')
     if method not in ('common', 'combine', 'improve'):
         method = 'common'
-    item = Item.objects.select_related('rulebook', 'body_slot').filter(
+    item = Item.objects.select_related('rulebook', 'body_slot', 'creation_requirements').filter(
         pk=_pk_param(request, 'item'), type=Item.ItemType.MAGIC).first()
     if item:
         _named(request, [item])
         localize_record(request, item)
     added_item = None
     if method != 'common':
-        added_item = Item.objects.select_related('rulebook', 'body_slot').filter(
+        added_item = Item.objects.select_related('rulebook', 'body_slot', 'creation_requirements').filter(
             pk=_pk_param(request, 'added_item'), type=Item.ItemType.MAGIC).first()
         if added_item:
             _named(request, [added_item])
@@ -363,6 +368,9 @@ def item_upgrades(request):
     if energy not in upgrades.ENERGIES:
         energy = 'fire'
     result, errors, combination_rows = None, [], []
+    spellcasting_item = next((source for source in (item, added_item) if _created_by_spellcasting(source)), None)
+    if spellcasting_item:
+        errors.append(_('Consult the item’s spell and specific rules before improving or combining it. This calculator cannot price that process.'))
     if method in ('common', 'combine') and item and not known_slot:
         errors.append(_('This catalog entry has no confirmed wearable slot for this operation.'))
     if method in ('common', 'combine') and ((item_kind == 'ring' and slot != 'ring') or (item_kind == 'armor' and slot != 'body')):
@@ -426,7 +434,7 @@ def item_upgrades(request):
         'physical_armor': physical_armor, 'old_price': old_price, 'new_price': new_price,
         'item_kind': item_kind,
         'energy': energy, 'energies': upgrades.ENERGIES.items(), 'confirmed': confirmed,
-        'result': result, 'errors': errors, 'reference_book': book,
+        'result': result, 'errors': errors, 'reference_book': book, 'spellcasting_item': spellcasting_item,
         'combination_rows': combination_rows, 'effect_count': len(combination_rows),
         'required_spell': _reference(request, Spell, effect.spell) if method == 'common' else None,
         'required_spell_name': effect.spell, 'required_feat': _reference(request, Feat, feat_name),
