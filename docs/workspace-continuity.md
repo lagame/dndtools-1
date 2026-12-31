@@ -1572,3 +1572,141 @@ Backup privado refs-before-dmg-note-bindings.bundle e delta281arquivos,manifesto
 1232arquivos,ambos verificados,baseincrementalPR96 referenciada.9worktrees/4stashes
 mantidos. Próximo:PR/CI/master/deploy oficial dohelper,então dry-run/commit pacote
 escudos exato,notas armaduras divergências,geração e vínculo artesescudos,seguirdemaisDMG.
+
+
+Atualização posterior31/12: PR97 integrado em56d54064bd2f78446cb82025ba26bb5df4c4a030.
+CI52929425881/52929464715 e master52930580159 aprovados. Deploy oficial52931426797
+concluído, restauração82tabelas/4934magias e integridade antes/depois conferidas
+(687→688arquivos,sem divergências). Prova privada backup-proof-pr97.json,preferida
+por operacoes.py. Checkout fix/equipment-source-note-bindings avançado porFF ao
+merge56d5406; sem outro checkout ou limpeza de stashes.
+
+DMG escudos96–103: pacote1f0c9af70e9c0511478e28628b52958dee6890e0ed1d27050588b6545999cbbb
+PUBLICADO,8registros/5árvores;12notas antigas preservadas por ID/conteúdo/autoria/
+fontes/estado e nova revisão/digest.3relações épicas457 corrigidas para462,Disintegrate
+2801relacionado,slot103=3epropriedadeShield5nos8. Textos e traduções integrais
+inalterados.8artes geradas publicadas(native1254),manifesto import-manifest-dmg-escudos.json;
+16páginas/bytes HTTP e32casos Edge/160temas,zero falhas. A primeira conferência
+local do export comparava notas por ordem; corrigida para IDs,sem repetir escrita.
+
+10novas Notas dos Especialistas contextuais nas armaduras:2839BandedpreçoPT,
+2314Elven0m,2844MithralShirt0m,2842Demon2090XP/ambasgarras,2846RhinoNC9vs0.
+Pacote997af64f847e17dba147df601086bcf9f48789d337f02bd553135971bf8b40db publicado;
+Elven2notas anteriores mantidas. QA10páginas e20casos Edge/100temas,zero falhas.
+
+Loja DMG lote03:4novas armas MUN publicadas,IDs2847AdamantineBattleaxe,
+2848AdamantineDagger,2849MasterworkColdIronLongsword,2850SilverDaggerMasterwork.
+Regras e nomes EN/PT,estatísticas base PHB116,durezaadamante,extra2000POferrofrio,
+penalidade-1dano prata e bônusobra-prima somenteataque. Pacote
+1ff78721c609995725d0f1c1dd1de6957349674fa1e0804a1dc7970aded4199b.
+3artes geradas1254 publicadas(lote03 artmanifest),mais referência ORIGINAL da
+arma-base espada longa PHB120/PDF121,xref435,338×65pixels. CópiaRGB nativa exata
+verificada,semresampling,creditada LarsGrant-West/WotC. Origem explicitamentePHB,
+não fingir ilustração específica do material noDMG nem resolução1254. Contexto
+bilíngue2notas publicadoapós arte: notas-dmg-espada-ferro-frio-pacote-v2.json,
+SHAa2ca36ebf798b1315829d29e81d34a0acf6f4433b342d53901dae4bbf0aaa5fa.
+DryrunV1falhou porque metadados bibliográficos da arte original mudam digest
+editorial completo(tradução/AST não dependem deles). Recibo imutável preservado;
+reconciliação confirmou0operações/0notas gravadas,novo pacoteV2comdigestatual eUUIDs
+novosfoi validado/publicado. Nunca repetirV1. snapshot finalatual:
+dmg-lote03-final-notas.json. QA HTTP8páginas/8bytes eEdge16casos/80temas,zero falhas;
+prints2849desktop e2850celular abertos e vistos,sem expansão de pixels/deformação.
+
+DMG agora142registros(127+15novos),geral1934nesta fase.22artes geradasnovas+1referência
+originalnovanesta frente;17originais anteriores conservadas. GeraçãoDMG01–07todas
+21artes aprovadas/salvas;08somenteSilverDaggergerada. A ferramenta BLOQUEOU ColdIron
+Longsword(violence) eAssassinDagger(illicit);recibos/promptserro preservados,
+semrepetir nemreformularparaevadir. ColdIronresolvida com referênciaoriginal
+fornecida daarma-base,identificadacomolimite. AssassinDagger aindaSEM ARTE eSEM
+REGISTRO;nãoassociar kukri/adaga reta auma adaga curvada. BuscaA&E/MagicFaerun
+nãoencontrou identificaçãoexata; nãofoi auditoria visualdesseslivros inteiros.
+
+CoberturaDMG: dmg-cobertura-rascunho-v1.json tem402FAMÍLIAS preliminares,inclui
+subtipos/pais,205wondrous,24rod,34ring,21staff,29cursed,artefatos,6materiais,
+5cerco,3famíliasmagias. Nãoé contagemfinal de objetos nem auditoria concluída.
+Faltamconfronto integral das tabelas/variantes egrandepartedos cadastros/artes.
+Armas específicas:30famíliasfonte;2originaisexistentes(Holy/Flame),4MUNnovasconcluídas,
+24MAGfamílias ainda a criar. LuckBlade requer4variantespor desejos eSlayingArrow2:
+28novosMAGseparados,sem tratar0desejos como erro. ENdos24textos foi lido; PTtambém
+precisa confronto integral porlote. TridentWarningextração inclui introduçãopoções:
+cortar sóderivado apartir de'A potion is a magic liquid',preservar brutoV2.
+FrostBrand0°F precisa converter/cotejarPT;JavelinLightningfonteextraída750GP+30XP
+vsfórmulageral60XP:verpágina nativa/erratasantesdecorrigir;preservarreceitaliteral
+esepararnotaeditorial,nãoinventarcomponente. Outroscustosexplícitos podemdivergir.
+Próximo:validar preservação1934contra baseline1919,filtrarDMG20armaduras/escudos e
+7armas atuais(6específicas+NetSnaring95),regressãoPHB73/23;seguir24MAG e restanteDMG.
+
+
+QAfechamento desta fase: qa-preservacao-dmg-fase01.json passou,1919→1934,15novos,
+nenhum antigo ausente; alterações antigas exatamente96–103e2314.
+qa-filtros-dmg-fase01.json:46consultas públicas EN/PT,0falhas,20armaduras/escudos
+específicos,7armas atuais,limites Decimal independentes ePHB73/23mantidos.
+Próximo loteMAG6 ainda não preparado:AssassinDagger,DaggerVenom,DwarvenThrower,
+FrostBrand,JavelinLightning,LifeDrinker. PTfull6lido epáginas nativasEN226–227/PT226,228
+vistas. Novasnotas necessárias:AssassinNC0/custo0.032vs9/9302;Dwarvenalcance0mvs30ft9m;
+FrostBrandPT2170XPvsEN2179XP,áreaameaçada precisa explícita. PT-18°Cé arredondamento
+correto deEN0°F,não chamar erro. Javelin30XPtambém está naPT;ENp227nativaa conferir.
+Não há prompts09 ainda;08falhos não devem ser repetidos.
+
+Continuação DMG em 31/12/2026: escolas/ações publicadas para101,2839,2840,2841,
+2842,2843,2845,2846 pelo pacoteV2 SHA958b60efcf0335f778bf1964deb6bf4294610359f5c9a3bc364d5946acb65b32.
+8árvores e7notas existentes preservadas/revinculadas, sem mudar seus conteúdos.
+Suportes20Freeaction/21Freecommand/22Standardaction/23Useactivatedthrown já publicados.
+QA16páginas/bytes e32cenários Edge/160temas,0falhas; labelsPTconfirmados.
+
+Lote04 publicado:2851AssassinDagger,2852DaggerVenom,2853DwarvenThrower,
+2854FrostBrand,2855JavelinLightning,2856LifeDrinker. Pacote
+74cc8c1f9caa6032c440487ff8455f429d387f87e6ecb3bc534eb0be0a6ed66a;
+6árvores de criação, fontesEN/PT completas e custos específicos preservados.
+Teste local real6registros/6árvores/12páginas com rollbackintegral passou.
+3artes novas nativas1254 publicadas(Thrower/Javelin/LifeDrinker),manifesto
+47df9756192e28e9a62c6e5bbbe0b3c9179ddc0bda8ca85c0608f9ca6d7e7fd2.
+8notas contextuais EN/PT publicadas:Assassinpreço18302texto vs10302tabela,
+NC9vs0/custo9302vs0.032;Throweralcance9mvs0m;Frost2179XPvs2170/áreaameaçada;
+Javelin30XP literal nas duas edições vs fórmula geral60XP. PacoteNotas
+cdc36c6e1083f588059ee46c5a96a2e4824e27a9f806120b0194e412953aae90.
+Snapshot dmg-lote04-final.json; QA12páginas integrais/6conferências de bytes,
+24cenários Edge/120temas,0falhas.2851/2852/2854 ainda SEM ARTE, explicitamente
+contados como pendência, não tratados como arte aprovada. O verificador agora
+exige --allow-no-art com IDs exatos e confirma ausência real da mídia nesses casos.
+
+Errata oficial obtida da coleção indicada pelo suporteWizards, lida integralmente:
+DMG_Errata032004.pdf(3.5,2páginas,SHA76debbfdc014343052a8c6087222941f692994910c85cac9124c731feb3dd33c).
+Confirma precedência geral texto/tabela; não contém correção específica Assassin/Javelin.
+DMGErrata.pdf(6páginas) é da edição3.0, NÃO aplicar à3.5. ArquivoZIPoficial foi lido
+em memória, não salvo nem criado como entrega; somente PDFs/textos/fontes preservados.
+Novaserratas relevantes ao restante:StaffLifeResurrection/CL13,NecklaceFireballsV5850/
+VII8700,ClayGolemManualsemPrayer; conferir nativoPremium antes de aplicar, pode já conter.
+
+Geração09:Throweraprovada,Venom/Frostbloqueadas;10:Javelin/LifeDrinker aprovadas,
+LuckBladebloqueada;11:MaceSmiting/RapierPuncturing aprovadas e salvas1254,
+MaceTerrorbloqueada. Não repetir/reformular itens bloqueados nem trocar provedor.
+6falhas registradas desde08;ColdIron resolvida só com referência original identificada.
+Lote11duasartes ainda NÃO vinculadas, pois cadastros lote05 aguardam correção estrutural.
+
+DMGagora148registros,catálogogeral1940. Lote05 preparado com12novos(4LuckBlade0–3,
+MaceSmiting/MaceTerror/NineLives/Oathbow/Rapier/ScreamingBolt/Shatterspike/Shifter).
+Não publicado. SHA952643192b6756a27e13fd428f09634c7e6b5a09e888b01343fc23bb1026baa1.
+Dryrun/local falharam porque Item.required_feats limita escolhas àcategoriaitem-creation,
+mas Shatterspike exige tambémPowerAttack2208/ImprovedSunder1577. Recibos imutáveis
+preservados; nenhuma tentativa de commitlote05. Corrigir modelo/formulário/migração,
+testar preservação de vínculos e publicar código por PR/CI/master/workflowoficial.
+Não omitir esses talentos nem reduzir as regras para contornar a limitação.
+
+Investigação de nomes: ORMMySQLicontains usa collation binária e não acha'Shortsword'
+por'short'. Não é falha pública: ItemNameFilter/TranslatedCatalogNameFilter e
+CatalogCharFilter já aplicam Collate. qa-busca-maiusculas-publica.json6GETEN/PT
+comshort/SHORT/ShOrT retornaram as mesmas4armas2133,2134,2135,2153;0falhas.
+Para curadoria usar nomes exatos, collation explícita ou filtroPython sobre inventário
+congelado. ReferênciaSpeakWithAnimals=2515,p281,Miracle2633p254,Shortsword2135,
+TwoBladedSword2143,CrossbowBolts10=2245. PTnão possui descrições das duas maças
+na sequência de armas226–228 apesar de constarem daTabela7-16p227; traduzir oEN
+integral e explicar em notas, sem chamar tradução literal daDevir.
+
+Correção em fix/item-general-feat-prerequisites: removido limit_choices_to
+item-creation deItem.required_feats. Migração0034 é no-opSQL, somenteestado de
+formulário; relação/tabela/dados existentes preservados.18testes focados passaram
+(novos2deimportação canônica+AST/preservação em correção; testes AST/editorial/fonte).
+makemigrations--check sem mudanças. Importação local real lote05v2 passou:
+12registros/12árvores/24páginas, rollbackintegral. Logv1falhou antes dacorreção e
+foipreservado; não houve importação emprodução do lote05.

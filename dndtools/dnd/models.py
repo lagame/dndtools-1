@@ -2353,7 +2353,6 @@ class Item(models.Model):
     required_feats = models.ManyToManyField(
         Feat,
         blank=True,
-        limit_choices_to={'feat_categories__slug': 'item-creation'},
     )
     required_spells = models.ManyToManyField(
         Spell,
