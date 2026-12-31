@@ -108,3 +108,8 @@ ficar obsoleta, continua bloqueando essa fórmula e orienta a consultar o regist
 uma alteração de texto não pode transformar uma exceção em receita convencional.
 Conferir o registro, os requisitos e a calculadora em EN/PT-BR, inclusive com
 parâmetros manuais de preço e componentes.
+
+A mesma distinção vale na calculadora de melhoria: um item criado por conjuração,
+como peça original ou efeito acrescentado, exige regras próprias. Não apresentar
+uma estimativa convencional de ouro, XP e dias para essa operação. A orientação
+leva ao processo de conjuração publicado e continua valendo com fonte obsoleta.

@@ -8826,3 +8826,6 @@ msgstr "A fórmula padrão de fabricação de itens mágicos, com custos em ouro
 
 msgid "View the spell and creation requirements"
 msgstr "Ver a magia e os pré-requisitos de criação"
+
+msgid "Consult the item’s spell and specific rules before improving or combining it. This calculator cannot price that process."
+msgstr "Consulte a magia e as regras específicas do item antes de melhorá-lo ou combiná-lo. Esta calculadora não calcula o preço desse processo."

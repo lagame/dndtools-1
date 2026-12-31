@@ -91,7 +91,9 @@
   <div class="tool-actions"><button class="tool-submit" type="submit">{% translate 'Calculate improvement' %}</button></div>
 </form>
 <section class="tool-output" id="upgrade-output" data-tool-live aria-live="polite">
-{% if errors %}<div class="tool-empty"><h2>{% translate 'Complete these choices' %}</h2><ul>{% for error in errors %}<li>{{ error }}</li>{% endfor %}</ul></div>
+{% if errors %}<div class="tool-empty"><h2>{% translate 'Complete these choices' %}</h2><ul>{% for error in errors %}<li>{{ error }}</li>{% endfor %}</ul>
+{% if spellcasting_item %}<p data-creation-method="spellcasting"><a href="{% url 'tools_item_creation' %}?mode=item&amp;item={{ spellcasting_item.pk }}">{% translate 'View the spell and creation requirements' %}</a></p>{% endif %}
+</div>
 {% elif result %}
   <article class="tool-result tool-result-wide is-ok">
     <h2>{% if method == 'combine' %}{% translate 'Estimated cost of the improvement' %}{% else %}{% translate 'Cost of the improvement' %}{% endif %}</h2>

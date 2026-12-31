@@ -1456,3 +1456,43 @@ workspace-before-spellcasting-method.tar.gz(747arquivos conferidos) preservados;
 
 Artes de geração lote13:Sabão,Pá,Cantil, vistas individualmente e aprovadas;
 salvar pelo helper e criar cadastros. Artes/lotes14+ ainda não gerados.
+
+Atualização posterior31/12:PR95 integrado em3b12b1b2bc7c0fae72d6cf62ec72b9fba82fba1c;
+CI52911513235/52911519080 e master52912323142 verdes. Deploy oficial52913255813
+concluído,82tabelas/4934magias restauradas e integridade posterior conferida.
+Prova privada backup-proof-pr95.json; operacoes.py já a prefere. Loja lotes07–11
+PUBLICADOS+artes+QA,64novos ao todo,PHB198/geral1884 previstos nesta fase.
+07:Roldana/Picareta/Sabão/Pá/Cantil/Pedra de amolar(6).
+08:Laboratório/Ferramentas comuns eobra-prima/Azevinho/Símbolos sagrados2(6).
+09:Ampulheta/Instrumentos2/Balança/Instrumentos ladrão obra-prima/Ferramentaobra-prima(6).
+10:Tocha chama infinita2791/Clepsidra/Símbolos profanos madeira/prata(4).
+11:Trajes artesão/clérigo/frio/corte/entretenimento/explorador(6).
+Todos QA HTTP integrais/bytes eEdge desktop/celular EN/PT5temas,0falhas.
+Tocha:teste de importação real de4registros com rollback total e teste de navegador
+da calculadora4casos/20temas,retorno ao catálogo e troca de item,0falhas.
+AST50801ativo,magia2598,sem talento/CL/aura inferidos; preço110PO/componente50PO.
+
+InventárioV4 preservaV3 e acrescenta2símbolos profanos físicos, por equivalência
+explícita com sagrados no PHB130. Plano agora99novos(95originais+2profanos+2barding),
+PHB233 ao final se não houver outra divergência.64já publicados,35pendentes.
+ArtesLoja69geradas/salvas:64publicadas e5trajes locais. Geração23concluída e vista:
+plebeu/real/sábio; também já vistos monge/nobre do22. Falta viajante(geração24)
+para fechar lote12 de6trajes. Depois alimentos/montarias/transportes/barding.
+Nenhum ZIP de entrega. Os2barding ainda exigem tabela de velocidades íntegra.
+
+Pendência encontrada com evidência real:qa-tocha-melhoria-antes.json demonstra
+que a rota improve ainda oferecia445PO/36XP/1dia para preço manual1000daTocha.
+Branch fix/spellcasting-upgrade-calculation preservada a partir de3b12b1b;
+guard de método também na melhoria/combinação como item original ou acrescentado,
+inclusive fonte obsoleta, com link ao processo de conjuração.53testesfocados verdes;
+PTcompilado. Ainda precisaPR/CI/master/deploy oficial antes de declarar corrigido.
+Backup privado refs-before-spellcasting-upgrades.bundle e
+workspace-before-spellcasting-upgrades.tar.gz913arquivos conferidos.
+
+Notas dos Especialistas ainda a publicar para diferenças substantivas das fontes:
+Tocha/ChamaContínua:PT213'Efeito:Chama mágica ilusória',EN213'magical,heatlessflame';
+escolaEvocação[Luz],sem regras de ilusão, componente50POcontinuaPT214.
+Trajeexplorador:PT131'camisa' versusEN131'clothskirt' sobsobretúnicadecouro.
+Ferramentasartesão:EN129excetoalquimia omitidoPT; Ferramentaobra-prima:PTacrescenta
+'obra-prima' a kits na lista de exemplos. Cadastros novos seguemENcomparado,
+notas devem sercontexto editorial,semalegarerrataoficial. Fontes brutas preservadas.
