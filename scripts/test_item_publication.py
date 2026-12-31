@@ -37,6 +37,15 @@ class PublicationVerificationTests(unittest.TestCase):
         self.assertIn('links', failures)
         self.assertIn('structure', failures)
 
+    def test_statistics_must_match_the_card_even_if_old_value_appears_in_rules(self):
+        expected = {**self.expected, 'statistics_html': '<dl><dt>Price:</dt><dd>55,000 gp</dd></dl>',
+                    'text_fields': {'visual_description': 'Gold chain.'}}
+        page = '<dl class="item-statistics"><dt>Price:</dt><dd>55,000 gp</dd></dl><i>Gold chain.</i>' + self.page()
+        self.assertEqual(compare(page, expected), [])
+        wrong = page.replace('<dd>55,000 gp</dd>', '<dd>2,000 gp</dd>') + '<p>55,000 gp</p>'
+        self.assertIn('statistics', compare(wrong, expected))
+        self.assertIn('field:visual_description', compare(page.replace('Gold chain.', 'Silver chain.'), expected))
+
     def test_em_dash_penalty_and_exposed_link_fail_even_if_in_snapshot(self):
         source = '<p>CA 20 (—1 tamanho). "Anel":/items/a—1/</p>'
         failures = compare(self.page(source), {'name': 'Anel', 'description_html': source})
