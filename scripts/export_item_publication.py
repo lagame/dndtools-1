@@ -1,11 +1,13 @@
 """Read-only catalog export. Execute through manage.py shell with IDS defined."""
 import json
+from copy import copy
 from types import SimpleNamespace
 from django.utils import timezone
 from django.utils.translation import override
 from django.template.loader import render_to_string
 from dnd.editorial import source_digest
 from dnd.item_requirements import active_row, presentation
+from dnd.localization import localize_record
 from dnd.models import Item, PublishedTranslation
 from dnd.templatetags.catalog_html import safe_catalog_html
 from dnd.utilities import update_html_cache_attributes
@@ -35,10 +37,23 @@ def export(ids):
                 'name': payload.get('name', item.name),
                 'source_page': payload.get('page', item.page),
                 'description_html': str(safe_catalog_html(rendered.description_html)),
-                'text_fields': {} if requirements else {'required_extra': payload.get('required_extra', item.required_extra)},
+                'text_fields': {
+                    'visual_description': payload.get('visual_description', item.visual_description),
+                    **({'cost_to_create': payload.get('cost_to_create', item.cost_to_create).removesuffix('.')}
+                       if item.cost_to_create not in ('', '-', 'Varies') else {}),
+                    **({} if requirements else {'required_extra': payload.get('required_extra', item.required_extra)}),
+                },
                 'notes': [note_text(n['content'])
                           for n in notes if n['locale'] == locale and n['status'] == 'published'],
             }
+            with override('pt-br' if locale == 'pt-br' else 'en-us'):
+                request = SimpleNamespace(LANGUAGE_CODE='pt-br' if locale == 'pt-br' else 'en-us')
+                localized_item = copy(item)
+                localize_record(request, localized_item)
+                locales[locale]['statistics_html'] = render_to_string('dnd/items/item_statistics.html', {
+                    'request': request, 'item': localized_item, 'ItemType': Item.ItemType,
+                    'aura_schools': localized_item.aura_schools.all(),
+                })
             if requirements:
                 # The site's unprefixed English locale is en-us, not en.
                 with override('pt-br' if locale == 'pt-br' else 'en-us'):

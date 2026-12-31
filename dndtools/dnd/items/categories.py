@@ -11,14 +11,23 @@ MAGIC = 'magical'
 MUNDANE = 'mundane'
 BY_BOOK = 'by-rulebook'
 
+# MIC specific armor occupies Body/held, and specific weapons are usually held.
+# Keep the printed body slot; use the verified source sections for classification.
+MIC_MAGIC = Q(type=Item.ItemType.MAGIC, rulebook__slug='magic-item-compendium')
+MIC_WORN_WEAPONS = MIC_MAGIC & Q(slug='gauntlets-of-destruction')  # MIC p.192.
+MIC_ARMOR = MIC_MAGIC & (Q(page__range=(16, 23)) | Q(slug__in=(
+    'wrapped-tower', 'zombie-hide-armor',  # Both precede the augment section on p.24.
+)))
+MIC_WEAPONS = (MIC_MAGIC & Q(page__range=(46, 63))) | MIC_WORN_WEAPONS
+
 # Some equipment records have only a general body slot. The canonical slugs below
 # identify published equipment or material, independent of the displayed language.
 ARMOR = Q(body_slot__slug__in=('armor', 'armor-or-shield')) | Q(slug__in=(
     'padded-armor', 'thistledown-padded-armor', 'githcraft-armor-and-shields',
-)) | Q(type=Item.ItemType.MUNDANE, property__slug='shield')
+)) | Q(type=Item.ItemType.MUNDANE, property__slug='shield') | MIC_ARMOR
 WEAPONS = Q(body_slot__slug__in=('weapon', 'ammunition')) | Q(slug__in=(
     'dagger', 'longbow', 'quarterstaff',
-)) | Q(type=Item.ItemType.MUNDANE, property__slug__in=('weapon', 'melee-weapon', 'ranged-weapon'))
+)) | Q(type=Item.ItemType.MUNDANE, property__slug__in=('weapon', 'melee-weapon', 'ranged-weapon')) | MIC_WEAPONS
 ENHANCEMENT = Q(type=Item.ItemType.ENHANCEMENT)
 MAGIC_ITEM = Q(type=Item.ItemType.MAGIC)
 MAGIC_OR_ENHANCEMENT = MAGIC_ITEM | ENHANCEMENT
@@ -40,9 +49,9 @@ CATEGORIES = {
     'rings': (_('Rings'), MAGIC, MAGIC_ITEM & Q(body_slot__slug='ring')),
     'psionic-items': (_('Psionic items'), MAGIC, MAGIC_ITEM & Q(
         rulebook__slug='expanded-psionics-handbook', page__range=(157, 182))),
-    # MIC p. 24 also contains Wrapped Tower, before the augment crystal section begins.
+    # MIC p.24 begins with two specific armor/shield entries before the crystals.
     'augment-crystals': (_('Augment crystals'), MAGIC, MAGIC_ITEM & Q(rulebook__slug='magic-item-compendium') & (
-        Q(page__in=(25, 26, 64, 65, 66)) | (Q(page=24) & ~Q(slug='wrapped-tower')))),
+        Q(page__in=(25, 26, 64, 65, 66)) | (Q(page=24) & ~Q(slug__in=('wrapped-tower', 'zombie-hide-armor'))))),
     'worn-magic-items': (_('Worn magic items'), MAGIC, MAGIC_ITEM & Q(body_slot__slug__in=(
         'body', 'arms', 'face', 'feet', 'hands', 'head', 'shoulders', 'throat', 'torso', 'waist',
     ))),
@@ -73,6 +82,8 @@ def category_items(queryset, category):
         return queryset.filter(type=Item.ItemType.MUNDANE)
     if category in ('weapons', 'armor-and-shields'):
         return queryset.filter(CATEGORIES[category][2])
+    if category == 'worn-magic-items':
+        return queryset.filter(Q(catalog_category=category) | MIC_WORN_WEAPONS)
     return queryset.filter(catalog_category=category)
 
 

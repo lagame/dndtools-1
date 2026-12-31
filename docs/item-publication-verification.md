@@ -55,16 +55,33 @@ ler o banco e as propostas antes de repetir.
   notas e traduções antes/depois. Mudanças de apresentação não autorizam
   alterações nas regras consumidas pelas ferramentas.
 
+Para correções completas de equipamentos existentes, o publicador
+`publish_equipment_source_corrections.py` compara o estado bruto de cada item,
+tradução, relações, árvore e notas ao pacote revisado. Somente os campos
+expressamente listados podem mudar; identidade, URLs, imagens e créditos são
+preservados. Publica texto EN, tradução e expressão de criação pelos serviços
+editoriais canônicos em uma transação. O dry-run percorre as mesmas aprovações
+e desfaz a transação inteira. Um erro no último item desfaz os anteriores.
+Notas existentes exigem revisão e atualização próprias antes desse fluxo.
+
+A exportação inclui a aparência, o custo explícito e o cartão completo de
+estatísticas renderizado em cada idioma. A verificação compara o cartão dentro
+do seu próprio elemento: um preço correto mencionado em outra parte da página
+não pode encobrir um cartão com preço incorreto.
+
 Os recibos históricos permanecem imutáveis. Uma revisão atual não deve ser
 apresentada como prova de aprovação anterior à publicação original.
 
-## Componentes consumidos na criação
+## Componentes pagos integralmente na criação
 
 Na expressão revisada de pré-requisitos, a folha `component` contém `en`,
 `pt_br` e `cost_gp` (string decimal positiva em PO, até duas casas). O valor é
-o custo total dos componentes consumidos na criação de uma unidade do item,
-**já incluído no preço de mercado**. Não cadastrar focos reutilizáveis como
-componentes consumidos. Citar a magia, quantidade e páginas no texto da folha.
+o custo total dos materiais consumidos ou das peças-base incorporadas na criação
+de uma unidade do item, **já incluído no preço de mercado**. Distinguir os dois
+casos no texto: um diamante consumido na escrita de um pergaminho e uma arma
+obra-prima que integra o resultado são pagos integralmente, mas têm funções
+diferentes. Não cadastrar focos reutilizáveis como custos consumidos. Citar a
+magia ou peça-base, qualidade, quantidade e páginas no texto da folha.
 
 O formulário visual preserva esse tipo. A calculadora separa automaticamente
 o componente integral da parte mágica antes de calcular PO, XP e dias; alterações

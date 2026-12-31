@@ -1,14 +1,61 @@
 """Regression checks for source damage and alternative creation prerequisites."""
 import unittest
+from contextlib import nullcontext
+from types import SimpleNamespace
 from unittest.mock import patch
 
 from complete_equipment_source import clean_line,joined
 from build_complete_equipment_package import metadata
 from complete_equipment_requirements import Requirements
 from assemble_warrior_adventurer_equipment import consumable_entries, variants, weapon_statistics
+from extract_mic_equipment_sections import sections as mic_sections, source_lines as mic_lines
 
 
 class SourceTests(unittest.TestCase):
+    def test_mic_native_columns_precede_vertical_position_and_keep_outdented_titles(self):
+        def line(text, x, y, heading=False):
+            return dict(bbox=[x, y, x + 120, y + 10], spans=[dict(text=text,
+                font='Pterra' if heading else 'CelestiaAntiquaStd', size=13.86 if heading else 9.25)])
+        page = SimpleNamespace(get_text=lambda mode: {'blocks': [{'lines': [
+            line('Price (Item Level): 1,000 gp', 376.6, 420),
+            line('Left-column item body.', 54.6, 650),
+            line('BURNING VEIL', 369.59998, 400, True),
+            line('Middle-column continuation.', 219.6, 40),
+        ]}]})
+        fitz = SimpleNamespace(open=lambda path: nullcontext({59: page}))
+        with patch.dict('sys.modules', {'fitz': fitz}):
+            rows = mic_lines('fixture.pdf', 59, 59)
+        self.assertEqual([r['column'] for r in rows], [0, 1, 2, 2])
+        self.assertEqual(rows[-2]['text'], 'BURNING VEIL')
+        self.assertEqual(mic_sections(rows)[0]['title'], 'BURNING VEIL')
+
+    def test_mic_item_continuation_does_not_inherit_the_previous_item(self):
+        def row(text, heading=False):
+            return dict(text=text, heading=heading, printed_page=59, pdf_page=60)
+        result = mic_sections([
+            row('Ruby blade continuation from the previous page.'),
+            row('SCOURGE OF PAIN', True), row('Pr ice (Item Level): 26,320 gp (16th)'),
+            row('This scourge causes pain.'), row('Fort DC 17 negates; effects do not stack.'),
+            row('SKEWER-OF-', True), row('GNOMES [RELIC]', True),
+            row('Price (Item Level): 9,302 gp (12th)'), row('A different spear.'),
+        ])
+        self.assertEqual([r['title'] for r in result], ['SCOURGE OF PAIN', 'SKEWER-OF- GNOMES [RELIC]'])
+        source = ' '.join(r['text'] for r in result[0]['lines'])
+        self.assertIn('Fort DC 17', source)
+        self.assertNotIn('Ruby blade', source)
+        self.assertNotIn('different spear', source)
+
+    def test_mic_collection_heading_ends_the_item_even_without_a_price(self):
+        def row(text, heading=False):
+            return dict(text=text, heading=heading, printed_page=198, pdf_page=199)
+        result = mic_sections([
+            row('VEST OF FREE MOVEMENT', True), row('Price (Item Level): 12,000 gp (13th)'),
+            row('Freedom of movement for 3 rounds.'), row('Cost to Create: 6,000 gp.'),
+            row('GARB OF THE HUNTING CAT', True), row('Collection lore belongs to its own section.'),
+        ])
+        self.assertEqual(len(result), 1)
+        self.assertNotIn('Collection lore', ' '.join(r['text'] for r in result[0]['lines']))
+
     def test_only_overlapping_ligature_spaces_are_removed(self):
         spans=[dict(chars=[dict(c='ﬁ',bbox=[0,0,8,10]),dict(c=' ',bbox=[6,0,9,10]),
                            dict(c='r',bbox=[8,0,12,10]),dict(c='e',bbox=[12,0,16,10]),

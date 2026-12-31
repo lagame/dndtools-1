@@ -1223,3 +1223,76 @@ ilustração) e correções EN/PT verificadas, usando o padrão PHB/MIC. Novos d
 não devem duplicar os1192 registros nem outros livros já publicados. Conferir
 source digests e cobertura real, guardar antes/depois, notas e teste público
 integral/desktop/celular/cinco temas. O pacote anterior da PR92 continua concluído.
+
+
+Avanço da continuação (31/12/2026): PR93 integrada em
+fd38018200f41822de6be0e8aee660db14974234, após c56deed+d47ec67. O primeiro CI
+falhou porque o teste da migração0032 consultava Item atual com colunas0033;
+d47ec67 passou a consultar o modelo histórico correto e restaurar leaf_nodes.
+19 testes locais e615 Django no CI passaram; CI master52893533904 verde.
+Deploy oficial52894699110 concluído; prova backup-proof-pr93.json privada,
+82 tabelas e4934 magias restauradas/verificadas. Backup de466 arquivos de
+trabalho/artefatos em tar.gz privado e refs-before-merge-pr93.bundle verificados.
+
+AS NOVE ARTES JÁ FORAM PUBLICADAS: artes-complementares-commit.json8 e
+artes-sai-original-commit.json1. Sai final ORIGINAL de OA73/PDF75 é a v3,236×94
+PNG150dpi, com máscaras só fora da figura; v1 cortava o cabo e v2 tinha fragmento
+de vizinha no canto, ambas descartadas da publicação. Sai NÃO gerada por IA.
+Oito geradas1254×1254 em image, com crédito e image_provenance=generated,
+originais preservados. Prompts exatos públicos em prompts-artes-geradas.json.
+Validação local das oito reais passou em composerun com bind de dados ro e
+rollback total: validacao-artes-reais-local-v2.json. A primeira falha local foi
+apenas caminho /app/output não montado; nada foi alterado.
+
+QA público das artes:18 páginas integrais,18 bytes/créditos e36 Edge/180 medições
+nos cinco temas, EN/PT desktop/celular, tudo0falhas. Exportador serializa FieldFile
+None como string vazia: comparar .values() RAW antes/depois, não confundir isso
+com alteração no banco. QA inicialmente esbarrou nessa diferença e depois num
+status inexistente; corrigido verificador, raw real confirmou preservação integral
+de regras/traduções/notas. Arquivos qa-artes-*.json e artes-estado-final-raw.json.
+
+MIC: fonte12 em mic-doze-fontes-ordenadas-v3.md / mic-doze-secoes-conferencia-v3.json,
+extraídas pelo novo scripts/extract_mic_equipment_sections.py (ainda não commitado).
+Nativo3col, Celestia e Pterra13.86; printed index=PDF-1. Corrigidos preço com
+'Pr ice' e título recuado x369.59998; delimitar por QUALQUER título Pterra, pois
+coleção Garb of the Hunting Cat não pode entrar na descrição do Vest. Os v1/v2
+intermediários são históricos e não devem publicar conteúdo. Script termina745
+títulos, mas isso NÃO comprova auditoria de745 itens. Três regressões novas em
+test_complete_equipment_source.py;14 testes de fonte passaram sem dependênciafitz
+no CI. Referências completas em referencias-curadoria-v2.json e nomes-pt-referencias.json.
+Q iexact/lower do primeiro snapshot não encontrou nomes com caixa/apóstrofo/
+espaço final; usar normalização Python e IDs reais. Todos os spells/feat/power
+necessários existem: Dragonsight4418/SC86p73; Grip of Iron SupplementalEntry88/
+XPH65p111; Craft Wondrous Item483 com espaço final; CraftArms462; TinyHut2628
+(o link PT antigo de Daern apontava2678ERRADO).
+
+Nova branch atual fix/mic-equipment-source-classification sobre fd380182.
+Código local ainda NÃO commitado: categoriasMIC por seções verificadas
+(armaduras16–23+WrappedTower/ZombieHideArmor24; armasMAG46–63+GauntletsDestruction
+p192). Gauntlets também permanece em worn. ZombieHide não é augmentcrystal.
+Baseline real mic-categorias-antes.json:Armor1,Weapons10,Worn401,Augments28.
+Esperado na revisão de IDs:Armor26,Weapons67,Worn384,Augments27. Sem alterar
+body_slot, regras ou IDs. Dez testes de navegação passaram.
+
+Também local: rótulo do editor de component neutro 'Componente pago integralmente',
+docstring/docs incluem partes-base incorporadas além de materiais consumidos.
+Não houve mudança no formato AST nem na matemática. Teste de peças-base fonte
+MIC:Scourge26320/320=>13320GP1040XP26dias; Gauntlets6610/610=>3610GP240XP6dias.
+44 testes navegação/tools/requirements passaram. PO/MO compilados no host via
+msgfmt stdin/out. Esses componentes-base precisam entrar na AST revisada dos
+doís itens, para a calculadora separar o valor integral sem confundi-lo com magia.
+
+AINDA FALTA: completar/publicar curadoria12MIC, criar registros faltantes PHBloja/
+DMGitens sem ilustração conforme escopo autorizado, validar capítulos e campos
+inteiros em EN/PT, dar fontes/notas quando pertinentes e verificar produção.
+Não declarar traduções inexistentes:1192 referências já têm PT, mas vários textos
+estão incompletos ou incorretos. Casos MIC graves:729 EnglishRubyBlade e preço/
+CL ausentes (correto26320CL9);888 DragonEye preço correto55000 (antes2000);940
+TitanGrip14000CL9(antes3000CL3);941 Uldra3100CL5(antes3000CL3);1348 Vest12000CL7
+(antes5000CL12, descrição deBracers).1379PTomitia regra smite;1164PTcots='cotas'
+e link errado;1057PTReflex é resistência, não perícia. Preservar nomes/IDs/URLs.
+Todos12 sem AST/notas antes; criar árvores completas com feat/spell/power e
+condições de posse de peça do conjunto. Corpo visual/lore ainda precisa PTintegral.
+Source slots/auras/activations em referencias-curadoria.json. Novo publicador
+canônico de correções de metadados/textos/AST ainda precisa ser preparado,
+validado localmente e versionado; não copiar código para contêiner de produção.

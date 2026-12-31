@@ -94,6 +94,14 @@ def compare(page, expected):
     for key, value in expected.get('text_fields', {}).items():
         if value and text_key(value) not in whole.text:
             failures.append('field:' + key)
+    if expected.get('statistics_html'):
+        match = re.search(r'<dl\b[^>]*class="item-statistics"[^>]*>(.*?)</dl>', page, re.S)
+        actual_statistics = parse(match.group(1) if match else '')
+        wanted_statistics = parse(expected['statistics_html'])
+        if not match or actual_statistics.text != wanted_statistics.text:
+            failures.append('statistics')
+        if Counter(actual_statistics.links) != Counter(wanted_statistics.links):
+            failures.append('statistics_links')
     if expected.get('prerequisites_html'):
         requirements = parse(expected['prerequisites_html'])
         if requirements.text not in whole.text:
