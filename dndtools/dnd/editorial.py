@@ -193,6 +193,7 @@ UNTRANSLATED_FIELDS.update({'check_options_notes', 'check_options_notes_pt_br', 
 # Scan provenance is shared bibliographic metadata. Adding an illustration must
 # not invalidate an already approved translation of the item's rules.
 UNTRANSLATED_FIELDS.update({'original_image_source', 'original_image_source_page', 'original_image_credit'})
+UNTRANSLATED_FIELDS.update({'image_provenance', 'image_credit'})
 
 
 def model_for(resource):

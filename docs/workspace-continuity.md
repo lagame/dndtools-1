@@ -1172,3 +1172,54 @@ QA HTTP integral 490 páginas e 200 filtros passou sem falhas. Relatórios de Ed
 em qa-browser.json e qa-notas-expandidas.json, com os cinco temas, notas abertas
 e os dois exemplos originais do usuário. Consolidação em RELATORIO-FINAL.md no OUT.
 Preservar essa rodada e consultar os arquivos finais, em vez de reabrir rascunhos.
+
+
+### Continuação autorizada: artes complementares e cadastros/traduções
+
+Usuário pediu “gera no mesmo padrão do livro do jogador e do MIC” e confirmou
+“Os dois” à distinção imagens versus cadastros/traduções. Não produzir novos ZIPs.
+Branch feat/equipment-complementary-art no checkout canônico; refs-before-complementary-art.bundle
+privado verificado, nove worktrees e quatro stashes anteriores preservados.
+
+OUT: output/curadoria-equipamentos-complementos-20261230. Inventário inicial real
+1192 registros: PHB134, DMG127, MIC931. Todos têm PT publicado, mas não presumir
+integralidade/correção sem fonte. PHB tem125 imagens originais e nove registros
+sem imagem:2115 Maça,2139 Lança,2144 Ataque Desarmado,2250 Sai,2255 Boleadeira,
+2269 Escudo leve madeira,2270 Escudo leve aço,2271 Escudo pesado madeira,2274
+Cravos de armadura. Oito PNG gerados, separados em artes-geradas, todos1254×1254
+RGB sem reamostragem. Revisão visual feita nas respostas do image_gen. Sai foi
+bloqueada na saída pelo gerador: request68c66c7a-6152-4400-82f9-b59a51c26946,
+moderation_blocked/illicit; tentativa única, falha registrada. Não contornar
+a moderação. Fonte local Arms and Equipment Guide PDF10/impresso9 tem sai
+explicitamente legendada e sem sobreposição; referência renderizada no OUT.
+Pode-se extrair a arte original, com crédito da fonte real e regras PHB preservadas.
+
+Código local em andamento: image_provenance/image_credit não editáveis, excluídos
+do digest de tradução, migração0033; template/CSS mostra arte complementar com
+rótulo IA, mantém originais. Novo importador strict/atômico de PNG e publicador
+complementar. Onze testes focados passaram, incluindo rollback de arquivos,
+preservação de regras/digests/tradução/original e rótulo EN/PT. makemigrations
+--check sem diferenças. MO compilado pelo msgfmt via stdin/stdout Docker e escrito
+no host, pois o bind do código local é somente leitura. Nada disso foi ainda
+commitado/implantado, nem artes importadas em produção. Não encerrar nesta etapa.
+
+Comparação preliminar de comprimento marcou12 MIC:729,793,888,940,941,1057,1164,
+1333,1343,1348,1372,1379. Não concluir erro apenas pelo tamanho. Leitura revelou
+erros reais no inglês: Scourge of Pain729 tem descrição de Ruby Blade e metadados
+ausentes; Vest of Free Movement1348 tem descrição de Bracers of Blinding Strike.
+Alguns PT estão corretos porém sem descrição física/lore. Todos esses12 sem AST
+e sem notas. Conferir PDF por três colunas; get_text(sort=True) mistura colunas
+e NÃO serve como fonte linear. MIC usa Pterra13.86 para títulos e Celestia para
+texto. P59 segue da coluna esquerda para o topo da coluna central. P75 segue o
+mesmo fluxo. Dados brutos em mic-paginas-conferencia-v2.json, mas o texto aí é
+sort=True e precisa reorganização. mic-traducoes-para-conferencia.md mostra
+EN/PT anteriores. Corrigir só após leitura, preservar IDs/nomes/URLs, revisar
+metadados e requisitos e publicar pelos serviços canônicos com pacote exato.
+
+Ainda executar: extrair sai original; manifesto de prompts/imagens geradas;
+validação local dos oito PNG reais; CI/revisão/master/deploy oficial do novo
+código antes de importar; completar cadastros que faltam (PHB loja/DMG sem
+ilustração) e correções EN/PT verificadas, usando o padrão PHB/MIC. Novos dados
+não devem duplicar os1192 registros nem outros livros já publicados. Conferir
+source digests e cobertura real, guardar antes/depois, notas e teste público
+integral/desktop/celular/cinco temas. O pacote anterior da PR92 continua concluído.

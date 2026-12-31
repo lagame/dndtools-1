@@ -43,6 +43,15 @@
     {% include 'dnd/items/item_statistics.html' %}
     {% if item|has_forge_identity %}<p class="tool-shortcut"><a href="{% url 'tools_forge' %}?catalog_item={{ item.pk }}">{% translate 'Use this equipment or property in the Forge' %}</a></p>{% endif %}
     {% if item.type == ItemType.MAGIC %}<p class="tool-shortcut"><a href="{% url 'tools_item_creation' %}?mode=item&amp;item={{ item.pk }}">{% translate 'Calculate creation costs' %}</a> · <a href="{% url 'tools_item_upgrades' %}?item={{ item.pk }}">{% translate 'Improve or combine this item' %}</a></p>{% endif %}
+    {% available_catalog_image item.image as complementary_item_image %}
+    {% if complementary_item_image %}
+        <figure class="item-complementary-image">
+            <a href="{{ complementary_item_image }}" data-catalog-lightbox="{{ complementary_item_image }}">
+                <img src="{{ complementary_item_image }}" alt="{% blocktranslate with name=item.name %}Complementary illustration of {{ name }}{% endblocktranslate %}" loading="lazy">
+            </a>
+            <figcaption>{% if item.image_provenance == 'generated' %}{% translate 'AI-generated complementary illustration' %}{% else %}{% translate 'Complementary illustration' %}{% endif %}{% if item.image_credit %}<br>{% translate 'Art credit' %}: {{ item.image_credit }}{% endif %}</figcaption>
+        </figure>
+    {% endif %}
     {% available_catalog_image item.image_original as original_item_image %}
     {% if original_item_image %}
         <figure class="item-original-image">

@@ -8779,3 +8779,13 @@ msgstr "Receitas alternativas devem ter o mesmo custo de componentes."
 
 msgid "Component cost must be included in the item’s fixed market price."
 msgstr "O custo do componente deve estar incluído no preço de mercado fixo do item."
+
+
+msgid "AI-generated complementary illustration"
+msgstr "Ilustração complementar gerada por IA"
+
+msgid "Complementary illustration"
+msgstr "Ilustração complementar"
+
+msgid "Complementary illustration of %(name)s"
+msgstr "Ilustração complementar de %(name)s"
